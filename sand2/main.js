@@ -38,12 +38,22 @@ export async function run() {
   buffer.width = WIDTH; buffer.height = HEIGHT;
   const bufferCtx = buffer.getContext('2d', {alpha: false});
   const on = (target, event, action, options = {}) => target.addEventListener(event, action, {...options, signal});
-  let image;
+  let image, cachedBuffer = null, cachedPixels = -1, renderedVersion = -1;
   const draw = () => {
     count = api.world_render(view);
+    const pixelsPtr = api.world_pixels();
+    const version = api.frame_version ? api.frame_version() : -1;
     // The module can grow its memory; never retain a detached typed-array view.
-    image = new ImageData(new Uint8ClampedArray(api.memory.buffer, api.world_pixels(), WIDTH * HEIGHT * 4), WIDTH, HEIGHT);
-    bufferCtx.putImageData(image, 0, 0);
+    if (!image || api.memory.buffer !== cachedBuffer || pixelsPtr !== cachedPixels) {
+      cachedBuffer = api.memory.buffer;
+      cachedPixels = pixelsPtr;
+      image = new ImageData(new Uint8ClampedArray(cachedBuffer, pixelsPtr, WIDTH * HEIGHT * 4), WIDTH, HEIGHT);
+      renderedVersion = -1;
+    }
+    if (version < 0 || version !== renderedVersion) {
+      bufferCtx.putImageData(image, 0, 0);
+      renderedVersion = version;
+    }
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(buffer, 0, 0, canvas.width, canvas.height);
     if (pointer) {

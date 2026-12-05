@@ -16,14 +16,6 @@ pub(crate) unsafe extern "C" fn l_UInt32_dofNat(x_1: Obj) -> u32 {
     r
 }
 
-// Lean: UInt32.sub
-// Source: <lean>/Init/Data/UInt/BasicAux.lean:234:1
-#[inline(always)]
-pub(crate) unsafe extern "C" fn l_UInt32_dsub(x_1: u32, x_2: u32) -> u32 {
-    let r: u32 = rt::intrinsics::lean_uint32_sub(x_1, x_2);
-    r
-}
-
 // Lean: UInt64.ofNat
 // Source: <lean>/Init/Data/UInt/BasicAux.lean:249:1
 #[inline(always)]
@@ -48,11 +40,51 @@ pub(crate) unsafe extern "C" fn l_UInt8_dtoUInt64(x_1: u8) -> u64 {
     r
 }
 
+// Lean: USize.add
+// Source: <lean>/Init/Data/UInt/BasicAux.lean:376:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_USize_dadd(x_1: usize, x_2: usize) -> usize {
+    let r: usize = rt::intrinsics::lean_usize_add(x_1, x_2);
+    r
+}
+
+// Lean: USize.decLe
+// Source: <lean>/Init/Data/UInt/BasicAux.lean:426:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_USize_ddecLe(x_1: usize, x_2: usize) -> u8 {
+    let r: u8 = rt::intrinsics::lean_usize_dec_le(x_1, x_2);
+    r
+}
+
+// Lean: USize.decLt
+// Source: <lean>/Init/Data/UInt/BasicAux.lean:411:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_USize_ddecLt(x_1: usize, x_2: usize) -> u8 {
+    let r: u8 = rt::intrinsics::lean_usize_dec_lt(x_1, x_2);
+    r
+}
+
 // Lean: USize.ofNat
 // Source: <lean>/Init/Data/UInt/BasicAux.lean:344:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_USize_dofNat(x_1: Obj) -> usize {
     let r: usize = rt::intrinsics::lean_usize_of_nat(x_1);
+    r
+}
+
+// Lean: USize.sub
+// Source: <lean>/Init/Data/UInt/BasicAux.lean:384:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_USize_dsub(x_1: usize, x_2: usize) -> usize {
+    let r: usize = rt::intrinsics::lean_usize_sub(x_1, x_2);
+    r
+}
+
+// Lean: USize.toNat
+// Source: <lean>/Init/Data/UInt/BasicAux.lean:369:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_USize_dtoNat(x_1: usize) -> Obj {
+    let r: Obj = rt::intrinsics::lean_usize_to_nat(x_1);
     r
 }
 

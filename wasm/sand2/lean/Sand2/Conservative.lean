@@ -92,11 +92,26 @@ variable {width height : Nat}
     else ((),w)
   preserves := by
     intro w q
-    dsimp
     split
     · rename_i hi
       exact single_update_conserves (measure q) w.cells i _ hi ((edit w.cells[i]).measures q)
     · rfl
+
+@[always_inline, macro_inline] def singleOpt (i : Nat) (edit : (p : Particle) → Option (SingleEdit p)) : Physics width height Unit where
+  run := fun w =>
+    if hi : i < w.cells.size then
+      match edit w.cells[i] with
+      | some e => ((),write w i e.after)
+      | none => ((),w)
+    else ((),w)
+  preserves := by
+    intro w q
+    by_cases hi : i < w.cells.size
+    · simp only [hi,↓reduceDIte]
+      cases h : edit w.cells[i] with
+      | none => rfl
+      | some e => exact single_update_conserves (measure q) w.cells i _ hi (e.measures q)
+    · simp only [hi,↓reduceDIte]
 
 @[always_inline, macro_inline] def pair (i j : Nat) (edit : (a b : Particle) → PairEdit a b) : Physics width height Unit where
   run := fun w =>
@@ -110,7 +125,6 @@ variable {width height : Nat}
     else ((),w)
   preserves := by
     intro w q
-    dsimp
     split
     · rename_i hi
       split
@@ -122,6 +136,32 @@ variable {width height : Nat}
           exact pair_update_conserves (measure q) w.cells i j _ _ hi hj distinct ((edit w.cells[i] w.cells[j]).measures q)
       · rfl
     · rfl
+
+@[always_inline, macro_inline] def pairOpt (i j : Nat) (edit : (a b : Particle) → Option (PairEdit a b)) : Physics width height Unit where
+  run := fun w =>
+    if hi : i < w.cells.size then
+      if hj : j < w.cells.size then
+        if i == j then ((),w) else
+          match edit w.cells[i] w.cells[j] with
+          | some e => ((),write (write w i e.first) j e.second)
+          | none => ((),w)
+      else ((),w)
+    else ((),w)
+  preserves := by
+    intro w q
+    by_cases hi : i < w.cells.size
+    · simp only [hi,↓reduceDIte]
+      by_cases hj : j < w.cells.size
+      · simp only [hj,↓reduceDIte]
+        by_cases eq : (i == j) = true
+        · simp only [eq,↓reduceIte]
+        · simp only [eq,Bool.false_eq_true,↓reduceIte]
+          have distinct : i ≠ j := by simpa using eq
+          cases h : edit w.cells[i] w.cells[j] with
+          | none => rfl
+          | some e => exact pair_update_conserves (measure q) w.cells i j _ _ hi hj distinct (e.measures q)
+      · simp only [hj,↓reduceDIte]
+    · simp only [hi,↓reduceDIte]
 
 @[always_inline, macro_inline] def metadata (f : World width height → World width height)
     (unchanged : ∀ w, (f w).cells = w.cells) : Physics width height Unit :=

@@ -135,184 +135,6 @@ pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x2
     return x_5;
 }
 
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0(x_1: u32, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
-    let x_8: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_1, x_2, x_3, x_5, x_6);
-    return x_8;
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._boxed
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
-    let x_8: u32 = rt::lean_unbox_uint32(x_1);
-    rt::lean_dec(x_1);
-    let x_9: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0(x_8, x_2, x_3, x_4, x_5, x_6, x_7);
-    rt::lean_dec(x_5);
-    rt::lean_dec(x_4);
-    rt::lean_dec(x_3);
-    return x_9;
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(mut x_1: u32, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj, mut x_5: Obj) -> Obj {
-    'tail: loop {
-        match rt::lean_obj_tag(x_4) {
-            0 => {
-                rt::lean_dec(x_2);
-                return x_5;
-            }
-            _ => {
-                let x_6: Obj = rt::lean_ctor_get(x_4, 0);
-                let x_7: Obj = rt::lean_ctor_get(x_4, 1);
-                let mut x_9: Obj;
-                'b8: {
-                    let x_14: u32 = rt::lean_unbox_uint32(x_6);
-                    let x_15: u32 = l_UInt32_dshiftRight(x_1, x_14);
-                    let x_16: u32 = 255u32;
-                    let x_17: u32 = l_UInt32_dland(x_15, x_16);
-                    let x_18: Obj = l_UInt32_dtoNat(x_17);
-                    let x_19: Obj = l_Int_dofNat(x_18);
-                    rt::lean_inc(x_2);
-                    let x_20: Obj = l_Int_dofNat(x_2);
-                    let x_21: Obj = l_Int_dmul(x_19, x_20);
-                    rt::lean_dec(x_19);
-                    let x_22: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
-                    let x_23: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
-                    let x_24: Obj = l_Int_dsub(x_23, x_20);
-                    rt::lean_dec(x_20);
-                    let x_25: Obj = l_Int_dmul(x_22, x_24);
-                    rt::lean_dec(x_24);
-                    let x_26: Obj = l_Int_dadd(x_21, x_25);
-                    rt::lean_dec(x_25);
-                    rt::lean_dec(x_21);
-                    let x_27: Obj = l_Int_dediv(x_26, x_23);
-                    rt::lean_dec(x_26);
-                    let x_28: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                    let mut x_30: Obj;
-                    'b29: {
-                        let x_32: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                        let x_33: Obj = l_Int_dadd(x_27, x_3);
-                        rt::lean_dec(x_27);
-                        let x_34: u8 = l_Int_ddecLe(x_32, x_33);
-                        match x_34 {
-                            0 => {
-                                x_30 = x_33;
-                                break 'b29;
-                            }
-                            _ => {
-                                rt::lean_dec(x_33);
-                                x_30 = x_32;
-                                break 'b29;
-                            }
-                        }
-                    }
-                    let x_31: u8 = l_Int_ddecLe(x_28, x_30);
-                    match x_31 {
-                        0 => {
-                            rt::lean_dec(x_30);
-                            x_9 = x_28;
-                            break 'b8;
-                        }
-                        _ => {
-                            x_9 = x_30;
-                            break 'b8;
-                        }
-                    }
-                }
-                let x_10: Obj = l_Int_dtoNat(x_9);
-                rt::lean_dec(x_9);
-                let x_11: u8 = l_UInt8_dofNat(x_10);
-                rt::lean_dec(x_10);
-                let x_12: Obj = l_ByteArray_dpush(x_5, x_11);
-                let t_0: u32 = x_1;
-                let t_1: Obj = x_2;
-                let t_2: Obj = x_3;
-                let t_3: Obj = x_7;
-                let t_4: Obj = x_12;
-                x_1 = t_0;
-                x_2 = t_1;
-                x_3 = t_2;
-                x_4 = t_3;
-                x_5 = t_4;
-                continue 'tail;
-            }
-        }
-    }
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._boxed
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
-    let x_6: u32 = rt::lean_unbox_uint32(x_1);
-    rt::lean_dec(x_1);
-    let x_7: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_6, x_2, x_3, x_4, x_5);
-    rt::lean_dec(x_4);
-    rt::lean_dec(x_3);
-    return x_7;
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_0
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-static C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(10);
-    let x_2: Obj = l_Int_dofNat(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0() -> Obj {
-    C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0.get(l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0__init)
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_1
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-static C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(256);
-    let x_2: Obj = l_Int_dofNat(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1() -> Obj {
-    C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1.get(l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1__init)
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_2
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-static C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_2: Obj = l_Int_dofNat(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2() -> Obj {
-    C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2.get(l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2__init)
-}
-
-// Lean: List.forIn'.loop._at_.List.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_3
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-static C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(255);
-    let x_2: Obj = l_Int_dofNat(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3() -> Obj {
-    C_l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3.get(l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3__init)
-}
-
 // Lean: List.forIn'.loop._at_.Sand2.digestSimulation.spec_0
 // Compiled from: List.forIn'.loop
 // Source: <lean>/Init/Data/List/Control.lean:448:25
@@ -422,118 +244,6 @@ pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dSand2_ddigestS
     rt::lean_dec(x_1);
     let x_5: Obj = rt::lean_box_uint64(x_4);
     return x_5;
-}
-
-// Lean: List.forIn'.loop._at_.Sand2.renderSimulation.spec_0
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0(x_1: u32, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
-    let x_8: Obj = l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_1, x_2, x_3, x_4, x_5, x_6);
-    return x_8;
-}
-
-// Lean: List.forIn'.loop._at_.Sand2.renderSimulation.spec_0._boxed
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
-    let x_8: u32 = rt::lean_unbox_uint32(x_1);
-    rt::lean_dec(x_1);
-    let x_9: Obj = l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0(x_8, x_2, x_3, x_4, x_5, x_6, x_7);
-    rt::lean_dec(x_5);
-    rt::lean_dec(x_4);
-    rt::lean_dec(x_3);
-    return x_9;
-}
-
-// Lean: List.forIn'.loop._at_.Sand2.renderSimulation.spec_0._redArg
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_1: u32, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
-    match rt::lean_obj_tag(x_5) {
-        0 => {
-            rt::lean_dec(x_2);
-            return x_6;
-        }
-        _ => {
-            let x_7: Obj = rt::lean_ctor_get(x_5, 0);
-            let x_8: Obj = rt::lean_ctor_get(x_5, 1);
-            let mut x_10: Obj;
-            'b9: {
-                let x_15: u32 = rt::lean_unbox_uint32(x_7);
-                let x_16: u32 = l_UInt32_dshiftRight(x_1, x_15);
-                let x_17: u32 = 255u32;
-                let x_18: u32 = l_UInt32_dland(x_16, x_17);
-                let x_19: Obj = l_UInt32_dtoNat(x_18);
-                let x_20: Obj = l_Int_dofNat(x_19);
-                rt::lean_inc(x_2);
-                let x_21: Obj = l_Int_dofNat(x_2);
-                let x_22: Obj = l_Int_dmul(x_20, x_21);
-                rt::lean_dec(x_20);
-                let x_23: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
-                let x_24: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
-                let x_25: Obj = l_Int_dsub(x_24, x_21);
-                rt::lean_dec(x_21);
-                let x_26: Obj = l_Int_dmul(x_23, x_25);
-                rt::lean_dec(x_25);
-                let x_27: Obj = l_Int_dadd(x_22, x_26);
-                rt::lean_dec(x_26);
-                rt::lean_dec(x_22);
-                let x_28: Obj = l_Int_dediv(x_27, x_24);
-                rt::lean_dec(x_27);
-                let x_29: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                let mut x_31: Obj;
-                'b30: {
-                    let x_33: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                    let x_34: Obj = l_Int_dadd(x_28, x_3);
-                    rt::lean_dec(x_28);
-                    let x_35: u8 = l_Int_ddecLe(x_33, x_34);
-                    match x_35 {
-                        0 => {
-                            x_31 = x_34;
-                            break 'b30;
-                        }
-                        _ => {
-                            rt::lean_dec(x_34);
-                            x_31 = x_33;
-                            break 'b30;
-                        }
-                    }
-                }
-                let x_32: u8 = l_Int_ddecLe(x_29, x_31);
-                match x_32 {
-                    0 => {
-                        rt::lean_dec(x_31);
-                        x_10 = x_29;
-                        break 'b9;
-                    }
-                    _ => {
-                        x_10 = x_31;
-                        break 'b9;
-                    }
-                }
-            }
-            let x_11: Obj = l_Int_dtoNat(x_10);
-            rt::lean_dec(x_10);
-            let x_12: u8 = l_UInt8_dofNat(x_11);
-            rt::lean_dec(x_11);
-            let x_13: Obj = l_ByteArray_dpush(x_6, x_12);
-            let x_14: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_1, x_2, x_3, x_8, x_13);
-            return x_14;
-        }
-    }
-}
-
-// Lean: List.forIn'.loop._at_.Sand2.renderSimulation.spec_0._redArg._boxed
-// Compiled from: List.forIn'.loop
-// Source: <lean>/Init/Data/List/Control.lean:448:25
-pub(crate) unsafe extern "C" fn l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
-    let x_7: u32 = rt::lean_unbox_uint32(x_1);
-    rt::lean_dec(x_1);
-    let x_8: Obj = l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_7, x_2, x_3, x_4, x_5, x_6);
-    rt::lean_dec(x_5);
-    rt::lean_dec(x_4);
-    rt::lean_dec(x_3);
-    return x_8;
 }
 
 // Lean: List.mapTR.loop._at_.Sand2.auditSimulation.spec_0
@@ -783,7 +493,7 @@ pub(crate) unsafe fn l_List_dmapTR_dloop_d__at___dSand2_dcatalogue_dspec__1_d__c
 }
 
 // Lean: Sand2.auditSimulation
-// Source: lean/Sand2/Interface.lean:194:1
+// Source: lean/Sand2/Interface.lean:201:1
 pub(crate) unsafe extern "C" fn l_Sand2_dauditSimulation(x_1: Obj) -> Obj {
     let x_2: Obj = l_Sand2_dcatalogue_d__closed__1();
     let x_3: Obj = l_Sand2_dquantities();
@@ -971,7 +681,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dclearSimulation(x_1: Obj) -> Obj {
 }
 
 // Lean: Sand2.countSimulation
-// Source: lean/Sand2/Interface.lean:163:1
+// Source: lean/Sand2/Interface.lean:170:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcountSimulation(x_1: Obj) -> u32 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
@@ -991,7 +701,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcountSimulation(x_1: Obj) -> u32 {
 
 // Lean: Sand2.countSimulation._boxed
 // Compiled from: Sand2.countSimulation
-// Source: lean/Sand2/Interface.lean:163:1
+// Source: lean/Sand2/Interface.lean:170:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcountSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u32 = l_Sand2_dcountSimulation(x_1);
     rt::lean_dec_ref(x_1);
@@ -1581,7 +1291,7 @@ pub(crate) unsafe fn l_Sand2_ddescription_d__closed__9() -> Obj {
 }
 
 // Lean: Sand2.digestSimulation
-// Source: lean/Sand2/Interface.lean:199:1
+// Source: lean/Sand2/Interface.lean:206:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddigestSimulation(x_1: Obj) -> u64 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 2);
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
@@ -1656,7 +1366,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddigestSimulation(x_1: Obj) -> u64 {
 
 // Lean: Sand2.digestSimulation._boxed
 // Compiled from: Sand2.digestSimulation
-// Source: lean/Sand2/Interface.lean:199:1
+// Source: lean/Sand2/Interface.lean:206:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddigestSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u64 = l_Sand2_ddigestSimulation(x_1);
     let x_3: Obj = rt::lean_box_uint64(x_2);
@@ -1770,7 +1480,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfillRect_d__boxed(x_1: Obj, x_2: Obj, x
 }
 
 // Lean: Sand2.fixedTwo
-// Source: lean/Sand2/Interface.lean:169:1
+// Source: lean/Sand2/Interface.lean:176:1
 pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo(x_1: Obj) -> Obj {
     let x_2: Obj = rt::nat::lean_usize_to_nat(100);
     let x_3: Obj = l_Nat_ddiv(x_1, x_2);
@@ -1804,7 +1514,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo(x_1: Obj) -> Obj {
 
 // Lean: Sand2.fixedTwo._boxed
 // Compiled from: Sand2.fixedTwo
-// Source: lean/Sand2/Interface.lean:169:1
+// Source: lean/Sand2/Interface.lean:176:1
 pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo_d__boxed(x_1: Obj) -> Obj {
     let x_2: Obj = l_Sand2_dfixedTwo(x_1);
     rt::lean_dec(x_1);
@@ -1813,7 +1523,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo_d__boxed(x_1: Obj) -> Obj {
 
 // Lean: Sand2.fixedTwo._closed_0
 // Compiled from: Sand2.fixedTwo
-// Source: lean/Sand2/Interface.lean:169:1
+// Source: lean/Sand2/Interface.lean:176:1
 static C_l_Sand2_dfixedTwo_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dfixedTwo_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b".", 1);
@@ -1826,7 +1536,7 @@ pub(crate) unsafe fn l_Sand2_dfixedTwo_d__closed__0() -> Obj {
 
 // Lean: Sand2.fixedTwo._closed_1
 // Compiled from: Sand2.fixedTwo
-// Source: lean/Sand2/Interface.lean:169:1
+// Source: lean/Sand2/Interface.lean:176:1
 static C_l_Sand2_dfixedTwo_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dfixedTwo_d__closed__1__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b"", 0);
@@ -1839,7 +1549,7 @@ pub(crate) unsafe fn l_Sand2_dfixedTwo_d__closed__1() -> Obj {
 
 // Lean: Sand2.fixedTwo._closed_2
 // Compiled from: Sand2.fixedTwo
-// Source: lean/Sand2/Interface.lean:169:1
+// Source: lean/Sand2/Interface.lean:176:1
 static C_l_Sand2_dfixedTwo_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dfixedTwo_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b"0", 1);
@@ -1851,7 +1561,7 @@ pub(crate) unsafe fn l_Sand2_dfixedTwo_d__closed__2() -> Obj {
 }
 
 // Lean: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x_3: u32) -> Obj {
     let x_4: Obj = rt::lean_ctor_get(x_1, 0);
     let x_5: Obj = rt::lean_ctor_get(x_1, 1);
@@ -1876,8 +1586,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
             'b33: {
                 let mut x_45: Obj;
                 let mut x_46: Obj;
-                let mut x_47: u8;
-                let mut x_48: Obj;
+                let mut x_47: Obj;
+                let mut x_48: u8;
                 let mut x_49: Obj;
                 'b44: {
                     let mut x_63: Obj;
@@ -1940,44 +1650,44 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                             rt::lean_dec(x_71);
                             let x_73: Obj = l_Sand2_dinspectSimulation_d__closed__3();
                             let x_74: Obj = l_String_dappend(x_72, x_73);
-                            x_45 = x_65;
-                            x_46 = x_66;
-                            x_47 = x_68;
-                            x_48 = x_67;
+                            x_45 = x_66;
+                            x_46 = x_67;
+                            x_47 = x_65;
+                            x_48 = x_68;
                             x_49 = x_74;
                             break 'b44;
                         }
                         _ => {
                             let x_75: Obj = l_Sand2_dinspectSimulation_d__closed__4();
-                            x_45 = x_65;
-                            x_46 = x_66;
-                            x_47 = x_68;
-                            x_48 = x_67;
+                            x_45 = x_66;
+                            x_46 = x_67;
+                            x_47 = x_65;
+                            x_48 = x_68;
                             x_49 = x_75;
                             break 'b44;
                         }
                     }
                 }
-                match x_47 {
+                match x_48 {
                     0 => {
                         let x_50: Obj = rt::nat::lean_usize_to_nat(0);
-                        rt::lean_inc_ref(x_46);
-                        let x_51: Obj = l_Sand2_dliquidVolume(x_5, x_4, x_45, x_46);
+                        rt::lean_inc_ref(x_45);
+                        let x_51: Obj = l_Sand2_dliquidVolumeFast(x_5, x_4, x_47, x_45);
                         let x_52: u8 = l_Nat_ddecLt(x_50, x_51);
                         rt::lean_dec(x_51);
                         match x_52 {
                             0 => {
                                 x_28 = x_45;
                                 x_29 = x_46;
-                                x_30 = x_49;
-                                x_31 = x_48;
+                                x_30 = x_47;
+                                x_31 = x_49;
                                 break 'b27;
                             }
                             _ => {
                                 let x_53: Obj = l_Sand2_dinspectSimulation_d__closed__0();
                                 let x_54: Obj = rt::nat::lean_usize_to_nat(10000);
-                                rt::lean_inc_ref(x_46);
-                                let x_55: Obj = l_Sand2_doccupiedLiquidVolume(x_5, x_4, x_45, x_46);
+                                rt::lean_inc_ref(x_45);
+                                let x_55: Obj = l_Sand2_doccupiedLiquidVolume(x_5, x_4, x_47, x_45);
                                 let x_56: Obj = l_Nat_dmul(x_55, x_54);
                                 rt::lean_dec(x_55);
                                 let x_57: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
@@ -1991,9 +1701,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                                     0 => {
                                         x_34 = x_45;
                                         x_35 = x_46;
-                                        x_36 = x_49;
-                                        x_37 = x_53;
-                                        x_38 = x_48;
+                                        x_36 = x_47;
+                                        x_37 = x_49;
+                                        x_38 = x_53;
                                         x_39 = x_60;
                                         break 'b33;
                                     }
@@ -2001,9 +1711,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                                         rt::lean_dec(x_60);
                                         x_34 = x_45;
                                         x_35 = x_46;
-                                        x_36 = x_49;
-                                        x_37 = x_53;
-                                        x_38 = x_48;
+                                        x_36 = x_47;
+                                        x_37 = x_49;
+                                        x_38 = x_53;
                                         x_39 = x_54;
                                         break 'b33;
                                     }
@@ -2014,43 +1724,43 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                     _ => {
                         x_28 = x_45;
                         x_29 = x_46;
-                        x_30 = x_49;
-                        x_31 = x_48;
+                        x_30 = x_47;
+                        x_31 = x_49;
                         break 'b27;
                     }
                 }
             }
             let x_40: Obj = l_Sand2_dfixedTwo(x_39);
             rt::lean_dec(x_39);
-            rt::lean_inc_ref(x_37);
-            let x_41: Obj = l_String_dappend(x_37, x_40);
+            rt::lean_inc_ref(x_38);
+            let x_41: Obj = l_String_dappend(x_38, x_40);
             rt::lean_dec_ref(x_40);
             let x_42: Obj = l_Sand2_dinspectSimulation_d__closed__2();
             let x_43: Obj = l_String_dappend(x_41, x_42);
             x_8 = x_34;
             x_9 = x_35;
-            x_10 = x_36;
-            x_11 = x_38;
+            x_10 = x_37;
+            x_11 = x_36;
             x_12 = x_43;
             break 'b7;
         }
         let x_32: Obj = l_Sand2_dfixedTwo_d__closed__1();
         x_8 = x_28;
         x_9 = x_29;
-        x_10 = x_30;
-        x_11 = x_31;
+        x_10 = x_31;
+        x_11 = x_30;
         x_12 = x_32;
         break 'b7;
     }
-    let x_13: Obj = rt::lean_ctor_get(x_9, 1);
+    let x_13: Obj = rt::lean_ctor_get(x_8, 1);
     rt::lean_inc(x_13);
-    let x_14: u8 = l_Sand2_dlabelAt(x_5, x_4, x_8, x_9);
-    rt::lean_dec(x_8);
+    let x_14: u8 = l_Sand2_dlabelAtFast(x_5, x_4, x_11, x_8);
+    rt::lean_dec(x_11);
     let x_15: Obj = l_Sand2_dmaterialName(x_14);
     let x_16: Obj = l_Sand2_dinspectSimulation_d__closed__0();
     let x_17: Obj = l_String_dappend(x_15, x_16);
-    let x_18: Obj = l_Sand2_dtemperatureText(x_11);
-    rt::lean_dec(x_11);
+    let x_18: Obj = l_Sand2_dtemperatureText(x_9);
+    rt::lean_dec(x_9);
     let x_19: Obj = l_String_dappend(x_17, x_18);
     rt::lean_dec_ref(x_18);
     let x_20: Obj = l_Sand2_dinspectSimulation_d__closed__1();
@@ -2069,7 +1779,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
 
 // Lean: Sand2.inspectSimulation._boxed
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: u32 = rt::lean_unbox_uint32(x_2);
     rt::lean_dec(x_2);
@@ -2082,7 +1792,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation_d__boxed(x_1: Obj, x_
 
 // Lean: Sand2.inspectSimulation._closed_0
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 static C_l_Sand2_dinspectSimulation_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinspectSimulation_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" | ", 3);
@@ -2095,7 +1805,7 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__0() -> Obj {
 
 // Lean: Sand2.inspectSimulation._closed_1
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 static C_l_Sand2_dinspectSimulation_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinspectSimulation_d__closed__1__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" C | ", 5);
@@ -2108,7 +1818,7 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__1() -> Obj {
 
 // Lean: Sand2.inspectSimulation._closed_2
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 static C_l_Sand2_dinspectSimulation_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinspectSimulation_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b"% liquid", 8);
@@ -2121,7 +1831,7 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__2() -> Obj {
 
 // Lean: Sand2.inspectSimulation._closed_3
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 static C_l_Sand2_dinspectSimulation_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinspectSimulation_d__closed__3__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" kPa", 4);
@@ -2134,7 +1844,7 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__3() -> Obj {
 
 // Lean: Sand2.inspectSimulation._closed_4
 // Compiled from: Sand2.inspectSimulation
-// Source: lean/Sand2/Interface.lean:179:1
+// Source: lean/Sand2/Interface.lean:186:1
 static C_l_Sand2_dinspectSimulation_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinspectSimulation_d__closed__4__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b"solid", 5);
@@ -2146,7 +1856,7 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__4() -> Obj {
 }
 
 // Lean: Sand2.massText
-// Source: lean/Sand2/Interface.lean:174:1
+// Source: lean/Sand2/Interface.lean:181:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmassText(x_1: Obj) -> Obj {
     let x_2: Obj = rt::nat::lean_usize_to_nat(1000000000);
     let x_3: u8 = l_Nat_ddecLe(x_2, x_1);
@@ -2189,7 +1899,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmassText(x_1: Obj) -> Obj {
 
 // Lean: Sand2.massText._boxed
 // Compiled from: Sand2.massText
-// Source: lean/Sand2/Interface.lean:174:1
+// Source: lean/Sand2/Interface.lean:181:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmassText_d__boxed(x_1: Obj) -> Obj {
     let x_2: Obj = l_Sand2_dmassText(x_1);
     rt::lean_dec(x_1);
@@ -2198,7 +1908,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmassText_d__boxed(x_1: Obj) -> Obj {
 
 // Lean: Sand2.massText._closed_0
 // Compiled from: Sand2.massText
-// Source: lean/Sand2/Interface.lean:174:1
+// Source: lean/Sand2/Interface.lean:181:1
 static C_l_Sand2_dmassText_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmassText_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" ug", 3);
@@ -2211,7 +1921,7 @@ pub(crate) unsafe fn l_Sand2_dmassText_d__closed__0() -> Obj {
 
 // Lean: Sand2.massText._closed_1
 // Compiled from: Sand2.massText
-// Source: lean/Sand2/Interface.lean:174:1
+// Source: lean/Sand2/Interface.lean:181:1
 static C_l_Sand2_dmassText_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmassText_d__closed__1__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" mg", 3);
@@ -2224,7 +1934,7 @@ pub(crate) unsafe fn l_Sand2_dmassText_d__closed__1() -> Obj {
 
 // Lean: Sand2.massText._closed_2
 // Compiled from: Sand2.massText
-// Source: lean/Sand2/Interface.lean:174:1
+// Source: lean/Sand2/Interface.lean:181:1
 static C_l_Sand2_dmassText_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmassText_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b" g", 2);
@@ -2236,7 +1946,7 @@ pub(crate) unsafe fn l_Sand2_dmassText_d__closed__2() -> Obj {
 }
 
 // Lean: Sand2.maxLiquidVolumeSimulation
-// Source: lean/Sand2/Interface.lean:224:1
+// Source: lean/Sand2/Interface.lean:231:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmaxLiquidVolumeSimulation(x_1: Obj) -> u64 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
@@ -2256,7 +1966,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmaxLiquidVolumeSimulation(x_1: Obj) -> 
 
 // Lean: Sand2.maxLiquidVolumeSimulation._boxed
 // Compiled from: Sand2.maxLiquidVolumeSimulation
-// Source: lean/Sand2/Interface.lean:224:1
+// Source: lean/Sand2/Interface.lean:231:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmaxLiquidVolumeSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u64 = l_Sand2_dmaxLiquidVolumeSimulation(x_1);
     rt::lean_dec_ref(x_1);
@@ -2265,7 +1975,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmaxLiquidVolumeSimulation_d__boxed(x_1:
 }
 
 // Lean: Sand2.mixHash
-// Source: lean/Sand2/Interface.lean:197:1
+// Source: lean/Sand2/Interface.lean:204:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmixHash(x_1: u64, x_2: Obj) -> u64 {
     let x_3: Obj = l_Sand2_dmixHash_d__closed__1();
     let x_4: Obj = l_Int_demod(x_2, x_3);
@@ -2281,7 +1991,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmixHash(x_1: u64, x_2: Obj) -> u64 {
 
 // Lean: Sand2.mixHash._boxed
 // Compiled from: Sand2.mixHash
-// Source: lean/Sand2/Interface.lean:197:1
+// Source: lean/Sand2/Interface.lean:204:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmixHash_d__boxed(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: u64 = rt::lean_unbox_uint64(x_1);
     rt::lean_dec_ref(x_1);
@@ -2293,7 +2003,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmixHash_d__boxed(x_1: Obj, x_2: Obj) ->
 
 // Lean: Sand2.mixHash._closed_0
 // Compiled from: Sand2.mixHash
-// Source: lean/Sand2/Interface.lean:197:1
+// Source: lean/Sand2/Interface.lean:204:1
 static C_l_Sand2_dmixHash_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmixHash_d__closed__0__init() -> Obj {
     let x_1: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_18446744073709551616();
@@ -2306,7 +2016,7 @@ pub(crate) unsafe fn l_Sand2_dmixHash_d__closed__0() -> Obj {
 
 // Lean: Sand2.mixHash._closed_1
 // Compiled from: Sand2.mixHash
-// Source: lean/Sand2/Interface.lean:197:1
+// Source: lean/Sand2/Interface.lean:204:1
 static C_l_Sand2_dmixHash_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmixHash_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dmixHash_d__closed__0();
@@ -2456,7 +2166,7 @@ pub(crate) unsafe fn l_Sand2_dnormalMaterialColor_d__closed__0() -> u32 {
 }
 
 // Lean: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation(x_1: Obj, x_2: u32) -> u64 {
     let x_3: u32 = 5u32;
     let x_4: u8 = l_UInt32_ddecEq(x_2, x_3);
@@ -2757,7 +2467,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation(x_1: Obj, x_2:
 
 // Lean: Sand2.numericalProbeSimulation._boxed
 // Compiled from: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation_d__boxed(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: u32 = rt::lean_unbox_uint32(x_2);
     rt::lean_dec(x_2);
@@ -2768,7 +2478,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation_d__boxed(x_1: 
 
 // Lean: Sand2.numericalProbeSimulation._closed_0
 // Compiled from: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__0__init() -> f64 {
     let x_1: Obj = rt::nat::lean_usize_to_nat(1);
@@ -2782,7 +2492,7 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__0() -> f64 {
 
 // Lean: Sand2.numericalProbeSimulation._closed_1
 // Compiled from: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__1: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__1__init() -> f64 {
     let x_1: u64 = 600u64;
@@ -2796,7 +2506,7 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__1() -> f64 {
 
 // Lean: Sand2.numericalProbeSimulation._closed_2
 // Compiled from: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__2: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__2__init() -> f64 {
     let x_1: f64 = l_Sand2_dnumericalProbeSimulation_d__closed__1();
@@ -2811,7 +2521,7 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__2() -> f64 {
 
 // Lean: Sand2.numericalProbeSimulation._closed_3
 // Compiled from: Sand2.numericalProbeSimulation
-// Source: lean/Sand2/Interface.lean:231:1
+// Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__3: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__3__init() -> f64 {
     let x_1: Obj = rt::nat::lean_usize_to_nat(8);
@@ -2826,7 +2536,7 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__3() -> f64 {
 }
 
 // Lean: Sand2.oracle
-// Source: lean/Sand2/Interface.lean:264:1
+// Source: lean/Sand2/Interface.lean:271:1
 pub(crate) unsafe extern "C" fn l_Sand2_doracle(x_1: u32, x_2: u32) -> Obj {
     let x_3: Obj = l_Sand2_doracle_d__closed__0();
     let x_4: Obj = l_Sand2_dsceneSimulation(x_3, x_1);
@@ -2853,7 +2563,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_doracle(x_1: u32, x_2: u32) -> Obj {
 
 // Lean: Sand2.oracle._boxed
 // Compiled from: Sand2.oracle
-// Source: lean/Sand2/Interface.lean:264:1
+// Source: lean/Sand2/Interface.lean:271:1
 pub(crate) unsafe extern "C" fn l_Sand2_doracle_d__boxed(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: u32 = rt::lean_unbox_uint32(x_1);
     rt::lean_dec(x_1);
@@ -2865,7 +2575,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_doracle_d__boxed(x_1: Obj, x_2: Obj) -> 
 
 // Lean: Sand2.oracle._closed_0
 // Compiled from: Sand2.oracle
-// Source: lean/Sand2/Interface.lean:264:1
+// Source: lean/Sand2/Interface.lean:271:1
 static C_l_Sand2_doracle_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_doracle_d__closed__0__init() -> Obj {
     let x_1: u32 = 20u32;
@@ -2880,7 +2590,7 @@ pub(crate) unsafe fn l_Sand2_doracle_d__closed__0() -> Obj {
 
 // Lean: Sand2.oracle._closed_1
 // Compiled from: Sand2.oracle
-// Source: lean/Sand2/Interface.lean:264:1
+// Source: lean/Sand2/Interface.lean:271:1
 static C_l_Sand2_doracle_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_doracle_d__closed__1__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b";", 1);
@@ -3059,7 +2769,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpaintSimulation_d__boxed(x_1: Obj, x_2:
 }
 
 // Lean: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__11();
@@ -3072,7 +2782,7 @@ pub(crate) unsafe fn l_Sand2_dquantities() -> Obj {
 
 // Lean: Sand2.quantities._closed_0
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box(0);
@@ -3090,7 +2800,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__0() -> Obj {
 
 // Lean: Sand2.quantities._closed_1
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__0();
@@ -3108,7 +2818,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__1() -> Obj {
 
 // Lean: Sand2.quantities._closed_10
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__10__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__9();
@@ -3126,7 +2836,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__10() -> Obj {
 
 // Lean: Sand2.quantities._closed_11
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__11__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__10();
@@ -3144,7 +2854,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__11() -> Obj {
 
 // Lean: Sand2.quantities._closed_2
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__2__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__1();
@@ -3162,7 +2872,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__2() -> Obj {
 
 // Lean: Sand2.quantities._closed_3
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__3__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__2();
@@ -3180,7 +2890,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__3() -> Obj {
 
 // Lean: Sand2.quantities._closed_4
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__4__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__3();
@@ -3198,7 +2908,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__4() -> Obj {
 
 // Lean: Sand2.quantities._closed_5
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__5__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__4();
@@ -3216,7 +2926,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__5() -> Obj {
 
 // Lean: Sand2.quantities._closed_6
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__6__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__5();
@@ -3234,7 +2944,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__6() -> Obj {
 
 // Lean: Sand2.quantities._closed_7
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__7__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__6();
@@ -3252,7 +2962,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__7() -> Obj {
 
 // Lean: Sand2.quantities._closed_8
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__8__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__7();
@@ -3270,7 +2980,7 @@ pub(crate) unsafe fn l_Sand2_dquantities_d__closed__8() -> Obj {
 
 // Lean: Sand2.quantities._closed_9
 // Compiled from: Sand2.quantities
-// Source: lean/Sand2/Interface.lean:191:1
+// Source: lean/Sand2/Interface.lean:198:1
 static C_l_Sand2_dquantities_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dquantities_d__closed__9__init() -> Obj {
     let x_1: Obj = l_Sand2_dquantities_d__closed__8();
@@ -3302,7 +3012,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drenderSimulation(x_1: Obj, x_2: u32) ->
     rt::lean_ctor_set(x_11, 0, x_9);
     rt::lean_ctor_set(x_11, 1, x_5);
     rt::lean_ctor_set(x_11, 2, x_10);
-    let x_12: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__redArg(x_1, x_3, x_4, x_2, x_11, x_8, x_9);
+    let x_12: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_3, x_4, x_1, x_2, x_11, x_8, x_9);
     rt::lean_dec_ref(x_11);
     return x_12;
 }
@@ -3657,7 +3367,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation_d__boxed(x_1: Obj, x_2:
 }
 
 // Lean: Sand2.solverFailuresSimulation
-// Source: lean/Sand2/Interface.lean:229:1
+// Source: lean/Sand2/Interface.lean:236:1
 pub(crate) unsafe extern "C" fn l_Sand2_dsolverFailuresSimulation(x_1: Obj) -> u64 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 2);
     let x_3: Obj = rt::lean_ctor_get(x_2, 2);
@@ -3667,7 +3377,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsolverFailuresSimulation(x_1: Obj) -> u
 
 // Lean: Sand2.solverFailuresSimulation._boxed
 // Compiled from: Sand2.solverFailuresSimulation
-// Source: lean/Sand2/Interface.lean:229:1
+// Source: lean/Sand2/Interface.lean:236:1
 pub(crate) unsafe extern "C" fn l_Sand2_dsolverFailuresSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u64 = l_Sand2_dsolverFailuresSimulation(x_1);
     rt::lean_dec_ref(x_1);
@@ -3676,7 +3386,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsolverFailuresSimulation_d__boxed(x_1: 
 }
 
 // Lean: Sand2.stepCountSimulation
-// Source: lean/Sand2/Interface.lean:259:1
+// Source: lean/Sand2/Interface.lean:266:1
 pub(crate) unsafe extern "C" fn l_Sand2_dstepCountSimulation(x_1: Obj) -> u32 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 2);
     let x_3: Obj = rt::lean_ctor_get(x_2, 1);
@@ -3686,7 +3396,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepCountSimulation(x_1: Obj) -> u32 {
 
 // Lean: Sand2.stepCountSimulation._boxed
 // Compiled from: Sand2.stepCountSimulation
-// Source: lean/Sand2/Interface.lean:259:1
+// Source: lean/Sand2/Interface.lean:266:1
 pub(crate) unsafe extern "C" fn l_Sand2_dstepCountSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u32 = l_Sand2_dstepCountSimulation(x_1);
     rt::lean_dec_ref(x_1);
@@ -3695,11 +3405,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepCountSimulation_d__boxed(x_1: Obj) 
 }
 
 // Lean: Sand2.temperatureText
-// Source: lean/Sand2/Interface.lean:172:1
+// Source: lean/Sand2/Interface.lean:179:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureText(x_1: Obj) -> Obj {
     let mut x_3: Obj;
     'b2: {
-        let x_7: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+        let x_7: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
         let x_8: u8 = l_Int_ddecLt(x_1, x_7);
         match x_8 {
             0 => {
@@ -3725,7 +3435,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureText(x_1: Obj) -> Obj {
 
 // Lean: Sand2.temperatureText._boxed
 // Compiled from: Sand2.temperatureText
-// Source: lean/Sand2/Interface.lean:172:1
+// Source: lean/Sand2/Interface.lean:179:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureText_d__boxed(x_1: Obj) -> Obj {
     let x_2: Obj = l_Sand2_dtemperatureText(x_1);
     rt::lean_dec(x_1);
@@ -3734,7 +3444,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureText_d__boxed(x_1: Obj) -> O
 
 // Lean: Sand2.temperatureText._closed_0
 // Compiled from: Sand2.temperatureText
-// Source: lean/Sand2/Interface.lean:172:1
+// Source: lean/Sand2/Interface.lean:179:1
 static C_l_Sand2_dtemperatureText_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dtemperatureText_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_mk_string_unchecked(b"-", 1);
@@ -3797,7 +3507,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtickSimulation(x_1: Obj) -> Obj {
 }
 
 // Lean: Sand2.timeMillisecondsSimulation
-// Source: lean/Sand2/Interface.lean:261:1
+// Source: lean/Sand2/Interface.lean:268:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtimeMillisecondsSimulation(x_1: Obj) -> u64 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 2);
     let x_3: Obj = rt::lean_ctor_get(x_2, 1);
@@ -3809,7 +3519,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtimeMillisecondsSimulation(x_1: Obj) ->
 
 // Lean: Sand2.timeMillisecondsSimulation._boxed
 // Compiled from: Sand2.timeMillisecondsSimulation
-// Source: lean/Sand2/Interface.lean:261:1
+// Source: lean/Sand2/Interface.lean:268:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtimeMillisecondsSimulation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u64 = l_Sand2_dtimeMillisecondsSimulation(x_1);
     rt::lean_dec_ref(x_1);
@@ -3818,7 +3528,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtimeMillisecondsSimulation_d__boxed(x_1
 }
 
 // Lean: Sand2.waterInRegionSimulation
-// Source: lean/Sand2/Interface.lean:215:1
+// Source: lean/Sand2/Interface.lean:222:1
 pub(crate) unsafe extern "C" fn l_Sand2_dwaterInRegionSimulation(x_1: Obj, x_2: u32, x_3: u32, x_4: u32, x_5: u32) -> u64 {
     let x_6: Obj = rt::lean_ctor_get(x_1, 1);
     rt::lean_inc(x_6);
@@ -3876,7 +3586,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterInRegionSimulation(x_1: Obj, x_2: 
 
 // Lean: Sand2.waterInRegionSimulation._boxed
 // Compiled from: Sand2.waterInRegionSimulation
-// Source: lean/Sand2/Interface.lean:215:1
+// Source: lean/Sand2/Interface.lean:222:1
 pub(crate) unsafe extern "C" fn l_Sand2_dwaterInRegionSimulation_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: u32 = rt::lean_unbox_uint32(x_2);
     rt::lean_dec(x_2);
@@ -3932,7 +3642,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                         0 => {
                             let x_15: Obj = rt::lean_ctor_get(x_3, 2);
                             let x_16: Obj = l_Sand2_dread(x_1, x_2, x_15, x_6);
-                            let x_17: u8 = l_Sand2_dlabelAt(x_2, x_1, x_6, x_16);
+                            let x_17: u8 = l_Sand2_dlabelAtFast(x_2, x_1, x_6, x_16);
                             let x_18: u8 = 0u8;
                             let x_19: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_17, x_18);
                             match x_19 {
@@ -4177,7 +3887,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 'b99: {
                     match x_22 {
                         0 => {
-                            let x_103: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                            let x_103: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
                             x_100 = x_103;
                             break 'b99;
                         }
@@ -4190,7 +3900,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 }
                 match x_23 {
                     0 => {
-                        let x_101: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                        let x_101: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
                         x_80 = x_100;
                         x_81 = x_101;
                         break 'b79;
@@ -5077,416 +4787,556 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
     C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpaintSimulation_dspec__1_d__redArg_d__closed__0.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpaintSimulation_dspec__1_d__redArg_d__closed__0__init)
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
-    let x_10: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__redArg(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
+    let x_10: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
     return x_10;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1._boxed
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0._boxed
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
     let x_10: u32 = rt::lean_unbox_uint32(x_4);
     rt::lean_dec(x_4);
-    let x_11: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1(x_1, x_2, x_3, x_10, x_5, x_6, x_7, x_8, x_9);
+    let x_11: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0(x_1, x_2, x_3, x_10, x_5, x_6, x_7, x_8, x_9);
     rt::lean_dec(x_7);
     rt::lean_dec_ref(x_5);
-    rt::lean_dec(x_3);
+    rt::lean_dec_ref(x_3);
     rt::lean_dec(x_2);
-    rt::lean_dec_ref(x_1);
+    rt::lean_dec(x_1);
     return x_11;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1._redArg
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0._redArg
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: Obj = rt::lean_ctor_get(x_5, 1);
     let x_9: Obj = rt::lean_ctor_get(x_5, 2);
-    let mut x_11: u32;
-    let mut x_12: u32;
-    let mut x_13: Obj;
-    let mut x_14: Obj;
+    let mut x_11: Obj;
     'b10: {
-        let x_27: u8 = l_Nat_ddecLt(x_7, x_8);
-        match x_27 {
-            0 => {
-                return x_6;
-            }
-            _ => {
-                let x_28: Obj = rt::lean_ctor_get(x_1, 2);
-                let mut x_30: u32;
-                let mut x_31: u32;
+        let mut x_15: Obj;
+        let mut x_16: Obj;
+        'b14: {
+            let mut x_23: Obj;
+            let mut x_24: Obj;
+            let mut x_25: Obj;
+            'b22: {
+                let mut x_28: Obj;
+                let mut x_29: Obj;
+                let mut x_30: Obj;
+                let mut x_31: Obj;
                 let mut x_32: Obj;
-                'b29: {
-                    let x_34: Obj = l_Sand2_dread(x_2, x_3, x_28, x_7);
-                    rt::lean_inc_ref(x_34);
-                    let x_35: u8 = l_Sand2_dlabelAt(x_3, x_2, x_7, x_34);
-                    let x_36: u8 = l_Sand2_dedge(x_2, x_3, x_7);
-                    let mut x_38: u32;
-                    let mut x_39: u32;
+                'b27: {
+                    let mut x_38: Obj;
+                    let mut x_39: Obj;
                     let mut x_40: Obj;
+                    let mut x_41: Obj;
+                    let mut x_42: Obj;
                     'b37: {
-                        let mut x_63: u32;
-                        let mut x_64: u32;
-                        'b62: {
-                            let mut x_67: u32;
-                            let mut x_68: u32;
-                            let mut x_69: u8;
-                            'b66: {
-                                let mut x_78: u32;
-                                'b77: {
-                                    let mut x_83: Obj;
-                                    'b82: {
-                                        let mut x_94: Obj;
-                                        'b93: {
-                                            let mut x_105: Obj;
-                                            let mut x_106: Obj;
-                                            'b104: {
-                                                let mut x_109: Obj;
-                                                'b108: {
-                                                    match x_36 {
+                        let mut x_45: Obj;
+                        let mut x_46: Obj;
+                        let mut x_47: Obj;
+                        let mut x_48: Obj;
+                        let mut x_49: Obj;
+                        'b44: {
+                            let mut x_55: Obj;
+                            let mut x_56: Obj;
+                            let mut x_57: Obj;
+                            let mut x_58: Obj;
+                            let mut x_59: Obj;
+                            'b54: {
+                                let mut x_62: Obj;
+                                'b61: {
+                                    let mut x_73: Obj;
+                                    let mut x_74: Obj;
+                                    'b72: {
+                                        let mut x_77: Obj;
+                                        'b76: {
+                                            let x_87: u8 = l_Nat_ddecLt(x_7, x_8);
+                                            match x_87 {
+                                                0 => {
+                                                    return x_6;
+                                                }
+                                                _ => {
+                                                    let x_88: u8 = l_Sand2_dedge(x_1, x_2, x_7);
+                                                    match x_88 {
                                                         0 => {
-                                                            let x_117: u32 = 1u32;
-                                                            let x_118: u8 = l_UInt32_ddecEq(x_4, x_117);
-                                                            match x_118 {
-                                                                0 => {
-                                                                    let x_119: u32 = 2u32;
-                                                                    let x_120: u8 = l_UInt32_ddecEq(x_4, x_119);
-                                                                    match x_120 {
-                                                                        0 => {
-                                                                            let x_121: u32 = l_Sand2_dnormalMaterialColor(x_35);
-                                                                            x_78 = x_121;
-                                                                            break 'b77;
-                                                                        }
-                                                                        _ => {
-                                                                            rt::lean_inc_ref(x_34);
-                                                                            let x_122: u8 = l_Sand2_dfluidObstacle(x_3, x_2, x_7, x_34);
-                                                                            match x_122 {
-                                                                                0 => {
-                                                                                    let x_123: Obj = rt::lean_ctor_get(x_34, 10);
-                                                                                    rt::lean_inc(x_123);
-                                                                                    let x_124: Obj = l_Int_dofNat(x_123);
-                                                                                    x_109 = x_124;
-                                                                                    break 'b108;
-                                                                                }
-                                                                                _ => {
-                                                                                    let x_125: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                                                    x_109 = x_125;
-                                                                                    break 'b108;
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                }
-                                                                _ => {
-                                                                    rt::lean_inc_ref(x_34);
-                                                                    let x_126: Obj = l_Sand2_dtemperature(x_3, x_2, x_7, x_34);
-                                                                    let x_127: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                                    let mut x_129: Obj;
-                                                                    'b128: {
-                                                                        let x_131: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                                                                        let x_132: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3();
-                                                                        let x_133: Obj = l_Int_dadd(x_126, x_132);
-                                                                        rt::lean_dec(x_126);
-                                                                        let x_134: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4();
-                                                                        let x_135: Obj = l_Int_dediv(x_133, x_134);
-                                                                        rt::lean_dec(x_133);
-                                                                        let x_136: u8 = l_Int_ddecLe(x_131, x_135);
-                                                                        match x_136 {
+                                                            let x_89: Obj = rt::lean_ctor_get(x_3, 2);
+                                                            let mut x_91: Obj;
+                                                            'b90: {
+                                                                let x_99: Obj = l_Sand2_dread(x_1, x_2, x_89, x_7);
+                                                                let x_100: u32 = 1u32;
+                                                                let x_101: u8 = l_UInt32_ddecEq(x_4, x_100);
+                                                                match x_101 {
+                                                                    0 => {
+                                                                        let x_102: u32 = 2u32;
+                                                                        let x_103: u8 = l_UInt32_ddecEq(x_4, x_102);
+                                                                        match x_103 {
                                                                             0 => {
-                                                                                x_129 = x_135;
-                                                                                break 'b128;
+                                                                                rt::lean_inc_ref(x_99);
+                                                                                let x_104: u8 = l_Sand2_dlabelAtFast(x_2, x_1, x_7, x_99);
+                                                                                let x_105: u32 = l_Sand2_dnormalMaterialColor(x_104);
+                                                                                let x_106: u32 = 16u32;
+                                                                                let x_107: u32 = l_UInt32_dshiftRight(x_105, x_106);
+                                                                                let x_108: u32 = 255u32;
+                                                                                let x_109: u32 = l_UInt32_dland(x_107, x_108);
+                                                                                let x_110: Obj = l_UInt32_dtoNat(x_109);
+                                                                                let x_111: u32 = 8u32;
+                                                                                let x_112: u32 = l_UInt32_dshiftRight(x_105, x_111);
+                                                                                let x_113: u32 = l_UInt32_dland(x_112, x_108);
+                                                                                let x_114: Obj = l_UInt32_dtoNat(x_113);
+                                                                                let x_115: u32 = l_UInt32_dland(x_105, x_108);
+                                                                                let x_116: Obj = l_UInt32_dtoNat(x_115);
+                                                                                'b117: {
+                                                                                    let x_126: u8 = 0u8;
+                                                                                    let x_127: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_104, x_126);
+                                                                                    match x_127 {
+                                                                                        0 => {
+                                                                                            let x_128: u8 = 6u8;
+                                                                                            let x_129: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_104, x_128);
+                                                                                            match x_129 {
+                                                                                                0 => {
+                                                                                                    let mut x_131: Obj;
+                                                                                                    'b130: {
+                                                                                                        let mut x_172: u8;
+                                                                                                        'b171: {
+                                                                                                            let x_180: u8 = l_Sand2_disLiquid(x_104);
+                                                                                                            match x_180 {
+                                                                                                                0 => {
+                                                                                                                    x_172 = x_180;
+                                                                                                                    break 'b171;
+                                                                                                                }
+                                                                                                                _ => {
+                                                                                                                    rt::lean_inc_ref(x_99);
+                                                                                                                    let x_181: u8 = l_Sand2_dfluidObstacle(x_2, x_1, x_7, x_99);
+                                                                                                                    match x_181 {
+                                                                                                                        0 => {
+                                                                                                                            x_172 = x_180;
+                                                                                                                            break 'b171;
+                                                                                                                        }
+                                                                                                                        _ => {
+                                                                                                                            x_172 = x_129;
+                                                                                                                            break 'b171;
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                        match x_172 {
+                                                                                                            0 => {
+                                                                                                                rt::lean_dec_ref(x_99);
+                                                                                                                let x_173: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                x_131 = x_173;
+                                                                                                                break 'b130;
+                                                                                                            }
+                                                                                                            _ => {
+                                                                                                                let x_174: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                let x_175: Obj = l_Sand2_doccupiedLiquidVolume(x_2, x_1, x_7, x_99);
+                                                                                                                let x_176: Obj = l_Nat_dmul(x_175, x_174);
+                                                                                                                rt::lean_dec(x_175);
+                                                                                                                let x_177: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
+                                                                                                                let x_178: Obj = l_Nat_ddiv(x_176, x_177);
+                                                                                                                rt::lean_dec(x_176);
+                                                                                                                let x_179: u8 = l_Nat_ddecLe(x_174, x_178);
+                                                                                                                match x_179 {
+                                                                                                                    0 => {
+                                                                                                                        x_131 = x_178;
+                                                                                                                        break 'b130;
+                                                                                                                    }
+                                                                                                                    _ => {
+                                                                                                                        rt::lean_dec(x_178);
+                                                                                                                        x_131 = x_174;
+                                                                                                                        break 'b130;
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                    }
+                                                                                                    let x_132: Obj = rt::lean_ctor_get(x_89, 1);
+                                                                                                    let x_133: u32 = l_UInt32_dofNat(x_7);
+                                                                                                    let x_134: u32 = 747796405u32;
+                                                                                                    let x_135: u32 = l_UInt32_dmul(x_133, x_134);
+                                                                                                    let x_136: u32 = l_UInt32_dofNat(x_132);
+                                                                                                    let x_137: u32 = 2891336453u32;
+                                                                                                    let x_138: u32 = l_UInt32_dmul(x_136, x_137);
+                                                                                                    let x_139: u32 = l_UInt32_dadd(x_135, x_138);
+                                                                                                    let x_140: u32 = 24u32;
+                                                                                                    let x_141: u32 = l_UInt32_dshiftRight(x_139, x_140);
+                                                                                                    let x_142: u32 = 13u32;
+                                                                                                    let x_143: u32 = l_UInt32_dmod(x_141, x_142);
+                                                                                                    let x_144: Obj = l_UInt32_dtoNat(x_143);
+                                                                                                    let x_145: Obj = l_Int_dofNat(x_144);
+                                                                                                    let x_146: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4();
+                                                                                                    let x_147: Obj = l_Int_dsub(x_145, x_146);
+                                                                                                    rt::lean_dec(x_145);
+                                                                                                    let x_148: Obj = l_Int_dofNat(x_110);
+                                                                                                    let x_149: Obj = l_Int_dofNat(x_131);
+                                                                                                    let x_150: Obj = l_Int_dmul(x_148, x_149);
+                                                                                                    rt::lean_dec(x_148);
+                                                                                                    let x_151: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5();
+                                                                                                    let x_152: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6();
+                                                                                                    let x_153: Obj = l_Int_dsub(x_152, x_149);
+                                                                                                    let x_154: Obj = l_Int_dmul(x_151, x_153);
+                                                                                                    rt::lean_dec(x_153);
+                                                                                                    let x_155: Obj = l_Int_dadd(x_150, x_154);
+                                                                                                    rt::lean_dec(x_150);
+                                                                                                    let x_156: Obj = l_Int_dediv(x_155, x_152);
+                                                                                                    rt::lean_dec(x_155);
+                                                                                                    let x_157: Obj = l_Int_dadd(x_156, x_147);
+                                                                                                    rt::lean_dec(x_156);
+                                                                                                    let x_158: Obj = l_Int_dofNat(x_114);
+                                                                                                    let x_159: Obj = l_Int_dmul(x_158, x_149);
+                                                                                                    rt::lean_dec(x_158);
+                                                                                                    let x_160: Obj = l_Int_dadd(x_159, x_154);
+                                                                                                    rt::lean_dec(x_159);
+                                                                                                    let x_161: Obj = l_Int_dediv(x_160, x_152);
+                                                                                                    rt::lean_dec(x_160);
+                                                                                                    let x_162: Obj = l_Int_dadd(x_161, x_147);
+                                                                                                    rt::lean_dec(x_161);
+                                                                                                    let x_163: Obj = l_Int_dofNat(x_116);
+                                                                                                    let x_164: Obj = l_Int_dmul(x_163, x_149);
+                                                                                                    rt::lean_dec(x_149);
+                                                                                                    rt::lean_dec(x_163);
+                                                                                                    let x_165: Obj = l_Int_dadd(x_164, x_154);
+                                                                                                    rt::lean_dec(x_154);
+                                                                                                    rt::lean_dec(x_164);
+                                                                                                    let x_166: Obj = l_Int_dediv(x_165, x_152);
+                                                                                                    rt::lean_dec(x_165);
+                                                                                                    let x_167: Obj = l_Int_dadd(x_166, x_147);
+                                                                                                    rt::lean_dec(x_147);
+                                                                                                    rt::lean_dec(x_166);
+                                                                                                    let x_168: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                                                    let x_169: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                                                                    let x_170: u8 = l_Int_ddecLe(x_169, x_157);
+                                                                                                    match x_170 {
+                                                                                                        0 => {
+                                                                                                            x_55 = x_168;
+                                                                                                            x_56 = x_162;
+                                                                                                            x_57 = x_169;
+                                                                                                            x_58 = x_167;
+                                                                                                            x_59 = x_157;
+                                                                                                            break 'b54;
+                                                                                                        }
+                                                                                                        _ => {
+                                                                                                            rt::lean_dec(x_157);
+                                                                                                            x_55 = x_168;
+                                                                                                            x_56 = x_162;
+                                                                                                            x_57 = x_169;
+                                                                                                            x_58 = x_167;
+                                                                                                            x_59 = x_169;
+                                                                                                            break 'b54;
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                                _ => {
+                                                                                                    rt::lean_dec_ref(x_99);
+                                                                                                    break 'b117;
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                        _ => {
+                                                                                            rt::lean_dec_ref(x_99);
+                                                                                            break 'b117;
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                                let x_118: u8 = l_UInt8_dofNat(x_110);
+                                                                                rt::lean_dec(x_110);
+                                                                                let x_119: Obj = l_ByteArray_dpush(x_6, x_118);
+                                                                                let x_120: u8 = l_UInt8_dofNat(x_114);
+                                                                                rt::lean_dec(x_114);
+                                                                                let x_121: Obj = l_ByteArray_dpush(x_119, x_120);
+                                                                                let x_122: u8 = l_UInt8_dofNat(x_116);
+                                                                                rt::lean_dec(x_116);
+                                                                                let x_123: Obj = l_ByteArray_dpush(x_121, x_122);
+                                                                                let x_124: u8 = 255u8;
+                                                                                let x_125: Obj = l_ByteArray_dpush(x_123, x_124);
+                                                                                x_11 = x_125;
+                                                                                break 'b10;
                                                                             }
                                                                             _ => {
-                                                                                rt::lean_dec(x_135);
-                                                                                x_129 = x_131;
-                                                                                break 'b128;
+                                                                                rt::lean_inc_ref(x_99);
+                                                                                let x_182: u8 = l_Sand2_dfluidObstacle(x_2, x_1, x_7, x_99);
+                                                                                match x_182 {
+                                                                                    0 => {
+                                                                                        let x_183: Obj = rt::lean_ctor_get(x_99, 10);
+                                                                                        rt::lean_inc(x_183);
+                                                                                        rt::lean_dec_ref(x_99);
+                                                                                        let x_184: Obj = l_Int_dofNat(x_183);
+                                                                                        x_91 = x_184;
+                                                                                        break 'b90;
+                                                                                    }
+                                                                                    _ => {
+                                                                                        rt::lean_dec_ref(x_99);
+                                                                                        let x_185: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                                        x_91 = x_185;
+                                                                                        break 'b90;
+                                                                                    }
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_130: u8 = l_Int_ddecLe(x_127, x_129);
-                                                                    match x_130 {
-                                                                        0 => {
-                                                                            rt::lean_dec(x_129);
-                                                                            x_83 = x_127;
-                                                                            break 'b82;
+                                                                    _ => {
+                                                                        let x_186: Obj = l_Sand2_dtemperature(x_2, x_1, x_7, x_99);
+                                                                        let x_187: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                        let mut x_189: Obj;
+                                                                        'b188: {
+                                                                            let x_191: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                                            let x_192: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7();
+                                                                            let x_193: Obj = l_Int_dadd(x_186, x_192);
+                                                                            rt::lean_dec(x_186);
+                                                                            let x_194: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8();
+                                                                            let x_195: Obj = l_Int_dediv(x_193, x_194);
+                                                                            rt::lean_dec(x_193);
+                                                                            let x_196: u8 = l_Int_ddecLe(x_191, x_195);
+                                                                            match x_196 {
+                                                                                0 => {
+                                                                                    x_189 = x_195;
+                                                                                    break 'b188;
+                                                                                }
+                                                                                _ => {
+                                                                                    rt::lean_dec(x_195);
+                                                                                    x_189 = x_191;
+                                                                                    break 'b188;
+                                                                                }
+                                                                            }
                                                                         }
-                                                                        _ => {
-                                                                            x_83 = x_129;
-                                                                            break 'b82;
+                                                                        let x_190: u8 = l_Int_ddecLe(x_187, x_189);
+                                                                        match x_190 {
+                                                                            0 => {
+                                                                                rt::lean_dec(x_189);
+                                                                                x_77 = x_187;
+                                                                                break 'b76;
+                                                                            }
+                                                                            _ => {
+                                                                                x_77 = x_189;
+                                                                                break 'b76;
+                                                                            }
                                                                         }
                                                                     }
                                                                 }
                                                             }
+                                                            let x_92: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                            let x_93: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                            let x_94: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                                                            let x_95: Obj = l_Int_dsub(x_91, x_94);
+                                                            rt::lean_dec(x_91);
+                                                            let x_96: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
+                                                            let x_97: Obj = l_Int_dediv(x_95, x_96);
+                                                            rt::lean_dec(x_95);
+                                                            let x_98: u8 = l_Int_ddecLe(x_93, x_97);
+                                                            match x_98 {
+                                                                0 => {
+                                                                    x_73 = x_92;
+                                                                    x_74 = x_97;
+                                                                    break 'b72;
+                                                                }
+                                                                _ => {
+                                                                    rt::lean_dec(x_97);
+                                                                    x_73 = x_92;
+                                                                    x_74 = x_93;
+                                                                    break 'b72;
+                                                                }
+                                                            }
                                                         }
                                                         _ => {
-                                                            let x_137: u32 = 1651225u32;
-                                                            x_78 = x_137;
-                                                            break 'b77;
+                                                            let x_197: u8 = 25u8;
+                                                            let x_198: Obj = l_ByteArray_dpush(x_6, x_197);
+                                                            let x_199: u8 = 50u8;
+                                                            let x_200: Obj = l_ByteArray_dpush(x_198, x_199);
+                                                            let x_201: Obj = l_ByteArray_dpush(x_200, x_197);
+                                                            let x_202: u8 = 255u8;
+                                                            let x_203: Obj = l_ByteArray_dpush(x_201, x_202);
+                                                            x_11 = x_203;
+                                                            break 'b10;
                                                         }
                                                     }
                                                 }
-                                                let x_110: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                let x_111: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                                                let x_112: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1();
-                                                let x_113: Obj = l_Int_dsub(x_109, x_112);
-                                                rt::lean_dec(x_109);
-                                                let x_114: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2();
-                                                let x_115: Obj = l_Int_dediv(x_113, x_114);
-                                                rt::lean_dec(x_113);
-                                                let x_116: u8 = l_Int_ddecLe(x_111, x_115);
-                                                match x_116 {
-                                                    0 => {
-                                                        x_105 = x_110;
-                                                        x_106 = x_115;
-                                                        break 'b104;
-                                                    }
-                                                    _ => {
-                                                        rt::lean_dec(x_115);
-                                                        x_105 = x_110;
-                                                        x_106 = x_111;
-                                                        break 'b104;
-                                                    }
-                                                }
-                                            }
-                                            let x_107: u8 = l_Int_ddecLe(x_105, x_106);
-                                            match x_107 {
-                                                0 => {
-                                                    rt::lean_dec(x_106);
-                                                    rt::lean_inc(x_105);
-                                                    x_94 = x_105;
-                                                    break 'b93;
-                                                }
-                                                _ => {
-                                                    x_94 = x_106;
-                                                    break 'b93;
-                                                }
                                             }
                                         }
-                                        let x_95: Obj = l_Int_dtoNat(x_94);
-                                        rt::lean_dec(x_94);
-                                        let x_96: u32 = l_UInt32_dofNat(x_95);
-                                        rt::lean_dec(x_95);
-                                        let x_97: u32 = 16u32;
-                                        let x_98: u32 = l_UInt32_dshiftLeft(x_96, x_97);
-                                        let x_99: u32 = 5120u32;
-                                        let x_100: u32 = l_UInt32_dadd(x_98, x_99);
-                                        let x_101: u32 = 255u32;
-                                        let x_102: u32 = l_UInt32_dsub(x_101, x_96);
-                                        let x_103: u32 = l_UInt32_dadd(x_100, x_102);
-                                        x_78 = x_103;
-                                        break 'b77;
+                                        let x_78: Obj = l_Int_dtoNat(x_77);
+                                        rt::lean_dec(x_77);
+                                        let x_79: u8 = l_UInt8_dofNat(x_78);
+                                        rt::lean_dec(x_78);
+                                        let x_80: Obj = l_ByteArray_dpush(x_6, x_79);
+                                        let x_81: u8 = 24u8;
+                                        let x_82: Obj = l_ByteArray_dpush(x_80, x_81);
+                                        let x_83: u8 = 255u8;
+                                        let x_84: u8 = l_UInt8_dsub(x_83, x_79);
+                                        let x_85: Obj = l_ByteArray_dpush(x_82, x_84);
+                                        let x_86: Obj = l_ByteArray_dpush(x_85, x_83);
+                                        x_11 = x_86;
+                                        break 'b10;
                                     }
-                                    let x_84: Obj = l_Int_dtoNat(x_83);
-                                    rt::lean_dec(x_83);
-                                    let x_85: u32 = l_UInt32_dofNat(x_84);
-                                    rt::lean_dec(x_84);
-                                    let x_86: u32 = 255u32;
-                                    let x_87: u32 = l_UInt32_dsub(x_86, x_85);
-                                    let x_88: u32 = 16u32;
-                                    let x_89: u32 = l_UInt32_dshiftLeft(x_85, x_88);
-                                    let x_90: u32 = 6144u32;
-                                    let x_91: u32 = l_UInt32_dadd(x_89, x_90);
-                                    let x_92: u32 = l_UInt32_dadd(x_91, x_87);
-                                    x_78 = x_92;
-                                    break 'b77;
-                                }
-                                let x_79: u32 = 0u32;
-                                let x_80: u8 = l_UInt32_ddecEq(x_4, x_79);
-                                match x_80 {
-                                    0 => {
-                                        x_67 = x_79;
-                                        x_68 = x_78;
-                                        x_69 = x_80;
-                                        break 'b66;
-                                    }
-                                    _ => {
-                                        rt::lean_inc_ref(x_34);
-                                        let x_81: u8 = l_Sand2_dfluidObstacle(x_3, x_2, x_7, x_34);
-                                        match x_81 {
-                                            0 => {
-                                                x_67 = x_79;
-                                                x_68 = x_78;
-                                                x_69 = x_80;
-                                                break 'b66;
-                                            }
-                                            _ => {
-                                                rt::lean_dec_ref(x_34);
-                                                x_63 = x_79;
-                                                x_64 = x_78;
-                                                break 'b62;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            match x_69 {
-                                0 => {
-                                    rt::lean_dec_ref(x_34);
-                                    x_63 = x_67;
-                                    x_64 = x_68;
-                                    break 'b62;
-                                }
-                                _ => {
-                                    let x_70: u8 = l_Sand2_disLiquid(x_35);
-                                    match x_70 {
+                                    let x_75: u8 = l_Int_ddecLe(x_73, x_74);
+                                    match x_75 {
                                         0 => {
-                                            rt::lean_dec_ref(x_34);
-                                            x_63 = x_67;
-                                            x_64 = x_68;
-                                            break 'b62;
+                                            rt::lean_dec(x_74);
+                                            rt::lean_inc(x_73);
+                                            x_62 = x_73;
+                                            break 'b61;
                                         }
                                         _ => {
-                                            let x_71: Obj = rt::nat::lean_usize_to_nat(256);
-                                            let x_72: Obj = l_Sand2_doccupiedLiquidVolume(x_3, x_2, x_7, x_34);
-                                            let x_73: Obj = l_Nat_dmul(x_72, x_71);
-                                            rt::lean_dec(x_72);
-                                            let x_74: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
-                                            let x_75: Obj = l_Nat_ddiv(x_73, x_74);
-                                            rt::lean_dec(x_73);
-                                            let x_76: u8 = l_Nat_ddecLe(x_71, x_75);
-                                            match x_76 {
-                                                0 => {
-                                                    x_38 = x_67;
-                                                    x_39 = x_68;
-                                                    x_40 = x_75;
-                                                    break 'b37;
-                                                }
-                                                _ => {
-                                                    rt::lean_dec(x_75);
-                                                    x_38 = x_67;
-                                                    x_39 = x_68;
-                                                    x_40 = x_71;
-                                                    break 'b37;
-                                                }
-                                            }
+                                            x_62 = x_74;
+                                            break 'b61;
                                         }
                                     }
+                                }
+                                let x_63: Obj = l_Int_dtoNat(x_62);
+                                rt::lean_dec(x_62);
+                                let x_64: u8 = l_UInt8_dofNat(x_63);
+                                rt::lean_dec(x_63);
+                                let x_65: Obj = l_ByteArray_dpush(x_6, x_64);
+                                let x_66: u8 = 20u8;
+                                let x_67: Obj = l_ByteArray_dpush(x_65, x_66);
+                                let x_68: u8 = 255u8;
+                                let x_69: u8 = l_UInt8_dsub(x_68, x_64);
+                                let x_70: Obj = l_ByteArray_dpush(x_67, x_69);
+                                let x_71: Obj = l_ByteArray_dpush(x_70, x_68);
+                                x_11 = x_71;
+                                break 'b10;
+                            }
+                            let x_60: u8 = l_Int_ddecLe(x_55, x_59);
+                            match x_60 {
+                                0 => {
+                                    rt::lean_dec(x_59);
+                                    rt::lean_inc(x_55);
+                                    x_45 = x_55;
+                                    x_46 = x_56;
+                                    x_47 = x_57;
+                                    x_48 = x_58;
+                                    x_49 = x_55;
+                                    break 'b44;
+                                }
+                                _ => {
+                                    x_45 = x_55;
+                                    x_46 = x_56;
+                                    x_47 = x_57;
+                                    x_48 = x_58;
+                                    x_49 = x_59;
+                                    break 'b44;
                                 }
                             }
                         }
-                        let x_65: Obj = rt::nat::lean_usize_to_nat(256);
-                        x_38 = x_63;
-                        x_39 = x_64;
-                        x_40 = x_65;
-                        break 'b37;
-                    }
-                    let x_41: u8 = 0u8;
-                    let x_42: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_35, x_41);
-                    match x_42 {
-                        0 => {
-                            let x_43: u8 = 6u8;
-                            let x_44: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_35, x_43);
-                            match x_44 {
-                                0 => {
-                                    match x_36 {
-                                        0 => {
-                                            let x_45: u8 = l_UInt32_ddecEq(x_4, x_38);
-                                            match x_45 {
-                                                0 => {
-                                                    x_30 = x_38;
-                                                    x_31 = x_39;
-                                                    x_32 = x_40;
-                                                    break 'b29;
-                                                }
-                                                _ => {
-                                                    let x_46: Obj = rt::lean_ctor_get(x_28, 1);
-                                                    let x_47: u32 = l_UInt32_dofNat(x_7);
-                                                    let x_48: u32 = 747796405u32;
-                                                    let x_49: u32 = l_UInt32_dmul(x_47, x_48);
-                                                    let x_50: u32 = l_UInt32_dofNat(x_46);
-                                                    let x_51: u32 = 2891336453u32;
-                                                    let x_52: u32 = l_UInt32_dmul(x_50, x_51);
-                                                    let x_53: u32 = l_UInt32_dadd(x_49, x_52);
-                                                    let x_54: u32 = 24u32;
-                                                    let x_55: u32 = l_UInt32_dshiftRight(x_53, x_54);
-                                                    let x_56: u32 = 13u32;
-                                                    let x_57: u32 = l_UInt32_dmod(x_55, x_56);
-                                                    let x_58: Obj = l_UInt32_dtoNat(x_57);
-                                                    let x_59: Obj = l_Int_dofNat(x_58);
-                                                    let x_60: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0();
-                                                    let x_61: Obj = l_Int_dsub(x_59, x_60);
-                                                    rt::lean_dec(x_59);
-                                                    x_11 = x_38;
-                                                    x_12 = x_39;
-                                                    x_13 = x_40;
-                                                    x_14 = x_61;
-                                                    break 'b10;
-                                                }
-                                            }
-                                        }
-                                        _ => {
-                                            x_30 = x_38;
-                                            x_31 = x_39;
-                                            x_32 = x_40;
-                                            break 'b29;
-                                        }
-                                    }
-                                }
-                                _ => {
-                                    x_30 = x_38;
-                                    x_31 = x_39;
-                                    x_32 = x_40;
-                                    break 'b29;
-                                }
+                        let x_50: Obj = l_Int_dtoNat(x_49);
+                        rt::lean_dec(x_49);
+                        let x_51: u8 = l_UInt8_dofNat(x_50);
+                        rt::lean_dec(x_50);
+                        let x_52: Obj = l_ByteArray_dpush(x_6, x_51);
+                        let x_53: u8 = l_Int_ddecLe(x_47, x_46);
+                        match x_53 {
+                            0 => {
+                                x_38 = x_45;
+                                x_39 = x_52;
+                                x_40 = x_47;
+                                x_41 = x_48;
+                                x_42 = x_46;
+                                break 'b37;
                             }
+                            _ => {
+                                rt::lean_dec(x_46);
+                                rt::lean_inc(x_47);
+                                x_38 = x_45;
+                                x_39 = x_52;
+                                x_40 = x_47;
+                                x_41 = x_48;
+                                x_42 = x_47;
+                                break 'b37;
+                            }
+                        }
+                    }
+                    let x_43: u8 = l_Int_ddecLe(x_38, x_42);
+                    match x_43 {
+                        0 => {
+                            rt::lean_dec(x_42);
+                            rt::lean_inc(x_38);
+                            x_28 = x_38;
+                            x_29 = x_39;
+                            x_30 = x_40;
+                            x_31 = x_41;
+                            x_32 = x_38;
+                            break 'b27;
                         }
                         _ => {
-                            x_30 = x_38;
-                            x_31 = x_39;
-                            x_32 = x_40;
-                            break 'b29;
+                            x_28 = x_38;
+                            x_29 = x_39;
+                            x_30 = x_40;
+                            x_31 = x_41;
+                            x_32 = x_42;
+                            break 'b27;
                         }
                     }
                 }
-                let x_33: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                x_11 = x_30;
-                x_12 = x_31;
-                x_13 = x_32;
-                x_14 = x_33;
-                break 'b10;
+                let x_33: Obj = l_Int_dtoNat(x_32);
+                rt::lean_dec(x_32);
+                let x_34: u8 = l_UInt8_dofNat(x_33);
+                rt::lean_dec(x_33);
+                let x_35: Obj = l_ByteArray_dpush(x_29, x_34);
+                let x_36: u8 = l_Int_ddecLe(x_30, x_31);
+                match x_36 {
+                    0 => {
+                        rt::lean_dec(x_30);
+                        x_23 = x_28;
+                        x_24 = x_35;
+                        x_25 = x_31;
+                        break 'b22;
+                    }
+                    _ => {
+                        rt::lean_dec(x_31);
+                        x_23 = x_28;
+                        x_24 = x_35;
+                        x_25 = x_30;
+                        break 'b22;
+                    }
+                }
+            }
+            let x_26: u8 = l_Int_ddecLe(x_23, x_25);
+            match x_26 {
+                0 => {
+                    rt::lean_dec(x_25);
+                    rt::lean_inc(x_23);
+                    x_15 = x_24;
+                    x_16 = x_23;
+                    break 'b14;
+                }
+                _ => {
+                    x_15 = x_24;
+                    x_16 = x_25;
+                    break 'b14;
+                }
             }
         }
+        let x_17: Obj = l_Int_dtoNat(x_16);
+        rt::lean_dec(x_16);
+        let x_18: u8 = l_UInt8_dofNat(x_17);
+        rt::lean_dec(x_17);
+        let x_19: Obj = l_ByteArray_dpush(x_15, x_18);
+        let x_20: u8 = 255u8;
+        let x_21: Obj = l_ByteArray_dpush(x_19, x_20);
+        x_11 = x_21;
+        break 'b10;
     }
-    let x_15: Obj = rt::lean_box(0);
-    let x_16: Obj = rt::lean_box_uint32(x_11);
-    let x_17: Obj = rt::lean_alloc_ctor(1, 2, 0);
-    rt::lean_ctor_set(x_17, 0, x_16);
-    rt::lean_ctor_set(x_17, 1, x_15);
-    let x_18: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2();
-    let x_19: Obj = rt::lean_alloc_ctor(1, 2, 0);
-    rt::lean_ctor_set(x_19, 0, x_18);
-    rt::lean_ctor_set(x_19, 1, x_17);
-    let x_20: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1();
-    let x_21: Obj = rt::lean_alloc_ctor(1, 2, 0);
-    rt::lean_ctor_set(x_21, 0, x_20);
-    rt::lean_ctor_set(x_21, 1, x_19);
-    let x_22: Obj = l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_12, x_13, x_14, x_21, x_21, x_6);
-    rt::lean_dec_ref(x_21);
-    rt::lean_dec(x_14);
-    let x_23: u8 = 255u8;
-    let x_24: Obj = l_ByteArray_dpush(x_22, x_23);
-    let x_25: Obj = l_Nat_dadd(x_7, x_9);
-    let x_26: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg(x_1, x_2, x_3, x_4, x_5, x_24, x_25);
-    return x_26;
+    let x_12: Obj = l_Nat_dadd(x_7, x_9);
+    let x_13: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_1, x_2, x_3, x_4, x_5, x_11, x_12);
+    return x_13;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1._redArg._boxed
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0._redArg._boxed
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: u32 = rt::lean_unbox_uint32(x_4);
     rt::lean_dec(x_4);
-    let x_9: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_d__redArg(x_1, x_2, x_3, x_8, x_5, x_6, x_7);
+    let x_9: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_1, x_2, x_3, x_8, x_5, x_6, x_7);
     rt::lean_dec(x_7);
     rt::lean_dec_ref(x_5);
-    rt::lean_dec(x_3);
+    rt::lean_dec_ref(x_3);
     rt::lean_dec(x_2);
-    rt::lean_dec_ref(x_1);
+    rt::lean_dec(x_1);
     return x_9;
 }
 
@@ -5885,7 +5735,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     'b99: {
                         match x_22 {
                             0 => {
-                                let x_103: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                                let x_103: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
                                 x_100 = x_103;
                                 break 'b99;
                             }
@@ -5898,7 +5748,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     }
                     match x_23 {
                         0 => {
-                            let x_101: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                            let x_101: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
                             x_80 = x_100;
                             x_81 = x_101;
                             break 'b79;
@@ -6113,409 +5963,549 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
     return x_12;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
-    let x_10: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: u32, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
+    let x_10: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
     return x_10;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._boxed
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._boxed
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj, x_8: Obj, x_9: Obj) -> Obj {
     let x_10: u32 = rt::lean_unbox_uint32(x_4);
     rt::lean_dec(x_4);
-    let x_11: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2(x_1, x_2, x_3, x_10, x_5, x_6, x_7, x_8, x_9);
+    let x_11: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0(x_1, x_2, x_3, x_10, x_5, x_6, x_7, x_8, x_9);
     rt::lean_dec_ref(x_5);
-    rt::lean_dec(x_3);
+    rt::lean_dec_ref(x_3);
     rt::lean_dec(x_2);
-    rt::lean_dec_ref(x_1);
+    rt::lean_dec(x_1);
     return x_11;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: u32, mut x_5: Obj, mut x_6: Obj, mut x_7: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: u32, mut x_5: Obj, mut x_6: Obj, mut x_7: Obj) -> Obj {
     'tail: loop {
         let x_8: Obj = rt::lean_ctor_get(x_5, 1);
         let x_9: Obj = rt::lean_ctor_get(x_5, 2);
-        let mut x_11: u32;
-        let mut x_12: u32;
-        let mut x_13: Obj;
-        let mut x_14: Obj;
+        let mut x_11: Obj;
         'b10: {
-            let x_27: u8 = l_Nat_ddecLt(x_7, x_8);
-            match x_27 {
-                0 => {
-                    rt::lean_dec(x_7);
-                    return x_6;
-                }
-                _ => {
-                    let x_28: Obj = rt::lean_ctor_get(x_1, 2);
-                    let mut x_30: u32;
-                    let mut x_31: u32;
+            let mut x_15: Obj;
+            let mut x_16: Obj;
+            'b14: {
+                let mut x_23: Obj;
+                let mut x_24: Obj;
+                let mut x_25: Obj;
+                'b22: {
+                    let mut x_28: Obj;
+                    let mut x_29: Obj;
+                    let mut x_30: Obj;
+                    let mut x_31: Obj;
                     let mut x_32: Obj;
-                    'b29: {
-                        let x_34: Obj = l_Sand2_dread(x_2, x_3, x_28, x_7);
-                        rt::lean_inc_ref(x_34);
-                        let x_35: u8 = l_Sand2_dlabelAt(x_3, x_2, x_7, x_34);
-                        let x_36: u8 = l_Sand2_dedge(x_2, x_3, x_7);
-                        let mut x_38: u32;
-                        let mut x_39: u32;
+                    'b27: {
+                        let mut x_38: Obj;
+                        let mut x_39: Obj;
                         let mut x_40: Obj;
+                        let mut x_41: Obj;
+                        let mut x_42: Obj;
                         'b37: {
-                            let mut x_63: u32;
-                            let mut x_64: u32;
-                            'b62: {
-                                let mut x_67: u32;
-                                let mut x_68: u32;
-                                let mut x_69: u8;
-                                'b66: {
-                                    let mut x_78: u32;
-                                    'b77: {
-                                        let mut x_83: Obj;
-                                        'b82: {
-                                            let mut x_94: Obj;
-                                            'b93: {
-                                                let mut x_105: Obj;
-                                                let mut x_106: Obj;
-                                                'b104: {
-                                                    let mut x_109: Obj;
-                                                    'b108: {
-                                                        match x_36 {
+                            let mut x_45: Obj;
+                            let mut x_46: Obj;
+                            let mut x_47: Obj;
+                            let mut x_48: Obj;
+                            let mut x_49: Obj;
+                            'b44: {
+                                let mut x_55: Obj;
+                                let mut x_56: Obj;
+                                let mut x_57: Obj;
+                                let mut x_58: Obj;
+                                let mut x_59: Obj;
+                                'b54: {
+                                    let mut x_62: Obj;
+                                    'b61: {
+                                        let mut x_73: Obj;
+                                        let mut x_74: Obj;
+                                        'b72: {
+                                            let mut x_77: Obj;
+                                            'b76: {
+                                                let x_87: u8 = l_Nat_ddecLt(x_7, x_8);
+                                                match x_87 {
+                                                    0 => {
+                                                        rt::lean_dec(x_7);
+                                                        return x_6;
+                                                    }
+                                                    _ => {
+                                                        let x_88: u8 = l_Sand2_dedge(x_1, x_2, x_7);
+                                                        match x_88 {
                                                             0 => {
-                                                                let x_117: u32 = 1u32;
-                                                                let x_118: u8 = l_UInt32_ddecEq(x_4, x_117);
-                                                                match x_118 {
-                                                                    0 => {
-                                                                        let x_119: u32 = 2u32;
-                                                                        let x_120: u8 = l_UInt32_ddecEq(x_4, x_119);
-                                                                        match x_120 {
-                                                                            0 => {
-                                                                                let x_121: u32 = l_Sand2_dnormalMaterialColor(x_35);
-                                                                                x_78 = x_121;
-                                                                                break 'b77;
-                                                                            }
-                                                                            _ => {
-                                                                                rt::lean_inc_ref(x_34);
-                                                                                let x_122: u8 = l_Sand2_dfluidObstacle(x_3, x_2, x_7, x_34);
-                                                                                match x_122 {
-                                                                                    0 => {
-                                                                                        let x_123: Obj = rt::lean_ctor_get(x_34, 10);
-                                                                                        rt::lean_inc(x_123);
-                                                                                        let x_124: Obj = l_Int_dofNat(x_123);
-                                                                                        x_109 = x_124;
-                                                                                        break 'b108;
-                                                                                    }
-                                                                                    _ => {
-                                                                                        let x_125: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                                                        x_109 = x_125;
-                                                                                        break 'b108;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-                                                                    _ => {
-                                                                        rt::lean_inc_ref(x_34);
-                                                                        let x_126: Obj = l_Sand2_dtemperature(x_3, x_2, x_7, x_34);
-                                                                        let x_127: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                                        let mut x_129: Obj;
-                                                                        'b128: {
-                                                                            let x_131: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                                                                            let x_132: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3();
-                                                                            let x_133: Obj = l_Int_dadd(x_126, x_132);
-                                                                            rt::lean_dec(x_126);
-                                                                            let x_134: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4();
-                                                                            let x_135: Obj = l_Int_dediv(x_133, x_134);
-                                                                            rt::lean_dec(x_133);
-                                                                            let x_136: u8 = l_Int_ddecLe(x_131, x_135);
-                                                                            match x_136 {
+                                                                let x_89: Obj = rt::lean_ctor_get(x_3, 2);
+                                                                let mut x_91: Obj;
+                                                                'b90: {
+                                                                    let x_99: Obj = l_Sand2_dread(x_1, x_2, x_89, x_7);
+                                                                    let x_100: u32 = 1u32;
+                                                                    let x_101: u8 = l_UInt32_ddecEq(x_4, x_100);
+                                                                    match x_101 {
+                                                                        0 => {
+                                                                            let x_102: u32 = 2u32;
+                                                                            let x_103: u8 = l_UInt32_ddecEq(x_4, x_102);
+                                                                            match x_103 {
                                                                                 0 => {
-                                                                                    x_129 = x_135;
-                                                                                    break 'b128;
+                                                                                    rt::lean_inc_ref(x_99);
+                                                                                    let x_104: u8 = l_Sand2_dlabelAtFast(x_2, x_1, x_7, x_99);
+                                                                                    let x_105: u32 = l_Sand2_dnormalMaterialColor(x_104);
+                                                                                    let x_106: u32 = 16u32;
+                                                                                    let x_107: u32 = l_UInt32_dshiftRight(x_105, x_106);
+                                                                                    let x_108: u32 = 255u32;
+                                                                                    let x_109: u32 = l_UInt32_dland(x_107, x_108);
+                                                                                    let x_110: Obj = l_UInt32_dtoNat(x_109);
+                                                                                    let x_111: u32 = 8u32;
+                                                                                    let x_112: u32 = l_UInt32_dshiftRight(x_105, x_111);
+                                                                                    let x_113: u32 = l_UInt32_dland(x_112, x_108);
+                                                                                    let x_114: Obj = l_UInt32_dtoNat(x_113);
+                                                                                    let x_115: u32 = l_UInt32_dland(x_105, x_108);
+                                                                                    let x_116: Obj = l_UInt32_dtoNat(x_115);
+                                                                                    'b117: {
+                                                                                        let x_126: u8 = 0u8;
+                                                                                        let x_127: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_104, x_126);
+                                                                                        match x_127 {
+                                                                                            0 => {
+                                                                                                let x_128: u8 = 6u8;
+                                                                                                let x_129: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_104, x_128);
+                                                                                                match x_129 {
+                                                                                                    0 => {
+                                                                                                        let mut x_131: Obj;
+                                                                                                        'b130: {
+                                                                                                            let mut x_172: u8;
+                                                                                                            'b171: {
+                                                                                                                let x_180: u8 = l_Sand2_disLiquid(x_104);
+                                                                                                                match x_180 {
+                                                                                                                    0 => {
+                                                                                                                        x_172 = x_180;
+                                                                                                                        break 'b171;
+                                                                                                                    }
+                                                                                                                    _ => {
+                                                                                                                        rt::lean_inc_ref(x_99);
+                                                                                                                        let x_181: u8 = l_Sand2_dfluidObstacle(x_2, x_1, x_7, x_99);
+                                                                                                                        match x_181 {
+                                                                                                                            0 => {
+                                                                                                                                x_172 = x_180;
+                                                                                                                                break 'b171;
+                                                                                                                            }
+                                                                                                                            _ => {
+                                                                                                                                x_172 = x_129;
+                                                                                                                                break 'b171;
+                                                                                                                            }
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                            match x_172 {
+                                                                                                                0 => {
+                                                                                                                    rt::lean_dec_ref(x_99);
+                                                                                                                    let x_173: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                    x_131 = x_173;
+                                                                                                                    break 'b130;
+                                                                                                                }
+                                                                                                                _ => {
+                                                                                                                    let x_174: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                    let x_175: Obj = l_Sand2_doccupiedLiquidVolume(x_2, x_1, x_7, x_99);
+                                                                                                                    let x_176: Obj = l_Nat_dmul(x_175, x_174);
+                                                                                                                    rt::lean_dec(x_175);
+                                                                                                                    let x_177: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
+                                                                                                                    let x_178: Obj = l_Nat_ddiv(x_176, x_177);
+                                                                                                                    rt::lean_dec(x_176);
+                                                                                                                    let x_179: u8 = l_Nat_ddecLe(x_174, x_178);
+                                                                                                                    match x_179 {
+                                                                                                                        0 => {
+                                                                                                                            x_131 = x_178;
+                                                                                                                            break 'b130;
+                                                                                                                        }
+                                                                                                                        _ => {
+                                                                                                                            rt::lean_dec(x_178);
+                                                                                                                            x_131 = x_174;
+                                                                                                                            break 'b130;
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                        let x_132: Obj = rt::lean_ctor_get(x_89, 1);
+                                                                                                        let x_133: u32 = l_UInt32_dofNat(x_7);
+                                                                                                        let x_134: u32 = 747796405u32;
+                                                                                                        let x_135: u32 = l_UInt32_dmul(x_133, x_134);
+                                                                                                        let x_136: u32 = l_UInt32_dofNat(x_132);
+                                                                                                        let x_137: u32 = 2891336453u32;
+                                                                                                        let x_138: u32 = l_UInt32_dmul(x_136, x_137);
+                                                                                                        let x_139: u32 = l_UInt32_dadd(x_135, x_138);
+                                                                                                        let x_140: u32 = 24u32;
+                                                                                                        let x_141: u32 = l_UInt32_dshiftRight(x_139, x_140);
+                                                                                                        let x_142: u32 = 13u32;
+                                                                                                        let x_143: u32 = l_UInt32_dmod(x_141, x_142);
+                                                                                                        let x_144: Obj = l_UInt32_dtoNat(x_143);
+                                                                                                        let x_145: Obj = l_Int_dofNat(x_144);
+                                                                                                        let x_146: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4();
+                                                                                                        let x_147: Obj = l_Int_dsub(x_145, x_146);
+                                                                                                        rt::lean_dec(x_145);
+                                                                                                        let x_148: Obj = l_Int_dofNat(x_110);
+                                                                                                        let x_149: Obj = l_Int_dofNat(x_131);
+                                                                                                        let x_150: Obj = l_Int_dmul(x_148, x_149);
+                                                                                                        rt::lean_dec(x_148);
+                                                                                                        let x_151: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5();
+                                                                                                        let x_152: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6();
+                                                                                                        let x_153: Obj = l_Int_dsub(x_152, x_149);
+                                                                                                        let x_154: Obj = l_Int_dmul(x_151, x_153);
+                                                                                                        rt::lean_dec(x_153);
+                                                                                                        let x_155: Obj = l_Int_dadd(x_150, x_154);
+                                                                                                        rt::lean_dec(x_150);
+                                                                                                        let x_156: Obj = l_Int_dediv(x_155, x_152);
+                                                                                                        rt::lean_dec(x_155);
+                                                                                                        let x_157: Obj = l_Int_dadd(x_156, x_147);
+                                                                                                        rt::lean_dec(x_156);
+                                                                                                        let x_158: Obj = l_Int_dofNat(x_114);
+                                                                                                        let x_159: Obj = l_Int_dmul(x_158, x_149);
+                                                                                                        rt::lean_dec(x_158);
+                                                                                                        let x_160: Obj = l_Int_dadd(x_159, x_154);
+                                                                                                        rt::lean_dec(x_159);
+                                                                                                        let x_161: Obj = l_Int_dediv(x_160, x_152);
+                                                                                                        rt::lean_dec(x_160);
+                                                                                                        let x_162: Obj = l_Int_dadd(x_161, x_147);
+                                                                                                        rt::lean_dec(x_161);
+                                                                                                        let x_163: Obj = l_Int_dofNat(x_116);
+                                                                                                        let x_164: Obj = l_Int_dmul(x_163, x_149);
+                                                                                                        rt::lean_dec(x_149);
+                                                                                                        rt::lean_dec(x_163);
+                                                                                                        let x_165: Obj = l_Int_dadd(x_164, x_154);
+                                                                                                        rt::lean_dec(x_154);
+                                                                                                        rt::lean_dec(x_164);
+                                                                                                        let x_166: Obj = l_Int_dediv(x_165, x_152);
+                                                                                                        rt::lean_dec(x_165);
+                                                                                                        let x_167: Obj = l_Int_dadd(x_166, x_147);
+                                                                                                        rt::lean_dec(x_147);
+                                                                                                        rt::lean_dec(x_166);
+                                                                                                        let x_168: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                                                        let x_169: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                                                                        let x_170: u8 = l_Int_ddecLe(x_169, x_157);
+                                                                                                        match x_170 {
+                                                                                                            0 => {
+                                                                                                                x_55 = x_162;
+                                                                                                                x_56 = x_167;
+                                                                                                                x_57 = x_168;
+                                                                                                                x_58 = x_169;
+                                                                                                                x_59 = x_157;
+                                                                                                                break 'b54;
+                                                                                                            }
+                                                                                                            _ => {
+                                                                                                                rt::lean_dec(x_157);
+                                                                                                                x_55 = x_162;
+                                                                                                                x_56 = x_167;
+                                                                                                                x_57 = x_168;
+                                                                                                                x_58 = x_169;
+                                                                                                                x_59 = x_169;
+                                                                                                                break 'b54;
+                                                                                                            }
+                                                                                                        }
+                                                                                                    }
+                                                                                                    _ => {
+                                                                                                        rt::lean_dec_ref(x_99);
+                                                                                                        break 'b117;
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                            _ => {
+                                                                                                rt::lean_dec_ref(x_99);
+                                                                                                break 'b117;
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                    let x_118: u8 = l_UInt8_dofNat(x_110);
+                                                                                    rt::lean_dec(x_110);
+                                                                                    let x_119: Obj = l_ByteArray_dpush(x_6, x_118);
+                                                                                    let x_120: u8 = l_UInt8_dofNat(x_114);
+                                                                                    rt::lean_dec(x_114);
+                                                                                    let x_121: Obj = l_ByteArray_dpush(x_119, x_120);
+                                                                                    let x_122: u8 = l_UInt8_dofNat(x_116);
+                                                                                    rt::lean_dec(x_116);
+                                                                                    let x_123: Obj = l_ByteArray_dpush(x_121, x_122);
+                                                                                    let x_124: u8 = 255u8;
+                                                                                    let x_125: Obj = l_ByteArray_dpush(x_123, x_124);
+                                                                                    x_11 = x_125;
+                                                                                    break 'b10;
                                                                                 }
                                                                                 _ => {
-                                                                                    rt::lean_dec(x_135);
-                                                                                    x_129 = x_131;
-                                                                                    break 'b128;
+                                                                                    rt::lean_inc_ref(x_99);
+                                                                                    let x_182: u8 = l_Sand2_dfluidObstacle(x_2, x_1, x_7, x_99);
+                                                                                    match x_182 {
+                                                                                        0 => {
+                                                                                            let x_183: Obj = rt::lean_ctor_get(x_99, 10);
+                                                                                            rt::lean_inc(x_183);
+                                                                                            rt::lean_dec_ref(x_99);
+                                                                                            let x_184: Obj = l_Int_dofNat(x_183);
+                                                                                            x_91 = x_184;
+                                                                                            break 'b90;
+                                                                                        }
+                                                                                        _ => {
+                                                                                            rt::lean_dec_ref(x_99);
+                                                                                            let x_185: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                                            x_91 = x_185;
+                                                                                            break 'b90;
+                                                                                        }
+                                                                                    }
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_130: u8 = l_Int_ddecLe(x_127, x_129);
-                                                                        match x_130 {
-                                                                            0 => {
-                                                                                rt::lean_dec(x_129);
-                                                                                x_83 = x_127;
-                                                                                break 'b82;
+                                                                        _ => {
+                                                                            let x_186: Obj = l_Sand2_dtemperature(x_2, x_1, x_7, x_99);
+                                                                            let x_187: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                            let mut x_189: Obj;
+                                                                            'b188: {
+                                                                                let x_191: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                                                let x_192: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7();
+                                                                                let x_193: Obj = l_Int_dadd(x_186, x_192);
+                                                                                rt::lean_dec(x_186);
+                                                                                let x_194: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8();
+                                                                                let x_195: Obj = l_Int_dediv(x_193, x_194);
+                                                                                rt::lean_dec(x_193);
+                                                                                let x_196: u8 = l_Int_ddecLe(x_191, x_195);
+                                                                                match x_196 {
+                                                                                    0 => {
+                                                                                        x_189 = x_195;
+                                                                                        break 'b188;
+                                                                                    }
+                                                                                    _ => {
+                                                                                        rt::lean_dec(x_195);
+                                                                                        x_189 = x_191;
+                                                                                        break 'b188;
+                                                                                    }
+                                                                                }
                                                                             }
-                                                                            _ => {
-                                                                                x_83 = x_129;
-                                                                                break 'b82;
+                                                                            let x_190: u8 = l_Int_ddecLe(x_187, x_189);
+                                                                            match x_190 {
+                                                                                0 => {
+                                                                                    rt::lean_dec(x_189);
+                                                                                    x_77 = x_187;
+                                                                                    break 'b76;
+                                                                                }
+                                                                                _ => {
+                                                                                    x_77 = x_189;
+                                                                                    break 'b76;
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
                                                                 }
+                                                                let x_92: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0();
+                                                                let x_93: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1();
+                                                                let x_94: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
+                                                                let x_95: Obj = l_Int_dsub(x_91, x_94);
+                                                                rt::lean_dec(x_91);
+                                                                let x_96: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
+                                                                let x_97: Obj = l_Int_dediv(x_95, x_96);
+                                                                rt::lean_dec(x_95);
+                                                                let x_98: u8 = l_Int_ddecLe(x_93, x_97);
+                                                                match x_98 {
+                                                                    0 => {
+                                                                        x_73 = x_92;
+                                                                        x_74 = x_97;
+                                                                        break 'b72;
+                                                                    }
+                                                                    _ => {
+                                                                        rt::lean_dec(x_97);
+                                                                        x_73 = x_92;
+                                                                        x_74 = x_93;
+                                                                        break 'b72;
+                                                                    }
+                                                                }
                                                             }
                                                             _ => {
-                                                                let x_137: u32 = 1651225u32;
-                                                                x_78 = x_137;
-                                                                break 'b77;
+                                                                let x_197: u8 = 25u8;
+                                                                let x_198: Obj = l_ByteArray_dpush(x_6, x_197);
+                                                                let x_199: u8 = 50u8;
+                                                                let x_200: Obj = l_ByteArray_dpush(x_198, x_199);
+                                                                let x_201: Obj = l_ByteArray_dpush(x_200, x_197);
+                                                                let x_202: u8 = 255u8;
+                                                                let x_203: Obj = l_ByteArray_dpush(x_201, x_202);
+                                                                x_11 = x_203;
+                                                                break 'b10;
                                                             }
                                                         }
                                                     }
-                                                    let x_110: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                                                    let x_111: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3();
-                                                    let x_112: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1();
-                                                    let x_113: Obj = l_Int_dsub(x_109, x_112);
-                                                    rt::lean_dec(x_109);
-                                                    let x_114: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2();
-                                                    let x_115: Obj = l_Int_dediv(x_113, x_114);
-                                                    rt::lean_dec(x_113);
-                                                    let x_116: u8 = l_Int_ddecLe(x_111, x_115);
-                                                    match x_116 {
-                                                        0 => {
-                                                            x_105 = x_110;
-                                                            x_106 = x_115;
-                                                            break 'b104;
-                                                        }
-                                                        _ => {
-                                                            rt::lean_dec(x_115);
-                                                            x_105 = x_110;
-                                                            x_106 = x_111;
-                                                            break 'b104;
-                                                        }
-                                                    }
-                                                }
-                                                let x_107: u8 = l_Int_ddecLe(x_105, x_106);
-                                                match x_107 {
-                                                    0 => {
-                                                        rt::lean_dec(x_106);
-                                                        rt::lean_inc(x_105);
-                                                        x_94 = x_105;
-                                                        break 'b93;
-                                                    }
-                                                    _ => {
-                                                        x_94 = x_106;
-                                                        break 'b93;
-                                                    }
                                                 }
                                             }
-                                            let x_95: Obj = l_Int_dtoNat(x_94);
-                                            rt::lean_dec(x_94);
-                                            let x_96: u32 = l_UInt32_dofNat(x_95);
-                                            rt::lean_dec(x_95);
-                                            let x_97: u32 = 16u32;
-                                            let x_98: u32 = l_UInt32_dshiftLeft(x_96, x_97);
-                                            let x_99: u32 = 5120u32;
-                                            let x_100: u32 = l_UInt32_dadd(x_98, x_99);
-                                            let x_101: u32 = 255u32;
-                                            let x_102: u32 = l_UInt32_dsub(x_101, x_96);
-                                            let x_103: u32 = l_UInt32_dadd(x_100, x_102);
-                                            x_78 = x_103;
-                                            break 'b77;
+                                            let x_78: Obj = l_Int_dtoNat(x_77);
+                                            rt::lean_dec(x_77);
+                                            let x_79: u8 = l_UInt8_dofNat(x_78);
+                                            rt::lean_dec(x_78);
+                                            let x_80: Obj = l_ByteArray_dpush(x_6, x_79);
+                                            let x_81: u8 = 24u8;
+                                            let x_82: Obj = l_ByteArray_dpush(x_80, x_81);
+                                            let x_83: u8 = 255u8;
+                                            let x_84: u8 = l_UInt8_dsub(x_83, x_79);
+                                            let x_85: Obj = l_ByteArray_dpush(x_82, x_84);
+                                            let x_86: Obj = l_ByteArray_dpush(x_85, x_83);
+                                            x_11 = x_86;
+                                            break 'b10;
                                         }
-                                        let x_84: Obj = l_Int_dtoNat(x_83);
-                                        rt::lean_dec(x_83);
-                                        let x_85: u32 = l_UInt32_dofNat(x_84);
-                                        rt::lean_dec(x_84);
-                                        let x_86: u32 = 255u32;
-                                        let x_87: u32 = l_UInt32_dsub(x_86, x_85);
-                                        let x_88: u32 = 16u32;
-                                        let x_89: u32 = l_UInt32_dshiftLeft(x_85, x_88);
-                                        let x_90: u32 = 6144u32;
-                                        let x_91: u32 = l_UInt32_dadd(x_89, x_90);
-                                        let x_92: u32 = l_UInt32_dadd(x_91, x_87);
-                                        x_78 = x_92;
-                                        break 'b77;
-                                    }
-                                    let x_79: u32 = 0u32;
-                                    let x_80: u8 = l_UInt32_ddecEq(x_4, x_79);
-                                    match x_80 {
-                                        0 => {
-                                            x_67 = x_79;
-                                            x_68 = x_78;
-                                            x_69 = x_80;
-                                            break 'b66;
-                                        }
-                                        _ => {
-                                            rt::lean_inc_ref(x_34);
-                                            let x_81: u8 = l_Sand2_dfluidObstacle(x_3, x_2, x_7, x_34);
-                                            match x_81 {
-                                                0 => {
-                                                    x_67 = x_79;
-                                                    x_68 = x_78;
-                                                    x_69 = x_80;
-                                                    break 'b66;
-                                                }
-                                                _ => {
-                                                    rt::lean_dec_ref(x_34);
-                                                    x_63 = x_79;
-                                                    x_64 = x_78;
-                                                    break 'b62;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                match x_69 {
-                                    0 => {
-                                        rt::lean_dec_ref(x_34);
-                                        x_63 = x_67;
-                                        x_64 = x_68;
-                                        break 'b62;
-                                    }
-                                    _ => {
-                                        let x_70: u8 = l_Sand2_disLiquid(x_35);
-                                        match x_70 {
+                                        let x_75: u8 = l_Int_ddecLe(x_73, x_74);
+                                        match x_75 {
                                             0 => {
-                                                rt::lean_dec_ref(x_34);
-                                                x_63 = x_67;
-                                                x_64 = x_68;
-                                                break 'b62;
+                                                rt::lean_dec(x_74);
+                                                rt::lean_inc(x_73);
+                                                x_62 = x_73;
+                                                break 'b61;
                                             }
                                             _ => {
-                                                let x_71: Obj = rt::nat::lean_usize_to_nat(256);
-                                                let x_72: Obj = l_Sand2_doccupiedLiquidVolume(x_3, x_2, x_7, x_34);
-                                                let x_73: Obj = l_Nat_dmul(x_72, x_71);
-                                                rt::lean_dec(x_72);
-                                                let x_74: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
-                                                let x_75: Obj = l_Nat_ddiv(x_73, x_74);
-                                                rt::lean_dec(x_73);
-                                                let x_76: u8 = l_Nat_ddecLe(x_71, x_75);
-                                                match x_76 {
-                                                    0 => {
-                                                        x_38 = x_67;
-                                                        x_39 = x_68;
-                                                        x_40 = x_75;
-                                                        break 'b37;
-                                                    }
-                                                    _ => {
-                                                        rt::lean_dec(x_75);
-                                                        x_38 = x_67;
-                                                        x_39 = x_68;
-                                                        x_40 = x_71;
-                                                        break 'b37;
-                                                    }
-                                                }
+                                                x_62 = x_74;
+                                                break 'b61;
                                             }
                                         }
+                                    }
+                                    let x_63: Obj = l_Int_dtoNat(x_62);
+                                    rt::lean_dec(x_62);
+                                    let x_64: u8 = l_UInt8_dofNat(x_63);
+                                    rt::lean_dec(x_63);
+                                    let x_65: Obj = l_ByteArray_dpush(x_6, x_64);
+                                    let x_66: u8 = 20u8;
+                                    let x_67: Obj = l_ByteArray_dpush(x_65, x_66);
+                                    let x_68: u8 = 255u8;
+                                    let x_69: u8 = l_UInt8_dsub(x_68, x_64);
+                                    let x_70: Obj = l_ByteArray_dpush(x_67, x_69);
+                                    let x_71: Obj = l_ByteArray_dpush(x_70, x_68);
+                                    x_11 = x_71;
+                                    break 'b10;
+                                }
+                                let x_60: u8 = l_Int_ddecLe(x_57, x_59);
+                                match x_60 {
+                                    0 => {
+                                        rt::lean_dec(x_59);
+                                        rt::lean_inc(x_57);
+                                        x_45 = x_55;
+                                        x_46 = x_56;
+                                        x_47 = x_57;
+                                        x_48 = x_58;
+                                        x_49 = x_57;
+                                        break 'b44;
+                                    }
+                                    _ => {
+                                        x_45 = x_55;
+                                        x_46 = x_56;
+                                        x_47 = x_57;
+                                        x_48 = x_58;
+                                        x_49 = x_59;
+                                        break 'b44;
                                     }
                                 }
                             }
-                            let x_65: Obj = rt::nat::lean_usize_to_nat(256);
-                            x_38 = x_63;
-                            x_39 = x_64;
-                            x_40 = x_65;
-                            break 'b37;
-                        }
-                        let x_41: u8 = 0u8;
-                        let x_42: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_35, x_41);
-                        match x_42 {
-                            0 => {
-                                let x_43: u8 = 6u8;
-                                let x_44: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_35, x_43);
-                                match x_44 {
-                                    0 => {
-                                        match x_36 {
-                                            0 => {
-                                                let x_45: u8 = l_UInt32_ddecEq(x_4, x_38);
-                                                match x_45 {
-                                                    0 => {
-                                                        x_30 = x_38;
-                                                        x_31 = x_39;
-                                                        x_32 = x_40;
-                                                        break 'b29;
-                                                    }
-                                                    _ => {
-                                                        let x_46: Obj = rt::lean_ctor_get(x_28, 1);
-                                                        let x_47: u32 = l_UInt32_dofNat(x_7);
-                                                        let x_48: u32 = 747796405u32;
-                                                        let x_49: u32 = l_UInt32_dmul(x_47, x_48);
-                                                        let x_50: u32 = l_UInt32_dofNat(x_46);
-                                                        let x_51: u32 = 2891336453u32;
-                                                        let x_52: u32 = l_UInt32_dmul(x_50, x_51);
-                                                        let x_53: u32 = l_UInt32_dadd(x_49, x_52);
-                                                        let x_54: u32 = 24u32;
-                                                        let x_55: u32 = l_UInt32_dshiftRight(x_53, x_54);
-                                                        let x_56: u32 = 13u32;
-                                                        let x_57: u32 = l_UInt32_dmod(x_55, x_56);
-                                                        let x_58: Obj = l_UInt32_dtoNat(x_57);
-                                                        let x_59: Obj = l_Int_dofNat(x_58);
-                                                        let x_60: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0();
-                                                        let x_61: Obj = l_Int_dsub(x_59, x_60);
-                                                        rt::lean_dec(x_59);
-                                                        x_11 = x_38;
-                                                        x_12 = x_39;
-                                                        x_13 = x_40;
-                                                        x_14 = x_61;
-                                                        break 'b10;
-                                                    }
-                                                }
-                                            }
-                                            _ => {
-                                                x_30 = x_38;
-                                                x_31 = x_39;
-                                                x_32 = x_40;
-                                                break 'b29;
-                                            }
-                                        }
-                                    }
-                                    _ => {
-                                        x_30 = x_38;
-                                        x_31 = x_39;
-                                        x_32 = x_40;
-                                        break 'b29;
-                                    }
+                            let x_50: Obj = l_Int_dtoNat(x_49);
+                            rt::lean_dec(x_49);
+                            let x_51: u8 = l_UInt8_dofNat(x_50);
+                            rt::lean_dec(x_50);
+                            let x_52: Obj = l_ByteArray_dpush(x_6, x_51);
+                            let x_53: u8 = l_Int_ddecLe(x_48, x_45);
+                            match x_53 {
+                                0 => {
+                                    x_38 = x_52;
+                                    x_39 = x_46;
+                                    x_40 = x_47;
+                                    x_41 = x_48;
+                                    x_42 = x_45;
+                                    break 'b37;
                                 }
+                                _ => {
+                                    rt::lean_dec(x_45);
+                                    rt::lean_inc(x_48);
+                                    x_38 = x_52;
+                                    x_39 = x_46;
+                                    x_40 = x_47;
+                                    x_41 = x_48;
+                                    x_42 = x_48;
+                                    break 'b37;
+                                }
+                            }
+                        }
+                        let x_43: u8 = l_Int_ddecLe(x_40, x_42);
+                        match x_43 {
+                            0 => {
+                                rt::lean_dec(x_42);
+                                rt::lean_inc(x_40);
+                                x_28 = x_38;
+                                x_29 = x_39;
+                                x_30 = x_40;
+                                x_31 = x_41;
+                                x_32 = x_40;
+                                break 'b27;
                             }
                             _ => {
-                                x_30 = x_38;
-                                x_31 = x_39;
-                                x_32 = x_40;
-                                break 'b29;
+                                x_28 = x_38;
+                                x_29 = x_39;
+                                x_30 = x_40;
+                                x_31 = x_41;
+                                x_32 = x_42;
+                                break 'b27;
                             }
                         }
                     }
-                    let x_33: Obj = l_List_dforIn_x27__dloop_d__at___dList_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2();
-                    x_11 = x_30;
-                    x_12 = x_31;
-                    x_13 = x_32;
-                    x_14 = x_33;
-                    break 'b10;
+                    let x_33: Obj = l_Int_dtoNat(x_32);
+                    rt::lean_dec(x_32);
+                    let x_34: u8 = l_UInt8_dofNat(x_33);
+                    rt::lean_dec(x_33);
+                    let x_35: Obj = l_ByteArray_dpush(x_28, x_34);
+                    let x_36: u8 = l_Int_ddecLe(x_31, x_29);
+                    match x_36 {
+                        0 => {
+                            rt::lean_dec(x_31);
+                            x_23 = x_30;
+                            x_24 = x_35;
+                            x_25 = x_29;
+                            break 'b22;
+                        }
+                        _ => {
+                            rt::lean_dec(x_29);
+                            x_23 = x_30;
+                            x_24 = x_35;
+                            x_25 = x_31;
+                            break 'b22;
+                        }
+                    }
+                }
+                let x_26: u8 = l_Int_ddecLe(x_23, x_25);
+                match x_26 {
+                    0 => {
+                        rt::lean_dec(x_25);
+                        rt::lean_inc(x_23);
+                        x_15 = x_24;
+                        x_16 = x_23;
+                        break 'b14;
+                    }
+                    _ => {
+                        x_15 = x_24;
+                        x_16 = x_25;
+                        break 'b14;
+                    }
                 }
             }
+            let x_17: Obj = l_Int_dtoNat(x_16);
+            rt::lean_dec(x_16);
+            let x_18: u8 = l_UInt8_dofNat(x_17);
+            rt::lean_dec(x_17);
+            let x_19: Obj = l_ByteArray_dpush(x_15, x_18);
+            let x_20: u8 = 255u8;
+            let x_21: Obj = l_ByteArray_dpush(x_19, x_20);
+            x_11 = x_21;
+            break 'b10;
         }
-        let x_15: Obj = rt::lean_box(0);
-        let x_16: Obj = rt::lean_box_uint32(x_11);
-        let x_17: Obj = rt::lean_alloc_ctor(1, 2, 0);
-        rt::lean_ctor_set(x_17, 0, x_16);
-        rt::lean_ctor_set(x_17, 1, x_15);
-        let x_18: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2();
-        let x_19: Obj = rt::lean_alloc_ctor(1, 2, 0);
-        rt::lean_ctor_set(x_19, 0, x_18);
-        rt::lean_ctor_set(x_19, 1, x_17);
-        let x_20: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1();
-        let x_21: Obj = rt::lean_alloc_ctor(1, 2, 0);
-        rt::lean_ctor_set(x_21, 0, x_20);
-        rt::lean_ctor_set(x_21, 1, x_19);
-        let x_22: Obj = l_List_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_d__redArg(x_12, x_13, x_14, x_21, x_21, x_6);
-        rt::lean_dec_ref(x_21);
-        rt::lean_dec(x_14);
-        let x_23: u8 = 255u8;
-        let x_24: Obj = l_ByteArray_dpush(x_22, x_23);
-        let x_25: Obj = l_Nat_dadd(x_7, x_9);
+        let x_12: Obj = l_Nat_dadd(x_7, x_9);
         rt::lean_dec(x_7);
         let t_0: Obj = x_1;
         let t_1: Obj = x_2;
         let t_2: Obj = x_3;
         let t_3: u32 = x_4;
         let t_4: Obj = x_5;
-        let t_5: Obj = x_24;
-        let t_6: Obj = x_25;
+        let t_5: Obj = x_11;
+        let t_6: Obj = x_12;
         x_1 = t_0;
         x_2 = t_1;
         x_3 = t_2;
@@ -6527,116 +6517,144 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
     }
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._boxed
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._boxed
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
+pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: u32 = rt::lean_unbox_uint32(x_4);
     rt::lean_dec(x_4);
-    let x_9: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg(x_1, x_2, x_3, x_8, x_5, x_6, x_7);
+    let x_9: Obj = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg(x_1, x_2, x_3, x_8, x_5, x_6, x_7);
     rt::lean_dec_ref(x_5);
-    rt::lean_dec(x_3);
+    rt::lean_dec_ref(x_3);
     rt::lean_dec(x_2);
-    rt::lean_dec_ref(x_1);
+    rt::lean_dec(x_1);
     return x_9;
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._boxed_const_1
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_0
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1__init() -> Obj {
-    let x_1: u32 = 16u32;
-    let x_2: Obj = rt::lean_box_uint32(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__1__init)
-}
-
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._boxed_const_2
-// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
-// Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2__init() -> Obj {
-    let x_1: u32 = 8u32;
-    let x_2: Obj = rt::lean_box_uint32(x_1);
-    return x_2;
-}
-#[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__boxed__const__2__init)
-}
-
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._closed_0
-// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
-// Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(6);
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__0__init)
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0__init)
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._closed_1
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_1
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1__init() -> Obj {
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(255);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1__init)
+}
+
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_2
+// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
+// Source: <lean>/Init/Data/Range/Basic.lean:37:25
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(80000000);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__1__init)
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2__init)
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._closed_2
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_3
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2__init() -> Obj {
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(2000000);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__2__init)
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3__init)
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._closed_3
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_4
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3__init() -> Obj {
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(6);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4__init)
+}
+
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_5
+// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
+// Source: <lean>/Init/Data/Range/Basic.lean:37:25
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(10);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5__init)
+}
+
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_6
+// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
+// Source: <lean>/Init/Data/Range/Basic.lean:37:25
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(256);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6__init)
+}
+
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_7
+// Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
+// Source: <lean>/Init/Data/Range/Basic.lean:37:25
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(2000);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__3__init)
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7__init)
 }
 
-// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_1.spec_2._redArg._closed_4
+// Lean: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_._private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.Sand2.renderSimulation.spec_0.spec_0._redArg._closed_8
 // Compiled from: _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
-static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4: rt::LazyObj = rt::LazyObj::new();
-unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4__init() -> Obj {
+static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(400);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
-pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4() -> Obj {
-    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__1_dspec__2_d__redArg_d__closed__4__init)
+pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8() -> Obj {
+    C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8.get(l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8__init)
 }
 
 

@@ -8,3 +8,11 @@ pub(crate) unsafe extern "C" fn l_ByteArray_dget_x21_(x_1: Obj, x_2: Obj) -> u8 
     r
 }
 
+// Lean: ByteArray.uget
+// Source: <lean>/Init/Data/ByteArray/Basic.lean:54:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_ByteArray_duget(x_1: Obj, x_2: usize, x_3: Obj) -> u8 {
+    let r: u8 = rt::intrinsics::lean_byte_array_uget(x_1, x_2);
+    r
+}
+

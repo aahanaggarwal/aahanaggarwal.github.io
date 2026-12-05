@@ -82,14 +82,13 @@ theorem conduction_flux_bounded (ta tb ca cb k : Int) :
   split <;> simp only [Int.natAbs_natCast,Int.natAbs_neg] <;> exact Nat.min_le_right _ _
 
 @[noinline] def conduct (i j : Nat) (ta tb : Int) : Physics width height Unit := do
-  let a ← Physics.getParticle i
-  let b ← Physics.getParticle j
-  if ta != tb then
+  if ta == tb then return
+  Physics.pairOpt i j fun a b =>
     let ca := sensibleCapacity a
     let cb := sensibleCapacity b
     let k := min (particleConductivity height width i a) (particleConductivity height width j b)
     let flux := conductionFlux ta tb ca cb k
-    if flux != 0 then Physics.pair i j fun a b => safePair height width i j a b (heatEdit a b flux)
+    if flux == 0 then none else some (safePair height width i j a b (heatEdit a b flux))
 
 /-- Explicit activation thresholds and bounded reaction extents. These are a
     coarse kinetic model, not instantaneous contact transmutation. -/
@@ -171,10 +170,17 @@ theorem eligible_reaction_passes_fast_filter (r : Reaction) (a b : Mixture)
   cases r <;> simp only [possible,Bool.and_eq_true,decide_eq_true_eq] at eligible <;>
     simp only [reactive,Bool.or_eq_true,decide_eq_true_eq] <;> omega
 
+def coldReactions : List Reaction := [.rustIron,.dissolveCarbonate,.dissolveIron]
+
+theorem cold_reactions_cover_subignition (r : Reaction) (t : Int)
+    (cold : t < 17000) (active : activation r <= t) : r ∈ coldReactions := by
+  cases r <;> dsimp [activation] at active <;> simp [coldReactions] <;> omega
+
 @[noinline] def reactInside (i : Nat) (t : Int) : Physics width height Unit := do
-  unless reactive (← Physics.getParticle i).matter do return
-  if (← Physics.getParticle i).anchored then return
-  for r in reactions do
+  let p ← Physics.getParticle i
+  if p.anchored || !reactive p.matter then return
+  let list := if t < 17000 then coldReactions else reactions
+  for r in list do
     let p ← Physics.getParticle i
     if possible r p.matter {} then
       let q := reactionExtent r p.matter t
@@ -189,7 +195,8 @@ theorem eligible_reaction_passes_fast_filter (r : Reaction) (a b : Mixture)
   let b ← Physics.getParticle j
   if a.anchored || b.anchored then return
   unless reactive a.matter || reactive b.matter do return
-  for r in reactions do
+  let list := if t < 17000 then coldReactions else reactions
+  for r in list do
     let a ← Physics.getParticle i
     let b ← Physics.getParticle j
     if possible r a.matter b.matter then
@@ -240,15 +247,34 @@ def updatePhasePressure (field : Array ThermalSample) (i : Nat) : Physics width 
 
 /-- Face fluxes use the start-of-tick thermal field (explicit operator splitting).
     Edits still limit actual inventories and retain a conserved energy budget. -/
-@[noinline] def diffuse (i j : Nat) : Physics width height Unit := do
-  let a ← Physics.getParticle i
-  let b ← Physics.getParticle j
-  if a.matter == b.matter || a.anchored || b.anchored || liquidVolume height width i a >= cellVolume/2 ||
-      liquidVolume height width j b >= cellVolume/2 || gasFreeVolume height width i a < cellVolume/100000 ||
-      gasFreeVolume height width j b < cellVolume/100000 then return
-  let divisor := diffusionDivisor a.matter b.matter*cellVolume/
-    max 1 (min (gasFreeVolume height width i a) (gasFreeVolume height width j b))
-  Physics.pair i j fun a b => safePair height width i j a b (gasDiffusionEdit height width i j a b divisor)
+private def diffuseFreeVolume (height width i : Nat) (p : Particle) : Nat :=
+  if p.matter.water == 0 && p.dryMass == 0 then cellVolume
+  else
+    let h := thermalEnergy height width i p
+    let liquid := liquidMatterFromInternalEnergy p h
+    let lv := referenceLiquidVolume liquid
+    if lv >= cellVolume/2 then 0
+    else
+      let vapor := if p.matter.water == 0 then 0 else vaporWaterFromEnthalpy p h
+      if p.dryMass+18*(p.matter.water-vapor) > Chemistry.mass liquid+10000000 then 0
+      else cellVolume-(if lv == 0 then 0 else lv*liquidBulkModulus/(liquidBulkModulus+p.mechanicalPressure-101325000))
+
+@[noinline] def diffuse (i j : Nat) : Physics width height Unit :=
+  Physics.pairOpt i j fun a b =>
+    if a.anchored || b.anchored || a.matter == b.matter then none
+    else
+      let freeA := diffuseFreeVolume height width i a
+      if freeA < cellVolume/100000 then none
+      else
+        let freeB := diffuseFreeVolume height width j b
+        if freeB < cellVolume/100000 then none
+        else
+          let minFree := min freeA freeB
+          let baseDiv := diffusionDivisor a.matter b.matter
+          let divisor := if minFree == cellVolume then baseDiv else baseDiv*cellVolume/max 1 minFree
+          match gasDiffusionEditOpt height width i j a b divisor with
+          | none => none
+          | some e => some (safePair height width i j a b e)
 
 @[noinline] def face (field : Array ThermalSample) (i j : Nat) : Physics width height Unit := do
   let a := field[i]?.getD default
@@ -288,7 +314,7 @@ def crossEdit (a b : Particle) (dx dy : Int) (stamp : Nat) : PairEdit a b :=
   let w ← Physics.getWorld
   let p := read w start
   if p.stamp == w.generation || p.anchored || gasCell height width start p ||
-      liquidVolume height width start p > cellVolume/1000000 || !mobile height width start p then return
+      !fluidObstacle height width start p || !mobile height width start p then return
   Physics.single start fun p =>
     let vx := p.vx*(10*(ticksPerSecond : Int)-3)/(10*(ticksPerSecond : Int))
     let vy := gravityVelocity p.vy

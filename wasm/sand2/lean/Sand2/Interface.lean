@@ -136,28 +136,35 @@ theorem gaseous_water_is_optically_clear :
 @[noinline] def renderSimulation (s : Simulation) (view : UInt32) : ByteArray := Id.run do
   let mut result := ByteArray.emptyWithCapacity (s.width*s.height*4)
   for i in [:s.width*s.height] do
-    let p := read s.world i
-    let m := labelAt s.height s.width i p
-    let color := if edge s.width s.height i then (0x193219 : UInt32)
-      else if view == 1 then
+    let isEdge := edge s.width s.height i
+    if isEdge then
+      result := (((result.push 0x19).push 0x32).push 0x19).push 255
+    else
+      let p := read s.world i
+      if view == 1 then
         let t := temperature s.height s.width i p
-        let red := (max 0 (min 255 ((t+2000)/400))).toNat.toUInt32
-        let blue := (255-red)
-        red*65536+24*256+blue
+        let red := (max 0 (min 255 ((t+2000)/400))).toNat.toUInt8
+        result := (((result.push red).push 24).push (255-red)).push 255
       else if view == 2 then
         let pressure : Int := if fluidObstacle s.height s.width i p then 0 else p.mechanicalPressure
-        let red := (max 0 (min 255 ((pressure-80000000)/2000000))).toNat.toUInt32
-        red*65536+20*256+(255-red)
-      else normalMaterialColor m
-    let fill := if view == 0 && !fluidObstacle s.height s.width i p && isLiquid m then
-      min 256 (occupiedLiquidVolume s.height s.width i p*256/cellVolume) else 256
-    let grain := if m == .empty || m == .steam || edge s.width s.height i || view != 0 then (0 : Int)
-      else (((i.toUInt32*747796405+s.world.generation.toUInt32*2891336453) >>> 24)%13).toNat-6
-    for shift in [16,8,0] do
-      let channel := ((color >>> shift) &&& 255).toNat
-      let v : Int := (channel*fill+10*(256-fill))/256
-      result := result.push ((max 0 (min 255 (v+grain))).toNat.toUInt8)
-    result := result.push 255
+        let red := (max 0 (min 255 ((pressure-80000000)/2000000))).toNat.toUInt8
+        result := (((result.push red).push 20).push (255-red)).push 255
+      else
+        let m := labelAt s.height s.width i p
+        let color := normalMaterialColor m
+        let r0 := ((color >>> 16) &&& 255).toNat
+        let g0 := ((color >>> 8) &&& 255).toNat
+        let b0 := (color &&& 255).toNat
+        if m == .empty || m == .steam then
+          result := (((result.push r0.toUInt8).push g0.toUInt8).push b0.toUInt8).push 255
+        else
+          let fill := if isLiquid m && !fluidObstacle s.height s.width i p then
+            min 256 (occupiedLiquidVolume s.height s.width i p*256/cellVolume) else 256
+          let grain : Int := (((i.toUInt32*747796405+s.world.generation.toUInt32*2891336453) >>> 24)%13).toNat-6
+          let r : Int := (r0*fill+10*(256-fill))/256+grain
+          let g : Int := (g0*fill+10*(256-fill))/256+grain
+          let b : Int := (b0*fill+10*(256-fill))/256+grain
+          result := (((result.push (max 0 (min 255 r)).toNat.toUInt8).push (max 0 (min 255 g)).toNat.toUInt8).push (max 0 (min 255 b)).toNat.toUInt8).push 255
   return result
 
 @[noinline] def countSimulation (s : Simulation) : UInt32 := Id.run do

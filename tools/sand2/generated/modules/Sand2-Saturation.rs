@@ -469,6 +469,23 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperature_d__boxed(x_1: Obj
     return x_2;
 }
 
+// Lean: Sand2.saturationTemperatureFast
+// Source: lean/Sand2/Saturation.lean:335:1
+pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFast(x_1: Obj) -> Obj {
+    let x_2: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = l___private_dSand2_dSaturation_d0_dSand2_dwaterSatSearch(x_2, x_1);
+    return x_3;
+}
+
+// Lean: Sand2.saturationTemperatureFast._boxed
+// Compiled from: Sand2.saturationTemperatureFast
+// Source: lean/Sand2/Saturation.lean:335:1
+pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFast_d__boxed(x_1: Obj) -> Obj {
+    let x_2: Obj = l_Sand2_dsaturationTemperatureFast(x_1);
+    rt::lean_dec(x_1);
+    return x_2;
+}
+
 // Lean: Sand2.saturationTemperatureFine
 // Source: lean/Sand2/Saturation.lean:206:1
 pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFine(x_1: Obj) -> Obj {
@@ -484,6 +501,23 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFine(x_1: Obj) -> 
 // Source: lean/Sand2/Saturation.lean:206:1
 pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFine_d__boxed(x_1: Obj) -> Obj {
     let x_2: Obj = l_Sand2_dsaturationTemperatureFine(x_1);
+    rt::lean_dec(x_1);
+    return x_2;
+}
+
+// Lean: Sand2.saturationTemperatureFineFast
+// Source: lean/Sand2/Saturation.lean:336:1
+pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFineFast(x_1: Obj) -> Obj {
+    let x_2: Obj = rt::nat::lean_usize_to_nat(10000);
+    let x_3: Obj = l___private_dSand2_dSaturation_d0_dSand2_dwaterSatSearch(x_2, x_1);
+    return x_3;
+}
+
+// Lean: Sand2.saturationTemperatureFineFast._boxed
+// Compiled from: Sand2.saturationTemperatureFineFast
+// Source: lean/Sand2/Saturation.lean:336:1
+pub(crate) unsafe extern "C" fn l_Sand2_dsaturationTemperatureFineFast_d__boxed(x_1: Obj) -> Obj {
+    let x_2: Obj = l_Sand2_dsaturationTemperatureFineFast(x_1);
     rt::lean_dec(x_1);
     return x_2;
 }
@@ -1437,6 +1471,131 @@ pub(crate) unsafe fn l_Sand2_dwaterSaturation_d__closed__9() -> Obj {
     C_l_Sand2_dwaterSaturation_d__closed__9.get(l_Sand2_dwaterSaturation_d__closed__9__init)
 }
 
+// Lean: _private.Sand2.Saturation.0.Sand2.curveScaled
+// Source: lean/Sand2/Saturation.lean:283:1
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj, mut x_5: Obj) -> Obj {
+    'tail: loop {
+        match rt::lean_obj_tag(x_4) {
+            0 => {
+                let x_6: Obj = l_Nat_dmul(x_2, x_3);
+                return x_6;
+            }
+            _ => {
+                let x_7: Obj = rt::lean_ctor_get(x_4, 2);
+                let x_8: Obj = rt::lean_ctor_get(x_4, 3);
+                let x_9: Obj = rt::lean_ctor_get(x_4, 4);
+                let x_10: u8 = l_Nat_ddecLe(x_5, x_1);
+                match x_10 {
+                    0 => {
+                        let x_11: u8 = l_Nat_ddecLt(x_5, x_7);
+                        match x_11 {
+                            0 => {
+                                let t_0: Obj = x_7;
+                                let t_1: Obj = x_8;
+                                let t_2: Obj = x_3;
+                                let t_3: Obj = x_9;
+                                let t_4: Obj = x_5;
+                                x_1 = t_0;
+                                x_2 = t_1;
+                                x_3 = t_2;
+                                x_4 = t_3;
+                                x_5 = t_4;
+                                continue 'tail;
+                            }
+                            _ => {
+                                let x_13: Obj = l_Nat_dmul(x_2, x_3);
+                                let x_14: Obj = l_Nat_dmul(x_8, x_3);
+                                let x_15: Obj = l_Sand2_dinterpolateSaturation(x_1, x_13, x_7, x_14, x_5);
+                                rt::lean_dec(x_14);
+                                rt::lean_dec(x_13);
+                                return x_15;
+                            }
+                        }
+                    }
+                    _ => {
+                        let x_16: Obj = l_Nat_dmul(x_2, x_3);
+                        return x_16;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.curveScaled._boxed
+// Compiled from: _private.Sand2.Saturation.0.Sand2.curveScaled
+// Source: lean/Sand2/Saturation.lean:283:1
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
+    let x_6: Obj = l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled(x_1, x_2, x_3, x_4, x_5);
+    rt::lean_dec(x_5);
+    rt::lean_dec_ref(x_4);
+    rt::lean_dec(x_3);
+    rt::lean_dec(x_2);
+    rt::lean_dec(x_1);
+    return x_6;
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.curveScaled.match_1.splitter
+// Source: lean/Sand2/Saturation.lean
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled_dmatch__1_dsplitter(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
+    match rt::lean_obj_tag(x_4) {
+        0 => {
+            rt::lean_dec_ref(x_4);
+            rt::lean_dec(x_7);
+            let x_8: Obj = rt::lean_apply_1(x_6, x_5);
+            return x_8;
+        }
+        _ => {
+            rt::lean_dec(x_6);
+            let x_9: Obj = rt::lean_ctor_get(x_4, 2);
+            rt::lean_inc(x_9);
+            let x_10: Obj = rt::lean_ctor_get(x_4, 3);
+            rt::lean_inc(x_10);
+            let x_11: Obj = rt::lean_ctor_get(x_4, 4);
+            rt::lean_inc_ref(x_11);
+            rt::lean_dec_ref(x_4);
+            let x_12: Obj = rt::lean_apply_6(x_7, x_9, x_10, rt::lean_box(0), rt::lean_box(0), x_11, x_5);
+            return x_12;
+        }
+    }
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.curveScaled.match_1.splitter._boxed
+// Compiled from: _private.Sand2.Saturation.0.Sand2.curveScaled.match_1.splitter
+// Source: lean/Sand2/Saturation.lean
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled_dmatch__1_dsplitter_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
+    let x_8: Obj = l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled_dmatch__1_dsplitter(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
+    rt::lean_dec(x_2);
+    rt::lean_dec(x_1);
+    return x_8;
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.curveScaled.match_1.splitter._redArg
+// Compiled from: _private.Sand2.Saturation.0.Sand2.curveScaled.match_1.splitter
+// Source: lean/Sand2/Saturation.lean
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveScaled_dmatch__1_dsplitter_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
+    match rt::lean_obj_tag(x_1) {
+        0 => {
+            rt::lean_dec_ref(x_1);
+            rt::lean_dec(x_4);
+            let x_5: Obj = rt::lean_apply_1(x_3, x_2);
+            return x_5;
+        }
+        _ => {
+            rt::lean_dec(x_3);
+            let x_6: Obj = rt::lean_ctor_get(x_1, 2);
+            rt::lean_inc(x_6);
+            let x_7: Obj = rt::lean_ctor_get(x_1, 3);
+            rt::lean_inc(x_7);
+            let x_8: Obj = rt::lean_ctor_get(x_1, 4);
+            rt::lean_inc_ref(x_8);
+            rt::lean_dec_ref(x_1);
+            let x_9: Obj = rt::lean_apply_6(x_4, x_6, x_7, rt::lean_box(0), rt::lean_box(0), x_8, x_2);
+            return x_9;
+        }
+    }
+}
+
 // Lean: _private.Sand2.Saturation.0.Sand2.curveTemperature.match_1.splitter
 // Source: lean/Sand2/Saturation.lean
 pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveTemperature_dmatch__1_dsplitter(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
@@ -1498,5 +1657,671 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dcurveT
             return x_9;
         }
     }
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.waterSatSearch
+// Source: lean/Sand2/Saturation.lean:215:1
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dwaterSatSearch(x_1: Obj, x_2: Obj) -> Obj {
+    let x_3: Obj = rt::nat::lean_usize_to_nat(101417994);
+    let x_4: u8 = l_Nat_ddecLt(x_2, x_3);
+    match x_4 {
+        0 => {
+            let x_5: Obj = rt::nat::lean_usize_to_nat(476158724);
+            let x_6: u8 = l_Nat_ddecLt(x_2, x_5);
+            match x_6 {
+                0 => {
+                    let x_7: Obj = rt::nat::lean_usize_to_nat(892601074);
+                    let x_8: u8 = l_Nat_ddecLt(x_2, x_7);
+                    match x_8 {
+                        0 => {
+                            let x_9: Obj = rt::nat::lean_usize_to_nat(1123467439);
+                            let x_10: u8 = l_Nat_ddecLt(x_2, x_9);
+                            match x_10 {
+                                0 => {
+                                    let x_11: Obj = rt::nat::lean_usize_to_nat(1255241817);
+                                    let x_12: u8 = l_Nat_ddecLt(x_2, x_11);
+                                    match x_12 {
+                                        0 => {
+                                            let x_13: Obj = rt::nat::lean_usize_to_nat(1398827879);
+                                            let x_14: u8 = l_Nat_ddecLt(x_2, x_13);
+                                            match x_14 {
+                                                0 => {
+                                                    let x_15: Obj = rt::nat::lean_usize_to_nat(1554939222);
+                                                    let x_16: u8 = l_Nat_ddecLt(x_2, x_15);
+                                                    match x_16 {
+                                                        0 => {
+                                                            let x_17: Obj = rt::nat::lean_usize_to_nat(20000);
+                                                            let x_18: Obj = l_Nat_dmul(x_17, x_1);
+                                                            return x_18;
+                                                        }
+                                                        _ => {
+                                                            let x_19: Obj = rt::nat::lean_usize_to_nat(19500);
+                                                            let x_20: Obj = l_Nat_dmul(x_19, x_1);
+                                                            let x_21: Obj = rt::nat::lean_usize_to_nat(20000);
+                                                            let x_22: Obj = l_Nat_dmul(x_21, x_1);
+                                                            let x_23: Obj = l_Sand2_dinterpolateSaturation(x_13, x_20, x_15, x_22, x_2);
+                                                            rt::lean_dec(x_22);
+                                                            rt::lean_dec(x_20);
+                                                            return x_23;
+                                                        }
+                                                    }
+                                                }
+                                                _ => {
+                                                    let x_24: Obj = rt::nat::lean_usize_to_nat(19000);
+                                                    let x_25: Obj = l_Nat_dmul(x_24, x_1);
+                                                    let x_26: Obj = rt::nat::lean_usize_to_nat(19500);
+                                                    let x_27: Obj = l_Nat_dmul(x_26, x_1);
+                                                    let x_28: Obj = l_Sand2_dinterpolateSaturation(x_11, x_25, x_13, x_27, x_2);
+                                                    rt::lean_dec(x_27);
+                                                    rt::lean_dec(x_25);
+                                                    return x_28;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_29: Obj = rt::nat::lean_usize_to_nat(18500);
+                                            let x_30: Obj = l_Nat_dmul(x_29, x_1);
+                                            let x_31: Obj = rt::nat::lean_usize_to_nat(19000);
+                                            let x_32: Obj = l_Nat_dmul(x_31, x_1);
+                                            let x_33: Obj = l_Sand2_dinterpolateSaturation(x_9, x_30, x_11, x_32, x_2);
+                                            rt::lean_dec(x_32);
+                                            rt::lean_dec(x_30);
+                                            return x_33;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_34: Obj = rt::nat::lean_usize_to_nat(1002811446);
+                                    let x_35: u8 = l_Nat_ddecLt(x_2, x_34);
+                                    match x_35 {
+                                        0 => {
+                                            let x_36: Obj = rt::nat::lean_usize_to_nat(18000);
+                                            let x_37: Obj = l_Nat_dmul(x_36, x_1);
+                                            let x_38: Obj = rt::nat::lean_usize_to_nat(18500);
+                                            let x_39: Obj = l_Nat_dmul(x_38, x_1);
+                                            let x_40: Obj = l_Sand2_dinterpolateSaturation(x_34, x_37, x_9, x_39, x_2);
+                                            rt::lean_dec(x_39);
+                                            rt::lean_dec(x_37);
+                                            return x_40;
+                                        }
+                                        _ => {
+                                            let x_41: Obj = rt::nat::lean_usize_to_nat(17500);
+                                            let x_42: Obj = l_Nat_dmul(x_41, x_1);
+                                            let x_43: Obj = rt::nat::lean_usize_to_nat(18000);
+                                            let x_44: Obj = l_Nat_dmul(x_43, x_1);
+                                            let x_45: Obj = l_Sand2_dinterpolateSaturation(x_7, x_42, x_34, x_44, x_2);
+                                            rt::lean_dec(x_44);
+                                            rt::lean_dec(x_42);
+                                            return x_45;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            let x_46: Obj = rt::nat::lean_usize_to_nat(618229736);
+                            let x_47: u8 = l_Nat_ddecLt(x_2, x_46);
+                            match x_47 {
+                                0 => {
+                                    let x_48: Obj = rt::nat::lean_usize_to_nat(700930415);
+                                    let x_49: u8 = l_Nat_ddecLt(x_2, x_48);
+                                    match x_49 {
+                                        0 => {
+                                            let x_50: Obj = rt::nat::lean_usize_to_nat(792184358);
+                                            let x_51: u8 = l_Nat_ddecLt(x_2, x_50);
+                                            match x_51 {
+                                                0 => {
+                                                    let x_52: Obj = rt::nat::lean_usize_to_nat(17000);
+                                                    let x_53: Obj = l_Nat_dmul(x_52, x_1);
+                                                    let x_54: Obj = rt::nat::lean_usize_to_nat(17500);
+                                                    let x_55: Obj = l_Nat_dmul(x_54, x_1);
+                                                    let x_56: Obj = l_Sand2_dinterpolateSaturation(x_50, x_53, x_7, x_55, x_2);
+                                                    rt::lean_dec(x_55);
+                                                    rt::lean_dec(x_53);
+                                                    return x_56;
+                                                }
+                                                _ => {
+                                                    let x_57: Obj = rt::nat::lean_usize_to_nat(16500);
+                                                    let x_58: Obj = l_Nat_dmul(x_57, x_1);
+                                                    let x_59: Obj = rt::nat::lean_usize_to_nat(17000);
+                                                    let x_60: Obj = l_Nat_dmul(x_59, x_1);
+                                                    let x_61: Obj = l_Sand2_dinterpolateSaturation(x_48, x_58, x_50, x_60, x_2);
+                                                    rt::lean_dec(x_60);
+                                                    rt::lean_dec(x_58);
+                                                    return x_61;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_62: Obj = rt::nat::lean_usize_to_nat(16000);
+                                            let x_63: Obj = l_Nat_dmul(x_62, x_1);
+                                            let x_64: Obj = rt::nat::lean_usize_to_nat(16500);
+                                            let x_65: Obj = l_Nat_dmul(x_64, x_1);
+                                            let x_66: Obj = l_Sand2_dinterpolateSaturation(x_46, x_63, x_48, x_65, x_2);
+                                            rt::lean_dec(x_65);
+                                            rt::lean_dec(x_63);
+                                            return x_66;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_67: Obj = rt::nat::lean_usize_to_nat(543494473);
+                                    let x_68: u8 = l_Nat_ddecLt(x_2, x_67);
+                                    match x_68 {
+                                        0 => {
+                                            let x_69: Obj = rt::nat::lean_usize_to_nat(15500);
+                                            let x_70: Obj = l_Nat_dmul(x_69, x_1);
+                                            let x_71: Obj = rt::nat::lean_usize_to_nat(16000);
+                                            let x_72: Obj = l_Nat_dmul(x_71, x_1);
+                                            let x_73: Obj = l_Sand2_dinterpolateSaturation(x_67, x_70, x_46, x_72, x_2);
+                                            rt::lean_dec(x_72);
+                                            rt::lean_dec(x_70);
+                                            return x_73;
+                                        }
+                                        _ => {
+                                            let x_74: Obj = rt::nat::lean_usize_to_nat(15000);
+                                            let x_75: Obj = l_Nat_dmul(x_74, x_1);
+                                            let x_76: Obj = rt::nat::lean_usize_to_nat(15500);
+                                            let x_77: Obj = l_Nat_dmul(x_76, x_1);
+                                            let x_78: Obj = l_Sand2_dinterpolateSaturation(x_5, x_75, x_67, x_77, x_2);
+                                            rt::lean_dec(x_77);
+                                            rt::lean_dec(x_75);
+                                            return x_78;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                _ => {
+                    let x_79: Obj = rt::nat::lean_usize_to_nat(232234353);
+                    let x_80: u8 = l_Nat_ddecLt(x_2, x_79);
+                    match x_80 {
+                        0 => {
+                            let x_81: Obj = rt::nat::lean_usize_to_nat(313224269);
+                            let x_82: u8 = l_Nat_ddecLt(x_2, x_81);
+                            match x_82 {
+                                0 => {
+                                    let x_83: Obj = rt::nat::lean_usize_to_nat(361533500);
+                                    let x_84: u8 = l_Nat_ddecLt(x_2, x_83);
+                                    match x_84 {
+                                        0 => {
+                                            let x_85: Obj = rt::nat::lean_usize_to_nat(415678806);
+                                            let x_86: u8 = l_Nat_ddecLt(x_2, x_85);
+                                            match x_86 {
+                                                0 => {
+                                                    let x_87: Obj = rt::nat::lean_usize_to_nat(14500);
+                                                    let x_88: Obj = l_Nat_dmul(x_87, x_1);
+                                                    let x_89: Obj = rt::nat::lean_usize_to_nat(15000);
+                                                    let x_90: Obj = l_Nat_dmul(x_89, x_1);
+                                                    let x_91: Obj = l_Sand2_dinterpolateSaturation(x_85, x_88, x_5, x_90, x_2);
+                                                    rt::lean_dec(x_90);
+                                                    rt::lean_dec(x_88);
+                                                    return x_91;
+                                                }
+                                                _ => {
+                                                    let x_92: Obj = rt::nat::lean_usize_to_nat(14000);
+                                                    let x_93: Obj = l_Nat_dmul(x_92, x_1);
+                                                    let x_94: Obj = rt::nat::lean_usize_to_nat(14500);
+                                                    let x_95: Obj = l_Nat_dmul(x_94, x_1);
+                                                    let x_96: Obj = l_Sand2_dinterpolateSaturation(x_83, x_93, x_85, x_95, x_2);
+                                                    rt::lean_dec(x_95);
+                                                    rt::lean_dec(x_93);
+                                                    return x_96;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_97: Obj = rt::nat::lean_usize_to_nat(13500);
+                                            let x_98: Obj = l_Nat_dmul(x_97, x_1);
+                                            let x_99: Obj = rt::nat::lean_usize_to_nat(14000);
+                                            let x_100: Obj = l_Nat_dmul(x_99, x_1);
+                                            let x_101: Obj = l_Sand2_dinterpolateSaturation(x_81, x_98, x_83, x_100, x_2);
+                                            rt::lean_dec(x_100);
+                                            rt::lean_dec(x_98);
+                                            return x_101;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_102: Obj = rt::nat::lean_usize_to_nat(270275442);
+                                    let x_103: u8 = l_Nat_ddecLt(x_2, x_102);
+                                    match x_103 {
+                                        0 => {
+                                            let x_104: Obj = rt::nat::lean_usize_to_nat(13000);
+                                            let x_105: Obj = l_Nat_dmul(x_104, x_1);
+                                            let x_106: Obj = rt::nat::lean_usize_to_nat(13500);
+                                            let x_107: Obj = l_Nat_dmul(x_106, x_1);
+                                            let x_108: Obj = l_Sand2_dinterpolateSaturation(x_102, x_105, x_81, x_107, x_2);
+                                            rt::lean_dec(x_107);
+                                            rt::lean_dec(x_105);
+                                            return x_108;
+                                        }
+                                        _ => {
+                                            let x_109: Obj = rt::nat::lean_usize_to_nat(12500);
+                                            let x_110: Obj = l_Nat_dmul(x_109, x_1);
+                                            let x_111: Obj = rt::nat::lean_usize_to_nat(13000);
+                                            let x_112: Obj = l_Nat_dmul(x_111, x_1);
+                                            let x_113: Obj = l_Sand2_dinterpolateSaturation(x_79, x_110, x_102, x_112, x_2);
+                                            rt::lean_dec(x_112);
+                                            rt::lean_dec(x_110);
+                                            return x_113;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            let x_114: Obj = rt::nat::lean_usize_to_nat(143377338);
+                            let x_115: u8 = l_Nat_ddecLt(x_2, x_114);
+                            match x_115 {
+                                0 => {
+                                    let x_116: Obj = rt::nat::lean_usize_to_nat(169180207);
+                                    let x_117: u8 = l_Nat_ddecLt(x_2, x_116);
+                                    match x_117 {
+                                        0 => {
+                                            let x_118: Obj = rt::nat::lean_usize_to_nat(198671425);
+                                            let x_119: u8 = l_Nat_ddecLt(x_2, x_118);
+                                            match x_119 {
+                                                0 => {
+                                                    let x_120: Obj = rt::nat::lean_usize_to_nat(12000);
+                                                    let x_121: Obj = l_Nat_dmul(x_120, x_1);
+                                                    let x_122: Obj = rt::nat::lean_usize_to_nat(12500);
+                                                    let x_123: Obj = l_Nat_dmul(x_122, x_1);
+                                                    let x_124: Obj = l_Sand2_dinterpolateSaturation(x_118, x_121, x_79, x_123, x_2);
+                                                    rt::lean_dec(x_123);
+                                                    rt::lean_dec(x_121);
+                                                    return x_124;
+                                                }
+                                                _ => {
+                                                    let x_125: Obj = rt::nat::lean_usize_to_nat(11500);
+                                                    let x_126: Obj = l_Nat_dmul(x_125, x_1);
+                                                    let x_127: Obj = rt::nat::lean_usize_to_nat(12000);
+                                                    let x_128: Obj = l_Nat_dmul(x_127, x_1);
+                                                    let x_129: Obj = l_Sand2_dinterpolateSaturation(x_116, x_126, x_118, x_128, x_2);
+                                                    rt::lean_dec(x_128);
+                                                    rt::lean_dec(x_126);
+                                                    return x_129;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_130: Obj = rt::nat::lean_usize_to_nat(11000);
+                                            let x_131: Obj = l_Nat_dmul(x_130, x_1);
+                                            let x_132: Obj = rt::nat::lean_usize_to_nat(11500);
+                                            let x_133: Obj = l_Nat_dmul(x_132, x_1);
+                                            let x_134: Obj = l_Sand2_dinterpolateSaturation(x_114, x_131, x_116, x_133, x_2);
+                                            rt::lean_dec(x_133);
+                                            rt::lean_dec(x_131);
+                                            return x_134;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_135: Obj = rt::nat::lean_usize_to_nat(120902451);
+                                    let x_136: u8 = l_Nat_ddecLt(x_2, x_135);
+                                    match x_136 {
+                                        0 => {
+                                            let x_137: Obj = rt::nat::lean_usize_to_nat(10500);
+                                            let x_138: Obj = l_Nat_dmul(x_137, x_1);
+                                            let x_139: Obj = rt::nat::lean_usize_to_nat(11000);
+                                            let x_140: Obj = l_Nat_dmul(x_139, x_1);
+                                            let x_141: Obj = l_Sand2_dinterpolateSaturation(x_135, x_138, x_114, x_140, x_2);
+                                            rt::lean_dec(x_140);
+                                            rt::lean_dec(x_138);
+                                            return x_141;
+                                        }
+                                        _ => {
+                                            let x_142: Obj = rt::nat::lean_usize_to_nat(10000);
+                                            let x_143: Obj = l_Nat_dmul(x_142, x_1);
+                                            let x_144: Obj = rt::nat::lean_usize_to_nat(10500);
+                                            let x_145: Obj = l_Nat_dmul(x_144, x_1);
+                                            let x_146: Obj = l_Sand2_dinterpolateSaturation(x_3, x_143, x_135, x_145, x_2);
+                                            rt::lean_dec(x_145);
+                                            rt::lean_dec(x_143);
+                                            return x_146;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        _ => {
+            let x_147: Obj = rt::nat::lean_usize_to_nat(12352479);
+            let x_148: u8 = l_Nat_ddecLt(x_2, x_147);
+            match x_148 {
+                0 => {
+                    let x_149: Obj = rt::nat::lean_usize_to_nat(38596731);
+                    let x_150: u8 = l_Nat_ddecLt(x_2, x_149);
+                    match x_150 {
+                        0 => {
+                            let x_151: Obj = rt::nat::lean_usize_to_nat(57868145);
+                            let x_152: u8 = l_Nat_ddecLt(x_2, x_151);
+                            match x_152 {
+                                0 => {
+                                    let x_153: Obj = rt::nat::lean_usize_to_nat(70182678);
+                                    let x_154: u8 = l_Nat_ddecLt(x_2, x_153);
+                                    match x_154 {
+                                        0 => {
+                                            let x_155: Obj = rt::nat::lean_usize_to_nat(84608985);
+                                            let x_156: u8 = l_Nat_ddecLt(x_2, x_155);
+                                            match x_156 {
+                                                0 => {
+                                                    let x_157: Obj = rt::nat::lean_usize_to_nat(9500);
+                                                    let x_158: Obj = l_Nat_dmul(x_157, x_1);
+                                                    let x_159: Obj = rt::nat::lean_usize_to_nat(10000);
+                                                    let x_160: Obj = l_Nat_dmul(x_159, x_1);
+                                                    let x_161: Obj = l_Sand2_dinterpolateSaturation(x_155, x_158, x_3, x_160, x_2);
+                                                    rt::lean_dec(x_160);
+                                                    rt::lean_dec(x_158);
+                                                    return x_161;
+                                                }
+                                                _ => {
+                                                    let x_162: Obj = rt::nat::lean_usize_to_nat(9000);
+                                                    let x_163: Obj = l_Nat_dmul(x_162, x_1);
+                                                    let x_164: Obj = rt::nat::lean_usize_to_nat(9500);
+                                                    let x_165: Obj = l_Nat_dmul(x_164, x_1);
+                                                    let x_166: Obj = l_Sand2_dinterpolateSaturation(x_153, x_163, x_155, x_165, x_2);
+                                                    rt::lean_dec(x_165);
+                                                    rt::lean_dec(x_163);
+                                                    return x_166;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_167: Obj = rt::nat::lean_usize_to_nat(8500);
+                                            let x_168: Obj = l_Nat_dmul(x_167, x_1);
+                                            let x_169: Obj = rt::nat::lean_usize_to_nat(9000);
+                                            let x_170: Obj = l_Nat_dmul(x_169, x_1);
+                                            let x_171: Obj = l_Sand2_dinterpolateSaturation(x_151, x_168, x_153, x_170, x_2);
+                                            rt::lean_dec(x_170);
+                                            rt::lean_dec(x_168);
+                                            return x_171;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_172: Obj = rt::nat::lean_usize_to_nat(47415784);
+                                    let x_173: u8 = l_Nat_ddecLt(x_2, x_172);
+                                    match x_173 {
+                                        0 => {
+                                            let x_174: Obj = rt::nat::lean_usize_to_nat(8000);
+                                            let x_175: Obj = l_Nat_dmul(x_174, x_1);
+                                            let x_176: Obj = rt::nat::lean_usize_to_nat(8500);
+                                            let x_177: Obj = l_Nat_dmul(x_176, x_1);
+                                            let x_178: Obj = l_Sand2_dinterpolateSaturation(x_172, x_175, x_151, x_177, x_2);
+                                            rt::lean_dec(x_177);
+                                            rt::lean_dec(x_175);
+                                            return x_178;
+                                        }
+                                        _ => {
+                                            let x_179: Obj = rt::nat::lean_usize_to_nat(7500);
+                                            let x_180: Obj = l_Nat_dmul(x_179, x_1);
+                                            let x_181: Obj = rt::nat::lean_usize_to_nat(8000);
+                                            let x_182: Obj = l_Nat_dmul(x_181, x_1);
+                                            let x_183: Obj = l_Sand2_dinterpolateSaturation(x_149, x_180, x_172, x_182, x_2);
+                                            rt::lean_dec(x_182);
+                                            rt::lean_dec(x_180);
+                                            return x_183;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            let x_184: Obj = rt::nat::lean_usize_to_nat(19947383);
+                            let x_185: u8 = l_Nat_ddecLt(x_2, x_184);
+                            match x_185 {
+                                0 => {
+                                    let x_186: Obj = rt::nat::lean_usize_to_nat(25042730);
+                                    let x_187: u8 = l_Nat_ddecLt(x_2, x_186);
+                                    match x_187 {
+                                        0 => {
+                                            let x_188: Obj = rt::nat::lean_usize_to_nat(31202199);
+                                            let x_189: u8 = l_Nat_ddecLt(x_2, x_188);
+                                            match x_189 {
+                                                0 => {
+                                                    let x_190: Obj = rt::nat::lean_usize_to_nat(7000);
+                                                    let x_191: Obj = l_Nat_dmul(x_190, x_1);
+                                                    let x_192: Obj = rt::nat::lean_usize_to_nat(7500);
+                                                    let x_193: Obj = l_Nat_dmul(x_192, x_1);
+                                                    let x_194: Obj = l_Sand2_dinterpolateSaturation(x_188, x_191, x_149, x_193, x_2);
+                                                    rt::lean_dec(x_193);
+                                                    rt::lean_dec(x_191);
+                                                    return x_194;
+                                                }
+                                                _ => {
+                                                    let x_195: Obj = rt::nat::lean_usize_to_nat(6500);
+                                                    let x_196: Obj = l_Nat_dmul(x_195, x_1);
+                                                    let x_197: Obj = rt::nat::lean_usize_to_nat(7000);
+                                                    let x_198: Obj = l_Nat_dmul(x_197, x_1);
+                                                    let x_199: Obj = l_Sand2_dinterpolateSaturation(x_186, x_196, x_188, x_198, x_2);
+                                                    rt::lean_dec(x_198);
+                                                    rt::lean_dec(x_196);
+                                                    return x_199;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_200: Obj = rt::nat::lean_usize_to_nat(6000);
+                                            let x_201: Obj = l_Nat_dmul(x_200, x_1);
+                                            let x_202: Obj = rt::nat::lean_usize_to_nat(6500);
+                                            let x_203: Obj = l_Nat_dmul(x_202, x_1);
+                                            let x_204: Obj = l_Sand2_dinterpolateSaturation(x_184, x_201, x_186, x_203, x_2);
+                                            rt::lean_dec(x_203);
+                                            rt::lean_dec(x_201);
+                                            return x_204;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_205: Obj = rt::nat::lean_usize_to_nat(15762843);
+                                    let x_206: u8 = l_Nat_ddecLt(x_2, x_205);
+                                    match x_206 {
+                                        0 => {
+                                            let x_207: Obj = rt::nat::lean_usize_to_nat(5500);
+                                            let x_208: Obj = l_Nat_dmul(x_207, x_1);
+                                            let x_209: Obj = rt::nat::lean_usize_to_nat(6000);
+                                            let x_210: Obj = l_Nat_dmul(x_209, x_1);
+                                            let x_211: Obj = l_Sand2_dinterpolateSaturation(x_205, x_208, x_184, x_210, x_2);
+                                            rt::lean_dec(x_210);
+                                            rt::lean_dec(x_208);
+                                            return x_211;
+                                        }
+                                        _ => {
+                                            let x_212: Obj = rt::nat::lean_usize_to_nat(5000);
+                                            let x_213: Obj = l_Nat_dmul(x_212, x_1);
+                                            let x_214: Obj = rt::nat::lean_usize_to_nat(5500);
+                                            let x_215: Obj = l_Nat_dmul(x_214, x_1);
+                                            let x_216: Obj = l_Sand2_dinterpolateSaturation(x_147, x_213, x_205, x_215, x_2);
+                                            rt::lean_dec(x_215);
+                                            rt::lean_dec(x_213);
+                                            return x_216;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                _ => {
+                    let x_217: Obj = rt::nat::lean_usize_to_nat(3169824);
+                    let x_218: u8 = l_Nat_ddecLt(x_2, x_217);
+                    match x_218 {
+                        0 => {
+                            let x_219: Obj = rt::nat::lean_usize_to_nat(5629057);
+                            let x_220: u8 = l_Nat_ddecLt(x_2, x_219);
+                            match x_220 {
+                                0 => {
+                                    let x_221: Obj = rt::nat::lean_usize_to_nat(7385110);
+                                    let x_222: u8 = l_Nat_ddecLt(x_2, x_221);
+                                    match x_222 {
+                                        0 => {
+                                            let x_223: Obj = rt::nat::lean_usize_to_nat(9595338);
+                                            let x_224: u8 = l_Nat_ddecLt(x_2, x_223);
+                                            match x_224 {
+                                                0 => {
+                                                    let x_225: Obj = rt::nat::lean_usize_to_nat(4500);
+                                                    let x_226: Obj = l_Nat_dmul(x_225, x_1);
+                                                    let x_227: Obj = rt::nat::lean_usize_to_nat(5000);
+                                                    let x_228: Obj = l_Nat_dmul(x_227, x_1);
+                                                    let x_229: Obj = l_Sand2_dinterpolateSaturation(x_223, x_226, x_147, x_228, x_2);
+                                                    rt::lean_dec(x_228);
+                                                    rt::lean_dec(x_226);
+                                                    return x_229;
+                                                }
+                                                _ => {
+                                                    let x_230: Obj = rt::nat::lean_usize_to_nat(4000);
+                                                    let x_231: Obj = l_Nat_dmul(x_230, x_1);
+                                                    let x_232: Obj = rt::nat::lean_usize_to_nat(4500);
+                                                    let x_233: Obj = l_Nat_dmul(x_232, x_1);
+                                                    let x_234: Obj = l_Sand2_dinterpolateSaturation(x_221, x_231, x_223, x_233, x_2);
+                                                    rt::lean_dec(x_233);
+                                                    rt::lean_dec(x_231);
+                                                    return x_234;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_235: Obj = rt::nat::lean_usize_to_nat(3500);
+                                            let x_236: Obj = l_Nat_dmul(x_235, x_1);
+                                            let x_237: Obj = rt::nat::lean_usize_to_nat(4000);
+                                            let x_238: Obj = l_Nat_dmul(x_237, x_1);
+                                            let x_239: Obj = l_Sand2_dinterpolateSaturation(x_219, x_236, x_221, x_238, x_2);
+                                            rt::lean_dec(x_238);
+                                            rt::lean_dec(x_236);
+                                            return x_239;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_240: Obj = rt::nat::lean_usize_to_nat(4246920);
+                                    let x_241: u8 = l_Nat_ddecLt(x_2, x_240);
+                                    match x_241 {
+                                        0 => {
+                                            let x_242: Obj = rt::nat::lean_usize_to_nat(3000);
+                                            let x_243: Obj = l_Nat_dmul(x_242, x_1);
+                                            let x_244: Obj = rt::nat::lean_usize_to_nat(3500);
+                                            let x_245: Obj = l_Nat_dmul(x_244, x_1);
+                                            let x_246: Obj = l_Sand2_dinterpolateSaturation(x_240, x_243, x_219, x_245, x_2);
+                                            rt::lean_dec(x_245);
+                                            rt::lean_dec(x_243);
+                                            return x_246;
+                                        }
+                                        _ => {
+                                            let x_247: Obj = rt::nat::lean_usize_to_nat(2500);
+                                            let x_248: Obj = l_Nat_dmul(x_247, x_1);
+                                            let x_249: Obj = rt::nat::lean_usize_to_nat(3000);
+                                            let x_250: Obj = l_Nat_dmul(x_249, x_1);
+                                            let x_251: Obj = l_Sand2_dinterpolateSaturation(x_217, x_248, x_240, x_250, x_2);
+                                            rt::lean_dec(x_250);
+                                            rt::lean_dec(x_248);
+                                            return x_251;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            let x_252: Obj = rt::nat::lean_usize_to_nat(1228112);
+                            let x_253: u8 = l_Nat_ddecLt(x_2, x_252);
+                            match x_253 {
+                                0 => {
+                                    let x_254: Obj = rt::nat::lean_usize_to_nat(1705677);
+                                    let x_255: u8 = l_Nat_ddecLt(x_2, x_254);
+                                    match x_255 {
+                                        0 => {
+                                            let x_256: Obj = rt::nat::lean_usize_to_nat(2339194);
+                                            let x_257: u8 = l_Nat_ddecLt(x_2, x_256);
+                                            match x_257 {
+                                                0 => {
+                                                    let x_258: Obj = rt::nat::lean_usize_to_nat(2000);
+                                                    let x_259: Obj = l_Nat_dmul(x_258, x_1);
+                                                    let x_260: Obj = rt::nat::lean_usize_to_nat(2500);
+                                                    let x_261: Obj = l_Nat_dmul(x_260, x_1);
+                                                    let x_262: Obj = l_Sand2_dinterpolateSaturation(x_256, x_259, x_217, x_261, x_2);
+                                                    rt::lean_dec(x_261);
+                                                    rt::lean_dec(x_259);
+                                                    return x_262;
+                                                }
+                                                _ => {
+                                                    let x_263: Obj = rt::nat::lean_usize_to_nat(1500);
+                                                    let x_264: Obj = l_Nat_dmul(x_263, x_1);
+                                                    let x_265: Obj = rt::nat::lean_usize_to_nat(2000);
+                                                    let x_266: Obj = l_Nat_dmul(x_265, x_1);
+                                                    let x_267: Obj = l_Sand2_dinterpolateSaturation(x_254, x_264, x_256, x_266, x_2);
+                                                    rt::lean_dec(x_266);
+                                                    rt::lean_dec(x_264);
+                                                    return x_267;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_268: Obj = rt::nat::lean_usize_to_nat(1000);
+                                            let x_269: Obj = l_Nat_dmul(x_268, x_1);
+                                            let x_270: Obj = rt::nat::lean_usize_to_nat(1500);
+                                            let x_271: Obj = l_Nat_dmul(x_270, x_1);
+                                            let x_272: Obj = l_Sand2_dinterpolateSaturation(x_252, x_269, x_254, x_271, x_2);
+                                            rt::lean_dec(x_271);
+                                            rt::lean_dec(x_269);
+                                            return x_272;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_273: Obj = rt::nat::lean_usize_to_nat(611213);
+                                    let x_274: u8 = l_Nat_ddecLe(x_2, x_273);
+                                    match x_274 {
+                                        0 => {
+                                            let x_275: Obj = rt::nat::lean_usize_to_nat(872530);
+                                            let x_276: u8 = l_Nat_ddecLt(x_2, x_275);
+                                            match x_276 {
+                                                0 => {
+                                                    let x_277: Obj = rt::nat::lean_usize_to_nat(500);
+                                                    let x_278: Obj = l_Nat_dmul(x_277, x_1);
+                                                    let x_279: Obj = rt::nat::lean_usize_to_nat(1000);
+                                                    let x_280: Obj = l_Nat_dmul(x_279, x_1);
+                                                    let x_281: Obj = l_Sand2_dinterpolateSaturation(x_275, x_278, x_252, x_280, x_2);
+                                                    rt::lean_dec(x_280);
+                                                    rt::lean_dec(x_278);
+                                                    return x_281;
+                                                }
+                                                _ => {
+                                                    let x_282: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_283: Obj = rt::nat::lean_usize_to_nat(500);
+                                                    let x_284: Obj = l_Nat_dmul(x_283, x_1);
+                                                    let x_285: Obj = l_Sand2_dinterpolateSaturation(x_273, x_282, x_275, x_284, x_2);
+                                                    rt::lean_dec(x_284);
+                                                    return x_285;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            let x_286: Obj = rt::nat::lean_usize_to_nat(0);
+                                            return x_286;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Lean: _private.Sand2.Saturation.0.Sand2.waterSatSearch._boxed
+// Compiled from: _private.Sand2.Saturation.0.Sand2.waterSatSearch
+// Source: lean/Sand2/Saturation.lean:215:1
+pub(crate) unsafe extern "C" fn l___private_dSand2_dSaturation_d0_dSand2_dwaterSatSearch_d__boxed(x_1: Obj, x_2: Obj) -> Obj {
+    let x_3: Obj = l___private_dSand2_dSaturation_d0_dSand2_dwaterSatSearch(x_1, x_2);
+    rt::lean_dec(x_2);
+    rt::lean_dec(x_1);
+    return x_3;
 }
 

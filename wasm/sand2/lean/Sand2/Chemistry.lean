@@ -2,6 +2,17 @@ import Std
 
 namespace Sand2.Chemistry
 
+@[inline] def weightedNat (total coefficient quantity : Nat) : Nat :=
+  if quantity == 0 then total else total+coefficient*quantity
+theorem weightedNat_eq (total coefficient quantity : Nat) :
+    weightedNat total coefficient quantity = total+coefficient*quantity := by
+  unfold weightedNat
+  split
+  · rename_i zero
+    simp only [beq_iff_eq] at zero
+    simp [zero]
+  · rfl
+
 @[inline] def weightedInt (total coefficient : Int) (quantity : Nat) : Int :=
   if quantity == 0 then total else total+coefficient*(quantity : Int)
 theorem weightedInt_eq (total coefficient : Int) (quantity : Nat) :
@@ -84,6 +95,34 @@ def atoms (m : Mixture) : Atoms := {
 def mass (m : Mixture) : Nat :=
   let a := atoms m
   a.h+16*a.o+12*a.c+28*a.si+23*a.na+35*a.cl+40*a.ca+56*a.fe+39*a.k+14*a.n+32*a.s
+
+@[inline] def sparseMass (m : Mixture) : Nat :=
+  let total := weightedNat 0 18 m.water
+  let total := weightedNat total 32 m.oxygen
+  let total := weightedNat total 28 m.nitrogen
+  let total := weightedNat total 44 m.carbonDioxide
+  let total := weightedNat total 30 m.biomass
+  let total := weightedNat total 14 m.oil
+  let total := weightedNat total 12 m.carbon
+  let total := weightedNat total 60 m.silica
+  let total := weightedNat total 58 m.salt
+  let total := weightedNat total 36 m.acid
+  let total := weightedNat total 100 m.carbonate
+  let total := weightedNat total 110 m.calciumChloride
+  let total := weightedNat total 56 m.iron
+  let total := weightedNat total 160 m.rust
+  let total := weightedNat total 126 m.ironChloride
+  let total := weightedNat total 2 m.hydrogen
+  let total := weightedNat total 101 m.nitrate
+  let total := weightedNat total 32 m.sulfur
+  let total := weightedNat total 110 m.sulfide
+  let total := weightedNat total 16 m.methane
+  weightedNat total 28 m.carbonMonoxide
+
+@[csimp] theorem mass_sparse_compilation : mass = sparseMass := by
+  funext m
+  simp only [sparseMass,weightedNat_eq,mass,atoms]
+  omega
 
 inductive Reaction where
   | burnBiomass | burnOil | burnCarbon | burnHydrogen | rustIron | dissolveCarbonate | dissolveIron | gunpowder | burnMethane | burnCarbonMonoxide | partialMethane

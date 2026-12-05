@@ -60,8 +60,8 @@ fn stabilize_nat_literals(directory: &Path) -> std::io::Result<()> {
 // unchanged. Large operands are borrowed instead of cloned before arithmetic.
 fn optimize_integer_calls(directory: &Path) -> std::io::Result<()> {
     let symbols = ["lean_nat_add", "lean_nat_sub", "lean_nat_mul", "lean_nat_div", "lean_nat_mod",
-        "lean_nat_dec_lt", "lean_nat_dec_le", "lean_int_add", "lean_int_sub", "lean_int_mul",
-        "lean_int_ediv", "lean_int_dec_lt", "lean_int_dec_le"];
+        "lean_nat_dec_lt", "lean_nat_dec_le", "lean_nat_abs", "lean_int_add", "lean_int_sub",
+        "lean_int_mul", "lean_int_ediv", "lean_int_emod", "lean_int_neg", "lean_int_dec_lt", "lean_int_dec_le"];
     let mut sites = 0;
     for entry in std::fs::read_dir(directory)? {
         let path = entry?.path();

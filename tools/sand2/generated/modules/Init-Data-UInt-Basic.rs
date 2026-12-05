@@ -24,14 +24,6 @@ pub(crate) unsafe extern "C" fn l_UInt32_dmul(x_1: u32, x_2: u32) -> u32 {
     r
 }
 
-// Lean: UInt32.shiftLeft
-// Source: <lean>/Init/Data/UInt/Basic.lean:496:1
-#[inline(always)]
-pub(crate) unsafe extern "C" fn l_UInt32_dshiftLeft(x_1: u32, x_2: u32) -> u32 {
-    let r: u32 = rt::intrinsics::lean_uint32_shift_left(x_1, x_2);
-    r
-}
-
 // Lean: UInt32.shiftRight
 // Source: <lean>/Init/Data/UInt/Basic.lean:503:1
 #[inline(always)]
@@ -85,6 +77,14 @@ pub(crate) unsafe extern "C" fn l_UInt8_dadd(x_1: u8, x_2: u8) -> u8 {
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_UInt8_dland(x_1: u8, x_2: u8) -> u8 {
     let r: u8 = rt::intrinsics::lean_uint8_land(x_1, x_2);
+    r
+}
+
+// Lean: UInt8.sub
+// Source: <lean>/Init/Data/UInt/Basic.lean:34:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_UInt8_dsub(x_1: u8, x_2: u8) -> u8 {
+    let r: u8 = rt::intrinsics::lean_uint8_sub(x_1, x_2);
     r
 }
 

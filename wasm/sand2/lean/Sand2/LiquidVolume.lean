@@ -13,6 +13,24 @@ def referenceLiquidVolume (m : Mixture) : Nat :=
   166*m.salt+510*m.calciumChloride+400*m.ironChloride+
   480*m.nitrate+550*m.sulfide
 
+@[inline] def sparseLiquidVolume (m : Mixture) : Nat :=
+  let v := weightedNat 0 180 m.water
+  let v := weightedNat v 175 m.oil
+  let v := weightedNat v 273 m.silica
+  let v := weightedNat v 80 m.iron
+  let v := weightedNat v 178 m.acid
+  let v := weightedNat v 166 m.salt
+  let v := weightedNat v 510 m.calciumChloride
+  let v := weightedNat v 400 m.ironChloride
+  let v := weightedNat v 480 m.nitrate
+  weightedNat v 550 m.sulfide
+
+@[csimp] theorem reference_liquid_volume_sparse_compilation :
+    referenceLiquidVolume = sparseLiquidVolume := by
+  funext m
+  simp only [sparseLiquidVolume,weightedNat_eq,referenceLiquidVolume]
+  omega
+
 theorem reference_liquid_volume_additive (a b : Mixture) :
     referenceLiquidVolume (add a b) = referenceLiquidVolume a+referenceLiquidVolume b := by
   simp [referenceLiquidVolume,add,Nat.mul_add]
@@ -111,6 +129,75 @@ theorem liquid_advection_excludes_noncondensing_gases (p : Particle) :
 
 def liquidVolume (height width i : Nat) (p : Particle) : Nat :=
   referenceLiquidVolume (liquidMatter height width i p)
+
+def liquidVolumeFast (height width i : Nat) (p : Particle) : Nat :=
+  if p.matter.water == 0 && p.matter.oil == 0 && p.matter.silica == 0 && p.matter.iron == 0 then 0
+  else if p.dryMass == 0 then 180*liquidWaterMoles height width i p
+  else if p.matter.water == 0 && p.matter.silica == 0 && p.matter.iron == 0 then 175*p.matter.oil
+  else
+    let h := thermalEnergy height width i p
+    let water := liquidWaterFromInternalEnergy p h
+    let v := weightedNat 0 180 water
+    let v := weightedNat v 175 p.matter.oil
+    let v := if p.matter.silica == 0 then v
+      else weightedNat v 273 (phaseFractionFast p.matter.silica (silicaDiagram p).meltStart (silicaDiagram p).meltEnd h)
+    let v := if p.matter.iron == 0 then v
+      else weightedNat v 80 (phaseFractionFast p.matter.iron (ironDiagram p).meltStart (ironDiagram p).meltEnd h)
+    if water > 0 then
+      let v := weightedNat v 178 p.matter.acid
+      let v := weightedNat v 166 p.matter.salt
+      let v := weightedNat v 510 p.matter.calciumChloride
+      let v := weightedNat v 400 p.matter.ironChloride
+      let v := weightedNat v 480 p.matter.nitrate
+      weightedNat v 550 p.matter.sulfide
+    else v
+
+theorem liquid_volume_fast_matches_reference (height width i : Nat) (p : Particle) :
+    liquidVolumeFast height width i p = liquidVolume height width i p := by
+  unfold liquidVolumeFast liquidVolume
+  rw [liquid_read_fastpath_matches_complete_phase,pure_gas_fastpath_matches_complete_phase_selection]
+  unfold rawLiquidMatterFromInternalEnergy referenceLiquidVolume
+  dsimp only
+  by_cases noneLiq : (p.matter.water == 0 && p.matter.oil == 0 && p.matter.silica == 0 && p.matter.iron == 0) = true
+  · simp only [noneLiq,↓reduceIte]
+    simp only [Bool.and_eq_true,beq_iff_eq] at noneLiq
+    obtain ⟨⟨⟨hw,ho⟩,hsi⟩,hfe⟩ := noneLiq
+    simp [hw,ho,hsi,hfe,liquidWaterFromInternalEnergy,phaseFractionFast]
+  · simp only [noneLiq,Bool.false_eq_true,↓reduceIte]
+    by_cases pureW : (p.dryMass == 0) = true
+    · simp only [pureW,↓reduceIte]
+      simp only [beq_iff_eq] at pureW
+      obtain ⟨_,ho,_,hsi,hsalt,hacid,_,hca,hfe,_,hfecl,hnit,_,hsulf⟩ := zero_dry_mass_has_no_condensed_species p pureW
+      simp [ho,hsi,hsalt,hacid,hca,hfe,hfecl,hnit,hsulf,liquidWaterMoles,phaseFractionFast]
+    · simp only [pureW,Bool.false_eq_true,↓reduceIte]
+      by_cases oilOnly : (p.matter.water == 0 && p.matter.silica == 0 && p.matter.iron == 0) = true
+      · simp only [oilOnly,↓reduceIte]
+        simp only [Bool.and_eq_true,beq_iff_eq] at oilOnly
+        obtain ⟨⟨hw,hsi⟩,hfe⟩ := oilOnly
+        simp [hw,hsi,hfe,liquidWaterFromInternalEnergy,phaseFractionFast]
+      · simp only [oilOnly,Bool.false_eq_true,↓reduceIte,weightedNat_eq]
+        have siEq : (if p.matter.silica == 0 then 0 + 180 * liquidWaterFromInternalEnergy p (thermalEnergy height width i p) + 175 * p.matter.oil
+            else 0 + 180 * liquidWaterFromInternalEnergy p (thermalEnergy height width i p) + 175 * p.matter.oil +
+              273 * phaseFractionFast p.matter.silica (silicaDiagram p).meltStart (silicaDiagram p).meltEnd (thermalEnergy height width i p)) =
+            180 * liquidWaterFromInternalEnergy p (thermalEnergy height width i p) + 175 * p.matter.oil +
+              273 * phaseFractionFast p.matter.silica (silicaDiagram p).meltStart (silicaDiagram p).meltEnd (thermalEnergy height width i p) := by
+          split
+          · rename_i hs; simp only [beq_iff_eq] at hs; simp [hs,phaseFractionFast]
+          · omega
+        rw [siEq]
+        have feEq : ∀ base : Nat, (if p.matter.iron == 0 then base
+            else base + 80 * phaseFractionFast p.matter.iron (ironDiagram p).meltStart (ironDiagram p).meltEnd (thermalEnergy height width i p)) =
+            base + 80 * phaseFractionFast p.matter.iron (ironDiagram p).meltStart (ironDiagram p).meltEnd (thermalEnergy height width i p) := by
+          intro base
+          split
+          · rename_i hf; simp only [beq_iff_eq] at hf; simp [hf,phaseFractionFast]
+          · rfl
+        rw [feEq]
+        split <;> simp_all <;> omega
+
+@[csimp] theorem compile_liquid_volume_fast : liquidVolume = liquidVolumeFast := by
+  funext height width i p
+  exact (liquid_volume_fast_matches_reference height width i p).symm
 
 /-- A bounded request selects the same fraction of every dissolved component. -/
 def liquidRequest (m : Mixture) (requested : Nat) : Mixture :=

@@ -212,4 +212,255 @@ theorem higher_pressure_cannot_lower_fine_boiling_point (p q : Nat) (ordered : p
     saturationTemperatureFine p <= saturationTemperatureFine q :=
   fine_curve_temperature_monotone waterSaturation p q ordered
 
+/-- Balanced binary search over the certified water saturation knots.
+    Depth is at most 6 comparisons with no linked-list traversal. -/
+private def waterSatSearch (scale p : Nat) : Nat :=
+  if p < 101417994 then
+    if p < 12352479 then
+      if p < 3169824 then
+        if p < 1228112 then
+          if p <= 611213 then 0*scale
+          else if p < 872530 then interpolateSaturation 611213 (0*scale) 872530 (500*scale) p
+          else interpolateSaturation 872530 (500*scale) 1228112 (1000*scale) p
+        else if p < 1705677 then interpolateSaturation 1228112 (1000*scale) 1705677 (1500*scale) p
+        else if p < 2339194 then interpolateSaturation 1705677 (1500*scale) 2339194 (2000*scale) p
+        else interpolateSaturation 2339194 (2000*scale) 3169824 (2500*scale) p
+      else
+        if p < 5629057 then
+          if p < 4246920 then interpolateSaturation 3169824 (2500*scale) 4246920 (3000*scale) p
+          else interpolateSaturation 4246920 (3000*scale) 5629057 (3500*scale) p
+        else if p < 7385110 then interpolateSaturation 5629057 (3500*scale) 7385110 (4000*scale) p
+        else if p < 9595338 then interpolateSaturation 7385110 (4000*scale) 9595338 (4500*scale) p
+        else interpolateSaturation 9595338 (4500*scale) 12352479 (5000*scale) p
+    else
+      if p < 38596731 then
+        if p < 19947383 then
+          if p < 15762843 then interpolateSaturation 12352479 (5000*scale) 15762843 (5500*scale) p
+          else interpolateSaturation 15762843 (5500*scale) 19947383 (6000*scale) p
+        else if p < 25042730 then interpolateSaturation 19947383 (6000*scale) 25042730 (6500*scale) p
+        else if p < 31202199 then interpolateSaturation 25042730 (6500*scale) 31202199 (7000*scale) p
+        else interpolateSaturation 31202199 (7000*scale) 38596731 (7500*scale) p
+      else
+        if p < 57868145 then
+          if p < 47415784 then interpolateSaturation 38596731 (7500*scale) 47415784 (8000*scale) p
+          else interpolateSaturation 47415784 (8000*scale) 57868145 (8500*scale) p
+        else if p < 70182678 then interpolateSaturation 57868145 (8500*scale) 70182678 (9000*scale) p
+        else if p < 84608985 then interpolateSaturation 70182678 (9000*scale) 84608985 (9500*scale) p
+        else interpolateSaturation 84608985 (9500*scale) 101417994 (10000*scale) p
+  else
+    if p < 476158724 then
+      if p < 232234353 then
+        if p < 143377338 then
+          if p < 120902451 then interpolateSaturation 101417994 (10000*scale) 120902451 (10500*scale) p
+          else interpolateSaturation 120902451 (10500*scale) 143377338 (11000*scale) p
+        else if p < 169180207 then interpolateSaturation 143377338 (11000*scale) 169180207 (11500*scale) p
+        else if p < 198671425 then interpolateSaturation 169180207 (11500*scale) 198671425 (12000*scale) p
+        else interpolateSaturation 198671425 (12000*scale) 232234353 (12500*scale) p
+      else
+        if p < 313224269 then
+          if p < 270275442 then interpolateSaturation 232234353 (12500*scale) 270275442 (13000*scale) p
+          else interpolateSaturation 270275442 (13000*scale) 313224269 (13500*scale) p
+        else if p < 361533500 then interpolateSaturation 313224269 (13500*scale) 361533500 (14000*scale) p
+        else if p < 415678806 then interpolateSaturation 361533500 (14000*scale) 415678806 (14500*scale) p
+        else interpolateSaturation 415678806 (14500*scale) 476158724 (15000*scale) p
+    else
+      if p < 892601074 then
+        if p < 618229736 then
+          if p < 543494473 then interpolateSaturation 476158724 (15000*scale) 543494473 (15500*scale) p
+          else interpolateSaturation 543494473 (15500*scale) 618229736 (16000*scale) p
+        else if p < 700930415 then interpolateSaturation 618229736 (16000*scale) 700930415 (16500*scale) p
+        else if p < 792184358 then interpolateSaturation 700930415 (16500*scale) 792184358 (17000*scale) p
+        else interpolateSaturation 792184358 (17000*scale) 892601074 (17500*scale) p
+      else
+        if p < 1123467439 then
+          if p < 1002811446 then interpolateSaturation 892601074 (17500*scale) 1002811446 (18000*scale) p
+          else interpolateSaturation 1002811446 (18000*scale) 1123467439 (18500*scale) p
+        else if p < 1255241817 then interpolateSaturation 1123467439 (18500*scale) 1255241817 (19000*scale) p
+        else if p < 1398827879 then interpolateSaturation 1255241817 (19000*scale) 1398827879 (19500*scale) p
+        else if p < 1554939222 then interpolateSaturation 1398827879 (19500*scale) 1554939222 (20000*scale) p
+        else 20000*scale
+
+private def curveScaled (scale : Nat) : SaturationCurve p₀ t₀ → Nat → Nat
+  | .stop, _ => t₀*scale
+  | .next p₁ t₁ _ _ tail, p =>
+    if p <= p₀ then t₀*scale
+    else if p < p₁ then interpolateSaturation p₀ (t₀*scale) p₁ (t₁*scale) p
+    else curveScaled scale tail p
+
+private theorem curveScaled_one (curve : SaturationCurve p₀ t₀) (p : Nat) :
+    curveScaled 1 curve p = curveTemperature curve p := by
+  induction curve with
+  | stop => simp [curveScaled,curveTemperature]
+  | next p₁ t₁ hp ht tail ih =>
+    simp only [curveScaled,curveTemperature,Nat.mul_one]
+    split
+    · rfl
+    · split
+      · rfl
+      · exact ih
+
+private theorem curveScaled_fine (curve : SaturationCurve p₀ t₀) (p : Nat) :
+    curveScaled 10000 curve p = curveTemperatureFine curve p := by
+  induction curve with
+  | stop => simp [curveScaled,curveTemperatureFine]
+  | next p₁ t₁ hp ht tail ih =>
+    simp only [curveScaled,curveTemperatureFine]
+    split
+    · rfl
+    · split
+      · rfl
+      · exact ih
+
+private theorem curveScaled_skip {p₀ t₀ p₁ t₁ : Nat} {hp : p₀ < p₁} {ht : t₀ < t₁}
+    {tail : SaturationCurve p₁ t₁} {scale p : Nat} (ge : p₁ ≤ p) :
+    curveScaled scale (.next p₁ t₁ hp ht tail) p = curveScaled scale tail p := by
+  have h0 : ¬p ≤ p₀ := by omega
+  have h1 : ¬p < p₁ := by omega
+  simp [curveScaled,h0,h1]
+
+private theorem curveScaled_hit {p₀ t₀ p₁ t₁ : Nat} {hp : p₀ < p₁} {ht : t₀ < t₁}
+    {tail : SaturationCurve p₁ t₁} {scale p : Nat} (lo : p₀ ≤ p) (hi : p < p₁) :
+    curveScaled scale (.next p₁ t₁ hp ht tail) p = interpolateSaturation p₀ (t₀*scale) p₁ (t₁*scale) p := by
+  by_cases eq : p ≤ p₀
+  · have same : p = p₀ := by omega
+    subst same
+    simp [curveScaled,interpolateSaturation]
+  · simp [curveScaled,eq,hi]
+
+private theorem curveScaled_low {p₀ t₀ p₁ t₁ : Nat} {hp : p₀ < p₁} {ht : t₀ < t₁}
+    {tail : SaturationCurve p₁ t₁} {scale p : Nat} (le : p ≤ p₀) :
+    curveScaled scale (.next p₁ t₁ hp ht tail) p = t₀*scale := by
+  simp [curveScaled,le]
+
+def saturationTemperatureFast (pressure : Nat) : Nat := waterSatSearch 1 pressure
+def saturationTemperatureFineFast (pressure : Nat) : Nat := waterSatSearch 10000 pressure
+
+set_option maxHeartbeats 2000000 in
+private theorem waterSatSearch_eq (scale p : Nat) :
+    waterSatSearch scale p = curveScaled scale waterSaturation p := by
+  unfold waterSatSearch waterSaturation
+  split
+  · split
+    · split
+      · split
+        · split
+          · exact (curveScaled_low (by omega)).symm
+          · split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+      · repeat rw [curveScaled_skip (by omega)]
+        split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+    · repeat rw [curveScaled_skip (by omega)]
+      split
+      · split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+      · repeat rw [curveScaled_skip (by omega)]
+        split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+  · repeat rw [curveScaled_skip (by omega)]
+    split
+    · split
+      · split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+      · repeat rw [curveScaled_skip (by omega)]
+        split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+    · repeat rw [curveScaled_skip (by omega)]
+      split
+      · split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+      · repeat rw [curveScaled_skip (by omega)]
+        split
+        · split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]; exact (curveScaled_hit (by omega) (by omega)).symm
+        · repeat rw [curveScaled_skip (by omega)]
+          split
+          · exact (curveScaled_hit (by omega) (by omega)).symm
+          · rw [curveScaled_skip (by omega)]
+            split
+            · exact (curveScaled_hit (by omega) (by omega)).symm
+            · rw [curveScaled_skip (by omega)]
+              split
+              · exact (curveScaled_hit (by omega) (by omega)).symm
+              · rw [curveScaled_skip (by omega)]; rfl
+
+theorem saturation_binary_search_matches_curve (p : Nat) :
+    saturationTemperatureFast p = saturationTemperature p :=
+  (waterSatSearch_eq 1 p).trans (curveScaled_one waterSaturation p)
+
+theorem fine_saturation_binary_search_matches_curve (p : Nat) :
+    saturationTemperatureFineFast p = saturationTemperatureFine p :=
+  (waterSatSearch_eq 10000 p).trans (curveScaled_fine waterSaturation p)
+
+@[csimp] theorem compile_saturation_binary_search : saturationTemperature = saturationTemperatureFast := by
+  funext p
+  exact (saturation_binary_search_matches_curve p).symm
+
+@[csimp] theorem compile_fine_saturation_binary_search : saturationTemperatureFine = saturationTemperatureFineFast := by
+  funext p
+  exact (fine_saturation_binary_search_matches_curve p).symm
+
 end Sand2

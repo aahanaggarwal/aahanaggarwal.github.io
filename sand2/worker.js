@@ -1,5 +1,6 @@
 import {loadEngine} from './engine.js';
 
+const decoder = new TextDecoder();
 let api;
 let width, height;
 self.onmessage = async ({data}) => {
@@ -9,7 +10,7 @@ self.onmessage = async ({data}) => {
       api = await loadEngine();
       api.world_new(width, height);
       const pointer = api.world_catalogue();
-      const catalogue = new TextDecoder().decode(new Uint8Array(api.memory.buffer, pointer, api.world_text_length()));
+      const catalogue = decoder.decode(new Uint8Array(api.memory.buffer, pointer, api.world_text_length()));
       self.postMessage({type: 'ready', catalogue});
       return;
     }
@@ -32,15 +33,23 @@ self.onmessage = async ({data}) => {
       const modelStart = api.world_time_ms();
       do {
         if (!tick()) break;
-      } while (performance.now() - start < 8 && api.world_time_ms() - modelStart < 16n);
+      } while (performance.now() - start < 12 && api.world_time_ms() - modelStart < 16n);
     }
     const tickMs = stepsTaken ? (performance.now() - start) / stepsTaken : 0;
     const count = api.world_render(data.view);
-    const pixels = new Uint8Array(api.memory.buffer, api.world_pixels(), width * height * 4).slice();
+    const byteLength = width * height * 4;
+    const source = new Uint8Array(api.memory.buffer, api.world_pixels(), byteLength);
+    let pixels;
+    if (data.recycle && data.recycle.byteLength === byteLength) {
+      pixels = new Uint8Array(data.recycle);
+      pixels.set(source);
+    } else {
+      pixels = source.slice();
+    }
     let inspect;
     if (data.inspect) {
       const pointer = api.world_inspect(...data.inspect);
-      inspect = new TextDecoder().decode(new Uint8Array(api.memory.buffer, pointer, api.world_text_length()));
+      inspect = decoder.decode(new Uint8Array(api.memory.buffer, pointer, api.world_text_length()));
     }
     self.postMessage({type: 'frame', pixels, count, inspect, tickMs, stepsTaken, steps: api.world_steps(), timeMs: api.world_time_ms(), failures: api.world_solver_failures()}, [pixels.buffer]);
   } catch (error) {

@@ -249,3 +249,21 @@ def main (args : List String) : IO Unit := do
   check "heating one cubic centimetre of methane and CO by 10 K uses their distinct Cv values"
     (1100000000000 < methaneHeating && methaneHeating < 1180000000000 &&
      840000000000 < coHeating && coHeating < 890000000000)
+
+  let depletedDonor := makeParticle {} 0 .empty
+  let fullSource := makeAt h w i .water
+  let emptyFlow := requestedFluidFlowEdit h w i (i+1) depletedDonor room fullSource (mixtureRequest fullSource.matter (cellVolume/4)) (cellVolume/4) 101325000
+  check "a depleted donor cell transfers zero P*dV pressure work during fluid advection"
+    (emptyFlow.first.energy == depletedDonor.energy && emptyFlow.second.energy == room.energy)
+
+  let wetSandSim := newSimulation w.toUInt32 h.toUInt32
+  let wetSandCell := 3*w+12
+  let wetSandMatter : Mixture := {silica := 44166666, water := 500000}
+  let wetSandBase := makeParticle wetSandMatter 0 .sand
+  let wetSand := {wetSandBase with
+    energy := wetSandBase.chemical+internalEnergyAt wetSandMatter .sand 2000+potentialEnergy h w wetSandCell wetSandBase}
+  let wetStart : Simulation := {wetSandSim with world := write wetSandSim.world wetSandCell wetSand}
+  let mut wetFallen := wetStart
+  for _ in [:ticksPerSecond/3] do wetFallen := tickSimulation wetFallen
+  check "a wet sand grain falls under gravity instead of stranding between fluid and granular solvers"
+    (silicaY wetFallen > silicaY wetStart && auditSimulation wetFallen == auditSimulation wetStart)

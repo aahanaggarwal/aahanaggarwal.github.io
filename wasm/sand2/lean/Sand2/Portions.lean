@@ -31,6 +31,58 @@ def requestedPortion (m request : Mixture) : Portion m :=
 def partialGasPortion (m : Mixture) (d availableWater : Nat) : Portion m :=
   requestedPortion m {gasPart m d false with water := availableWater/max 1 d}
 
+def partialGasPortionFast (m : Mixture) (d availableWater : Nat) : Portion m :=
+  let d := max 1 d
+  let water := if availableWater == 0 || m.water == 0 then 0 else min m.water (availableWater/d)
+  let oxygen := if m.oxygen == 0 then 0 else m.oxygen/d
+  let nitrogen := if m.nitrogen == 0 then 0 else m.nitrogen/d
+  let carbonDioxide := if m.carbonDioxide == 0 then 0 else m.carbonDioxide/d
+  let hydrogen := if m.hydrogen == 0 then 0 else m.hydrogen/d
+  let methane := if m.methane == 0 then 0 else m.methane/d
+  let carbonMonoxide := if m.carbonMonoxide == 0 then 0 else m.carbonMonoxide/d
+  ⟨{water,oxygen,nitrogen,carbonDioxide,hydrogen,methane,carbonMonoxide},
+   {m with water := m.water-water,oxygen := m.oxygen-oxygen,nitrogen := m.nitrogen-nitrogen,
+           carbonDioxide := m.carbonDioxide-carbonDioxide,hydrogen := m.hydrogen-hydrogen,
+           methane := m.methane-methane,carbonMonoxide := m.carbonMonoxide-carbonMonoxide},
+   by
+     have divLe : ∀ x : Nat, (if x == 0 then 0 else x/d) <= x := fun x => by
+       split; exact Nat.zero_le _; exact Nat.div_le_self _ _
+     have watLe : water <= m.water := by
+       dsimp only [water]; split; exact Nat.zero_le _; exact Nat.min_le_left _ _
+     apply Mixture.ext <;> simp only [add,Nat.add_zero] <;>
+       first | rfl | exact Nat.sub_add_cancel watLe | exact Nat.sub_add_cancel (divLe _)⟩
+
+private theorem partial_gas_portion_fast_matches (m : Mixture) (d availableWater : Nat) :
+    partialGasPortionFast m d availableWater = partialGasPortion m d availableWater := by
+  have divEq : ∀ x : Nat, (if x == 0 then 0 else x/max 1 d) = min x (x/max 1 d) := by
+    intro x
+    have le := Nat.div_le_self x (max 1 d)
+    by_cases h : x = 0 <;> simp [h] <;> omega
+  have watEq : (if availableWater == 0 || m.water == 0 then 0 else min m.water (availableWater/max 1 d)) =
+      min m.water (availableWater/max 1 d) := by
+    by_cases ha : availableWater = 0
+    · simp [ha]
+    · by_cases hw : m.water = 0 <;> simp [ha,hw]
+  cases h1 : partialGasPortionFast m d availableWater with
+  | mk m1 r1 p1 =>
+    cases h2 : partialGasPortion m d availableWater with
+    | mk m2 r2 p2 =>
+      have hm : m1 = m2 := by
+        have hm1 : m1 = (partialGasPortionFast m d availableWater).moved := by rw [h1]
+        have hm2 : m2 = (partialGasPortion m d availableWater).moved := by rw [h2]
+        rw [hm1,hm2]
+        apply Mixture.ext <;> simp only [partialGasPortionFast,partialGasPortion,requestedPortion,takeFrom,gasPart,divEq,watEq,Nat.min_zero]
+      have hr : r1 = r2 := by
+        have hr1 : r1 = (partialGasPortionFast m d availableWater).remaining := by rw [h1]
+        have hr2 : r2 = (partialGasPortion m d availableWater).remaining := by rw [h2]
+        rw [hr1,hr2]
+        apply Mixture.ext <;> simp only [partialGasPortionFast,partialGasPortion,requestedPortion,sub,takeFrom,gasPart,divEq,watEq,Nat.min_zero,Nat.sub_zero]
+      subst hm; subst hr; rfl
+
+@[csimp] theorem compile_partial_gas_portion_fast : partialGasPortion = partialGasPortionFast := by
+  funext m d availableWater
+  exact (partial_gas_portion_fast_matches m d availableWater).symm
+
 def emptyPortion (m : Mixture) : Portion m := ⟨{},m,mixture_add_zero m⟩
 
 theorem transported_water_is_available_water (m : Mixture) (d available : Nat) :
@@ -173,6 +225,94 @@ theorem cached_portion_edit_matches_reference (a b qa qb : Particle) (pa : Porti
     portionEditCached a b qa qb pa pb sameA sameB =
       portionEdit a b pa pb qa.energy qb.energy qa.px qb.px qa.py qb.py := by
   simp only [portionEditCached,exchanged_cache_matches_full_replacement,portionEdit,exchangePortions,sameA,sameB]
+
+private theorem remaining_cached_mass (a outP : Particle) (portion : Portion a.matter)
+    (outSame : outP.matter = portion.moved) :
+    a.mass-outP.mass = Chemistry.mass portion.remaining := by
+  have h := exchange_cached_mass a outP (makeParticle {} 0) portion outSame
+  have m0 : (makeParticle {} 0).mass = 0 := rfl
+  have mM : (makeParticle {} 0).matter = {} := rfl
+  rw [m0,mM,Nat.add_zero,mixture_add_zero] at h
+  exact h
+
+private theorem remaining_cached_chemical (a outP : Particle) (portion : Portion a.matter)
+    (outSame : outP.matter = portion.moved) :
+    a.chemical-outP.chemical = chemicalEnergy portion.remaining := by
+  have h := exchange_cached_chemical a outP (makeParticle {} 0) portion outSame
+  have c0 : (makeParticle {} 0).chemical = 0 := rfl
+  have mM : (makeParticle {} 0).matter = {} := rfl
+  rw [c0,mM,Int.add_zero,mixture_add_zero] at h
+  exact h
+
+private theorem remaining_cached_capacity (a outP : Particle) (portion : Portion a.matter)
+    (outSame : outP.matter = portion.moved) :
+    a.capacity-outP.capacity = dryCapacity portion.remaining := by
+  have h := exchange_cached_capacity a outP (makeParticle {} 0) portion outSame
+  have c0 : (makeParticle {} 0).capacity = 0 := rfl
+  have mM : (makeParticle {} 0).matter = {} := rfl
+  rw [c0,mM,Int.add_zero,mixture_add_zero] at h
+  exact h
+
+private theorem remaining_cached_dry_mass (a outP : Particle) (portion : Portion a.matter)
+    (outSame : outP.matter = portion.moved) :
+    a.dryMass-outP.dryMass = nonWaterCondensedMass portion.remaining := by
+  have h := exchange_cached_dry_mass a outP (makeParticle {} 0) portion outSame
+  have d0 : (makeParticle {} 0).dryMass = 0 := rfl
+  have mM : (makeParticle {} 0).matter = {} := rfl
+  rw [d0,mM,Nat.add_zero,mixture_add_zero] at h
+  exact h
+
+private theorem receive_cached_mass (b inP : Particle) :
+    b.mass+inP.mass = Chemistry.mass (add b.matter inP.matter) := by
+  rw [mixture_add_mass,b.mass_eq,inP.mass_eq]
+
+private theorem receive_cached_chemical (b inP : Particle) :
+    b.chemical+inP.chemical = chemicalEnergy (add b.matter inP.matter) := by
+  rw [chemical_energy_additive,b.chemical_eq,inP.chemical_eq]
+
+private theorem receive_cached_capacity (b inP : Particle) :
+    b.capacity+inP.capacity = dryCapacity (add b.matter inP.matter) := by
+  rw [dry_capacity_additive,b.capacity_eq,inP.capacity_eq]
+
+private theorem receive_cached_dry_mass (b inP : Particle) :
+    b.dryMass+inP.dryMass = nonWaterCondensedMass (add b.matter inP.matter) := by
+  rw [dry_mass_additive,b.dryMass_eq,inP.dryMass_eq]
+
+/-- Fast one-way transfer edit (donor a -> receiver b) avoiding empty-mixture
+    addition and zero-offset arithmetic on both cells. -/
+def oneWayPortionEditCached (a b qa : Particle) (pa : Portion a.matter)
+    (sameA : qa.matter = pa.moved) : PairEdit a b :=
+  let outA : Particle := {a with
+    matter := pa.remaining
+    mass := a.mass-qa.mass
+    mass_eq := remaining_cached_mass a qa pa sameA
+    chemical := a.chemical-qa.chemical
+    chemical_eq := remaining_cached_chemical a qa pa sameA
+    capacity := a.capacity-qa.capacity
+    capacity_eq := remaining_cached_capacity a qa pa sameA
+    dryMass := a.dryMass-qa.dryMass
+    dryMass_eq := remaining_cached_dry_mass a qa pa sameA
+    energy := a.energy-qa.energy
+    px := a.px-qa.px
+    py := a.py-qa.py}
+  let outB : Particle := {b with
+    matter := add b.matter qa.matter
+    mass := b.mass+qa.mass
+    mass_eq := receive_cached_mass b qa
+    chemical := b.chemical+qa.chemical
+    chemical_eq := receive_cached_chemical b qa
+    capacity := b.capacity+qa.capacity
+    capacity_eq := receive_cached_capacity b qa
+    dryMass := b.dryMass+qa.dryMass
+    dryMass_eq := receive_cached_dry_mass b qa
+    energy := b.energy+qa.energy
+    px := b.px+qa.px
+    py := b.py+qa.py}
+  ⟨outA,outB,
+   by
+     have h := portion_exchange_conserves_every_element a.matter b.matter pa (emptyPortion b.matter)
+     simpa only [outA,outB,sameA,exchangePortions,emptyPortion,mixture_add_zero] using h,
+   by dsimp [outA,outB]; omega⟩
 
 
 end Sand2

@@ -985,8 +985,1027 @@ pub(crate) unsafe fn l_Sand2_dlabelAt_d__closed__0() -> Obj {
     C_l_Sand2_dlabelAt_d__closed__0.get(l_Sand2_dlabelAt_d__closed__0__init)
 }
 
-// Lean: Sand2.normalizeEdit
+// Lean: Sand2.labelAtFast
+// Source: lean/Sand2/Conversions.lean:143:1
+pub(crate) unsafe extern "C" fn l_Sand2_dlabelAtFast(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> u8 {
+    let mut x_6: u8;
+    'b5: {
+        let mut x_12: u8;
+        'b11: {
+            let x_15: Obj = rt::lean_ctor_get(x_4, 0);
+            let x_16: Obj = rt::lean_ctor_get(x_4, 1);
+            let x_17: Obj = rt::lean_ctor_get(x_4, 4);
+            let x_18: Obj = rt::lean_ctor_get(x_4, 13);
+            let x_19: u8 = rt::lean_ctor_get_uint8(x_4, 16 * ::core::mem::size_of::<usize>());
+            let x_20: u8 = rt::lean_ctor_get_uint8(x_4, 16 * ::core::mem::size_of::<usize>() + 2);
+            let x_21: Obj = rt::lean_ctor_get(x_4, 14);
+            let mut x_23: u8;
+            'b22: {
+                let mut x_41: u8;
+                'b40: {
+                    let x_46: Obj = rt::nat::lean_usize_to_nat(0);
+                    let mut x_48: Obj;
+                    let mut x_49: Obj;
+                    let mut x_50: Obj;
+                    let mut x_51: Obj;
+                    'b47: {
+                        let x_70: u8 = l_Nat_ddecLt(x_46, x_21);
+                        match x_70 {
+                            0 => {
+                                let x_71: Obj = rt::lean_ctor_get(x_15, 0);
+                                let x_72: Obj = rt::lean_ctor_get(x_15, 4);
+                                let x_73: Obj = rt::lean_ctor_get(x_15, 5);
+                                let x_74: Obj = rt::lean_ctor_get(x_15, 6);
+                                let x_75: Obj = rt::lean_ctor_get(x_15, 7);
+                                let x_76: Obj = rt::lean_ctor_get(x_15, 8);
+                                let x_77: Obj = rt::lean_ctor_get(x_15, 10);
+                                let x_78: Obj = rt::lean_ctor_get(x_15, 11);
+                                let x_79: Obj = rt::lean_ctor_get(x_15, 12);
+                                let x_80: Obj = rt::lean_ctor_get(x_15, 13);
+                                let x_81: Obj = rt::lean_ctor_get(x_15, 14);
+                                let x_82: Obj = rt::lean_ctor_get(x_15, 16);
+                                let x_83: Obj = rt::lean_ctor_get(x_15, 17);
+                                let x_84: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_85: Obj = l_Nat_dshiftRight(x_16, x_84);
+                                let mut x_87: u8;
+                                'b86: {
+                                    let mut x_94: u8;
+                                    'b93: {
+                                        let mut x_101: u8;
+                                        'b100: {
+                                            let mut x_108: u8;
+                                            'b107: {
+                                                let mut x_115: u8;
+                                                'b114: {
+                                                    let mut x_122: u8;
+                                                    'b121: {
+                                                        let mut x_129: u8;
+                                                        'b128: {
+                                                            let mut x_137: u8;
+                                                            'b136: {
+                                                                let mut x_146: u8;
+                                                                'b145: {
+                                                                    let mut x_155: u8;
+                                                                    'b154: {
+                                                                        let mut x_178: u8;
+                                                                        'b177: {
+                                                                            let mut x_199: u8;
+                                                                            'b198: {
+                                                                                let x_219: u8 = l_Nat_ddecLt(x_46, x_71);
+                                                                                match x_219 {
+                                                                                    0 => {
+                                                                                        x_199 = x_219;
+                                                                                        break 'b198;
+                                                                                    }
+                                                                                    _ => {
+                                                                                        let x_220: Obj = rt::nat::lean_usize_to_nat(18);
+                                                                                        let x_221: Obj = l_Nat_dmul(x_71, x_220);
+                                                                                        let x_222: u8 = l_Nat_ddecLt(x_85, x_221);
+                                                                                        rt::lean_dec(x_221);
+                                                                                        x_199 = x_222;
+                                                                                        break 'b198;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                            match x_199 {
+                                                                                0 => {
+                                                                                    let x_200: u8 = l_Nat_ddecEq(x_17, x_46);
+                                                                                    match x_200 {
+                                                                                        0 => {
+                                                                                            let x_201: u8 = l_Nat_ddecLt(x_46, x_79);
+                                                                                            match x_201 {
+                                                                                                0 => {
+                                                                                                    x_178 = x_201;
+                                                                                                    break 'b177;
+                                                                                                }
+                                                                                                _ => {
+                                                                                                    let x_202: Obj = rt::nat::lean_usize_to_nat(56);
+                                                                                                    let x_203: Obj = l_Nat_dmul(x_79, x_202);
+                                                                                                    let x_204: u8 = l_Nat_ddecLt(x_85, x_203);
+                                                                                                    rt::lean_dec(x_203);
+                                                                                                    x_178 = x_204;
+                                                                                                    break 'b177;
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                        _ => {
+                                                                                            rt::lean_dec(x_85);
+                                                                                            let x_205: u8 = l_Sand2_dlabelAtGas(x_1, x_2, x_3, x_4);
+                                                                                            return x_205;
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                                _ => {
+                                                                                    rt::lean_dec(x_85);
+                                                                                    rt::lean_inc_ref(x_4);
+                                                                                    let x_206: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
+                                                                                    let x_207: Obj = l_Sand2_dwaterFusion(x_4);
+                                                                                    let x_208: Obj = l_Sand2_dliquidCapacity(x_4);
+                                                                                    let x_209: Obj = l_Nat_dmul(x_208, x_18);
+                                                                                    rt::lean_dec(x_208);
+                                                                                    let x_210: Obj = rt::nat::lean_usize_to_nat(10000);
+                                                                                    let x_211: Obj = l_Nat_ddiv(x_209, x_210);
+                                                                                    rt::lean_dec(x_209);
+                                                                                    let x_212: Obj = l_Nat_dadd(x_207, x_211);
+                                                                                    rt::lean_dec(x_211);
+                                                                                    let x_213: Obj = l_Sand2_dvaporReference(x_4);
+                                                                                    let x_214: Obj = l_Sand2_dvaporCapacity(x_4);
+                                                                                    let x_215: Obj = l_Nat_dmul(x_214, x_18);
+                                                                                    rt::lean_dec(x_214);
+                                                                                    let x_216: Obj = l_Nat_ddiv(x_215, x_210);
+                                                                                    rt::lean_dec(x_215);
+                                                                                    let x_217: Obj = l_Nat_dadd(x_213, x_216);
+                                                                                    rt::lean_dec(x_216);
+                                                                                    rt::lean_dec(x_213);
+                                                                                    let x_218: u8 = l_Nat_ddecLe(x_212, x_217);
+                                                                                    match x_218 {
+                                                                                        0 => {
+                                                                                            rt::lean_dec(x_217);
+                                                                                            rt::lean_inc(x_212);
+                                                                                            x_48 = x_212;
+                                                                                            x_49 = x_207;
+                                                                                            x_50 = x_206;
+                                                                                            x_51 = x_212;
+                                                                                            break 'b47;
+                                                                                        }
+                                                                                        _ => {
+                                                                                            x_48 = x_212;
+                                                                                            x_49 = x_207;
+                                                                                            x_50 = x_206;
+                                                                                            x_51 = x_217;
+                                                                                            break 'b47;
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        match x_178 {
+                                                                            0 => {
+                                                                                let x_179: u8 = l_Nat_ddecLt(x_46, x_75);
+                                                                                match x_179 {
+                                                                                    0 => {
+                                                                                        x_155 = x_179;
+                                                                                        break 'b154;
+                                                                                    }
+                                                                                    _ => {
+                                                                                        let x_180: Obj = rt::nat::lean_usize_to_nat(60);
+                                                                                        let x_181: Obj = l_Nat_dmul(x_75, x_180);
+                                                                                        let x_182: u8 = l_Nat_ddecLt(x_85, x_181);
+                                                                                        rt::lean_dec(x_181);
+                                                                                        x_155 = x_182;
+                                                                                        break 'b154;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                            _ => {
+                                                                                rt::lean_dec(x_85);
+                                                                                rt::lean_inc_ref(x_4);
+                                                                                let x_183: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
+                                                                                let x_184: Obj = l_Sand2_dvaporReference(x_4);
+                                                                                let x_185: Obj = l_Sand2_dvaporCapacity(x_4);
+                                                                                let x_186: Obj = rt::nat::lean_usize_to_nat(153800);
+                                                                                let x_187: Obj = l_Nat_dmul(x_185, x_186);
+                                                                                rt::lean_dec(x_185);
+                                                                                let x_188: Obj = l_Nat_dadd(x_184, x_187);
+                                                                                rt::lean_dec(x_187);
+                                                                                rt::lean_dec(x_184);
+                                                                                let x_189: Obj = l_Sand2_dironFusion(x_4);
+                                                                                rt::lean_dec_ref(x_4);
+                                                                                let x_190: Obj = l_Nat_dadd(x_188, x_189);
+                                                                                rt::lean_dec(x_189);
+                                                                                let x_191: Obj = l_Int_dofNat(x_188);
+                                                                                let x_192: u8 = l_Int_ddecLt(x_183, x_191);
+                                                                                rt::lean_dec(x_191);
+                                                                                match x_192 {
+                                                                                    0 => {
+                                                                                        let x_193: Obj = l_Int_dofNat(x_190);
+                                                                                        let x_194: u8 = l_Int_ddecLt(x_183, x_193);
+                                                                                        rt::lean_dec(x_193);
+                                                                                        rt::lean_dec(x_183);
+                                                                                        match x_194 {
+                                                                                            0 => {
+                                                                                                let x_195: u8 = 2u8;
+                                                                                                x_6 = x_195;
+                                                                                                break 'b5;
+                                                                                            }
+                                                                                            _ => {
+                                                                                                let x_196: u8 = 1u8;
+                                                                                                x_6 = x_196;
+                                                                                                break 'b5;
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                    _ => {
+                                                                                        rt::lean_dec(x_190);
+                                                                                        rt::lean_dec(x_183);
+                                                                                        let x_197: u8 = 0u8;
+                                                                                        x_6 = x_197;
+                                                                                        break 'b5;
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    match x_155 {
+                                                                        0 => {
+                                                                            let x_156: u8 = l_Nat_ddecLt(x_46, x_72);
+                                                                            match x_156 {
+                                                                                0 => {
+                                                                                    x_146 = x_156;
+                                                                                    break 'b145;
+                                                                                }
+                                                                                _ => {
+                                                                                    let x_157: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                                    let x_158: Obj = l_Nat_dmul(x_72, x_157);
+                                                                                    let x_159: u8 = l_Nat_ddecLt(x_85, x_158);
+                                                                                    rt::lean_dec(x_158);
+                                                                                    x_146 = x_159;
+                                                                                    break 'b145;
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        _ => {
+                                                                            rt::lean_dec(x_85);
+                                                                            rt::lean_inc_ref(x_4);
+                                                                            let x_160: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
+                                                                            let x_161: Obj = l_Sand2_dvaporReference(x_4);
+                                                                            let x_162: Obj = l_Sand2_dvaporCapacity(x_4);
+                                                                            let x_163: Obj = rt::nat::lean_usize_to_nat(170000);
+                                                                            let x_164: Obj = l_Nat_dmul(x_162, x_163);
+                                                                            rt::lean_dec(x_162);
+                                                                            let x_165: Obj = l_Nat_dadd(x_161, x_164);
+                                                                            rt::lean_dec(x_164);
+                                                                            rt::lean_dec(x_161);
+                                                                            let x_166: Obj = l_Sand2_dironFusion(x_4);
+                                                                            let x_167: Obj = l_Nat_dadd(x_165, x_166);
+                                                                            rt::lean_dec(x_166);
+                                                                            rt::lean_dec(x_165);
+                                                                            let x_168: Obj = l_Sand2_dsilicaFusion(x_4);
+                                                                            rt::lean_dec_ref(x_4);
+                                                                            let x_169: Obj = l_Nat_dadd(x_167, x_168);
+                                                                            rt::lean_dec(x_168);
+                                                                            let x_170: Obj = l_Int_dofNat(x_167);
+                                                                            let x_171: u8 = l_Int_ddecLt(x_160, x_170);
+                                                                            rt::lean_dec(x_170);
+                                                                            match x_171 {
+                                                                                0 => {
+                                                                                    let x_172: Obj = l_Int_dofNat(x_169);
+                                                                                    let x_173: u8 = l_Int_ddecLt(x_160, x_172);
+                                                                                    rt::lean_dec(x_172);
+                                                                                    rt::lean_dec(x_160);
+                                                                                    match x_173 {
+                                                                                        0 => {
+                                                                                            let x_174: u8 = 2u8;
+                                                                                            x_23 = x_174;
+                                                                                            break 'b22;
+                                                                                        }
+                                                                                        _ => {
+                                                                                            let x_175: u8 = 1u8;
+                                                                                            x_23 = x_175;
+                                                                                            break 'b22;
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                                _ => {
+                                                                                    rt::lean_dec(x_169);
+                                                                                    rt::lean_dec(x_160);
+                                                                                    let x_176: u8 = 0u8;
+                                                                                    x_23 = x_176;
+                                                                                    break 'b22;
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                                match x_146 {
+                                                                    0 => {
+                                                                        let x_147: u8 = l_Nat_ddecLt(x_46, x_73);
+                                                                        match x_147 {
+                                                                            0 => {
+                                                                                x_137 = x_147;
+                                                                                break 'b136;
+                                                                            }
+                                                                            _ => {
+                                                                                let x_148: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                                let x_149: Obj = l_Nat_dmul(x_73, x_148);
+                                                                                let x_150: u8 = l_Nat_ddecLt(x_85, x_149);
+                                                                                rt::lean_dec(x_149);
+                                                                                x_137 = x_150;
+                                                                                break 'b136;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    _ => {
+                                                                        rt::lean_dec(x_85);
+                                                                        rt::lean_dec_ref(x_4);
+                                                                        let x_151: u8 = 10u8;
+                                                                        let x_152: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_151);
+                                                                        match x_152 {
+                                                                            0 => {
+                                                                                let x_153: u8 = 4u8;
+                                                                                return x_153;
+                                                                            }
+                                                                            _ => {
+                                                                                return x_151;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                            match x_137 {
+                                                                0 => {
+                                                                    let x_138: u8 = l_Nat_ddecLt(x_46, x_82);
+                                                                    match x_138 {
+                                                                        0 => {
+                                                                            x_129 = x_138;
+                                                                            break 'b128;
+                                                                        }
+                                                                        _ => {
+                                                                            let x_139: Obj = rt::nat::lean_usize_to_nat(3);
+                                                                            let x_140: Obj = l_Nat_ddiv(x_16, x_139);
+                                                                            let x_141: Obj = rt::nat::lean_usize_to_nat(101);
+                                                                            let x_142: Obj = l_Nat_dmul(x_82, x_141);
+                                                                            let x_143: u8 = l_Nat_ddecLt(x_140, x_142);
+                                                                            rt::lean_dec(x_142);
+                                                                            rt::lean_dec(x_140);
+                                                                            x_129 = x_143;
+                                                                            break 'b128;
+                                                                        }
+                                                                    }
+                                                                }
+                                                                _ => {
+                                                                    rt::lean_dec(x_85);
+                                                                    rt::lean_dec_ref(x_4);
+                                                                    let x_144: u8 = 7u8;
+                                                                    return x_144;
+                                                                }
+                                                            }
+                                                        }
+                                                        match x_129 {
+                                                            0 => {
+                                                                let x_130: u8 = l_Nat_ddecLt(x_46, x_76);
+                                                                match x_130 {
+                                                                    0 => {
+                                                                        x_122 = x_130;
+                                                                        break 'b121;
+                                                                    }
+                                                                    _ => {
+                                                                        let x_131: Obj = rt::nat::lean_usize_to_nat(58);
+                                                                        let x_132: Obj = l_Nat_dmul(x_76, x_131);
+                                                                        let x_133: u8 = l_Nat_ddecLt(x_85, x_132);
+                                                                        rt::lean_dec(x_132);
+                                                                        x_122 = x_133;
+                                                                        break 'b121;
+                                                                    }
+                                                                }
+                                                            }
+                                                            _ => {
+                                                                rt::lean_inc(x_83);
+                                                                rt::lean_inc(x_74);
+                                                                rt::lean_dec(x_85);
+                                                                rt::lean_dec_ref(x_4);
+                                                                let x_134: u8 = l_Nat_ddecLt(x_46, x_83);
+                                                                rt::lean_dec(x_83);
+                                                                match x_134 {
+                                                                    0 => {
+                                                                        rt::lean_dec(x_74);
+                                                                        x_12 = x_134;
+                                                                        break 'b11;
+                                                                    }
+                                                                    _ => {
+                                                                        let x_135: u8 = l_Nat_ddecLt(x_46, x_74);
+                                                                        rt::lean_dec(x_74);
+                                                                        x_12 = x_135;
+                                                                        break 'b11;
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    match x_122 {
+                                                        0 => {
+                                                            let x_123: u8 = l_Nat_ddecLt(x_46, x_77);
+                                                            match x_123 {
+                                                                0 => {
+                                                                    x_115 = x_123;
+                                                                    break 'b114;
+                                                                }
+                                                                _ => {
+                                                                    let x_124: Obj = rt::nat::lean_usize_to_nat(100);
+                                                                    let x_125: Obj = l_Nat_dmul(x_77, x_124);
+                                                                    let x_126: u8 = l_Nat_ddecLt(x_85, x_125);
+                                                                    rt::lean_dec(x_125);
+                                                                    x_115 = x_126;
+                                                                    break 'b114;
+                                                                }
+                                                            }
+                                                        }
+                                                        _ => {
+                                                            rt::lean_dec(x_85);
+                                                            rt::lean_dec_ref(x_4);
+                                                            let x_127: u8 = 16u8;
+                                                            return x_127;
+                                                        }
+                                                    }
+                                                }
+                                                match x_115 {
+                                                    0 => {
+                                                        let x_116: u8 = l_Nat_ddecLt(x_46, x_80);
+                                                        match x_116 {
+                                                            0 => {
+                                                                x_108 = x_116;
+                                                                break 'b107;
+                                                            }
+                                                            _ => {
+                                                                let x_117: Obj = rt::nat::lean_usize_to_nat(160);
+                                                                let x_118: Obj = l_Nat_dmul(x_80, x_117);
+                                                                let x_119: u8 = l_Nat_ddecLt(x_85, x_118);
+                                                                rt::lean_dec(x_118);
+                                                                x_108 = x_119;
+                                                                break 'b107;
+                                                            }
+                                                        }
+                                                    }
+                                                    _ => {
+                                                        rt::lean_dec(x_85);
+                                                        rt::lean_dec_ref(x_4);
+                                                        let x_120: u8 = 21u8;
+                                                        return x_120;
+                                                    }
+                                                }
+                                            }
+                                            match x_108 {
+                                                0 => {
+                                                    let x_109: u8 = l_Nat_ddecLt(x_46, x_81);
+                                                    match x_109 {
+                                                        0 => {
+                                                            x_101 = x_109;
+                                                            break 'b100;
+                                                        }
+                                                        _ => {
+                                                            let x_110: Obj = rt::nat::lean_usize_to_nat(126);
+                                                            let x_111: Obj = l_Nat_dmul(x_81, x_110);
+                                                            let x_112: u8 = l_Nat_ddecLt(x_85, x_111);
+                                                            rt::lean_dec(x_111);
+                                                            x_101 = x_112;
+                                                            break 'b100;
+                                                        }
+                                                    }
+                                                }
+                                                _ => {
+                                                    rt::lean_dec(x_85);
+                                                    rt::lean_dec_ref(x_4);
+                                                    let x_113: u8 = 27u8;
+                                                    return x_113;
+                                                }
+                                            }
+                                        }
+                                        match x_101 {
+                                            0 => {
+                                                let x_102: u8 = l_Nat_ddecLt(x_46, x_78);
+                                                match x_102 {
+                                                    0 => {
+                                                        x_94 = x_102;
+                                                        break 'b93;
+                                                    }
+                                                    _ => {
+                                                        let x_103: Obj = rt::nat::lean_usize_to_nat(110);
+                                                        let x_104: Obj = l_Nat_dmul(x_78, x_103);
+                                                        let x_105: u8 = l_Nat_ddecLt(x_85, x_104);
+                                                        rt::lean_dec(x_104);
+                                                        x_94 = x_105;
+                                                        break 'b93;
+                                                    }
+                                                }
+                                            }
+                                            _ => {
+                                                rt::lean_dec(x_85);
+                                                rt::lean_dec_ref(x_4);
+                                                let x_106: u8 = 31u8;
+                                                return x_106;
+                                            }
+                                        }
+                                    }
+                                    match x_94 {
+                                        0 => {
+                                            let x_95: u8 = l_Nat_ddecLt(x_46, x_83);
+                                            match x_95 {
+                                                0 => {
+                                                    x_87 = x_95;
+                                                    break 'b86;
+                                                }
+                                                _ => {
+                                                    let x_96: Obj = rt::nat::lean_usize_to_nat(32);
+                                                    let x_97: Obj = l_Nat_dmul(x_83, x_96);
+                                                    let x_98: u8 = l_Nat_ddecLt(x_85, x_97);
+                                                    rt::lean_dec(x_97);
+                                                    x_87 = x_98;
+                                                    break 'b86;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            rt::lean_dec(x_85);
+                                            rt::lean_dec_ref(x_4);
+                                            let x_99: u8 = 30u8;
+                                            return x_99;
+                                        }
+                                    }
+                                }
+                                match x_87 {
+                                    0 => {
+                                        let x_88: u8 = l_Nat_ddecLt(x_46, x_74);
+                                        match x_88 {
+                                            0 => {
+                                                rt::lean_dec(x_85);
+                                                x_41 = x_88;
+                                                break 'b40;
+                                            }
+                                            _ => {
+                                                let x_89: Obj = rt::nat::lean_usize_to_nat(12);
+                                                let x_90: Obj = l_Nat_dmul(x_74, x_89);
+                                                let x_91: u8 = l_Nat_ddecLt(x_85, x_90);
+                                                rt::lean_dec(x_90);
+                                                rt::lean_dec(x_85);
+                                                x_41 = x_91;
+                                                break 'b40;
+                                            }
+                                        }
+                                    }
+                                    _ => {
+                                        rt::lean_dec(x_85);
+                                        rt::lean_dec_ref(x_4);
+                                        let x_92: u8 = 29u8;
+                                        return x_92;
+                                    }
+                                }
+                            }
+                            _ => {
+                                rt::lean_dec_ref(x_4);
+                                let x_223: u8 = 5u8;
+                                return x_223;
+                            }
+                        }
+                    }
+                    let x_52: Obj = l_Sand2_dlabelAt_d__closed__0();
+                    let x_53: u8 = l_Int_ddecLt(x_50, x_52);
+                    match x_53 {
+                        0 => {
+                            let x_54: Obj = l_Int_dofNat(x_49);
+                            let x_55: u8 = l_Int_ddecLt(x_50, x_54);
+                            rt::lean_dec(x_54);
+                            match x_55 {
+                                0 => {
+                                    let x_56: Obj = l_Int_dofNat(x_48);
+                                    let x_57: u8 = l_Int_ddecLt(x_50, x_56);
+                                    rt::lean_dec(x_56);
+                                    match x_57 {
+                                        0 => {
+                                            let x_58: Obj = l_Int_dofNat(x_51);
+                                            let x_59: u8 = l_Int_ddecLt(x_50, x_58);
+                                            rt::lean_dec(x_58);
+                                            rt::lean_dec(x_50);
+                                            match x_59 {
+                                                0 => {
+                                                    let x_60: u8 = 4u8;
+                                                    let x_61: u8 = l_Sand2_daqueousMaterial(x_4, x_60);
+                                                    rt::lean_dec_ref(x_4);
+                                                    return x_61;
+                                                }
+                                                _ => {
+                                                    let x_62: u8 = 3u8;
+                                                    let x_63: u8 = l_Sand2_daqueousMaterial(x_4, x_62);
+                                                    rt::lean_dec_ref(x_4);
+                                                    return x_63;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            rt::lean_dec(x_51);
+                                            rt::lean_dec(x_50);
+                                            let x_64: u8 = 2u8;
+                                            let x_65: u8 = l_Sand2_daqueousMaterial(x_4, x_64);
+                                            rt::lean_dec_ref(x_4);
+                                            return x_65;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    rt::lean_dec(x_51);
+                                    rt::lean_dec(x_50);
+                                    rt::lean_dec(x_48);
+                                    let x_66: u8 = 1u8;
+                                    let x_67: u8 = l_Sand2_daqueousMaterial(x_4, x_66);
+                                    rt::lean_dec_ref(x_4);
+                                    return x_67;
+                                }
+                            }
+                        }
+                        _ => {
+                            rt::lean_dec(x_51);
+                            rt::lean_dec(x_50);
+                            rt::lean_dec(x_49);
+                            rt::lean_dec(x_48);
+                            let x_68: u8 = 0u8;
+                            let x_69: u8 = l_Sand2_daqueousMaterial(x_4, x_68);
+                            rt::lean_dec_ref(x_4);
+                            return x_69;
+                        }
+                    }
+                }
+                match x_41 {
+                    0 => {
+                        let x_42: u8 = l_Sand2_dlabelAtGas(x_1, x_2, x_3, x_4);
+                        return x_42;
+                    }
+                    _ => {
+                        rt::lean_dec_ref(x_4);
+                        let x_43: u8 = 19u8;
+                        let x_44: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_43);
+                        match x_44 {
+                            0 => {
+                                let x_45: u8 = 26u8;
+                                return x_45;
+                            }
+                            _ => {
+                                return x_43;
+                            }
+                        }
+                    }
+                }
+            }
+            let x_24: u8 = 2u8;
+            let x_25: u8 = l_Sand2_dinstBEqFusionPhase_dbeq(x_23, x_24);
+            match x_25 {
+                0 => {
+                    let x_26: u8 = 9u8;
+                    let x_27: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_26);
+                    match x_27 {
+                        0 => {
+                            match x_20 {
+                                0 => {
+                                    let x_28: u8 = 1u8;
+                                    let x_29: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_28);
+                                    match x_29 {
+                                        0 => {
+                                            let x_30: u8 = 19u8;
+                                            let x_31: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_30);
+                                            match x_31 {
+                                                0 => {
+                                                    let x_32: u8 = 13u8;
+                                                    let x_33: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_32);
+                                                    match x_33 {
+                                                        0 => {
+                                                            let x_34: u8 = 14u8;
+                                                            let x_35: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_19, x_34);
+                                                            match x_35 {
+                                                                0 => {
+                                                                    let x_36: u8 = 3u8;
+                                                                    return x_36;
+                                                                }
+                                                                _ => {
+                                                                    return x_34;
+                                                                }
+                                                            }
+                                                        }
+                                                        _ => {
+                                                            return x_32;
+                                                        }
+                                                    }
+                                                }
+                                                _ => {
+                                                    return x_30;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            return x_28;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    let x_37: u8 = 1u8;
+                                    return x_37;
+                                }
+                            }
+                        }
+                        _ => {
+                            let x_38: u8 = 13u8;
+                            return x_38;
+                        }
+                    }
+                }
+                _ => {
+                    let x_39: u8 = 9u8;
+                    return x_39;
+                }
+            }
+        }
+        match x_12 {
+            0 => {
+                let x_13: u8 = 28u8;
+                return x_13;
+            }
+            _ => {
+                let x_14: u8 = 15u8;
+                return x_14;
+            }
+        }
+    }
+    let x_7: u8 = 2u8;
+    let x_8: u8 = l_Sand2_dinstBEqFusionPhase_dbeq(x_6, x_7);
+    match x_8 {
+        0 => {
+            let x_9: u8 = 20u8;
+            return x_9;
+        }
+        _ => {
+            let x_10: u8 = 32u8;
+            return x_10;
+        }
+    }
+}
+
+// Lean: Sand2.labelAtFast._boxed
+// Compiled from: Sand2.labelAtFast
+// Source: lean/Sand2/Conversions.lean:143:1
+pub(crate) unsafe extern "C" fn l_Sand2_dlabelAtFast_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
+    let x_5: u8 = l_Sand2_dlabelAtFast(x_1, x_2, x_3, x_4);
+    rt::lean_dec(x_3);
+    rt::lean_dec(x_2);
+    rt::lean_dec(x_1);
+    let x_6: Obj = rt::lean_box(x_5 as usize);
+    return x_6;
+}
+
+// Lean: Sand2.labelAtGas
 // Source: lean/Sand2/Conversions.lean:131:1
+pub(crate) unsafe extern "C" fn l_Sand2_dlabelAtGas(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> u8 {
+    let mut x_6: Obj;
+    let mut x_7: Obj;
+    let mut x_8: Obj;
+    let mut x_9: Obj;
+    'b5: {
+        let x_28: Obj = rt::lean_ctor_get(x_4, 0);
+        let x_29: Obj = rt::lean_ctor_get(x_4, 13);
+        let x_30: u8 = rt::lean_ctor_get_uint8(x_4, 16 * ::core::mem::size_of::<usize>());
+        let mut x_32: u8;
+        'b31: {
+            let x_47: Obj = rt::lean_ctor_get(x_28, 0);
+            let x_48: Obj = rt::lean_ctor_get(x_28, 1);
+            let x_49: Obj = rt::lean_ctor_get(x_28, 2);
+            let x_50: Obj = rt::lean_ctor_get(x_28, 3);
+            let x_51: Obj = rt::lean_ctor_get(x_28, 15);
+            let x_52: Obj = rt::lean_ctor_get(x_28, 19);
+            let x_53: Obj = rt::lean_ctor_get(x_28, 20);
+            let x_54: Obj = l_Nat_dadd(x_48, x_49);
+            let x_55: Obj = l_Nat_dadd(x_54, x_50);
+            let x_56: Obj = l_Nat_dadd(x_55, x_51);
+            rt::lean_dec(x_55);
+            let x_57: Obj = l_Nat_dadd(x_56, x_53);
+            let x_58: u8 = l_Nat_ddecLt(x_57, x_52);
+            rt::lean_dec(x_57);
+            match x_58 {
+                0 => {
+                    let x_59: Obj = l_Nat_dadd(x_56, x_52);
+                    rt::lean_dec(x_56);
+                    let x_60: u8 = l_Nat_ddecLt(x_59, x_53);
+                    rt::lean_dec(x_59);
+                    match x_60 {
+                        0 => {
+                            let x_61: Obj = l_Nat_dadd(x_54, x_51);
+                            let x_62: u8 = l_Nat_ddecLt(x_61, x_50);
+                            rt::lean_dec(x_61);
+                            match x_62 {
+                                0 => {
+                                    let x_63: u8 = l_Nat_ddecLt(x_54, x_51);
+                                    rt::lean_dec(x_54);
+                                    match x_63 {
+                                        0 => {
+                                            let x_64: u8 = l_Nat_ddecLt(x_49, x_48);
+                                            match x_64 {
+                                                0 => {
+                                                    let x_65: u8 = 23u8;
+                                                    let mut x_67: u8;
+                                                    'b66: {
+                                                        let x_75: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_30, x_65);
+                                                        match x_75 {
+                                                            0 => {
+                                                                x_67 = x_75;
+                                                                break 'b66;
+                                                            }
+                                                            _ => {
+                                                                let x_76: u8 = l_Nat_ddecLt(x_48, x_49);
+                                                                x_67 = x_76;
+                                                                break 'b66;
+                                                            }
+                                                        }
+                                                    }
+                                                    match x_67 {
+                                                        0 => {
+                                                            let x_68: Obj = rt::nat::lean_usize_to_nat(4000);
+                                                            let x_69: u8 = l_Nat_ddecLt(x_68, x_50);
+                                                            match x_69 {
+                                                                0 => {
+                                                                    let x_70: u8 = l_Nat_ddecLt(x_68, x_47);
+                                                                    match x_70 {
+                                                                        0 => {
+                                                                            x_32 = x_70;
+                                                                            break 'b31;
+                                                                        }
+                                                                        _ => {
+                                                                            let x_71: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            rt::lean_inc_ref(x_4);
+                                                                            let x_72: Obj = l_Sand2_dvaporWaterMoles(x_1, x_2, x_3, x_4);
+                                                                            let x_73: u8 = l_Nat_ddecLt(x_71, x_72);
+                                                                            rt::lean_dec(x_72);
+                                                                            x_32 = x_73;
+                                                                            break 'b31;
+                                                                        }
+                                                                    }
+                                                                }
+                                                                _ => {
+                                                                    rt::lean_dec_ref(x_4);
+                                                                    let x_74: u8 = 12u8;
+                                                                    return x_74;
+                                                                }
+                                                            }
+                                                        }
+                                                        _ => {
+                                                            rt::lean_dec_ref(x_4);
+                                                            return x_65;
+                                                        }
+                                                    }
+                                                }
+                                                _ => {
+                                                    rt::lean_dec_ref(x_4);
+                                                    let x_77: u8 = 22u8;
+                                                    return x_77;
+                                                }
+                                            }
+                                        }
+                                        _ => {
+                                            rt::lean_dec_ref(x_4);
+                                            let x_78: u8 = 25u8;
+                                            return x_78;
+                                        }
+                                    }
+                                }
+                                _ => {
+                                    rt::lean_dec(x_54);
+                                    rt::lean_dec_ref(x_4);
+                                    let x_79: u8 = 24u8;
+                                    return x_79;
+                                }
+                            }
+                        }
+                        _ => {
+                            rt::lean_dec(x_54);
+                            rt::lean_dec_ref(x_4);
+                            let x_80: u8 = 34u8;
+                            return x_80;
+                        }
+                    }
+                }
+                _ => {
+                    rt::lean_dec(x_56);
+                    rt::lean_dec(x_54);
+                    rt::lean_dec_ref(x_4);
+                    let x_81: u8 = 33u8;
+                    return x_81;
+                }
+            }
+        }
+        match x_32 {
+            0 => {
+                rt::lean_dec_ref(x_4);
+                let x_33: u8 = 0u8;
+                return x_33;
+            }
+            _ => {
+                rt::lean_inc_ref(x_4);
+                let x_34: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
+                let x_35: Obj = l_Sand2_dwaterFusion(x_4);
+                let x_36: Obj = l_Sand2_dliquidCapacity(x_4);
+                let x_37: Obj = l_Nat_dmul(x_36, x_29);
+                rt::lean_dec(x_36);
+                let x_38: Obj = rt::nat::lean_usize_to_nat(10000);
+                let x_39: Obj = l_Nat_ddiv(x_37, x_38);
+                rt::lean_dec(x_37);
+                let x_40: Obj = l_Nat_dadd(x_35, x_39);
+                rt::lean_dec(x_39);
+                let x_41: Obj = l_Sand2_dvaporReference(x_4);
+                let x_42: Obj = l_Sand2_dvaporCapacity(x_4);
+                let x_43: Obj = l_Nat_dmul(x_42, x_29);
+                rt::lean_dec(x_42);
+                let x_44: Obj = l_Nat_ddiv(x_43, x_38);
+                rt::lean_dec(x_43);
+                let x_45: Obj = l_Nat_dadd(x_41, x_44);
+                rt::lean_dec(x_44);
+                rt::lean_dec(x_41);
+                let x_46: u8 = l_Nat_ddecLe(x_40, x_45);
+                match x_46 {
+                    0 => {
+                        rt::lean_dec(x_45);
+                        rt::lean_inc(x_40);
+                        x_6 = x_35;
+                        x_7 = x_34;
+                        x_8 = x_40;
+                        x_9 = x_40;
+                        break 'b5;
+                    }
+                    _ => {
+                        x_6 = x_35;
+                        x_7 = x_34;
+                        x_8 = x_40;
+                        x_9 = x_45;
+                        break 'b5;
+                    }
+                }
+            }
+        }
+    }
+    let x_10: Obj = l_Sand2_dlabelAt_d__closed__0();
+    let x_11: u8 = l_Int_ddecLt(x_7, x_10);
+    match x_11 {
+        0 => {
+            let x_12: Obj = l_Int_dofNat(x_6);
+            let x_13: u8 = l_Int_ddecLt(x_7, x_12);
+            rt::lean_dec(x_12);
+            match x_13 {
+                0 => {
+                    let x_14: Obj = l_Int_dofNat(x_8);
+                    let x_15: u8 = l_Int_ddecLt(x_7, x_14);
+                    rt::lean_dec(x_14);
+                    match x_15 {
+                        0 => {
+                            let x_16: Obj = l_Int_dofNat(x_9);
+                            let x_17: u8 = l_Int_ddecLt(x_7, x_16);
+                            rt::lean_dec(x_16);
+                            rt::lean_dec(x_7);
+                            match x_17 {
+                                0 => {
+                                    let x_18: u8 = 4u8;
+                                    let x_19: u8 = l_Sand2_daqueousMaterial(x_4, x_18);
+                                    rt::lean_dec_ref(x_4);
+                                    return x_19;
+                                }
+                                _ => {
+                                    let x_20: u8 = 3u8;
+                                    let x_21: u8 = l_Sand2_daqueousMaterial(x_4, x_20);
+                                    rt::lean_dec_ref(x_4);
+                                    return x_21;
+                                }
+                            }
+                        }
+                        _ => {
+                            rt::lean_dec(x_9);
+                            rt::lean_dec(x_7);
+                            let x_22: u8 = 2u8;
+                            let x_23: u8 = l_Sand2_daqueousMaterial(x_4, x_22);
+                            rt::lean_dec_ref(x_4);
+                            return x_23;
+                        }
+                    }
+                }
+                _ => {
+                    rt::lean_dec(x_9);
+                    rt::lean_dec(x_8);
+                    rt::lean_dec(x_7);
+                    let x_24: u8 = 1u8;
+                    let x_25: u8 = l_Sand2_daqueousMaterial(x_4, x_24);
+                    rt::lean_dec_ref(x_4);
+                    return x_25;
+                }
+            }
+        }
+        _ => {
+            rt::lean_dec(x_9);
+            rt::lean_dec(x_8);
+            rt::lean_dec(x_7);
+            rt::lean_dec(x_6);
+            let x_26: u8 = 0u8;
+            let x_27: u8 = l_Sand2_daqueousMaterial(x_4, x_26);
+            rt::lean_dec_ref(x_4);
+            return x_27;
+        }
+    }
+}
+
+// Lean: Sand2.labelAtGas._boxed
+// Compiled from: Sand2.labelAtGas
+// Source: lean/Sand2/Conversions.lean:131:1
+pub(crate) unsafe extern "C" fn l_Sand2_dlabelAtGas_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
+    let x_5: u8 = l_Sand2_dlabelAtGas(x_1, x_2, x_3, x_4);
+    rt::lean_dec(x_3);
+    rt::lean_dec(x_2);
+    rt::lean_dec(x_1);
+    let x_6: Obj = rt::lean_box(x_5 as usize);
+    return x_6;
+}
+
+// Lean: Sand2.normalizeEdit
+// Source: lean/Sand2/Conversions.lean:211:1
 pub(crate) unsafe extern "C" fn l_Sand2_dnormalizeEdit(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_ctor_get(x_4, 0);
     rt::lean_inc_ref(x_5);
@@ -1022,7 +2041,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnormalizeEdit(x_1: Obj, x_2: Obj, x_3: 
     rt::lean_inc(x_21);
     let x_22: Obj = rt::lean_ctor_get(x_4, 15);
     rt::lean_inc(x_22);
-    let x_23: u8 = l_Sand2_dlabelAt(x_1, x_2, x_3, x_4);
+    let x_23: u8 = l_Sand2_dlabelAtFast(x_1, x_2, x_3, x_4);
     let x_24: Obj = rt::nat::lean_usize_to_nat(1);
     let x_25: Obj = l_Nat_dsub(x_21, x_24);
     rt::lean_dec(x_21);
@@ -1051,7 +2070,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnormalizeEdit(x_1: Obj, x_2: Obj, x_3: 
 
 // Lean: Sand2.normalizeEdit._boxed
 // Compiled from: Sand2.normalizeEdit
-// Source: lean/Sand2/Conversions.lean:131:1
+// Source: lean/Sand2/Conversions.lean:211:1
 pub(crate) unsafe extern "C" fn l_Sand2_dnormalizeEdit_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l_Sand2_dnormalizeEdit(x_1, x_2, x_3, x_4);
     rt::lean_dec(x_3);

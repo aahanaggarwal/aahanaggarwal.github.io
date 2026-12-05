@@ -4,7 +4,8 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::UnsafeCell;
 use std::ptr;
 
-const CLASSES: usize = 7; // 16, 32, 64, 128, 256, 512, 1024 bytes.
+const CLASSES: usize = 13; // 16 B .. 64 KiB (powers of two).
+const LIMITS: [usize; CLASSES] = [4096, 4096, 4096, 4096, 512, 512, 512, 32, 32, 24, 24, 16, 16];
 struct PoolState { heads: [*mut u8; CLASSES], counts: [usize; CLASSES], large: [u64;32], large_bytes:u64 }
 struct WasmPool(UnsafeCell<PoolState>);
 // wasm32-wasip1 builds have no shared-memory/thread feature. Each browser
@@ -12,12 +13,15 @@ struct WasmPool(UnsafeCell<PoolState>);
 unsafe impl Sync for WasmPool {}
 impl WasmPool {
     const fn new() -> Self { Self(UnsafeCell::new(PoolState {heads: [ptr::null_mut(); CLASSES], counts: [0; CLASSES], large:[0;32], large_bytes:0})) }
-    #[inline]
+    #[inline(always)]
     fn class(layout: Layout) -> Option<usize> {
-        if layout.align() > 16 || layout.size() > 1024 { return None; }
-        Some(layout.size().max(16).next_power_of_two().trailing_zeros() as usize - 4)
+        let size = layout.size();
+        if layout.align() > 16 || size > 65536 { return None; }
+        if size <= 16 { return Some(0); }
+        if size <= 32 { return Some(1); }
+        Some((usize::BITS as usize - 4) - (size - 1).leading_zeros() as usize)
     }
-    #[inline]
+    #[inline(always)]
     fn layout(class: usize) -> Layout {
         // Every class size is a positive multiple of this alignment.
         unsafe { Layout::from_size_align_unchecked(16 << class, 16) }
@@ -45,8 +49,7 @@ unsafe impl GlobalAlloc for WasmPool {
         unsafe {
             let Some(class) = Self::class(layout) else { System.dealloc(address, layout); return; };
             let state = &mut *self.0.get();
-            let limit = if class <= 3 { 4096 } else { 512 };
-            if state.counts[class] >= limit { System.dealloc(address, Self::layout(class)); return; }
+            if state.counts[class] >= LIMITS[class] { System.dealloc(address, Self::layout(class)); return; }
             address.cast::<*mut u8>().write(state.heads[class]);
             state.heads[class] = address;
             state.counts[class] += 1;
@@ -75,7 +78,7 @@ static ALLOCATOR: WasmPool = WasmPool::new();
 pub extern "C" fn world_allocator_check() -> u32 {
     unsafe {
         for align in [1, 2, 4, 8, 16, 32, 64] {
-            for size in [1, 3, 7, 15, 16, 17, 31, 32, 33, 63, 65, 127, 129, 255, 257, 511, 513, 1023, 1025, 4096] {
+            for size in [1, 3, 7, 15, 16, 17, 31, 32, 33, 63, 65, 127, 129, 255, 257, 511, 513, 1023, 1025, 4096, 65535, 65537] {
                 let layout = Layout::from_size_align(size, align).unwrap();
                 let memory = ALLOCATOR.alloc_zeroed(layout);
                 if memory.is_null() || memory as usize % align != 0 { return 1; }

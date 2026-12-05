@@ -319,7 +319,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_datomAdd_d__boxed(x_1: Obj, x
 }
 
 // Lean: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dchemicalEnergy(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 3);
@@ -470,7 +470,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dchemicalEnergy(x_1: Obj) -> 
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_0
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(291830);
@@ -484,7 +484,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__0() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_1
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__0();
@@ -498,7 +498,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__1() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_10
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__10__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(824200);
@@ -512,7 +512,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__10() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_11
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__11__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(341800);
@@ -526,7 +526,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__11() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_12
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__12: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__12__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(494600);
@@ -540,7 +540,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__12() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_13
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__13__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(414000);
@@ -554,7 +554,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__13() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_14
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__14: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__14__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(74870);
@@ -568,7 +568,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__14() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_15
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__15: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__15__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(110530);
@@ -582,7 +582,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__15() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_16
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__16: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__16__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(100000);
@@ -596,7 +596,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__16() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_17
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__17: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__17__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(8314);
@@ -610,7 +610,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__17() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_18
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__18: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__18__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(27315);
@@ -624,7 +624,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__18() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_19
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__19: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__19__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__18();
@@ -639,7 +639,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__19() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_2
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(393510);
@@ -653,7 +653,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__2() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_3
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__3__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(115900);
@@ -667,7 +667,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__3() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_4
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__4__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(20000);
@@ -681,7 +681,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__4() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_5
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__5__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(910900);
@@ -695,7 +695,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__5() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_6
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__6__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(411120);
@@ -709,7 +709,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__6() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_7
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__7__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(167160);
@@ -723,7 +723,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__7() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_8
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__8__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(1206900);
@@ -737,7 +737,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__8() -> Obj {
 
 // Lean: Sand2.Chemistry.chemicalEnergy._closed_9
 // Compiled from: Sand2.Chemistry.chemicalEnergy
-// Source: lean/Sand2/Mixture.lean:234:1
+// Source: lean/Sand2/Mixture.lean:247:1
 static C_l_Sand2_dChemistry_dchemicalEnergy_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dchemicalEnergy_d__closed__9__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(877000);
@@ -828,7 +828,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dgasCv_d__boxed(x_1: Obj) -> 
 }
 
 // Lean: Sand2.Chemistry.gasMoles
-// Source: lean/Sand2/Mixture.lean:266:1
+// Source: lean/Sand2/Mixture.lean:279:1
 pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dgasMoles(x_1: Obj, x_2: u8) -> Obj {
     let x_3: Obj = l_Sand2_dChemistry_ddryGasMoles(x_1);
     match x_2 {
@@ -846,7 +846,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dgasMoles(x_1: Obj, x_2: u8) 
 
 // Lean: Sand2.Chemistry.gasMoles._boxed
 // Compiled from: Sand2.Chemistry.gasMoles
-// Source: lean/Sand2/Mixture.lean:266:1
+// Source: lean/Sand2/Mixture.lean:279:1
 pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dgasMoles_d__boxed(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: u8 = rt::lean_unbox(x_2) as u8;
     let x_4: Obj = l_Sand2_dChemistry_dgasMoles(x_1, x_3);
@@ -1162,7 +1162,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dpart_d__boxed(x_1: Obj, x_2:
 }
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dsparseChemicalEnergy(x_1: Obj) -> Obj {
     let mut x_3: Obj;
     'b2: {
@@ -1541,7 +1541,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dsparseChemicalEnergy(x_1: Ob
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_0
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__0__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__15();
@@ -1555,7 +1555,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__0() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_1
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__14();
@@ -1569,7 +1569,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__1() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_10
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__10__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__5();
@@ -1583,7 +1583,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__10() ->
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_11
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__11__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__4();
@@ -1597,7 +1597,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__11() ->
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_12
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__12: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__12__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__3();
@@ -1611,7 +1611,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__12() ->
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_13
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__13__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__2();
@@ -1625,7 +1625,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__13() ->
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_14
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__14: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__14__init() -> Obj {
     let x_1: Obj = rt::nat::lean_usize_to_nat(0);
@@ -1639,7 +1639,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__14() ->
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_2
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__2__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__13();
@@ -1653,7 +1653,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__2() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_3
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__3__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__12();
@@ -1667,7 +1667,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__3() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_4
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__4__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__11();
@@ -1681,7 +1681,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__4() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_5
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__5__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__10();
@@ -1695,7 +1695,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__5() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_6
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__6__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__9();
@@ -1709,7 +1709,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__6() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_7
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__7__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__8();
@@ -1723,7 +1723,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__7() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_8
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__8__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__7();
@@ -1737,7 +1737,7 @@ pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__8() -> 
 
 // Lean: Sand2.Chemistry.sparseChemicalEnergy._closed_9
 // Compiled from: Sand2.Chemistry.sparseChemicalEnergy
-// Source: lean/Sand2/Mixture.lean:244:1
+// Source: lean/Sand2/Mixture.lean:257:1
 static C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9__init() -> Obj {
     let x_1: Obj = l_Sand2_dChemistry_dchemicalEnergy_d__closed__6();
@@ -1747,6 +1747,138 @@ unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9__init() -> Obj {
 #[inline]
 pub(crate) unsafe fn l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9() -> Obj {
     C_l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9.get(l_Sand2_dChemistry_dsparseChemicalEnergy_d__closed__9__init)
+}
+
+// Lean: Sand2.Chemistry.sparseGasCv
+// Source: lean/Sand2/Mixture.lean:234:1
+pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dsparseGasCv(x_1: Obj) -> Obj {
+    let x_2: Obj = rt::lean_ctor_get(x_1, 1);
+    let x_3: Obj = rt::lean_ctor_get(x_1, 2);
+    let x_4: Obj = rt::lean_ctor_get(x_1, 3);
+    let x_5: Obj = rt::lean_ctor_get(x_1, 15);
+    let x_6: Obj = rt::lean_ctor_get(x_1, 19);
+    let x_7: Obj = rt::lean_ctor_get(x_1, 20);
+    let mut x_9: Obj;
+    'b8: {
+        let mut x_16: Obj;
+        'b15: {
+            let mut x_23: Obj;
+            'b22: {
+                let mut x_30: Obj;
+                'b29: {
+                    let mut x_37: Obj;
+                    'b36: {
+                        let x_43: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_44: u8 = l_Nat_ddecEq(x_2, x_43);
+                        match x_44 {
+                            0 => {
+                                let x_45: Obj = rt::nat::lean_usize_to_nat(21062);
+                                let x_46: Obj = l_Nat_dmul(x_45, x_2);
+                                x_37 = x_46;
+                                break 'b36;
+                            }
+                            _ => {
+                                x_37 = x_43;
+                                break 'b36;
+                            }
+                        }
+                    }
+                    let x_38: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_39: u8 = l_Nat_ddecEq(x_3, x_38);
+                    match x_39 {
+                        0 => {
+                            let x_40: Obj = rt::nat::lean_usize_to_nat(20806);
+                            let x_41: Obj = l_Nat_dmul(x_40, x_3);
+                            let x_42: Obj = l_Nat_dadd(x_37, x_41);
+                            rt::lean_dec(x_41);
+                            rt::lean_dec(x_37);
+                            x_30 = x_42;
+                            break 'b29;
+                        }
+                        _ => {
+                            x_30 = x_37;
+                            break 'b29;
+                        }
+                    }
+                }
+                let x_31: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_32: u8 = l_Nat_ddecEq(x_4, x_31);
+                match x_32 {
+                    0 => {
+                        let x_33: Obj = rt::nat::lean_usize_to_nat(28822);
+                        let x_34: Obj = l_Nat_dmul(x_33, x_4);
+                        let x_35: Obj = l_Nat_dadd(x_30, x_34);
+                        rt::lean_dec(x_34);
+                        rt::lean_dec(x_30);
+                        x_23 = x_35;
+                        break 'b22;
+                    }
+                    _ => {
+                        x_23 = x_30;
+                        break 'b22;
+                    }
+                }
+            }
+            let x_24: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_25: u8 = l_Nat_ddecEq(x_5, x_24);
+            match x_25 {
+                0 => {
+                    let x_26: Obj = rt::nat::lean_usize_to_nat(20286);
+                    let x_27: Obj = l_Nat_dmul(x_26, x_5);
+                    let x_28: Obj = l_Nat_dadd(x_23, x_27);
+                    rt::lean_dec(x_27);
+                    rt::lean_dec(x_23);
+                    x_16 = x_28;
+                    break 'b15;
+                }
+                _ => {
+                    x_16 = x_23;
+                    break 'b15;
+                }
+            }
+        }
+        let x_17: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_18: u8 = l_Nat_ddecEq(x_6, x_17);
+        match x_18 {
+            0 => {
+                let x_19: Obj = rt::nat::lean_usize_to_nat(27376);
+                let x_20: Obj = l_Nat_dmul(x_19, x_6);
+                let x_21: Obj = l_Nat_dadd(x_16, x_20);
+                rt::lean_dec(x_20);
+                rt::lean_dec(x_16);
+                x_9 = x_21;
+                break 'b8;
+            }
+            _ => {
+                x_9 = x_16;
+                break 'b8;
+            }
+        }
+    }
+    let x_10: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_11: u8 = l_Nat_ddecEq(x_7, x_10);
+    match x_11 {
+        0 => {
+            let x_12: Obj = rt::nat::lean_usize_to_nat(20835);
+            let x_13: Obj = l_Nat_dmul(x_12, x_7);
+            let x_14: Obj = l_Nat_dadd(x_9, x_13);
+            rt::lean_dec(x_13);
+            rt::lean_dec(x_9);
+            return x_14;
+        }
+        _ => {
+            return x_9;
+        }
+    }
+}
+
+// Lean: Sand2.Chemistry.sparseGasCv._boxed
+// Compiled from: Sand2.Chemistry.sparseGasCv
+// Source: lean/Sand2/Mixture.lean:234:1
+pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dsparseGasCv_d__boxed(x_1: Obj) -> Obj {
+    let x_2: Obj = l_Sand2_dChemistry_dsparseGasCv(x_1);
+    rt::lean_dec_ref(x_1);
+    return x_2;
 }
 
 // Lean: Sand2.Chemistry.sub

@@ -45,6 +45,27 @@ def nonWaterCondensedMass (m : Mixture) : Nat :=
   100*m.carbonate+110*m.calciumChloride+56*m.iron+160*m.rust+126*m.ironChloride+
   101*m.nitrate+32*m.sulfur+110*m.sulfide
 
+@[inline] def sparseDryMass (m : Mixture) : Nat :=
+  let total := weightedNat 0 30 m.biomass
+  let total := weightedNat total 14 m.oil
+  let total := weightedNat total 12 m.carbon
+  let total := weightedNat total 60 m.silica
+  let total := weightedNat total 58 m.salt
+  let total := weightedNat total 36 m.acid
+  let total := weightedNat total 100 m.carbonate
+  let total := weightedNat total 110 m.calciumChloride
+  let total := weightedNat total 56 m.iron
+  let total := weightedNat total 160 m.rust
+  let total := weightedNat total 126 m.ironChloride
+  let total := weightedNat total 101 m.nitrate
+  let total := weightedNat total 32 m.sulfur
+  weightedNat total 110 m.sulfide
+
+@[csimp] theorem dry_mass_sparse_compilation : nonWaterCondensedMass = sparseDryMass := by
+  funext m
+  simp only [sparseDryMass,weightedNat_eq,nonWaterCondensedMass]
+  omega
+
 /-- The cached mass and chemical energy have proofs tying them to matter.
     They cannot drift independently of the molecular inventory. -/
 structure Particle where
@@ -74,13 +95,16 @@ structure Particle where
   luminous : Nat := 0
   stamp : Nat := 0
 
+private def standardBoiling : Nat := saturationTemperature 101325000
+private def standardBoilingFine : Nat := saturationTemperatureFine 101325000
+
 @[inline] def makeParticle (matter : Mixture) (energy : Int) (label : Material := .empty)
     (anchored : Bool := false) : Particle :=
   {matter, mass := Chemistry.mass matter, mass_eq := rfl,
    chemical := chemicalEnergy matter, chemical_eq := rfl,
    capacity := dryCapacity matter, capacity_eq := rfl,
    dryMass := nonWaterCondensedMass matter,dryMass_eq := rfl,energy,label,anchored,
-   phasePressure := 101325000,boiling := saturationTemperature 101325000,boiling_eq := rfl,boilingFine := saturationTemperatureFine 101325000,boilingFine_eq := rfl}
+   phasePressure := 101325000,boiling := standardBoiling,boiling_eq := rfl,boilingFine := standardBoilingFine,boilingFine_eq := rfl}
 
 def replaceMatter (p : Particle) (matter : Mixture) : Particle :=
   {makeParticle matter p.energy p.label p.anchored with
@@ -124,8 +148,63 @@ theorem kinetic_zero_fastpath_matches_full_energy (p : Particle) :
     simp [zero.1,zero.2]
   · rfl
 
+@[inline] def kineticEnergyFast (p : Particle) : Int :=
+  if p.px == 0 && p.py == 0 then 0 else
+    let xx := if p.px == 0 then 0 else let a := p.px.natAbs; a*a
+    let yy := if p.py == 0 then 0 else let b := p.py.natAbs; b*b
+    (((xx+yy)/(max 1 p.mass*20000000000) : Nat) : Int)
+
+theorem kinetic_energy_fast_matches_reference (p : Particle) :
+    kineticEnergyFast p = kineticEnergy p := by
+  unfold kineticEnergyFast kineticEnergy
+  split
+  · rfl
+  · have sq : ∀ x : Int, ((if x == 0 then 0 else x.natAbs*x.natAbs : Nat) : Int) = x*x := by
+      intro x
+      by_cases h : x = 0
+      · simp [h]
+      · have hb : (x == 0) = false := by simp [h]
+        simp only [hb,Bool.false_eq_true,↓reduceIte,Int.natCast_mul]
+        cases x with
+        | ofNat n => rfl
+        | negSucc n => simp [Int.negSucc_eq, Int.neg_mul_neg]
+    have numEq : (((if p.px == 0 then 0 else p.px.natAbs*p.px.natAbs) +
+        (if p.py == 0 then 0 else p.py.natAbs*p.py.natAbs) : Nat) : Int) = p.px*p.px+p.py*p.py := by
+      rw [Int.natCast_add,sq,sq]
+    have denEq : ((max 1 p.mass*20000000000 : Nat) : Int) = 2*(max 1 p.mass : Nat)*10000000000 := by
+      simp only [Int.natCast_mul]; omega
+    rw [Int.natCast_ediv,numEq,denEq]
+
+@[csimp] theorem compile_kinetic_energy_fast : kineticEnergy = kineticEnergyFast := by
+  funext p
+  exact (kinetic_energy_fast_matches_reference p).symm
+
 @[inline] def potentialEnergy (height width i : Nat) (p : Particle) : Int :=
   (p.mass : Int)*981*((height-i/width : Nat)*1000000-p.ry)/(100*1000000)
+
+@[inline] def potentialEnergyFast (height width i : Nat) (p : Particle) : Int :=
+  if p.ry == 0 then ((p.mass*(981*(height-i/width))/100 : Nat) : Int)
+  else (p.mass : Int)*981*((height-i/width : Nat)*1000000-p.ry)/(100*1000000)
+
+theorem potential_energy_fast_matches_reference (height width i : Nat) (p : Particle) :
+    potentialEnergyFast height width i p = potentialEnergy height width i p := by
+  unfold potentialEnergyFast potentialEnergy
+  split
+  · rename_i zero
+    simp only [beq_iff_eq] at zero
+    rw [zero,Int.sub_zero]
+    have assoc : ((p.mass : Int)*981)*((height-i/width : Nat)*1000000) =
+        (((p.mass*(981*(height-i/width)))*1000000 : Nat) : Int) := by
+      simp only [Int.natCast_mul,Int.mul_assoc]; rfl
+    rw [assoc]
+    change (((p.mass*(981*(height-i/width))/100 : Nat) : Int)) =
+      (((p.mass*(981*(height-i/width)))*1000000 : Nat) : Int)/((100*1000000 : Nat) : Int)
+    rw [← Int.natCast_ediv,Nat.mul_div_mul_right _ _ (by omega)]
+  · rfl
+
+@[csimp] theorem compile_potential_energy_fast : potentialEnergy = potentialEnergyFast := by
+  funext height width i p
+  exact (potential_energy_fast_matches_reference height width i p).symm
 
 def thermalEnergy (height width i : Nat) (p : Particle) : Int :=
   p.energy-p.chemical-kineticEnergy p-potentialEnergy height width i p

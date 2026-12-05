@@ -30,23 +30,77 @@ theorem fluid_transport_does_not_invent_absent_gases (m : Mixture) (fraction : N
     (mixtureRequest m fraction).methane = 0 ∧ (mixtureRequest m fraction).carbonMonoxide = 0 := by
   simp [mixtureRequest,oxygen,nitrogen,co2,hydrogen,methane,carbonMonoxide]
 
+@[inline] def scaleAmount (amount q : Nat) : Nat :=
+  if amount == 0 then 0 else amount*q/cellVolume
+
+theorem scale_amount_eq (amount q : Nat) : scaleAmount amount q = amount*q/cellVolume := by
+  unfold scaleAmount
+  split
+  · rename_i zero
+    simp only [beq_iff_eq] at zero
+    simp [zero]
+  · rfl
+
+def mixtureRequestFast (m : Mixture) (fraction : Nat) : Mixture :=
+  let q := min cellVolume fraction
+  {water := scaleAmount m.water q,oxygen := scaleAmount m.oxygen q,
+   nitrogen := scaleAmount m.nitrogen q,carbonDioxide := scaleAmount m.carbonDioxide q,
+   biomass := scaleAmount m.biomass q,oil := scaleAmount m.oil q,carbon := scaleAmount m.carbon q,
+   silica := scaleAmount m.silica q,salt := scaleAmount m.salt q,acid := scaleAmount m.acid q,
+   carbonate := scaleAmount m.carbonate q,calciumChloride := scaleAmount m.calciumChloride q,
+   iron := scaleAmount m.iron q,rust := scaleAmount m.rust q,ironChloride := scaleAmount m.ironChloride q,
+   hydrogen := scaleAmount m.hydrogen q,nitrate := scaleAmount m.nitrate q,
+   sulfur := scaleAmount m.sulfur q,sulfide := scaleAmount m.sulfide q,
+   methane := scaleAmount m.methane q,carbonMonoxide := scaleAmount m.carbonMonoxide q}
+
+@[csimp] theorem mixture_request_sparse_compilation : mixtureRequest = mixtureRequestFast := by
+  funext m fraction
+  simp only [mixtureRequest,mixtureRequestFast,scale_amount_eq]
+
 /-- Internal energy is advected with the local mixture. Pressure work crosses
     the same physical face for both gas and liquid, including air displaced by
     a moving surface. The global total remains an exact integer inventory. -/
+@[inline] def fluidPacketFrom (height width i j : Nat) (source q : Particle)
+    (volume facePressure : Nat) : Particle :=
+  let dm := q.mass
+  let px := if source.px == 0 then 0 else source.vx*(dm : Int)
+  let py := if source.py == 0 then 0 else source.vy*(dm : Int)
+  let q := {q with px,py}
+  let internal := thermalEnergy height width i source*(dm : Int)/max 1 source.mass
+  let work : Int := if volume == 0 || facePressure == 0 then 0 else facePressure*volume/100000
+  {q with energy := q.chemical+internal+kineticEnergy q+facePotential height width i j q+work}
+
 @[inline] def fluidPacket (height width i j : Nat) (source : Particle) (matter : Mixture)
     (volume facePressure : Nat) : Particle :=
-  let dm := Chemistry.mass matter
-  let q := makeParticle matter 0
-  let q := {q with px := source.vx*(dm : Int),py := source.vy*(dm : Int)}
-  let internal := thermalEnergy height width i source*(dm : Int)/max 1 source.mass
-  let work : Int := facePressure*volume/100000
-  {q with energy := q.chemical+internal+kineticEnergy q+facePotential height width i j q+work}
+  fluidPacketFrom height width i j source (makeParticle matter 0) volume facePressure
+
+/-- Scale pressure-volume work to the actually transferred mass when donor
+    clamping reduces the packet below the requested mixture. An empty packet
+    cannot transfer phantom P*dV energy out of a depleted cell. -/
+def actualAdvectedVolumeMass (movedMass reqMass requestedVolume : Nat) : Nat :=
+  if movedMass == reqMass then (if movedMass == 0 then 0 else requestedVolume)
+  else requestedVolume*movedMass/max 1 reqMass
+
+def actualAdvectedVolume (moved request : Mixture) (requestedVolume : Nat) : Nat :=
+  actualAdvectedVolumeMass (Chemistry.mass moved) (Chemistry.mass request) requestedVolume
+
+theorem empty_fluid_transfer_does_no_pressure_work (request : Mixture) (requestedVolume : Nat) :
+    actualAdvectedVolume {} request requestedVolume = 0 := by
+  unfold actualAdvectedVolume actualAdvectedVolumeMass
+  have zeroMass : Chemistry.mass {} = 0 := rfl
+  simp [zeroMass]
+
+def requestedFluidFlowEditMass (height width i j : Nat) (a b source : Particle)
+    (request : Mixture) (reqMass fraction facePressure : Nat) : PairEdit a b :=
+  let portion := requestedPortion a.matter request
+  let base := makeParticle portion.moved 0
+  let volume := actualAdvectedVolumeMass base.mass reqMass (min cellVolume fraction)
+  let packet := fluidPacketFrom height width i j source base volume facePressure
+  oneWayPortionEditCached a b packet portion rfl
 
 def requestedFluidFlowEdit (height width i j : Nat) (a b source : Particle)
     (request : Mixture) (fraction facePressure : Nat) : PairEdit a b :=
-  let portion := requestedPortion a.matter request
-  let packet := fluidPacket height width i j source portion.moved (min cellVolume fraction) facePressure
-  portionEditCached a b packet (makeParticle {} 0) portion (emptyPortion b.matter) rfl rfl
+  requestedFluidFlowEditMass height width i j a b source request (Chemistry.mass request) fraction facePressure
 
 def fluidFlowEdit (height width i j : Nat) (a b source : Particle)
     (fraction facePressure : Nat) : PairEdit a b :=
@@ -60,9 +114,10 @@ theorem fluid_flow_conserves_every_molecule (a b source : Particle) (fraction pr
     add (fluidFlowEdit height width i j a b source fraction pressure).first.matter
       (fluidFlowEdit height width i j a b source fraction pressure).second.matter = add a.matter b.matter :=
   by
-    simpa only [fluidFlowEdit,requestedFluidFlowEdit,portionEditCached,replaceExchangedMatter,fluidPacket,makeParticle,exchangePortions,emptyPortion] using
-      portion_exchange_conserves_every_molecule a.matter b.matter
-        (requestedPortion a.matter (mixtureRequest source.matter fraction)) (emptyPortion b.matter)
+    have h := portion_exchange_conserves_every_molecule a.matter b.matter
+      (requestedPortion a.matter (mixtureRequest source.matter fraction)) (emptyPortion b.matter)
+    simpa only [fluidFlowEdit,requestedFluidFlowEdit,requestedFluidFlowEditMass,oneWayPortionEditCached,
+      fluidPacketFrom,makeParticle,exchangePortions,emptyPortion,mixture_add_zero] using h
 
 theorem fluid_flow_conserves_total_energy (a b source : Particle) (fraction pressure : Nat) :
     (fluidFlowEdit height width i j a b source fraction pressure).first.energy+
@@ -97,9 +152,10 @@ def fluidCellVelocity (g : FluidGeometry) (velocity : FluidVelocity) (i : Nat) :
   if original.mass == 0 then return
   let fraction := (floatAbs amount*floatNat cellVolume).toUInt64.toNat
   let request := mixtureRequest original.matter fraction
-  if Chemistry.mass request == 0 then return
+  let reqMass := Chemistry.mass request
+  if reqMass == 0 then return
   let facePressure := (floatMax 0 ((floatAt velocity.pressure i+floatAt velocity.pressure j)/2)*1000).toUInt64.toNat
-  Physics.pair source target fun a b => requestedFluidFlowEdit height width source target a b original request fraction facePressure
+  Physics.pair source target fun a b => requestedFluidFlowEditMass height width source target a b original request reqMass fraction facePressure
 
 @[noinline] def fluidCandidate (dt : Float) : Physics width height Unit := do
   let geometry := fluidGeometry (← Physics.getWorld)
@@ -122,8 +178,11 @@ def fluidCellVelocity (g : FluidGeometry) (velocity : FluidVelocity) (i : Nat) :
       let vx := velocityMicrometres cellVelocity.1
       let vy := velocityMicrometres cellVelocity.2
       let pressure := (floatMax 0 (floatAt velocity.pressure i)*1000).toUInt64.toNat
-      Physics.single i fun p =>
-        ⟨{p with px := (p.mass : Int)*vx,py := (p.mass : Int)*vy,rx := 0,ry := 0,mechanicalPressure := pressure},rfl,rfl⟩
+      Physics.singleOpt i fun p =>
+        let px := if vx == 0 then 0 else (p.mass : Int)*vx
+        let py := if vy == 0 then 0 else (p.mass : Int)*vy
+        if px == p.px && py == p.py && p.rx == 0 && p.ry == 0 && pressure == p.mechanicalPressure then none
+        else some ⟨{p with px,py,rx := 0,ry := 0,mechanicalPressure := pressure},rfl,rfl⟩
   let snapshot ← Physics.getWorld
   let reverse := snapshot.generation%2 == 1
   for k in [:width*height] do
@@ -131,16 +190,72 @@ def fluidCellVelocity (g : FluidGeometry) (velocity : FluidVelocity) (i : Nat) :
     if i%width+1 < width then advectFluidFace snapshot velocity i (i+1) (floatAt velocity.u i*dt/0.01)
     if i/width+1 < height then advectFluidFace snapshot velocity i (i+width) (floatAt velocity.v i*dt/0.01)
   for i in [:width*height] do
-    let p ← Physics.getParticle i
-    if !p.anchored then
-      Physics.single i fun p =>
-        ⟨equilibriumParticleFromInternalEnergy p (thermalEnergy height width i p),
-          congrArg atoms (flash_equilibrium_preserves_every_molecule p _),flash_equilibrium_preserves_total_energy p _⟩
+    Physics.singleOpt i fun p =>
+      if p.anchored then none
+      else
+        let h := thermalEnergy height width i p
+        let eq := equilibriumParticleFromInternalEnergy p h
+        if eq.mechanicalPressure == p.mechanicalPressure && eq.phasePressure == p.phasePressure then none
+        else some ⟨eq,congrArg atoms (flash_equilibrium_preserves_every_molecule p h),flash_equilibrium_preserves_total_energy p h⟩
+
+def cellLiquidOverflow (height width i : Nat) (p : Particle) : Nat :=
+  occupiedLiquidVolume height width i p-(cellVolume+10000)
+
+def cellLiquidOverflowFast (height width i : Nat) (p : Particle) : Nat :=
+  if p.matter.water == 0 && p.matter.oil == 0 && p.matter.silica == 0 && p.matter.iron == 0 then 0
+  else if p.dryMass == 0 && (p.matter.water <= 55550000 || (p.matter.water <= 55555611 && p.mechanicalPressure >= 101325000)) then 0
+  else occupiedLiquidVolume height width i p-(cellVolume+10000)
+
+theorem cell_liquid_overflow_fast_matches (height width i : Nat) (p : Particle) :
+    cellLiquidOverflowFast height width i p = cellLiquidOverflow height width i p := by
+  unfold cellLiquidOverflowFast cellLiquidOverflow
+  split
+  · rename_i noneLiq
+    have lv0 : liquidVolume height width i p = 0 := by
+      rw [← liquid_volume_fast_matches_reference]
+      unfold liquidVolumeFast
+      simp [noneLiq]
+    simp [occupiedLiquidVolume,lv0]
+  · split
+    · rename_i safeW
+      simp only [Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,decide_eq_true_eq] at safeW
+      have lvBound : liquidVolume height width i p <= 180*p.matter.water := by
+        rw [← liquid_volume_fast_matches_reference]
+        unfold liquidVolumeFast
+        have wBound := liquid_water_cannot_exceed_inventory (height := height) (width := width) (i := i) p
+        split
+        · omega
+        · simp [safeW.1]; omega
+      unfold occupiedLiquidVolume
+      dsimp only
+      split
+      · omega
+      · have denomPos : 0 < liquidBulkModulus+p.mechanicalPressure-101325000 := by
+          dsimp [liquidBulkModulus]; omega
+        have occBound : liquidVolume height width i p*liquidBulkModulus/
+            (liquidBulkModulus+p.mechanicalPressure-101325000) <= cellVolume+10000 := by
+          apply Nat.le_of_lt_succ
+          apply (Nat.div_lt_iff_lt_mul denomPos).2
+          rcases safeW.2 with hlo | ⟨hhi,hp⟩
+          · dsimp [liquidBulkModulus,cellVolume] at *
+            have h1 : liquidVolume height width i p <= 180*55550000 := by omega
+            have h2 := Nat.mul_le_mul_right 2200000000000 h1
+            omega
+          · dsimp [liquidBulkModulus,cellVolume] at *
+            have h1 : liquidVolume height width i p <= 180*55555611 := by omega
+            have h2 := Nat.mul_le_mul_right 2200000000000 h1
+            omega
+        omega
+    · rfl
+
+@[csimp] theorem compile_cell_liquid_overflow_fast : cellLiquidOverflow = cellLiquidOverflowFast := by
+  funext height width i p
+  exact (cell_liquid_overflow_fast_matches height width i p).symm
 
 def fluidOverflow (w : World width height) : Nat := Id.run do
   let mut excess := 0
   for i in [:width*height] do
-    excess := excess+(occupiedLiquidVolume height width i (read w i)-(cellVolume+10000))
+    excess := excess+cellLiquidOverflow height width i (read w i)
   return excess
 /-- A total tail-recursive Kelvin-admissibility checker. -/
 def kelvinScan (w : World width height) : Nat → Nat → Bool
@@ -213,7 +328,7 @@ def adaptiveFluid : Nat → Float → Physics width height Unit
   let mut speed := (0 : Float)
   for i in [:width*height] do
     let p := read w i
-    if !fluidObstacle height width i p then
+    if (p.px != 0 || p.py != 0) && !fluidObstacle height width i p then
       speed := floatMax speed (floatAbs (floatInt p.vx/1000000)+floatAbs (floatInt p.vy/1000000))
   let rate := floatNat ticksPerSecond
   let substeps := min 32 (max 1 (((speed+9.81/rate)/(rate*0.004)).toUInt64.toNat+1))

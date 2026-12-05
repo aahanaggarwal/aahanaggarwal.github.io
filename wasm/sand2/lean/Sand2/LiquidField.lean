@@ -9,8 +9,9 @@ open Chemistry
 def liquidBulkModulus : Nat := 2200000000000
 
 def occupiedLiquidVolume (height width i : Nat) (p : Particle) : Nat :=
-  liquidVolume height width i p*liquidBulkModulus/
-    (liquidBulkModulus+p.mechanicalPressure-101325000)
+  let lv := liquidVolume height width i p
+  if lv == 0 then 0
+  else lv*liquidBulkModulus/(liquidBulkModulus+p.mechanicalPressure-101325000)
 
 /-- A solid skeleton is impermeable at this resolution. Sub-resolution reaction
     dust can be carried by the fluid; macroscopic grains have their own mechanics. -/
@@ -125,10 +126,22 @@ structure FluidGeometry where
     let p := read w i
     if p.anchored then continue
     let h := thermalEnergy height width i p
+    if p.matter.water == 0 && p.dryMass == 0 then
+      active := active.set! i true
+      let moles := dryGasMoles p.matter
+      let priorNat := if moles == 0 then quantizedLiquidPressure 0 p.mechanicalPressure
+        else (idealGasPressure moles (h/max 1 p.capacity)).toNat
+      let prior := finiteClamp 0 1000000000000 (floatNat priorNat/1000)
+      density := density.set! i (finiteClamp 0.001 30000 (floatNat p.mass/1000000))
+      if p.px != 0 then vx := vx.set! i (finiteClamp (-3) 3 (floatInt p.vx/1000000))
+      if p.py != 0 then vy := vy.set! i (finiteClamp (-3) 3 (floatInt p.vy/1000000))
+      pressure := pressure.set! i prior
+      let gamma := 1+8314*floatNat moles/floatNat (max 1 (gasCv p.matter))
+      compressibility := compressibility.set! i (1/(gamma*floatMax 101325 prior))
+      continue
     let liquid := liquidMatterFromInternalEnergy p h
     let vapor := vaporWaterFromEnthalpy p h
-    if !(p.matter.water == 0 && p.dryMass == 0) &&
-        p.dryMass+18*(p.matter.water-vapor) > Chemistry.mass liquid+10000000 then continue
+    if p.dryMass+18*(p.matter.water-vapor) > Chemistry.mass liquid+10000000 then continue
     active := active.set! i true
     let reference := referenceLiquidVolume liquid
     let referenceFraction := floatNat reference/floatNat cellVolume
@@ -140,8 +153,8 @@ structure FluidGeometry where
     fill := fill.set! i fraction
     density := density.set! i (finiteClamp 0.001 30000 (floatNat p.mass/1000000))
     viscosity := viscosity.set! i (fraction*liquidViscosity liquid+(1-fraction)*0.000018)
-    vx := vx.set! i (finiteClamp (-3) 3 (floatInt p.vx/1000000))
-    vy := vy.set! i (finiteClamp (-3) 3 (floatInt p.vy/1000000))
+    if p.px != 0 then vx := vx.set! i (finiteClamp (-3) 3 (floatInt p.vx/1000000))
+    if p.py != 0 then vy := vy.set! i (finiteClamp (-3) 3 (floatInt p.vy/1000000))
     pressure := pressure.set! i prior
     let gamma := 1+8314*floatNat moles/floatNat (max 1 (gasCv p.matter+27686*vapor))
     let beta := fraction/2200000000+(1-fraction)/(gamma*floatMax 101325 prior)
@@ -153,28 +166,30 @@ def harmonic (a b : Float) : Float := 2*a*b/floatMax 0.000000000001 (a+b)
 /-- Backward-Euler viscous momentum diffusion in a variable-density mixture.
     Solid faces have no slip; the pressure projection supplies wall impulses. -/
 @[noinline] def viscositySystem (g : FluidGeometry) (dt : Float) (vertical : Bool) : PressureSystem := Id.run do
-  let n := g.width*g.height
+  let w := g.width
+  let h := g.height
+  let n := w*h
   let mut right := floats n
   let mut down := floats n
   let mut diagonal := floats n
   let mut rhs := floats n
-  for i in [:n] do
-    if !fieldBool g.active i then continue
-    let mu := floatAt g.viscosity i
-    let rho := floatAt g.density i
-    let mut diag := rho
-    for j in [if i%g.width+1 < g.width then i+1 else n,
-        if i%g.width > 0 then i-1 else n,
-        if i/g.width+1 < g.height then i+g.width else n,
-        if i/g.width > 0 then i-g.width else n] do
-      let coeff := if j >= n || !fieldBool g.active j then 2*mu*dt/0.0001
-        else harmonic mu (floatAt g.viscosity j)*dt/0.0001
-      diag := diag+coeff
-      if j == i+1 then right := right.set! i coeff
-      if j == i+g.width then down := down.set! i coeff
-    diagonal := diagonal.set! i diag
-    rhs := rhs.set! i (rho*(if vertical then floatAt g.vy i else floatAt g.vx i))
-  return {width := g.width,height := g.height,unknown := g.active,diagonal,right,down,rhs,mask_eq := rfl}
+  for y in [:h] do
+    let row := y*w
+    for x in [:w] do
+      let i := row+x
+      if !fieldBool g.active i then continue
+      let mu := floatAt g.viscosity i
+      let rho := floatAt g.density i
+      let wall := 2*mu*dt/0.0001
+      let cR := if x+1 < w && fieldBool g.active (i+1) then harmonic mu (floatAt g.viscosity (i+1))*dt/0.0001 else wall
+      let cL := if x > 0 && fieldBool g.active (i-1) then harmonic mu (floatAt g.viscosity (i-1))*dt/0.0001 else wall
+      let cD := if y+1 < h && fieldBool g.active (i+w) then harmonic mu (floatAt g.viscosity (i+w))*dt/0.0001 else wall
+      let cU := if y > 0 && fieldBool g.active (i-w) then harmonic mu (floatAt g.viscosity (i-w))*dt/0.0001 else wall
+      if x+1 < w then right := right.set! i cR
+      if y+1 < h then down := down.set! i cD
+      diagonal := diagonal.set! i (rho+cR+cL+cD+cU)
+      rhs := rhs.set! i (rho*(if vertical then floatAt g.vy i else floatAt g.vx i))
+  return {width := w,height := h,unknown := g.active,diagonal,right,down,rhs,mask_eq := rfl}
 
 def fluidFace (g : FluidGeometry) (i j : Nat) : Float :=
   if fieldBool g.active i && fieldBool g.active j then
@@ -192,12 +207,33 @@ structure FluidVelocity where
   residual : Float
   iterations : Nat
 
+private def maxAbsActive (active : Array Bool) (a : FloatArray) (n : Nat) : Nat → Float → Float
+  | i, acc =>
+    if i >= n then acc
+    else
+      let acc' := if fieldBool active i then floatMax acc (floatAbs (floatAt a i)) else acc
+      maxAbsActive active a n (i+1) acc'
+termination_by i _ => n-i
+
 /-- Implicit acoustic/pressure correction with mixture compressibility. Liquid
     approaches incompressibility; gas can compress in a sealed headspace. -/
 @[noinline] def projectFluid (g : FluidGeometry) (dt : Float) : FluidVelocity := Id.run do
-  let n := g.width*g.height
-  let ux := (pressureSolve (viscositySystem g dt false) 128 0.00000001).values
-  let vy := (pressureSolve (viscositySystem g dt true) 128 0.00000001).values
+  let w := g.width
+  let h := g.height
+  let n := w*h
+  let hasVx := maxAbsActive g.active g.vx n 0 0 > 0
+  let hasVy := maxAbsActive g.active g.vy n 0 0 > 0
+  let (ux, vy) := if !hasVx && !hasVy then (floats n, floats n) else Id.run do
+    let sysX := viscositySystem g dt false
+    let factors := pressureFactorData sysX
+    let ux := if !hasVx then floats n else (pressureSolvePrepared sysX factors g.vx false 128 0.00000001).values
+    let vy := if !hasVy then floats n else Id.run do
+      let mut rhsY := floats n
+      for i in [:n] do
+        if fieldBool g.active i then rhsY := rhsY.set! i (floatAt g.density i*floatAt g.vy i)
+      let sysY : PressureSystem := {sysX with rhs := rhsY}
+      return (pressureSolvePrepared sysY factors g.vy false 128 0.00000001).values
+    return (ux, vy)
   let mut cellV := floats n
   let mut right := floats n
   let mut down := floats n
@@ -205,52 +241,66 @@ structure FluidVelocity where
   let mut rawV := floats n
   let mut u := floats n
   let mut v := floats n
-  for i in [:n] do
-    if fieldBool g.active i then cellV := cellV.set! i (floatAt vy i+9.81*dt)
-    if i%g.width+1 < g.width then
-      let j := i+1
-      let coeff := fluidFace g i j
-      right := right.set! i coeff
-      if fieldBool g.active i || fieldBool g.active j then
-        let speed := if fieldBool g.active i && fieldBool g.active j then (floatAt ux i+floatAt ux j)/2
-          else if fieldBool g.active i then floatAt ux i else floatAt ux j
-        rawU := rawU.set! i speed
-        if coeff > 0 then u := u.set! i (speed-dt/0.01*coeff*(floatAt g.pressure j-floatAt g.pressure i))
-    if i/g.width+1 < g.height then
-      let j := i+g.width
-      let coeff := fluidFace g i j
-      down := down.set! i coeff
-      if fieldBool g.active i || fieldBool g.active j then
-        let speed := (if fieldBool g.active i && fieldBool g.active j then (floatAt vy i+floatAt vy j)/2
-          else if fieldBool g.active i then floatAt vy i else floatAt vy j)+9.81*dt
-        rawV := rawV.set! i speed
-        if coeff > 0 then v := v.set! i (speed-dt/0.01*coeff*(floatAt g.pressure j-floatAt g.pressure i))
+  let invDx := dt/0.01
+  let gdt := 9.81*dt
+  for y in [:h] do
+    let row := y*w
+    for x in [:w] do
+      let i := row+x
+      let actI := fieldBool g.active i
+      if actI then cellV := cellV.set! i (floatAt vy i+gdt)
+      if x+1 < w then
+        let j := i+1
+        let actJ := fieldBool g.active j
+        if actI || actJ then
+          let coeff := if actI && actJ then 2/floatMax 0.001 (floatAt g.density i+floatAt g.density j) else 0
+          right := right.set! i coeff
+          let speed := if actI && actJ then (floatAt ux i+floatAt ux j)/2
+            else if actI then floatAt ux i else floatAt ux j
+          rawU := rawU.set! i speed
+          if coeff > 0 then u := u.set! i (speed-invDx*coeff*(floatAt g.pressure j-floatAt g.pressure i))
+      if y+1 < h then
+        let j := i+w
+        let actJ := fieldBool g.active j
+        if actI || actJ then
+          let coeff := if actI && actJ then 2/floatMax 0.001 (floatAt g.density i+floatAt g.density j) else 0
+          down := down.set! i coeff
+          let speed := (if actI && actJ then (floatAt vy i+floatAt vy j)/2
+            else if actI then floatAt vy i else floatAt vy j)+gdt
+          rawV := rawV.set! i speed
+          if coeff > 0 then v := v.set! i (speed-invDx*coeff*(floatAt g.pressure j-floatAt g.pressure i))
   let mut diagonal := floats n
   let mut rhs := floats n
-  for i in [:n] do
-    if !fieldBool g.active i then continue
-    let left := if i%g.width > 0 then floatAt right (i-1) else 0
-    let up := if i/g.width > 0 then floatAt down (i-g.width) else 0
-    let divergence := floatAt u i-(if i%g.width > 0 then floatAt u (i-1) else 0)+
-      floatAt v i-(if i/g.width > 0 then floatAt v (i-g.width) else 0)
-    diagonal := diagonal.set! i (floatAt right i+left+floatAt down i+up+floatAt g.compressibility i*0.0001/(dt*dt))
-    rhs := rhs.set! i (-divergence*0.01/dt)
+  let dt2 := dt*dt
+  for y in [:h] do
+    let row := y*w
+    for x in [:w] do
+      let i := row+x
+      if !fieldBool g.active i then continue
+      let left := if x > 0 then floatAt right (i-1) else 0
+      let up := if y > 0 then floatAt down (i-w) else 0
+      let divergence := floatAt u i-(if x > 0 then floatAt u (i-1) else 0)+
+        floatAt v i-(if y > 0 then floatAt v (i-w) else 0)
+      diagonal := diagonal.set! i (floatAt right i+left+floatAt down i+up+floatAt g.compressibility i*0.0001/dt2)
+      rhs := rhs.set! i (-divergence*0.01/dt)
   let system : PressureSystem := {
-    width := g.width
-    height := g.height
+    width := w
+    height := h
     unknown := g.active
     diagonal,right,down,rhs,mask_eq := rfl }
-  let lower := floats n
-  let mut lower := lower
+  let mut lower := floats n
   for i in [:n] do lower := lower.set! i (-floatAt g.pressure i)
   let solution := boundedPressureSolve system lower
   let mut pressure := g.pressure
-  for i in [:n] do
-    if fieldBool g.active i then pressure := pressure.set! i (floatAt g.pressure i+floatAt solution.values i)
-    if i%g.width+1 < g.width && floatAt right i > 0 then
-      u := u.set! i (finiteClamp (-3) 3 (floatAt u i-dt/0.01*floatAt right i*(floatAt solution.values (i+1)-floatAt solution.values i)))
-    if i/g.width+1 < g.height && floatAt down i > 0 then
-      v := v.set! i (finiteClamp (-3) 3 (floatAt v i-dt/0.01*floatAt down i*(floatAt solution.values (i+g.width)-floatAt solution.values i)))
+  for y in [:h] do
+    let row := y*w
+    for x in [:w] do
+      let i := row+x
+      if fieldBool g.active i then pressure := pressure.set! i (floatAt g.pressure i+floatAt solution.values i)
+      if x+1 < w && floatAt right i > 0 then
+        u := u.set! i (finiteClamp (-3) 3 (floatAt u i-invDx*floatAt right i*(floatAt solution.values (i+1)-floatAt solution.values i)))
+      if y+1 < h && floatAt down i > 0 then
+        v := v.set! i (finiteClamp (-3) 3 (floatAt v i-invDx*floatAt down i*(floatAt solution.values (i+w)-floatAt solution.values i)))
   return {
     u := u
     v := v

@@ -231,6 +231,19 @@ def gasCv (m : Mixture) : Nat :=
   21062*m.oxygen+20806*m.nitrogen+28822*m.carbonDioxide+20286*m.hydrogen+
   27376*m.methane+20835*m.carbonMonoxide
 
+@[inline] def sparseGasCv (m : Mixture) : Nat :=
+  let c := weightedNat 0 21062 m.oxygen
+  let c := weightedNat c 20806 m.nitrogen
+  let c := weightedNat c 28822 m.carbonDioxide
+  let c := weightedNat c 20286 m.hydrogen
+  let c := weightedNat c 27376 m.methane
+  weightedNat c 20835 m.carbonMonoxide
+
+@[csimp] theorem gas_cv_sparse_compilation : gasCv = sparseGasCv := by
+  funext m
+  simp only [sparseGasCv,weightedNat_eq,gasCv]
+  omega
+
 /-- Rounded formation reference energies (J/mol), with water referred to ice
     at 0 C. Permanent gases include -R*T0 so their cell energy is internal
     energy; phase/sensible energy is added separately. -/

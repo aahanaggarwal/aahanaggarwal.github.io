@@ -58,11 +58,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 194,
+          "line": 201,
           "column": 1
         },
         "end": {
-          "line": 195,
+          "line": 202,
           "column": 82
         }
       }
@@ -211,11 +211,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 163,
+          "line": 170,
           "column": 1
         },
         "end": {
-          "line": 167,
+          "line": 174,
           "column": 20
         }
       }
@@ -267,11 +267,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 199,
+          "line": 206,
           "column": 1
         },
         "end": {
-          "line": 213,
+          "line": 220,
           "column": 11
         }
       }
@@ -328,11 +328,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 179,
+          "line": 186,
           "column": 1
         },
         "end": {
-          "line": 189,
+          "line": 196,
           "column": 59
         }
       }
@@ -380,11 +380,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 224,
+          "line": 231,
           "column": 1
         },
         "end": {
-          "line": 227,
+          "line": 234,
           "column": 26
         }
       }
@@ -463,10 +463,15 @@
           "lean_array_set",
           "lean_byte_array_get",
           "lean_byte_array_mk",
+          "lean_byte_array_size",
+          "lean_byte_array_uget",
           "lean_float_add",
           "lean_float_array_get",
           "lean_float_array_push",
           "lean_float_array_set",
+          "lean_float_array_size",
+          "lean_float_array_uget",
+          "lean_float_array_uset",
           "lean_float_decLe",
           "lean_float_decLt",
           "lean_float_div",
@@ -517,6 +522,12 @@
           "lean_uint8_add",
           "lean_uint8_dec_eq",
           "lean_uint8_land",
+          "lean_usize_add",
+          "lean_usize_dec_le",
+          "lean_usize_dec_lt",
+          "lean_usize_of_nat",
+          "lean_usize_sub",
+          "lean_usize_to_nat",
           "sqrt"
         ]
       },
@@ -528,11 +539,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 231,
+          "line": 238,
           "column": 1
         },
         "end": {
-          "line": 257,
+          "line": 264,
           "column": 105
         }
       }
@@ -560,10 +571,15 @@
           "lean_array_to_list",
           "lean_byte_array_get",
           "lean_byte_array_mk",
+          "lean_byte_array_size",
+          "lean_byte_array_uget",
           "lean_float_add",
           "lean_float_array_get",
           "lean_float_array_push",
           "lean_float_array_set",
+          "lean_float_array_size",
+          "lean_float_array_uget",
+          "lean_float_array_uset",
           "lean_float_decLe",
           "lean_float_decLt",
           "lean_float_div",
@@ -616,7 +632,12 @@
           "lean_uint8_add",
           "lean_uint8_dec_eq",
           "lean_uint8_land",
+          "lean_usize_add",
+          "lean_usize_dec_le",
+          "lean_usize_dec_lt",
           "lean_usize_of_nat",
+          "lean_usize_sub",
+          "lean_usize_to_nat",
           "sqrt"
         ]
       },
@@ -628,11 +649,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 264,
+          "line": 271,
           "column": 1
         },
         "end": {
-          "line": 267,
+          "line": 274,
           "column": 67
         }
       }
@@ -733,11 +754,10 @@
           "lean_uint32_mod",
           "lean_uint32_mul",
           "lean_uint32_of_nat",
-          "lean_uint32_shift_left",
           "lean_uint32_shift_right",
-          "lean_uint32_sub",
           "lean_uint32_to_nat",
-          "lean_uint8_of_nat"
+          "lean_uint8_of_nat",
+          "lean_uint8_sub"
         ]
       },
       "claims": [],
@@ -752,7 +772,7 @@
           "column": 1
         },
         "end": {
-          "line": 161,
+          "line": 168,
           "column": 16
         }
       }
@@ -833,11 +853,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 229,
+          "line": 236,
           "column": 1
         },
         "end": {
-          "line": 229,
+          "line": 236,
           "column": 97
         }
       }
@@ -863,11 +883,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 259,
+          "line": 266,
           "column": 1
         },
         "end": {
-          "line": 259,
+          "line": 266,
           "column": 81
         }
       }
@@ -893,10 +913,15 @@
           "lean_array_set",
           "lean_byte_array_get",
           "lean_byte_array_mk",
+          "lean_byte_array_size",
+          "lean_byte_array_uget",
           "lean_float_add",
           "lean_float_array_get",
           "lean_float_array_push",
           "lean_float_array_set",
+          "lean_float_array_size",
+          "lean_float_array_uget",
+          "lean_float_array_uset",
           "lean_float_decLe",
           "lean_float_decLt",
           "lean_float_div",
@@ -941,6 +966,12 @@
           "lean_uint8_add",
           "lean_uint8_dec_eq",
           "lean_uint8_land",
+          "lean_usize_add",
+          "lean_usize_dec_le",
+          "lean_usize_dec_lt",
+          "lean_usize_of_nat",
+          "lean_usize_sub",
+          "lean_usize_to_nat",
           "sqrt"
         ]
       },
@@ -984,11 +1015,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 261,
+          "line": 268,
           "column": 1
         },
         "end": {
-          "line": 262,
+          "line": 269,
           "column": 52
         }
       }
@@ -1037,11 +1068,11 @@
         "package": "sand2",
         "file": "Sand2/Interface.lean",
         "start": {
-          "line": 215,
+          "line": 222,
           "column": 1
         },
         "end": {
-          "line": 222,
+          "line": 229,
           "column": 24
         }
       }

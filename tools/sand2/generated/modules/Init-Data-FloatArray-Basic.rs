@@ -8,6 +8,32 @@ pub(crate) unsafe extern "C" fn l_FloatArray_ddata(x_1: Obj) -> Obj {
     r
 }
 
+// Lean: FloatArray.empty
+// Source: <lean>/Init/Data/FloatArray/Basic.lean:33:1
+static C_l_FloatArray_dempty: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l_FloatArray_dempty__init() -> Obj {
+    let x_1: Obj = l_FloatArray_dempty_d__closed__0();
+    return x_1;
+}
+#[inline]
+pub(crate) unsafe fn l_FloatArray_dempty() -> Obj {
+    C_l_FloatArray_dempty.get(l_FloatArray_dempty__init)
+}
+
+// Lean: FloatArray.empty._closed_0
+// Compiled from: FloatArray.empty
+// Source: <lean>/Init/Data/FloatArray/Basic.lean:33:1
+static C_l_FloatArray_dempty_d__closed__0: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l_FloatArray_dempty_d__closed__0__init() -> Obj {
+    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = l_FloatArray_demptyWithCapacity(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l_FloatArray_dempty_d__closed__0() -> Obj {
+    C_l_FloatArray_dempty_d__closed__0.get(l_FloatArray_dempty_d__closed__0__init)
+}
+
 // Lean: FloatArray.emptyWithCapacity
 // Source: <lean>/Init/Data/FloatArray/Basic.lean:29:1
 #[inline(always)]
@@ -37,6 +63,30 @@ pub(crate) unsafe extern "C" fn l_FloatArray_dpush(x_1: Obj, x_2: f64) -> Obj {
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_FloatArray_dset_x21_(x_1: Obj, x_2: Obj, x_3: f64) -> Obj {
     let r: Obj = rt::intrinsics::lean_float_array_set(x_1, x_2, x_3);
+    r
+}
+
+// Lean: FloatArray.size
+// Source: <lean>/Init/Data/FloatArray/Basic.lean:46:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_FloatArray_dsize(x_1: Obj) -> Obj {
+    let r: Obj = rt::intrinsics::lean_float_array_size(x_1);
+    r
+}
+
+// Lean: FloatArray.uget
+// Source: <lean>/Init/Data/FloatArray/Basic.lean:54:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_FloatArray_duget(x_1: Obj, x_2: usize, x_3: Obj) -> f64 {
+    let r: f64 = rt::intrinsics::lean_float_array_uget(x_1, x_2);
+    r
+}
+
+// Lean: FloatArray.uset
+// Source: <lean>/Init/Data/FloatArray/Basic.lean:78:1
+#[inline(always)]
+pub(crate) unsafe extern "C" fn l_FloatArray_duset(x_1: Obj, x_2: usize, x_3: f64, x_4: Obj) -> Obj {
+    let r: Obj = rt::intrinsics::lean_float_array_uset(x_1, x_2, x_3);
     r
 }
 

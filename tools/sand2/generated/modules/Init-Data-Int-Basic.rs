@@ -58,7 +58,7 @@ pub(crate) unsafe extern "C" fn l_Int_dmul(x_1: Obj, x_2: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:317:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dnatAbs(x_1: Obj) -> Obj {
-    let r: Obj = rt::intrinsics::lean_nat_abs(x_1);
+    let r: Obj = crate::runtime_arithmetic::lean_nat_abs(x_1);
     r
 }
 
@@ -66,7 +66,7 @@ pub(crate) unsafe extern "C" fn l_Int_dnatAbs(x_1: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:108:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dneg(x_1: Obj) -> Obj {
-    let r: Obj = rt::intrinsics::lean_int_neg(x_1);
+    let r: Obj = crate::runtime_arithmetic::lean_int_neg(x_1);
     r
 }
 
