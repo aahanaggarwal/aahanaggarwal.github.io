@@ -17,6 +17,11 @@ num-traits = "=0.2.19"
 [build-dependencies]
 lungo-build = "=1.117.0"
 
+[patch.crates-io]
+lungo = { path = "vendor/lungo" }
+lungo-runtime = { path = "vendor/lungo-runtime" }
+lungo-codegen = { path = "vendor/lungo-codegen" }
+
 [profile.release]
 opt-level = 3
 lto = true

@@ -74,23 +74,23 @@ pub(crate) unsafe extern "C" fn l_Sand2_dWaterRegime_dctorElim_d__redArg_d__boxe
 pub(crate) unsafe extern "C" fn l_Sand2_dWaterRegime_dctorIdx(x_1: u8) -> Obj {
     match x_1 {
         0 => {
-            let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_2: Obj = rt::lean_box_u64(0u64);
             return x_2;
         }
         1 => {
-            let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_3: Obj = rt::lean_box_u64(1u64);
             return x_3;
         }
         2 => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_4: Obj = rt::lean_box_u64(2u64);
             return x_4;
         }
         3 => {
-            let x_5: Obj = rt::nat::lean_usize_to_nat(3);
+            let x_5: Obj = rt::lean_box_u64(3u64);
             return x_5;
         }
         _ => {
-            let x_6: Obj = rt::nat::lean_usize_to_nat(4);
+            let x_6: Obj = rt::lean_box_u64(4u64);
             return x_6;
         }
     }
@@ -210,15 +210,15 @@ pub(crate) unsafe extern "C" fn l_Sand2_dWaterRegime_dmelting_delim_d__redArg_d_
 // Lean: Sand2.WaterRegime.ofNat
 // Source: lean/Sand2/Thermodynamics.lean
 pub(crate) unsafe extern "C" fn l_Sand2_dWaterRegime_dofNat(x_1: Obj) -> u8 {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_2: Obj = rt::lean_box_u64(1u64);
     let x_3: u8 = l_Nat_dble(x_1, x_2);
     match x_3 {
         0 => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_4: Obj = rt::lean_box_u64(2u64);
             let x_5: u8 = l_Nat_dble(x_1, x_4);
             match x_5 {
                 0 => {
-                    let x_6: Obj = rt::nat::lean_usize_to_nat(3);
+                    let x_6: Obj = rt::lean_box_u64(3u64);
                     let x_7: u8 = l_Nat_dble(x_1, x_6);
                     match x_7 {
                         0 => {
@@ -238,7 +238,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dWaterRegime_dofNat(x_1: Obj) -> u8 {
             }
         }
         _ => {
-            let x_11: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_11: Obj = rt::lean_box_u64(0u64);
             let x_12: u8 = l_Nat_dble(x_1, x_11);
             match x_12 {
                 0 => {
@@ -315,7 +315,7 @@ pub(crate) unsafe fn l_Sand2_dboilingWater() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:9:2
 static C_l_Sand2_dboilingWater_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dboilingWater_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(75200000);
+    let x_1: Obj = rt::lean_box_u64(75200000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -341,7 +341,7 @@ pub(crate) unsafe fn l_Sand2_dfusionWater() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:5:1
 static C_l_Sand2_dfusionWater_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dfusionWater_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(33400000);
+    let x_1: Obj = rt::lean_box_u64(33400000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -459,7 +459,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                     'b31: {
                         match x_1 {
                             0 => {
-                                let x_38: Obj = rt::nat::lean_usize_to_nat(1024);
+                                let x_38: Obj = rt::lean_box_u64(1024u64);
                                 let x_39: u8 = l_Nat_ddecLe(x_38, x_2);
                                 match x_39 {
                                     0 => {
@@ -475,7 +475,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                                 }
                             }
                             1 => {
-                                let x_42: Obj = rt::nat::lean_usize_to_nat(1024);
+                                let x_42: Obj = rt::lean_box_u64(1024u64);
                                 let x_43: u8 = l_Nat_ddecLe(x_42, x_2);
                                 match x_43 {
                                     0 => {
@@ -491,7 +491,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                                 }
                             }
                             2 => {
-                                let x_46: Obj = rt::nat::lean_usize_to_nat(1024);
+                                let x_46: Obj = rt::lean_box_u64(1024u64);
                                 let x_47: u8 = l_Nat_ddecLe(x_46, x_2);
                                 match x_47 {
                                     0 => {
@@ -507,7 +507,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                                 }
                             }
                             3 => {
-                                let x_50: Obj = rt::nat::lean_usize_to_nat(1024);
+                                let x_50: Obj = rt::lean_box_u64(1024u64);
                                 let x_51: u8 = l_Nat_ddecLe(x_50, x_2);
                                 match x_51 {
                                     0 => {
@@ -523,7 +523,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                                 }
                             }
                             _ => {
-                                let x_54: Obj = rt::nat::lean_usize_to_nat(1024);
+                                let x_54: Obj = rt::lean_box_u64(1024u64);
                                 let x_55: u8 = l_Nat_ddecLe(x_54, x_2);
                                 match x_55 {
                                     0 => {
@@ -548,7 +548,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                     let x_35: u8 = 0u8;
                     let x_36: Obj = rt::lean_alloc_ctor(6, 1, 1);
                     rt::lean_ctor_set(x_36, 0, x_34);
-                    rt::lean_ctor_set_uint8(x_36, ::core::mem::size_of::<usize>(), x_35);
+                    rt::lean_ctor_set_uint8(x_36, ::core::mem::size_of::<Obj>(), x_35);
                     let x_37: Obj = l_Repr_daddAppParen(x_36, x_2);
                     return x_37;
                 }
@@ -560,7 +560,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
                 let x_28: u8 = 0u8;
                 let x_29: Obj = rt::lean_alloc_ctor(6, 1, 1);
                 rt::lean_ctor_set(x_29, 0, x_27);
-                rt::lean_ctor_set_uint8(x_29, ::core::mem::size_of::<usize>(), x_28);
+                rt::lean_ctor_set_uint8(x_29, ::core::mem::size_of::<Obj>(), x_28);
                 let x_30: Obj = l_Repr_daddAppParen(x_29, x_2);
                 return x_30;
             }
@@ -572,7 +572,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
             let x_21: u8 = 0u8;
             let x_22: Obj = rt::lean_alloc_ctor(6, 1, 1);
             rt::lean_ctor_set(x_22, 0, x_20);
-            rt::lean_ctor_set_uint8(x_22, ::core::mem::size_of::<usize>(), x_21);
+            rt::lean_ctor_set_uint8(x_22, ::core::mem::size_of::<Obj>(), x_21);
             let x_23: Obj = l_Repr_daddAppParen(x_22, x_2);
             return x_23;
         }
@@ -584,7 +584,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
         let x_14: u8 = 0u8;
         let x_15: Obj = rt::lean_alloc_ctor(6, 1, 1);
         rt::lean_ctor_set(x_15, 0, x_13);
-        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<usize>(), x_14);
+        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<Obj>(), x_14);
         let x_16: Obj = l_Repr_daddAppParen(x_15, x_2);
         return x_16;
     }
@@ -596,7 +596,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprWaterRegime_drepr(x_1: u8, x_2:
     let x_7: u8 = 0u8;
     let x_8: Obj = rt::lean_alloc_ctor(6, 1, 1);
     rt::lean_ctor_set(x_8, 0, x_6);
-    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<usize>(), x_7);
+    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<Obj>(), x_7);
     let x_9: Obj = l_Repr_daddAppParen(x_8, x_2);
     return x_9;
 }
@@ -644,7 +644,7 @@ pub(crate) unsafe fn l_Sand2_dinstReprWaterRegime_drepr_d__closed__1() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:14:30
 static C_l_Sand2_dinstReprWaterRegime_drepr_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinstReprWaterRegime_drepr_d__closed__10__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_1: Obj = rt::lean_box_u64(2u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -658,7 +658,7 @@ pub(crate) unsafe fn l_Sand2_dinstReprWaterRegime_drepr_d__closed__10() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:14:30
 static C_l_Sand2_dinstReprWaterRegime_drepr_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinstReprWaterRegime_drepr_d__closed__11__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -782,12 +782,12 @@ pub(crate) unsafe fn l_Sand2_dinstReprWaterRegime_drepr_d__closed__9() -> Obj {
 // Lean: Sand2.internalLatentWaterAt
 // Source: lean/Sand2/Thermodynamics.lean:267:1
 pub(crate) unsafe extern "C" fn l_Sand2_dinternalLatentWaterAt(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(18);
+    let x_2: Obj = rt::lean_box_u64(18u64);
     let x_3: Obj = l_Sand2_dlatentWaterAt(x_1);
     let x_4: Obj = l_Nat_dmul(x_2, x_3);
     rt::lean_dec(x_3);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(8314);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(27315);
+    let x_5: Obj = rt::lean_box_u64(8314u64);
+    let x_6: Obj = rt::lean_box_u64(27315u64);
     let x_7: Obj = l_Nat_dadd(x_1, x_6);
     let x_8: Obj = l_Nat_dmul(x_5, x_7);
     rt::lean_dec(x_7);
@@ -809,8 +809,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalLatentWaterAt_d__boxed(x_1: Obj
 // Lean: Sand2.latentWaterAt
 // Source: lean/Sand2/Thermodynamics.lean:257:1
 pub(crate) unsafe extern "C" fn l_Sand2_dlatentWaterAt(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(247500000);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(2180);
+    let x_2: Obj = rt::lean_box_u64(247500000u64);
+    let x_3: Obj = rt::lean_box_u64(2180u64);
     let x_4: Obj = l_Nat_dmul(x_3, x_1);
     let x_5: Obj = l_Nat_dsub(x_2, x_4);
     rt::lean_dec(x_4);
@@ -839,7 +839,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dphaseFraction(x_1: Obj, x_2: Obj, x_3: 
             rt::lean_dec(x_7);
             let mut x_10: Obj;
             'b9: {
-                let x_13: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_13: Obj = rt::lean_box_u64(1u64);
                 let x_14: Obj = l_Int_dsub(x_3, x_2);
                 let x_15: Obj = l_Int_dtoNat(x_14);
                 rt::lean_dec(x_14);
@@ -953,7 +953,7 @@ pub(crate) unsafe fn l_Sand2_dvaporWater() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:10:2
 static C_l_Sand2_dvaporWater_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dvaporWater_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(300900000);
+    let x_1: Obj = rt::lean_box_u64(300900000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -1091,7 +1091,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterRegime_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:25:1
 static C_l_Sand2_dwaterRegime_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterRegime_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -1154,7 +1154,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperature_d__boxed(x_1: Obj) -> 
 // Source: lean/Sand2/Thermodynamics.lean:71:1
 static C_l_Sand2_dwaterTemperature_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperature_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2100);
+    let x_1: Obj = rt::lean_box_u64(2100u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -1168,7 +1168,7 @@ pub(crate) unsafe fn l_Sand2_dwaterTemperature_d__closed__0() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:71:1
 static C_l_Sand2_dwaterTemperature_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperature_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(4180);
+    let x_1: Obj = rt::lean_box_u64(4180u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -1182,7 +1182,7 @@ pub(crate) unsafe fn l_Sand2_dwaterTemperature_d__closed__1() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:71:1
 static C_l_Sand2_dwaterTemperature_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperature_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(10000);
+    let x_1: Obj = rt::lean_box_u64(10000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -1196,7 +1196,7 @@ pub(crate) unsafe fn l_Sand2_dwaterTemperature_d__closed__2() -> Obj {
 // Source: lean/Sand2/Thermodynamics.lean:71:1
 static C_l_Sand2_dwaterTemperature_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperature_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2000);
+    let x_1: Obj = rt::lean_box_u64(2000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

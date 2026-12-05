@@ -38,7 +38,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_demptyPortion(x_1: Obj) -> Ob
 // Source: lean/Sand2/Portions.lean:86:1
 static C_l_Sand2_dChemistry_demptyPortion_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dChemistry_demptyPortion_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_2, 0, x_1);
     rt::lean_ctor_set(x_2, 1, x_1);
@@ -171,7 +171,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dpartialGasPortion(x_1: Obj, 
     let x_5: Obj = l_Sand2_dChemistry_dgasPart(x_1, x_2, x_4);
     let mut x_7: Obj;
     'b6: {
-        let x_39: Obj = rt::nat::lean_usize_to_nat(1);
+        let x_39: Obj = rt::lean_box_u64(1u64);
         let x_40: u8 = l_Nat_ddecLe(x_39, x_2);
         match x_40 {
             0 => {
@@ -244,7 +244,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dpartialGasPortion(x_1: Obj, 
             }
         }
     }
-    let x_17: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_17: Obj = rt::lean_box_u64(0u64);
     let x_18: Obj = l_Nat_ddiv(x_3, x_7);
     let mut x_20: Obj;
     'b19: {
@@ -493,7 +493,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dpartialGasPortionFast(x_1: O
                                 'b221: {
                                     let mut x_229: Obj;
                                     'b228: {
-                                        let x_234: Obj = rt::nat::lean_usize_to_nat(1);
+                                        let x_234: Obj = rt::lean_box_u64(1u64);
                                         let x_235: u8 = l_Nat_ddecLe(x_234, x_2);
                                         match x_235 {
                                             0 => {
@@ -506,7 +506,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dChemistry_dpartialGasPortionFast(x_1: O
                                             }
                                         }
                                     }
-                                    let x_230: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_230: Obj = rt::lean_box_u64(0u64);
                                     let x_231: u8 = l_Nat_ddecEq(x_3, x_230);
                                     match x_231 {
                                         0 => {
@@ -1157,9 +1157,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_doneWayPortionEditCached_d__redArg(x_1: 
     let x_19: Obj = rt::lean_ctor_get(x_1, 11);
     let x_20: Obj = rt::lean_ctor_get(x_1, 12);
     let x_21: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_22: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_23: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_24: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_22: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_23: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_24: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_25: Obj = rt::lean_ctor_get(x_1, 14);
     let x_26: Obj = rt::lean_ctor_get(x_1, 15);
     let x_27: Obj = rt::lean_ctor_get(x_3, 0);
@@ -1226,9 +1226,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_doneWayPortionEditCached_d__redArg(x_1: 
     let x_49: Obj = rt::lean_ctor_get(x_2, 11);
     let x_50: Obj = rt::lean_ctor_get(x_2, 12);
     let x_51: Obj = rt::lean_ctor_get(x_2, 13);
-    let x_52: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>());
-    let x_53: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_54: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_52: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>());
+    let x_53: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_54: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_55: Obj = rt::lean_ctor_get(x_2, 14);
     let x_56: Obj = rt::lean_ctor_get(x_2, 15);
     let mut x_58: Obj;
@@ -1326,9 +1326,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_doneWayPortionEditCached_d__redArg(x_1: 
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<usize>(), x_22);
-    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<usize>() + 1, x_23);
-    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<usize>() + 2, x_24);
+    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<Obj>(), x_22);
+    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<Obj>() + 1, x_23);
+    rt::lean_ctor_set_uint8(x_68, 16 * ::core::mem::size_of::<Obj>() + 2, x_24);
     let x_69: Obj = l_Sand2_dChemistry_dadd(x_38, x_27);
     rt::lean_dec_ref(x_38);
     let x_70: Obj = l_Nat_dadd(x_39, x_28);
@@ -1398,9 +1398,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_doneWayPortionEditCached_d__redArg(x_1: 
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<usize>(), x_52);
-    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<usize>() + 1, x_53);
-    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<usize>() + 2, x_54);
+    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<Obj>(), x_52);
+    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<Obj>() + 1, x_53);
+    rt::lean_ctor_set_uint8(x_78, 16 * ::core::mem::size_of::<Obj>() + 2, x_54);
     let mut x_80: Obj;
     'b79: {
         match x_8 {
@@ -1481,9 +1481,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEdit(x_1: Obj, x_2: Obj, x_3: Ob
     rt::lean_inc(x_27);
     let x_28: Obj = rt::lean_ctor_get(x_17, 13);
     rt::lean_inc(x_28);
-    let x_29: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<usize>());
-    let x_30: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_31: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_29: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<Obj>());
+    let x_30: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_31: u8 = rt::lean_ctor_get_uint8(x_17, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_32: Obj = rt::lean_ctor_get(x_17, 14);
     rt::lean_inc(x_32);
     let x_33: Obj = rt::lean_ctor_get(x_17, 15);
@@ -1509,9 +1509,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEdit(x_1: Obj, x_2: Obj, x_3: Ob
     let x_46: Obj = rt::lean_ctor_get(x_37, 11);
     let x_47: Obj = rt::lean_ctor_get(x_37, 12);
     let x_48: Obj = rt::lean_ctor_get(x_37, 13);
-    let x_49: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<usize>());
-    let x_50: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_51: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_49: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<Obj>());
+    let x_50: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_51: u8 = rt::lean_ctor_get_uint8(x_37, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_52: Obj = rt::lean_ctor_get(x_37, 14);
     let x_53: Obj = rt::lean_ctor_get(x_37, 15);
     let mut x_55: Obj;
@@ -1659,9 +1659,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEdit(x_1: Obj, x_2: Obj, x_3: Ob
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<usize>(), x_29);
-    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<usize>() + 1, x_30);
-    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<usize>() + 2, x_31);
+    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<Obj>(), x_29);
+    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<Obj>() + 1, x_30);
+    rt::lean_ctor_set_uint8(x_70, 16 * ::core::mem::size_of::<Obj>() + 2, x_31);
     let x_71: Obj = l_Int_dsub(x_57, x_6);
     rt::lean_dec(x_57);
     let x_72: Obj = l_Int_dadd(x_71, x_5);
@@ -1702,9 +1702,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEdit(x_1: Obj, x_2: Obj, x_3: Ob
                 rt::lean_ctor_set(x_82, 13, x_48);
                 rt::lean_ctor_set(x_82, 14, x_52);
                 rt::lean_ctor_set(x_82, 15, x_53);
-                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>(), x_49);
-                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>() + 1, x_50);
-                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>() + 2, x_51);
+                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>(), x_49);
+                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>() + 1, x_50);
+                rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>() + 2, x_51);
                 x_78 = x_82;
                 break 'b77;
             }
@@ -1792,9 +1792,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEditCached_d__redArg(x_1: Obj, x
     rt::lean_inc(x_17);
     let x_18: Obj = rt::lean_ctor_get(x_7, 13);
     rt::lean_inc(x_18);
-    let x_19: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<usize>());
-    let x_20: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_21: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_19: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<Obj>());
+    let x_20: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_21: u8 = rt::lean_ctor_get_uint8(x_7, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_22: Obj = rt::lean_ctor_get(x_7, 14);
     rt::lean_inc(x_22);
     let x_23: Obj = rt::lean_ctor_get(x_7, 15);
@@ -1827,9 +1827,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEditCached_d__redArg(x_1: Obj, x
     let x_42: Obj = rt::lean_ctor_get(x_33, 11);
     let x_43: Obj = rt::lean_ctor_get(x_33, 12);
     let x_44: Obj = rt::lean_ctor_get(x_33, 13);
-    let x_45: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<usize>());
-    let x_46: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_47: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_45: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<Obj>());
+    let x_46: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_47: u8 = rt::lean_ctor_get_uint8(x_33, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_48: Obj = rt::lean_ctor_get(x_33, 14);
     let x_49: Obj = rt::lean_ctor_get(x_33, 15);
     let mut x_51: Obj;
@@ -1974,9 +1974,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEditCached_d__redArg(x_1: Obj, x
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<usize>(), x_19);
-    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<usize>() + 1, x_20);
-    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<usize>() + 2, x_21);
+    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<Obj>(), x_19);
+    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<Obj>() + 1, x_20);
+    rt::lean_ctor_set_uint8(x_66, 16 * ::core::mem::size_of::<Obj>() + 2, x_21);
     let x_67: Obj = l_Int_dsub(x_53, x_30);
     rt::lean_dec(x_30);
     rt::lean_dec(x_53);
@@ -2023,9 +2023,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dportionEditCached_d__redArg(x_1: Obj, x
                 rt::lean_ctor_set(x_76, 13, x_44);
                 rt::lean_ctor_set(x_76, 14, x_48);
                 rt::lean_ctor_set(x_76, 15, x_49);
-                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<usize>(), x_45);
-                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<usize>() + 1, x_46);
-                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<usize>() + 2, x_47);
+                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<Obj>(), x_45);
+                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<Obj>() + 1, x_46);
+                rt::lean_ctor_set_uint8(x_76, 16 * ::core::mem::size_of::<Obj>() + 2, x_47);
                 x_74 = x_76;
                 break 'b73;
             }
@@ -2094,9 +2094,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceExchangedMatter_d__redArg(x_1: O
     let x_21: Obj = rt::lean_ctor_get(x_1, 11);
     let x_22: Obj = rt::lean_ctor_get(x_1, 12);
     let x_23: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_24: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_25: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_26: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_24: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_25: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_26: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_27: Obj = rt::lean_ctor_get(x_1, 14);
     let x_28: Obj = rt::lean_ctor_get(x_1, 15);
     let x_29: Obj = rt::lean_ctor_get(x_2, 1);
@@ -2227,9 +2227,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceExchangedMatter_d__redArg(x_1: O
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<usize>(), x_24);
-    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<usize>() + 1, x_25);
-    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<usize>() + 2, x_26);
+    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<Obj>(), x_24);
+    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<Obj>() + 1, x_25);
+    rt::lean_ctor_set_uint8(x_46, 16 * ::core::mem::size_of::<Obj>() + 2, x_26);
     return x_46;
 }
 

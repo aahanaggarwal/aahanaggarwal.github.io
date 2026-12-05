@@ -58,13 +58,13 @@ pub(crate) unsafe extern "C" fn l_Sand2_dboundedPressureSolve(x_1: Obj, x_2: Obj
         }
     }
     let x_11: f64 = l_Float_dmul(x_8, x_10);
-    let x_12: Obj = rt::nat::lean_usize_to_nat(192);
+    let x_12: Obj = rt::lean_box_u64(192u64);
     let x_13: Obj = l_Sand2_dpressureSolve(x_1, x_12, x_11);
     let x_14: Obj = rt::lean_ctor_get(x_13, 0);
     rt::lean_inc_ref(x_14);
     let x_15: Obj = rt::lean_ctor_get(x_13, 1);
     rt::lean_inc(x_15);
-    let x_16: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_16: Obj = rt::lean_box_u64(0u64);
     let x_17: f64 = l_Sand2_dfloatAbs_d__closed__0();
     rt::lean_inc(x_7);
     let x_18: Obj = l_Sand2_dfloats(x_7, x_17);
@@ -138,7 +138,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dboundedPressureSolve(x_1: Obj, x_2: Obj
     }
     let x_38: f64 = rt::lean_unbox_float(x_31);
     rt::lean_dec(x_31);
-    rt::lean_ctor_set_float(x_37, 2 * ::core::mem::size_of::<usize>(), x_38);
+    rt::lean_ctor_set_float(x_37, 2 * ::core::mem::size_of::<Obj>(), x_38);
     return x_37;
 }
 
@@ -156,9 +156,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dboundedPressureSolve_d__boxed(x_1: Obj,
 // Source: lean/Sand2/FluidNumerics.lean:601:1
 static C_l_Sand2_dboundedPressureSolve_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dboundedPressureSolve_d__closed__0__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(9);
+    let x_1: Obj = rt::lean_box_u64(9u64);
     let x_2: u8 = 1u8;
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(1u64);
     let x_4: f64 = l_Float_dofScientific(x_3, x_2, x_1);
     return x_4;
 }
@@ -172,9 +172,9 @@ pub(crate) unsafe fn l_Sand2_dboundedPressureSolve_d__closed__0() -> f64 {
 // Source: lean/Sand2/FluidNumerics.lean:601:1
 static C_l_Sand2_dboundedPressureSolve_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dboundedPressureSolve_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(8);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(1u64);
+    let x_2: Obj = rt::lean_box_u64(8u64);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
@@ -302,7 +302,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfloatAbs_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/FluidNumerics.lean:12:1
 static C_l_Sand2_dfloatAbs_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dfloatAbs_d__closed__0__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: f64 = l_Float_dofNat(x_1);
     return x_2;
 }
@@ -368,7 +368,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfloatInt_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/FluidNumerics.lean:10:1
 static C_l_Sand2_dfloatInt_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dfloatInt_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -453,8 +453,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfloatNat_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/FluidNumerics.lean:41:1
 pub(crate) unsafe extern "C" fn l_Sand2_dfloats(x_1: Obj, x_2: f64) -> Obj {
     let x_3: Obj = l_FloatArray_demptyWithCapacity(x_1);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_4: Obj = rt::lean_box_u64(0u64);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_6, 0, x_4);
     rt::lean_ctor_set(x_6, 1, x_1);
@@ -647,7 +647,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureApplyInto(x_1: Obj, x_2: Obj, x
                                 break 'b11;
                             }
                             _ => {
-                                let x_23: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_23: Obj = rt::lean_box_u64(1u64);
                                 let x_24: u8 = l_Nat_ddecLe(x_23, x_10);
                                 match x_24 {
                                     0 => {
@@ -731,8 +731,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureApplyInto(x_1: Obj, x_2: Obj, x
             }
         }
     }
-    let x_12: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_13: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_12: Obj = rt::lean_box_u64(0u64);
+    let x_13: Obj = rt::lean_box_u64(1u64);
     let x_14: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_14, 0, x_12);
     rt::lean_ctor_set(x_14, 1, x_10);
@@ -761,7 +761,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureComplementarityResidual(x_1: Ob
     let x_7: Obj = rt::lean_ctor_get(x_1, 7);
     let x_8: Obj = l_Sand2_dpressureApply(x_1, x_3);
     let x_9: Obj = l_Nat_dmul(x_4, x_5);
-    let x_10: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_10: Obj = rt::lean_box_u64(0u64);
     let x_11: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_12: f64 = l___private_dSand2_dFluidNumerics_d0_dSand2_dcomplementarityFromAppliedLoop(x_7, x_6, x_2, x_3, x_8, x_9, x_10, x_11);
     rt::lean_dec(x_9);
@@ -836,7 +836,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureDot(x_1: Obj, x_2: Obj, x_3: Ob
             }
         }
     }
-    let x_9: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_9: Obj = rt::lean_box_u64(0u64);
     let x_10: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_11: f64 = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgDotLoop(x_6, x_2, x_3, x_7, x_9, x_10);
     rt::lean_dec(x_7);
@@ -861,11 +861,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureFactorApply(x_1: Obj, x_2: Obj,
     let x_4: Obj = rt::lean_ctor_get(x_1, 0);
     let x_5: Obj = rt::lean_ctor_get(x_1, 1);
     let x_6: Obj = l_Nat_dmul(x_4, x_5);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: f64 = l_Sand2_dfloatAbs_d__closed__0();
     rt::lean_inc(x_6);
     let x_9: Obj = l_Sand2_dfloats(x_6, x_8);
-    let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_10: Obj = rt::lean_box_u64(1u64);
     let x_11: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_11, 0, x_7);
     rt::lean_ctor_set(x_11, 1, x_6);
@@ -936,7 +936,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureFactorApplyInto(x_1: Obj, x_2: 
                                 break 'b11;
                             }
                             _ => {
-                                let x_24: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_24: Obj = rt::lean_box_u64(1u64);
                                 let x_25: u8 = l_Nat_ddecLe(x_24, x_10);
                                 match x_25 {
                                     0 => {
@@ -1054,8 +1054,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureFactorApplyInto(x_1: Obj, x_2: 
             }
         }
     }
-    let x_12: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_13: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_12: Obj = rt::lean_box_u64(0u64);
+    let x_13: Obj = rt::lean_box_u64(1u64);
     rt::lean_inc(x_10);
     let x_14: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_14, 0, x_12);
@@ -1085,11 +1085,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureFactorData(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
     let x_4: Obj = l_Nat_dmul(x_2, x_3);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: f64 = l_Sand2_dfloatAbs_d__closed__0();
     rt::lean_inc(x_4);
     let x_7: Obj = l_Sand2_dfloats(x_4, x_6);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_8: Obj = rt::lean_box_u64(1u64);
     let x_9: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_9, 0, x_5);
     rt::lean_ctor_set(x_9, 1, x_4);
@@ -1204,7 +1204,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureMaskArray_d__lam__0(x_1: Obj, x
                     }
                 }
                 let x_48: Obj = l_Nat_dmod(x_4, x_1);
-                let x_49: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_49: Obj = rt::lean_box_u64(1u64);
                 let x_50: Obj = l_Nat_dadd(x_48, x_49);
                 let x_51: u8 = l_Nat_ddecLt(x_50, x_1);
                 rt::lean_dec(x_50);
@@ -1243,7 +1243,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureMaskArray_d__lam__0(x_1: Obj, x
                     }
                 }
             }
-            let x_39: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_39: Obj = rt::lean_box_u64(0u64);
             let x_40: u8 = l_Nat_ddecLt(x_39, x_36);
             rt::lean_dec(x_36);
             match x_40 {
@@ -1374,11 +1374,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressurePrecondition(x_1: Obj, x_2: Obj
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_1, 1);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_6: Obj = rt::lean_box_u64(0u64);
     let x_7: f64 = l_Sand2_dfloatAbs_d__closed__0();
     rt::lean_inc(x_5);
     let x_8: Obj = l_Sand2_dfloats(x_5, x_7);
-    let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_9: Obj = rt::lean_box_u64(1u64);
     let x_10: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_10, 0, x_6);
     rt::lean_ctor_set(x_10, 1, x_5);
@@ -1404,10 +1404,10 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureResidual(x_1: Obj, x_2: Obj) ->
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_1, 1);
     let x_5: Obj = l_Sand2_dpressureApply(x_1, x_2);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_6: Obj = rt::lean_box_u64(0u64);
     let x_7: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_8: Obj = l_Nat_dmul(x_3, x_4);
-    let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_9: Obj = rt::lean_box_u64(1u64);
     let x_10: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_10, 0, x_6);
     rt::lean_ctor_set(x_10, 1, x_8);
@@ -1437,7 +1437,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureRhsMagnitude(x_1: Obj) -> f64 {
     let x_4: Obj = rt::lean_ctor_get(x_1, 6);
     let x_5: Obj = rt::lean_ctor_get(x_1, 7);
     let x_6: Obj = l_Nat_dmul(x_2, x_3);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_9: f64 = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgMaxAbsLoop(x_5, x_4, x_6, x_7, x_8);
     rt::lean_dec(x_6);
@@ -1461,7 +1461,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolve(x_1: Obj, x_2: Obj, x_3: 
     let x_5: Obj = rt::lean_ctor_get(x_1, 1);
     let x_6: Obj = rt::lean_ctor_get(x_1, 6);
     let x_7: Obj = l_Nat_dmul(x_4, x_5);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_8: Obj = rt::lean_box_u64(0u64);
     let x_9: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_10: f64 = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgMaxAbsAllLoop(x_6, x_7, x_8, x_9);
     let x_11: u8 = l_Float_ddecLe(x_10, x_3);
@@ -1480,7 +1480,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolve(x_1: Obj, x_2: Obj, x_3: 
             let x_16: Obj = rt::lean_alloc_ctor(0, 2, 8);
             rt::lean_ctor_set(x_16, 0, x_15);
             rt::lean_ctor_set(x_16, 1, x_8);
-            rt::lean_ctor_set_float(x_16, 2 * ::core::mem::size_of::<usize>(), x_10);
+            rt::lean_ctor_set_float(x_16, 2 * ::core::mem::size_of::<Obj>(), x_10);
             return x_16;
         }
     }
@@ -1530,7 +1530,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolvePrepared(x_1: Obj, x_2: Ob
                 }
             }
         }
-        let x_49: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_49: Obj = rt::lean_box_u64(0u64);
         let x_50: f64 = l_Sand2_dfloatAbs_d__closed__0();
         rt::lean_inc(x_11);
         let x_51: Obj = l_Sand2_dfloats(x_11, x_50);
@@ -1576,7 +1576,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolvePrepared(x_1: Obj, x_2: Ob
             rt::lean_inc(x_11);
             let x_21: Obj = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgCopyFloats(x_20, x_11);
             let x_22: f64 = l_Sand2_dpressureDot(x_1, x_17, x_20);
-            let x_23: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_23: Obj = rt::lean_box_u64(1u64);
             rt::lean_inc_n(x_13, 2);
             let x_24: Obj = rt::lean_alloc_ctor(0, 3, 0);
             rt::lean_ctor_set(x_24, 0, x_13);
@@ -1634,7 +1634,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolvePrepared(x_1: Obj, x_2: Ob
             rt::lean_ctor_set(x_44, 1, x_43);
             let x_45: f64 = rt::lean_unbox_float(x_42);
             rt::lean_dec(x_42);
-            rt::lean_ctor_set_float(x_44, 2 * ::core::mem::size_of::<usize>(), x_45);
+            rt::lean_ctor_set_float(x_44, 2 * ::core::mem::size_of::<Obj>(), x_45);
             return x_44;
         }
         _ => {
@@ -1646,7 +1646,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpressureSolvePrepared(x_1: Obj, x_2: Ob
             let x_46: Obj = rt::lean_alloc_ctor(0, 2, 8);
             rt::lean_ctor_set(x_46, 0, x_14);
             rt::lean_ctor_set(x_46, 1, x_13);
-            rt::lean_ctor_set_float(x_46, 2 * ::core::mem::size_of::<usize>(), x_18);
+            rt::lean_ctor_set_float(x_46, 2 * ::core::mem::size_of::<Obj>(), x_18);
             return x_46;
         }
     }
@@ -1746,14 +1746,14 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     match x_22 {
                         0 => {
                             let x_23: Obj = rt::lean_ctor_get(x_4, 0);
-                            let x_24: Obj = rt::nat::lean_usize_to_nat(1);
+                            let x_24: Obj = rt::lean_box_u64(1u64);
                             let x_25: f64 = l_FloatArray_dget_x21_(x_2, x_8);
                             let x_26: f64 = l_FloatArray_dget_x21_(x_3, x_8);
                             let x_27: f64 = l_Float_dsub(x_25, x_26);
                             let x_28: f64 = l_FloatArray_dget_x21_(x_23, x_8);
                             let mut x_30: f64;
                             'b29: {
-                                let x_37: Obj = rt::nat::lean_usize_to_nat(12);
+                                let x_37: Obj = rt::lean_box_u64(12u64);
                                 let x_38: f64 = l_Float_dofScientific(x_24, x_15, x_37);
                                 let x_39: f64 = l_FloatArray_dget_x21_(x_16, x_8);
                                 let x_40: u8 = l_Float_ddecLt(x_38, x_39);
@@ -1880,9 +1880,9 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     let x_23: Obj = rt::lean_ctor_get(x_20, 1);
                     rt::lean_inc(x_23);
                     rt::lean_dec(x_20);
-                    let x_24: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_24: Obj = rt::lean_box_u64(0u64);
                     let x_25: f64 = l_Sand2_dfloatAbs_d__closed__0();
-                    let x_26: Obj = rt::nat::lean_usize_to_nat(1);
+                    let x_26: Obj = rt::lean_box_u64(1u64);
                     let x_27: Obj = l_Nat_dadd(x_1, x_11);
                     let mut x_29: f64;
                     'b28: {
@@ -2482,8 +2482,8 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                         }
                     }
                 }
-                let x_23: Obj = rt::nat::lean_usize_to_nat(0);
-                let x_24: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_23: Obj = rt::lean_box_u64(0u64);
+                let x_24: Obj = rt::lean_box_u64(1u64);
                 let x_25: Obj = l_Nat_dmul(x_9, x_1);
                 rt::lean_inc(x_1);
                 let x_26: Obj = rt::lean_alloc_ctor(0, 3, 0);
@@ -2870,8 +2870,8 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     let x_33: Obj = rt::lean_ctor_get(x_1, 3);
                     let x_34: Obj = rt::lean_ctor_get(x_1, 4);
                     let x_35: Obj = rt::lean_ctor_get(x_1, 5);
-                    let x_36: Obj = rt::nat::lean_usize_to_nat(1);
-                    let x_37: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_36: Obj = rt::lean_box_u64(1u64);
+                    let x_37: Obj = rt::lean_box_u64(0u64);
                     let x_38: f64 = l_Sand2_dfloatAbs_d__closed__0();
                     rt::lean_inc(x_5);
                     let x_39: Obj = rt::lean_alloc_ctor(0, 3, 0);
@@ -2972,7 +2972,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                             }
                         }
                     }
-                    let x_57: Obj = rt::nat::lean_usize_to_nat(192);
+                    let x_57: Obj = rt::lean_box_u64(192u64);
                     rt::lean_inc_ref_n(x_40, 2);
                     rt::lean_inc_n(x_7, 2);
                     rt::lean_inc_n(x_6, 2);
@@ -2991,7 +2991,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     rt::lean_dec_ref(x_59);
                     let x_61: Obj = rt::lean_ctor_get(x_60, 0);
                     let x_62: Obj = rt::lean_ctor_get(x_60, 1);
-                    let x_63: f64 = rt::lean_ctor_get_float(x_60, 2 * ::core::mem::size_of::<usize>());
+                    let x_63: f64 = rt::lean_ctor_get_float(x_60, 2 * ::core::mem::size_of::<Obj>());
                     let mut x_65: Obj;
                     let mut x_66: u8;
                     'b64: {
@@ -3029,7 +3029,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                 let x_85: Obj = rt::lean_alloc_ctor(0, 2, 8);
                                 rt::lean_ctor_set(x_85, 0, x_67);
                                 rt::lean_ctor_set(x_85, 1, x_62);
-                                rt::lean_ctor_set_float(x_85, 2 * ::core::mem::size_of::<usize>(), x_63);
+                                rt::lean_ctor_set_float(x_85, 2 * ::core::mem::size_of::<Obj>(), x_63);
                                 x_69 = x_85;
                                 break 'b68;
                             }
@@ -3291,7 +3291,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                 let x_45: u8 = l_UInt8_ddecEq(x_23, x_24);
                                 match x_45 {
                                     0 => {
-                                        let x_46: Obj = rt::nat::lean_usize_to_nat(1);
+                                        let x_46: Obj = rt::lean_box_u64(1u64);
                                         let mut x_48: f64;
                                         'b47: {
                                             let x_57: f64 = l_FloatArray_dget_x21_(x_17, x_6);
@@ -3670,7 +3670,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                             'b32: {
                                 match x_31 {
                                     0 => {
-                                        let x_37: Obj = rt::nat::lean_usize_to_nat(1);
+                                        let x_37: Obj = rt::lean_box_u64(1u64);
                                         let x_38: f64 = l_FloatArray_dget_x21_(x_4, x_7);
                                         'b39: {
                                             let x_46: u8 = 4u8;
@@ -3820,7 +3820,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     let x_15: Obj = rt::lean_ctor_get(x_3, 4);
                     let x_16: Obj = rt::lean_ctor_get(x_3, 5);
                     let x_17: Obj = rt::lean_ctor_get(x_3, 7);
-                    let x_18: Obj = rt::nat::lean_usize_to_nat(1);
+                    let x_18: Obj = rt::lean_box_u64(1u64);
                     let x_19: Obj = l_Nat_dsub(x_1, x_18);
                     let x_20: Obj = l_Nat_dsub(x_19, x_7);
                     rt::lean_dec(x_19);
@@ -4053,7 +4053,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                 'b60: {
                                     match x_44 {
                                         0 => {
-                                            let x_68: Obj = rt::nat::lean_usize_to_nat(1);
+                                            let x_68: Obj = rt::lean_box_u64(1u64);
                                             let mut x_70: f64;
                                             'b69: {
                                                 let x_75: f64 = l_Sand2_dfloatAbs_d__closed__0();
@@ -4239,7 +4239,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                                     x_78 = x_95;
                                                     break 'b77;
                                                 }
-                                                let x_79: Obj = rt::nat::lean_usize_to_nat(12);
+                                                let x_79: Obj = rt::lean_box_u64(12u64);
                                                 let x_80: f64 = l_Float_dofScientific(x_68, x_12, x_79);
                                                 let x_81: f64 = l_Float_dmul(x_80, x_76);
                                                 let x_82: u8 = l_Float_ddecLt(x_78, x_81);
@@ -4273,7 +4273,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                                 }
                                             }
                                             let x_71: f64 = l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpressureFactorData_dspec__0_d__redArg_d__closed__0();
-                                            let x_72: Obj = rt::nat::lean_usize_to_nat(12);
+                                            let x_72: Obj = rt::lean_box_u64(12u64);
                                             let x_73: f64 = l_Float_dofScientific(x_68, x_12, x_72);
                                             let x_74: u8 = l_Float_ddecLt(x_73, x_70);
                                             match x_74 {
@@ -4449,7 +4449,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpressureFactorData_dspec__0_d__redArg_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpressureFactorData_dspec__0_d__redArg_d__closed__0__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: f64 = l_Float_dofNat(x_1);
     return x_2;
 }
@@ -4502,11 +4502,11 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     let x_19: u8 = l_UInt8_ddecEq(x_17, x_18);
                     match x_19 {
                         0 => {
-                            let x_20: Obj = rt::nat::lean_usize_to_nat(1);
+                            let x_20: Obj = rt::lean_box_u64(1u64);
                             let x_21: f64 = l_FloatArray_dget_x21_(x_2, x_5);
                             let mut x_23: f64;
                             'b22: {
-                                let x_26: Obj = rt::nat::lean_usize_to_nat(12);
+                                let x_26: Obj = rt::lean_box_u64(12u64);
                                 let x_27: f64 = l_Float_dofScientific(x_20, x_12, x_26);
                                 let x_28: f64 = l_FloatArray_dget_x21_(x_13, x_5);
                                 let x_29: u8 = l_Float_ddecLt(x_27, x_28);
@@ -4883,11 +4883,11 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 let x_47: u8 = l_Float_ddecLe(x_46, x_1);
                 match x_47 {
                     0 => {
-                        let x_48: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_48: Obj = rt::lean_box_u64(1u64);
                         let x_49: Obj = l_Sand2_dpressureApplyInto(x_2, x_37, x_21);
                         'b50: {
                             let x_72: f64 = l_Sand2_dpressureDot(x_2, x_37, x_49);
-                            let x_73: Obj = rt::nat::lean_usize_to_nat(30);
+                            let x_73: Obj = rt::lean_box_u64(30u64);
                             let x_74: f64 = l_Float_dofScientific(x_48, x_10, x_73);
                             let x_75: u8 = l_Float_ddecLe(x_72, x_74);
                             match x_75 {
@@ -5565,8 +5565,8 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                         let x_33: Obj = rt::lean_ctor_get(x_2, 3);
                         let x_34: Obj = rt::lean_ctor_get(x_2, 4);
                         let x_35: Obj = rt::lean_ctor_get(x_2, 5);
-                        let x_36: Obj = rt::nat::lean_usize_to_nat(0);
-                        let x_37: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_36: Obj = rt::lean_box_u64(0u64);
+                        let x_37: Obj = rt::lean_box_u64(1u64);
                         let x_38: f64 = l_Sand2_dfloatAbs_d__closed__0();
                         rt::lean_inc(x_3);
                         let x_39: Obj = rt::lean_alloc_ctor(0, 3, 0);
@@ -5667,7 +5667,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                 }
                             }
                         }
-                        let x_57: Obj = rt::nat::lean_usize_to_nat(192);
+                        let x_57: Obj = rt::lean_box_u64(192u64);
                         rt::lean_inc_ref_n(x_40, 2);
                         rt::lean_inc_n(x_6, 2);
                         rt::lean_inc_n(x_7, 2);
@@ -5686,7 +5686,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                         rt::lean_dec_ref(x_59);
                         let x_61: Obj = rt::lean_ctor_get(x_60, 0);
                         let x_62: Obj = rt::lean_ctor_get(x_60, 1);
-                        let x_63: f64 = rt::lean_ctor_get_float(x_60, 2 * ::core::mem::size_of::<usize>());
+                        let x_63: f64 = rt::lean_ctor_get_float(x_60, 2 * ::core::mem::size_of::<Obj>());
                         let mut x_65: Obj;
                         let mut x_66: u8;
                         'b64: {
@@ -5724,7 +5724,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                     let x_85: Obj = rt::lean_alloc_ctor(0, 2, 8);
                                     rt::lean_ctor_set(x_85, 0, x_67);
                                     rt::lean_ctor_set(x_85, 1, x_62);
-                                    rt::lean_ctor_set_float(x_85, 2 * ::core::mem::size_of::<usize>(), x_63);
+                                    rt::lean_ctor_set_float(x_85, 2 * ::core::mem::size_of::<Obj>(), x_63);
                                     x_69 = x_85;
                                     break 'b68;
                                 }
@@ -6451,7 +6451,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dcom
                 match x_20 {
                     0 => {
                         let x_21: u8 = l_ByteArray_dget_x21_(x_1, x_7);
-                        let x_22: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_22: Obj = rt::lean_box_u64(1u64);
                         let x_23: u8 = 1u8;
                         let x_24: u8 = l_UInt8_dland(x_21, x_23);
                         let x_25: u8 = 0u8;
@@ -6630,9 +6630,9 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dcom
 // Source: lean/Sand2/FluidNumerics.lean:581:1
 static C_l___private_dSand2_dFluidNumerics_d0_dSand2_dcomplementarityFromAppliedLoop_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l___private_dSand2_dFluidNumerics_d0_dSand2_dcomplementarityFromAppliedLoop_d__closed__0__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(8);
+    let x_1: Obj = rt::lean_box_u64(8u64);
     let x_2: u8 = 1u8;
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(1u64);
     let x_4: f64 = l_Float_dofScientific(x_3, x_2, x_1);
     return x_4;
 }
@@ -7075,8 +7075,8 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dfac
 // Source: lean/Sand2/FluidNumerics.lean:254:1
 pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgCopyFloats(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: Obj = l_FloatArray_demptyWithCapacity(x_2);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_4: Obj = rt::lean_box_u64(0u64);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_6, 0, x_4);
     rt::lean_ctor_set(x_6, 1, x_2);
@@ -7103,7 +7103,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         match x_7 {
             0 => {
                 let x_8: u8 = l_ByteArray_dget_x21_(x_1, x_5);
-                let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_9: Obj = rt::lean_box_u64(1u64);
                 let mut x_11: f64;
                 'b10: {
                     let x_14: u8 = 1u8;
@@ -7305,7 +7305,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         match x_8 {
             0 => {
                 let x_9: u8 = l_ByteArray_dget_x21_(x_1, x_5);
-                let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_10: Obj = rt::lean_box_u64(1u64);
                 let x_11: u8 = 1u8;
                 let x_12: u8 = l_UInt8_dland(x_9, x_11);
                 let x_13: u8 = 0u8;
@@ -7463,7 +7463,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         let x_5: u8 = l_Nat_ddecLe(x_2, x_3);
         match x_5 {
             0 => {
-                let x_6: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_6: Obj = rt::lean_box_u64(1u64);
                 let x_7: Obj = l_Nat_dadd(x_3, x_6);
                 let mut x_9: f64;
                 'b8: {
@@ -7538,7 +7538,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         match x_6 {
             0 => {
                 let x_7: u8 = l_ByteArray_dget_x21_(x_1, x_4);
-                let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_8: Obj = rt::lean_box_u64(1u64);
                 let mut x_10: f64;
                 'b9: {
                     let mut x_14: f64;
@@ -7667,7 +7667,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
             }
         }
     }
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: Obj = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgUpdateDirLoop(x_1, x_2, x_3, x_5, x_7, x_4);
     return x_8;
 }
@@ -7693,7 +7693,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         match x_7 {
             0 => {
                 let x_8: u8 = l_ByteArray_dget_x21_(x_1, x_5);
-                let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_9: Obj = rt::lean_box_u64(1u64);
                 let x_10: u8 = 1u8;
                 let x_11: u8 = l_UInt8_dland(x_8, x_10);
                 let x_12: u8 = 0u8;
@@ -7947,7 +7947,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
             }
         }
     }
-    let x_9: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_9: Obj = rt::lean_box_u64(0u64);
     let x_10: f64 = l_Sand2_dfloatAbs_d__closed__0();
     let x_11: Obj = l___private_dSand2_dFluidNumerics_d0_dSand2_dpcgUpdateXRLoop(x_1, x_2, x_3, x_4, x_7, x_9, x_5, x_6, x_10);
     return x_11;
@@ -7975,7 +7975,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dFluidNumerics_d0_dSand2_dpcg
         match x_10 {
             0 => {
                 let x_11: u8 = l_ByteArray_dget_x21_(x_1, x_6);
-                let x_12: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_12: Obj = rt::lean_box_u64(1u64);
                 let x_13: u8 = 1u8;
                 let x_14: u8 = l_UInt8_dland(x_11, x_13);
                 let x_15: u8 = 0u8;

@@ -28,6 +28,7 @@ impl WasmPool {
     }
 }
 unsafe impl GlobalAlloc for WasmPool {
+    #[inline(always)]
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
         unsafe {
             let Some(class) = Self::class(layout) else {
@@ -45,6 +46,7 @@ unsafe impl GlobalAlloc for WasmPool {
             head
         }
     }
+    #[inline(always)]
     unsafe fn dealloc(&self, address: *mut u8, layout: Layout) {
         unsafe {
             let Some(class) = Self::class(layout) else { System.dealloc(address, layout); return; };

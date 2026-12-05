@@ -9,7 +9,7 @@ pub(crate) unsafe extern "C" fn l_Std_dLegacy_dRange_dsize(x_1: Obj) -> Obj {
     let x_5: Obj = l_Nat_dsub(x_3, x_2);
     let x_6: Obj = l_Nat_dadd(x_5, x_4);
     rt::lean_dec(x_5);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_7: Obj = rt::lean_box_u64(1u64);
     let x_8: Obj = l_Nat_dsub(x_6, x_7);
     rt::lean_dec(x_6);
     let x_9: Obj = l_Nat_ddiv(x_8, x_4);

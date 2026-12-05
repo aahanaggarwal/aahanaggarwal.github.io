@@ -4,8 +4,8 @@
 // Source: <lean>/Init/Data/Float/Model/Format/Basic.lean:58:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dFormat_dexponentBias(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 1);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(2);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(2u64);
+    let x_4: Obj = rt::lean_box_u64(1u64);
     let x_5: Obj = l_Nat_dsub(x_2, x_4);
     let x_6: Obj = l_Nat_dpow(x_3, x_5);
     rt::lean_dec(x_5);
@@ -18,7 +18,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dFormat_dexponentBias(x_1: Obj) -
 // Source: <lean>/Init/Data/Float/Model/Format/Basic.lean:54:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dFormat_dmantissaBits(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(1u64);
     let x_4: Obj = l_Nat_dadd(x_3, x_2);
     return x_4;
 }
@@ -29,7 +29,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dFormat_dminExponent(x_1: Obj) ->
     let x_2: Obj = rt::lean_ctor_get(x_1, 1);
     let x_3: Obj = l_Float_dModel_dFormat_dminExponent_d__closed__0();
     let x_4: Obj = l_Float_dModel_dFormat_dminExponent_d__closed__1();
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = l_Nat_dsub(x_2, x_5);
     let x_7: Obj = l_Int_dpow(x_4, x_6);
     rt::lean_dec(x_6);
@@ -48,7 +48,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dFormat_dminExponent(x_1: Obj) ->
 // Source: <lean>/Init/Data/Float/Model/Format/Basic.lean:65:1
 static C_l_Float_dModel_dFormat_dminExponent_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dFormat_dminExponent_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(3);
+    let x_1: Obj = rt::lean_box_u64(3u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -62,7 +62,7 @@ pub(crate) unsafe fn l_Float_dModel_dFormat_dminExponent_d__closed__0() -> Obj {
 // Source: <lean>/Init/Data/Float/Model/Format/Basic.lean:65:1
 static C_l_Float_dModel_dFormat_dminExponent_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dFormat_dminExponent_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_1: Obj = rt::lean_box_u64(2u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -110,7 +110,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dtotalExponent(x_1: Obj, x_2: Obj
 // Source: <lean>/Init/Data/Float/Model/Format/Basic.lean:18:1
 static C_l_Float_dModel_dtotalExponent_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dtotalExponent_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

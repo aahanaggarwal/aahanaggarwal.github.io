@@ -189,8 +189,6 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "lungo"
 version = "1.117.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "612c69f73bd6eb38abf6e4e5e7a7427a40af6532d13f8ddefa639e43dc299275"
 dependencies = [
  "lungo-runtime",
  "num-bigint",
@@ -222,8 +220,6 @@ dependencies = [
 [[package]]
 name = "lungo-codegen"
 version = "1.117.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "583aed78f344cf107e6aa04177b5dd3123103336bd8544c6c4f9c1b17456438b"
 dependencies = [
  "lungo-bir",
  "lungo-protocol",
@@ -265,8 +261,6 @@ dependencies = [
 [[package]]
 name = "lungo-runtime"
 version = "1.117.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1dfe6cf68e1d7d8d3f9220ed90cb2d4123df9f49cffdc85ceb3b1e847629b4ac"
 dependencies = [
  "getrandom",
  "libc",

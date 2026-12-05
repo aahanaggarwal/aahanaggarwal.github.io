@@ -103,13 +103,13 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRandom_d0_dinitFn_d___x
 // Lean: mkStdGen
 // Source: <lean>/Init/Data/Random.lean:40:1
 pub(crate) unsafe extern "C" fn l_mkStdGen(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(2147483562);
+    let x_2: Obj = rt::lean_box_u64(2147483562u64);
     let x_3: Obj = l_Nat_ddiv(x_1, x_2);
     let x_4: Obj = l_Nat_dmod(x_1, x_2);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(2147483398);
+    let x_5: Obj = rt::lean_box_u64(2147483398u64);
     let x_6: Obj = l_Nat_dmod(x_3, x_5);
     rt::lean_dec(x_3);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_7: Obj = rt::lean_box_u64(1u64);
     let x_8: Obj = l_Nat_dadd(x_4, x_7);
     rt::lean_dec(x_4);
     let x_9: Obj = l_Nat_dadd(x_6, x_7);

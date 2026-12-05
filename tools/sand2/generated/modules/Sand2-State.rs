@@ -10,7 +10,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dParticle_dvx(x_1: Obj) -> Obj {
     rt::lean_dec_ref(x_1);
     let mut x_5: Obj;
     'b4: {
-        let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+        let x_8: Obj = rt::lean_box_u64(1u64);
         let x_9: u8 = l_Nat_ddecLe(x_8, x_2);
         match x_9 {
             0 => {
@@ -41,7 +41,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dParticle_dvy(x_1: Obj) -> Obj {
     rt::lean_dec_ref(x_1);
     let mut x_5: Obj;
     'b4: {
-        let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+        let x_8: Obj = rt::lean_box_u64(1u64);
         let x_9: u8 = l_Nat_ddecLe(x_8, x_2);
         match x_9 {
             0 => {
@@ -79,9 +79,9 @@ pub(crate) unsafe fn l_Sand2_dair() -> Obj {
 // Source: lean/Sand2/State.lean:9:1
 static C_l_Sand2_dair_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dair_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(32845);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(8730);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(32845u64);
+    let x_2: Obj = rt::lean_box_u64(8730u64);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
@@ -125,9 +125,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_datPressure(x_1: Obj, x_2: Obj) -> Obj {
     let x_11: Obj = rt::lean_ctor_get(x_1, 8);
     let x_12: Obj = rt::lean_ctor_get(x_1, 9);
     let x_13: Obj = rt::lean_ctor_get(x_1, 10);
-    let x_14: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_15: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_16: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_14: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_15: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_16: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_17: Obj = rt::lean_ctor_get(x_1, 14);
     let x_18: Obj = rt::lean_ctor_get(x_1, 15);
     let mut x_20: Obj;
@@ -197,9 +197,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_datPressure(x_1: Obj, x_2: Obj) -> Obj {
                 rt::lean_ctor_set(x_26, 13, x_23);
                 rt::lean_ctor_set(x_26, 14, x_17);
                 rt::lean_ctor_set(x_26, 15, x_18);
-                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<usize>(), x_14);
-                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<usize>() + 1, x_15);
-                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<usize>() + 2, x_16);
+                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<Obj>(), x_14);
+                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<Obj>() + 1, x_15);
+                rt::lean_ctor_set_uint8(x_26, 16 * ::core::mem::size_of::<Obj>() + 2, x_16);
                 x_25 = x_26;
                 break 'b24;
             }
@@ -236,7 +236,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcondensedMass(x_1: Obj, x_2: Obj, x_3: 
     rt::lean_inc(x_6);
     let x_7: Obj = rt::lean_ctor_get(x_5, 0);
     rt::lean_inc(x_7);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(18);
+    let x_8: Obj = rt::lean_box_u64(18u64);
     let x_9: Obj = l_Sand2_dvaporWaterMoles(x_1, x_2, x_3, x_4);
     let x_10: Obj = l_Nat_dsub(x_7, x_9);
     rt::lean_dec(x_9);
@@ -316,11 +316,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                     'b123: {
                         let mut x_131: Obj;
                         'b130: {
-                            let x_137: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_137: Obj = rt::lean_box_u64(0u64);
                             let x_138: u8 = l_Nat_ddecEq(x_2, x_137);
                             match x_138 {
                                 0 => {
-                                    let x_139: Obj = rt::nat::lean_usize_to_nat(21062);
+                                    let x_139: Obj = rt::lean_box_u64(21062u64);
                                     let x_140: Obj = l_Nat_dmul(x_139, x_2);
                                     rt::lean_dec(x_2);
                                     x_131 = x_140;
@@ -333,11 +333,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                                 }
                             }
                         }
-                        let x_132: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_132: Obj = rt::lean_box_u64(0u64);
                         let x_133: u8 = l_Nat_ddecEq(x_3, x_132);
                         match x_133 {
                             0 => {
-                                let x_134: Obj = rt::nat::lean_usize_to_nat(20806);
+                                let x_134: Obj = rt::lean_box_u64(20806u64);
                                 let x_135: Obj = l_Nat_dmul(x_134, x_3);
                                 rt::lean_dec(x_3);
                                 let x_136: Obj = l_Nat_dadd(x_131, x_135);
@@ -353,11 +353,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                             }
                         }
                     }
-                    let x_125: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_125: Obj = rt::lean_box_u64(0u64);
                     let x_126: u8 = l_Nat_ddecEq(x_4, x_125);
                     match x_126 {
                         0 => {
-                            let x_127: Obj = rt::nat::lean_usize_to_nat(28822);
+                            let x_127: Obj = rt::lean_box_u64(28822u64);
                             let x_128: Obj = l_Nat_dmul(x_127, x_4);
                             rt::lean_dec(x_4);
                             let x_129: Obj = l_Nat_dadd(x_124, x_128);
@@ -373,11 +373,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                         }
                     }
                 }
-                let x_118: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_118: Obj = rt::lean_box_u64(0u64);
                 let x_119: u8 = l_Nat_ddecEq(x_16, x_118);
                 match x_119 {
                     0 => {
-                        let x_120: Obj = rt::nat::lean_usize_to_nat(20286);
+                        let x_120: Obj = rt::lean_box_u64(20286u64);
                         let x_121: Obj = l_Nat_dmul(x_120, x_16);
                         rt::lean_dec(x_16);
                         let x_122: Obj = l_Nat_dadd(x_117, x_121);
@@ -393,11 +393,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                     }
                 }
             }
-            let x_111: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_111: Obj = rt::lean_box_u64(0u64);
             let x_112: u8 = l_Nat_ddecEq(x_20, x_111);
             match x_112 {
                 0 => {
-                    let x_113: Obj = rt::nat::lean_usize_to_nat(27376);
+                    let x_113: Obj = rt::lean_box_u64(27376u64);
                     let x_114: Obj = l_Nat_dmul(x_113, x_20);
                     rt::lean_dec(x_20);
                     let x_115: Obj = l_Nat_dadd(x_110, x_114);
@@ -413,11 +413,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
                 }
             }
         }
-        let x_104: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_104: Obj = rt::lean_box_u64(0u64);
         let x_105: u8 = l_Nat_ddecEq(x_21, x_104);
         match x_105 {
             0 => {
-                let x_106: Obj = rt::nat::lean_usize_to_nat(20835);
+                let x_106: Obj = rt::lean_box_u64(20835u64);
                 let x_107: Obj = l_Nat_dmul(x_106, x_21);
                 rt::lean_dec(x_21);
                 let x_108: Obj = l_Nat_dadd(x_103, x_107);
@@ -573,7 +573,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddryCapacity(x_1: Obj) -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1700);
+    let x_1: Obj = rt::lean_box_u64(1700u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -587,7 +587,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(30);
+    let x_1: Obj = rt::lean_box_u64(30u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -601,7 +601,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__1() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__10__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(3500);
+    let x_1: Obj = rt::lean_box_u64(3500u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -615,7 +615,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__10() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__11__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(36);
+    let x_1: Obj = rt::lean_box_u64(36u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -629,7 +629,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__11() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__12: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__12__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(840);
+    let x_1: Obj = rt::lean_box_u64(840u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -643,7 +643,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__12() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__13__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(100);
+    let x_1: Obj = rt::lean_box_u64(100u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -657,7 +657,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__13() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__14: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__14__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(110);
+    let x_1: Obj = rt::lean_box_u64(110u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -671,7 +671,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__14() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__15: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__15__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(450);
+    let x_1: Obj = rt::lean_box_u64(450u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -685,7 +685,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__15() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__16: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__16__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(56);
+    let x_1: Obj = rt::lean_box_u64(56u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -699,7 +699,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__16() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__17: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__17__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(650);
+    let x_1: Obj = rt::lean_box_u64(650u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -713,7 +713,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__17() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__18: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__18__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(160);
+    let x_1: Obj = rt::lean_box_u64(160u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -727,7 +727,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__18() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__19: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__19__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(126);
+    let x_1: Obj = rt::lean_box_u64(126u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -741,7 +741,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__19() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2000);
+    let x_1: Obj = rt::lean_box_u64(2000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -755,7 +755,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__2() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__20: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__20__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1000);
+    let x_1: Obj = rt::lean_box_u64(1000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -769,7 +769,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__20() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__21: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__21__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(101);
+    let x_1: Obj = rt::lean_box_u64(101u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -783,7 +783,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__21() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__22: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__22__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(32);
+    let x_1: Obj = rt::lean_box_u64(32u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -797,7 +797,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__22() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(14);
+    let x_1: Obj = rt::lean_box_u64(14u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -811,7 +811,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__3() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(710);
+    let x_1: Obj = rt::lean_box_u64(710u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -825,7 +825,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__4() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(12);
+    let x_1: Obj = rt::lean_box_u64(12u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -839,7 +839,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__5() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(730);
+    let x_1: Obj = rt::lean_box_u64(730u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -853,7 +853,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__6() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(60);
+    let x_1: Obj = rt::lean_box_u64(60u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -867,7 +867,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__7() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__8__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(850);
+    let x_1: Obj = rt::lean_box_u64(850u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -881,7 +881,7 @@ pub(crate) unsafe fn l_Sand2_ddryCapacity_d__closed__8() -> Obj {
 // Source: lean/Sand2/State.lean:14:1
 static C_l_Sand2_ddryCapacity_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_ddryCapacity_d__closed__9__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(58);
+    let x_1: Obj = rt::lean_box_u64(58u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -896,7 +896,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dedge(x_1: Obj, x_2: Obj, x_3: Obj) -> u
     let mut x_5: u8;
     'b4: {
         let x_13: Obj = l_Nat_dmod(x_3, x_1);
-        let x_14: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_14: Obj = rt::lean_box_u64(0u64);
         let x_15: u8 = l_Nat_ddecEq(x_13, x_14);
         rt::lean_dec(x_13);
         match x_15 {
@@ -916,7 +916,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dedge(x_1: Obj, x_2: Obj, x_3: Obj) -> u
     match x_5 {
         0 => {
             let x_6: Obj = l_Nat_dmod(x_3, x_1);
-            let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_7: Obj = rt::lean_box_u64(1u64);
             let x_8: Obj = l_Nat_dadd(x_6, x_7);
             rt::lean_dec(x_6);
             let x_9: u8 = l_Nat_ddecEq(x_8, x_1);
@@ -970,9 +970,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dexchangeImpulse(x_1: Obj, x_2: Obj, x_3
     let x_16: Obj = rt::lean_ctor_get(x_1, 11);
     let x_17: Obj = rt::lean_ctor_get(x_1, 12);
     let x_18: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_20: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_21: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_20: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_21: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_22: Obj = rt::lean_ctor_get(x_1, 14);
     let x_23: Obj = rt::lean_ctor_get(x_1, 15);
     let mut x_25: Obj;
@@ -1023,9 +1023,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dexchangeImpulse(x_1: Obj, x_2: Obj, x_3
     let x_38: Obj = rt::lean_ctor_get(x_2, 11);
     let x_39: Obj = rt::lean_ctor_get(x_2, 12);
     let x_40: Obj = rt::lean_ctor_get(x_2, 13);
-    let x_41: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>());
-    let x_42: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_43: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_41: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>());
+    let x_42: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_43: u8 = rt::lean_ctor_get_uint8(x_2, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_44: Obj = rt::lean_ctor_get(x_2, 14);
     let x_45: Obj = rt::lean_ctor_get(x_2, 15);
     let mut x_47: Obj;
@@ -1112,9 +1112,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dexchangeImpulse(x_1: Obj, x_2: Obj, x_3
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>(), x_19);
-    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>() + 1, x_20);
-    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>() + 2, x_21);
+    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>(), x_19);
+    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>() + 1, x_20);
+    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>() + 2, x_21);
     let x_53: Obj = l_Int_dsub(x_33, x_3);
     rt::lean_dec(x_33);
     let x_54: Obj = l_Int_dsub(x_34, x_4);
@@ -1165,9 +1165,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dexchangeImpulse(x_1: Obj, x_2: Obj, x_3
             }
         }
     }
-    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>(), x_41);
-    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>() + 1, x_42);
-    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>() + 2, x_43);
+    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>(), x_41);
+    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>() + 1, x_42);
+    rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>() + 2, x_43);
     let x_57: Obj = rt::lean_alloc_ctor(0, 2, 0);
     rt::lean_ctor_set(x_57, 0, x_52);
     rt::lean_ctor_set(x_57, 1, x_56);
@@ -1190,14 +1190,14 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfreezingCapacity(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 3);
     let x_4: Obj = rt::lean_ctor_get(x_2, 0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: u8 = l_Nat_ddecEq(x_4, x_5);
     match x_6 {
         0 => {
             let x_7: Obj = l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0();
-            let x_8: Obj = rt::nat::lean_usize_to_nat(18);
+            let x_8: Obj = rt::lean_box_u64(18u64);
             let x_9: Obj = l_Nat_dmul(x_4, x_8);
-            let x_10: Obj = rt::nat::lean_usize_to_nat(2100);
+            let x_10: Obj = rt::lean_box_u64(2100u64);
             let x_11: Obj = l_Nat_dmul(x_9, x_10);
             rt::lean_dec(x_9);
             let x_12: Obj = l_Int_dtoNat(x_3);
@@ -1245,7 +1245,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfreezingCapacity_d__boxed(x_1: Obj) -> 
 // Source: lean/Sand2/State.lean:401:1
 pub(crate) unsafe extern "C" fn l_Sand2_dgasCell(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> u8 {
     let x_5: Obj = rt::lean_ctor_get(x_4, 1);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(10000000);
+    let x_6: Obj = rt::lean_box_u64(10000000u64);
     let x_7: u8 = l_Nat_ddecLt(x_5, x_6);
     match x_7 {
         0 => {
@@ -1306,24 +1306,24 @@ pub(crate) unsafe extern "C" fn l_Sand2_dgasMolecularMass(x_1: Obj, x_2: Obj, x_
     let x_9: Obj = rt::lean_ctor_get(x_5, 15);
     let x_10: Obj = rt::lean_ctor_get(x_5, 19);
     let x_11: Obj = rt::lean_ctor_get(x_5, 20);
-    let x_12: Obj = rt::nat::lean_usize_to_nat(32);
+    let x_12: Obj = rt::lean_box_u64(32u64);
     let x_13: Obj = l_Nat_dmul(x_12, x_6);
-    let x_14: Obj = rt::nat::lean_usize_to_nat(28);
+    let x_14: Obj = rt::lean_box_u64(28u64);
     let x_15: Obj = l_Nat_dmul(x_14, x_7);
     let x_16: Obj = l_Nat_dadd(x_13, x_15);
     rt::lean_dec(x_15);
     rt::lean_dec(x_13);
-    let x_17: Obj = rt::nat::lean_usize_to_nat(44);
+    let x_17: Obj = rt::lean_box_u64(44u64);
     let x_18: Obj = l_Nat_dmul(x_17, x_8);
     let x_19: Obj = l_Nat_dadd(x_16, x_18);
     rt::lean_dec(x_18);
     rt::lean_dec(x_16);
-    let x_20: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_20: Obj = rt::lean_box_u64(2u64);
     let x_21: Obj = l_Nat_dmul(x_20, x_9);
     let x_22: Obj = l_Nat_dadd(x_19, x_21);
     rt::lean_dec(x_21);
     rt::lean_dec(x_19);
-    let x_23: Obj = rt::nat::lean_usize_to_nat(16);
+    let x_23: Obj = rt::lean_box_u64(16u64);
     let x_24: Obj = l_Nat_dmul(x_23, x_10);
     let x_25: Obj = l_Nat_dadd(x_22, x_24);
     rt::lean_dec(x_24);
@@ -1332,7 +1332,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dgasMolecularMass(x_1: Obj, x_2: Obj, x_
     let x_27: Obj = l_Nat_dadd(x_25, x_26);
     rt::lean_dec(x_26);
     rt::lean_dec(x_25);
-    let x_28: Obj = rt::nat::lean_usize_to_nat(18);
+    let x_28: Obj = rt::lean_box_u64(18u64);
     let x_29: Obj = l_Sand2_dvaporWaterMoles(x_1, x_2, x_3, x_4);
     let x_30: Obj = l_Nat_dmul(x_28, x_29);
     rt::lean_dec(x_29);
@@ -1589,11 +1589,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                     'b242: {
                                                                                                         let mut x_250: Obj;
                                                                                                         'b249: {
-                                                                                                            let x_256: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                            let x_256: Obj = rt::lean_box_u64(0u64);
                                                                                                             let x_257: u8 = l_Nat_ddecEq(x_35, x_256);
                                                                                                             match x_257 {
                                                                                                                 0 => {
-                                                                                                                    let x_258: Obj = rt::nat::lean_usize_to_nat(21062);
+                                                                                                                    let x_258: Obj = rt::lean_box_u64(21062u64);
                                                                                                                     let x_259: Obj = l_Nat_dmul(x_258, x_35);
                                                                                                                     rt::lean_dec(x_35);
                                                                                                                     x_250 = x_259;
@@ -1606,11 +1606,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                                 }
                                                                                                             }
                                                                                                         }
-                                                                                                        let x_251: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                        let x_251: Obj = rt::lean_box_u64(0u64);
                                                                                                         let x_252: u8 = l_Nat_ddecEq(x_36, x_251);
                                                                                                         match x_252 {
                                                                                                             0 => {
-                                                                                                                let x_253: Obj = rt::nat::lean_usize_to_nat(20806);
+                                                                                                                let x_253: Obj = rt::lean_box_u64(20806u64);
                                                                                                                 let x_254: Obj = l_Nat_dmul(x_253, x_36);
                                                                                                                 rt::lean_dec(x_36);
                                                                                                                 let x_255: Obj = l_Nat_dadd(x_250, x_254);
@@ -1626,11 +1626,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                             }
                                                                                                         }
                                                                                                     }
-                                                                                                    let x_244: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                    let x_244: Obj = rt::lean_box_u64(0u64);
                                                                                                     let x_245: u8 = l_Nat_ddecEq(x_37, x_244);
                                                                                                     match x_245 {
                                                                                                         0 => {
-                                                                                                            let x_246: Obj = rt::nat::lean_usize_to_nat(28822);
+                                                                                                            let x_246: Obj = rt::lean_box_u64(28822u64);
                                                                                                             let x_247: Obj = l_Nat_dmul(x_246, x_37);
                                                                                                             rt::lean_dec(x_37);
                                                                                                             let x_248: Obj = l_Nat_dadd(x_243, x_247);
@@ -1646,11 +1646,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                         }
                                                                                                     }
                                                                                                 }
-                                                                                                let x_237: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                let x_237: Obj = rt::lean_box_u64(0u64);
                                                                                                 let x_238: u8 = l_Nat_ddecEq(x_49, x_237);
                                                                                                 match x_238 {
                                                                                                     0 => {
-                                                                                                        let x_239: Obj = rt::nat::lean_usize_to_nat(20286);
+                                                                                                        let x_239: Obj = rt::lean_box_u64(20286u64);
                                                                                                         let x_240: Obj = l_Nat_dmul(x_239, x_49);
                                                                                                         rt::lean_dec(x_49);
                                                                                                         let x_241: Obj = l_Nat_dadd(x_236, x_240);
@@ -1666,11 +1666,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                     }
                                                                                                 }
                                                                                             }
-                                                                                            let x_230: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                            let x_230: Obj = rt::lean_box_u64(0u64);
                                                                                             let x_231: u8 = l_Nat_ddecEq(x_53, x_230);
                                                                                             match x_231 {
                                                                                                 0 => {
-                                                                                                    let x_232: Obj = rt::nat::lean_usize_to_nat(27376);
+                                                                                                    let x_232: Obj = rt::lean_box_u64(27376u64);
                                                                                                     let x_233: Obj = l_Nat_dmul(x_232, x_53);
                                                                                                     rt::lean_dec(x_53);
                                                                                                     let x_234: Obj = l_Nat_dadd(x_229, x_233);
@@ -1686,11 +1686,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                                 }
                                                                                             }
                                                                                         }
-                                                                                        let x_223: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                        let x_223: Obj = rt::lean_box_u64(0u64);
                                                                                         let x_224: u8 = l_Nat_ddecEq(x_54, x_223);
                                                                                         match x_224 {
                                                                                             0 => {
-                                                                                                let x_225: Obj = rt::nat::lean_usize_to_nat(20835);
+                                                                                                let x_225: Obj = rt::lean_box_u64(20835u64);
                                                                                                 let x_226: Obj = l_Nat_dmul(x_225, x_54);
                                                                                                 rt::lean_dec(x_54);
                                                                                                 let x_227: Obj = l_Nat_dadd(x_222, x_226);
@@ -1707,7 +1707,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                         }
                                                                                     }
                                                                                     let x_214: Obj = l_Int_dofNat(x_213);
-                                                                                    let x_215: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                    let x_215: Obj = rt::lean_box_u64(0u64);
                                                                                     let x_216: u8 = l_Nat_ddecEq(x_38, x_215);
                                                                                     match x_216 {
                                                                                         0 => {
@@ -1728,7 +1728,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                         }
                                                                                     }
                                                                                 }
-                                                                                let x_206: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                let x_206: Obj = rt::lean_box_u64(0u64);
                                                                                 let x_207: u8 = l_Nat_ddecEq(x_39, x_206);
                                                                                 match x_207 {
                                                                                     0 => {
@@ -1749,7 +1749,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_198: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            let x_198: Obj = rt::lean_box_u64(0u64);
                                                                             let x_199: u8 = l_Nat_ddecEq(x_40, x_198);
                                                                             match x_199 {
                                                                                 0 => {
@@ -1770,7 +1770,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_190: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                        let x_190: Obj = rt::lean_box_u64(0u64);
                                                                         let x_191: u8 = l_Nat_ddecEq(x_41, x_190);
                                                                         match x_191 {
                                                                             0 => {
@@ -1791,7 +1791,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_182: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                    let x_182: Obj = rt::lean_box_u64(0u64);
                                                                     let x_183: u8 = l_Nat_ddecEq(x_42, x_182);
                                                                     match x_183 {
                                                                         0 => {
@@ -1812,7 +1812,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                         }
                                                                     }
                                                                 }
-                                                                let x_174: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                let x_174: Obj = rt::lean_box_u64(0u64);
                                                                 let x_175: u8 = l_Nat_ddecEq(x_43, x_174);
                                                                 match x_175 {
                                                                     0 => {
@@ -1833,7 +1833,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                     }
                                                                 }
                                                             }
-                                                            let x_166: Obj = rt::nat::lean_usize_to_nat(0);
+                                                            let x_166: Obj = rt::lean_box_u64(0u64);
                                                             let x_167: u8 = l_Nat_ddecEq(x_44, x_166);
                                                             match x_167 {
                                                                 0 => {
@@ -1854,7 +1854,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                                 }
                                                             }
                                                         }
-                                                        let x_158: Obj = rt::nat::lean_usize_to_nat(0);
+                                                        let x_158: Obj = rt::lean_box_u64(0u64);
                                                         let x_159: u8 = l_Nat_ddecEq(x_45, x_158);
                                                         match x_159 {
                                                             0 => {
@@ -1875,7 +1875,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                             }
                                                         }
                                                     }
-                                                    let x_150: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_150: Obj = rt::lean_box_u64(0u64);
                                                     let x_151: u8 = l_Nat_ddecEq(x_46, x_150);
                                                     match x_151 {
                                                         0 => {
@@ -1896,7 +1896,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                         }
                                                     }
                                                 }
-                                                let x_142: Obj = rt::nat::lean_usize_to_nat(0);
+                                                let x_142: Obj = rt::lean_box_u64(0u64);
                                                 let x_143: u8 = l_Nat_ddecEq(x_47, x_142);
                                                 match x_143 {
                                                     0 => {
@@ -1917,7 +1917,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                     }
                                                 }
                                             }
-                                            let x_134: Obj = rt::nat::lean_usize_to_nat(0);
+                                            let x_134: Obj = rt::lean_box_u64(0u64);
                                             let x_135: u8 = l_Nat_ddecEq(x_48, x_134);
                                             match x_135 {
                                                 0 => {
@@ -1938,7 +1938,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                                 }
                                             }
                                         }
-                                        let x_126: Obj = rt::nat::lean_usize_to_nat(0);
+                                        let x_126: Obj = rt::lean_box_u64(0u64);
                                         let x_127: u8 = l_Nat_ddecEq(x_50, x_126);
                                         match x_127 {
                                             0 => {
@@ -1959,7 +1959,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                             }
                                         }
                                     }
-                                    let x_118: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_118: Obj = rt::lean_box_u64(0u64);
                                     let x_119: u8 = l_Nat_ddecEq(x_51, x_118);
                                     match x_119 {
                                         0 => {
@@ -1980,7 +1980,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                         }
                                     }
                                 }
-                                let x_110: Obj = rt::nat::lean_usize_to_nat(0);
+                                let x_110: Obj = rt::lean_box_u64(0u64);
                                 let x_111: u8 = l_Nat_ddecEq(x_52, x_110);
                                 match x_111 {
                                     0 => {
@@ -2003,7 +2003,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                             }
                             let x_87: Obj = l_Int_dmul(x_86, x_3);
                             rt::lean_dec(x_86);
-                            let x_88: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_88: Obj = rt::lean_box_u64(0u64);
                             let x_89: Obj = l_Sand2_dmakeParticle_d__closed__0();
                             let x_90: u8 = l_Int_ddecEq(x_57, x_89);
                             match x_90 {
@@ -2048,10 +2048,10 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                                 _ => {
                                     rt::lean_dec(x_57);
                                     rt::lean_dec(x_55);
-                                    let x_101: Obj = rt::nat::lean_usize_to_nat(56);
+                                    let x_101: Obj = rt::lean_box_u64(56u64);
                                     let x_102: Obj = l_Nat_dmul(x_46, x_101);
                                     rt::lean_dec(x_46);
-                                    let x_103: Obj = rt::nat::lean_usize_to_nat(60);
+                                    let x_103: Obj = rt::lean_box_u64(60u64);
                                     let x_104: Obj = l_Nat_dmul(x_41, x_103);
                                     rt::lean_dec(x_41);
                                     let x_105: u8 = l_Nat_ddecLt(x_88, x_102);
@@ -2148,7 +2148,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
                         break 'b16;
                     }
                     _ => {
-                        let x_32: Obj = rt::nat::lean_usize_to_nat(24700000);
+                        let x_32: Obj = rt::lean_box_u64(24700000u64);
                         let x_33: Obj = l_Nat_dmul(x_29, x_32);
                         rt::lean_dec(x_29);
                         x_17 = x_27;
@@ -2192,7 +2192,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt(x_1: Obj, x_2: u8, x_3
             }
             _ => {
                 rt::lean_dec(x_10);
-                let x_14: Obj = rt::nat::lean_usize_to_nat(15000000);
+                let x_14: Obj = rt::lean_box_u64(15000000u64);
                 let x_15: Obj = l_Nat_dmul(x_11, x_14);
                 rt::lean_dec(x_11);
                 x_5 = x_12;
@@ -2223,7 +2223,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinternalEnergyAt_d__boxed(x_1: Obj, x_2
 // Source: lean/Sand2/State.lean:422:1
 static C_l_Sand2_dinternalEnergyAt_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinternalEnergyAt_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(18);
+    let x_1: Obj = rt::lean_box_u64(18u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2237,7 +2237,7 @@ pub(crate) unsafe fn l_Sand2_dinternalEnergyAt_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:422:1
 static C_l_Sand2_dinternalEnergyAt_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinternalEnergyAt_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(300900000);
+    let x_1: Obj = rt::lean_box_u64(300900000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2251,7 +2251,7 @@ pub(crate) unsafe fn l_Sand2_dinternalEnergyAt_d__closed__1() -> Obj {
 // Source: lean/Sand2/State.lean:422:1
 static C_l_Sand2_dinternalEnergyAt_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinternalEnergyAt_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(33400000);
+    let x_1: Obj = rt::lean_box_u64(33400000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2265,7 +2265,7 @@ pub(crate) unsafe fn l_Sand2_dinternalEnergyAt_d__closed__2() -> Obj {
 // Source: lean/Sand2/State.lean:422:1
 static C_l_Sand2_dinternalEnergyAt_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinternalEnergyAt_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(4180);
+    let x_1: Obj = rt::lean_box_u64(4180u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2279,7 +2279,7 @@ pub(crate) unsafe fn l_Sand2_dinternalEnergyAt_d__closed__3() -> Obj {
 // Source: lean/Sand2/State.lean:422:1
 static C_l_Sand2_dinternalEnergyAt_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinternalEnergyAt_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2100);
+    let x_1: Obj = rt::lean_box_u64(2100u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2293,9 +2293,9 @@ pub(crate) unsafe fn l_Sand2_dinternalEnergyAt_d__closed__4() -> Obj {
 pub(crate) unsafe extern "C" fn l_Sand2_dironFusion(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_2, 12);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(56);
+    let x_4: Obj = rt::lean_box_u64(56u64);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(24700000);
+    let x_6: Obj = rt::lean_box_u64(24700000u64);
     let x_7: Obj = l_Nat_dmul(x_5, x_6);
     rt::lean_dec(x_5);
     return x_7;
@@ -2425,7 +2425,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dkineticEnergy(x_1: Obj) -> Obj {
                 rt::lean_dec(x_18);
                 rt::lean_dec(x_17);
                 let x_20: Obj = l_Sand2_dkineticEnergy_d__closed__1();
-                let x_21: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_21: Obj = rt::lean_box_u64(1u64);
                 let x_22: u8 = l_Nat_ddecLe(x_21, x_11);
                 match x_22 {
                     0 => {
@@ -2468,7 +2468,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dkineticEnergy(x_1: Obj) -> Obj {
 // Source: lean/Sand2/State.lean:138:1
 static C_l_Sand2_dkineticEnergy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dkineticEnergy_d__closed__0__init() -> Obj {
-    let x_1: Obj = __sand2_nat_literal_53616e64322d53746174652e7273_10000000000();
+    let x_1: Obj = rt::lean_box_u64(10000000000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2482,7 +2482,7 @@ pub(crate) unsafe fn l_Sand2_dkineticEnergy_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:138:1
 static C_l_Sand2_dkineticEnergy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dkineticEnergy_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_1: Obj = rt::lean_box_u64(2u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -2503,7 +2503,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dkineticEnergyFast(x_1: Obj) -> Obj {
         let mut x_13: Obj;
         let mut x_14: Obj;
         'b12: {
-            let x_18: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_18: Obj = rt::lean_box_u64(0u64);
             let x_19: Obj = l_Sand2_dmakeParticle_d__closed__0();
             let mut x_21: Obj;
             'b20: {
@@ -2563,7 +2563,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dkineticEnergyFast(x_1: Obj) -> Obj {
         let x_15: Obj = l_Nat_dadd(x_13, x_14);
         rt::lean_dec(x_14);
         rt::lean_dec(x_13);
-        let x_16: Obj = rt::nat::lean_usize_to_nat(1);
+        let x_16: Obj = rt::lean_box_u64(1u64);
         let x_17: u8 = l_Nat_ddecLe(x_16, x_9);
         match x_17 {
             0 => {
@@ -2578,7 +2578,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dkineticEnergyFast(x_1: Obj) -> Obj {
             }
         }
     }
-    let x_5: Obj = __sand2_nat_literal_53616e64322d53746174652e7273_20000000000();
+    let x_5: Obj = rt::lean_box_u64(20000000000u64);
     let x_6: Obj = l_Nat_dmul(x_4, x_5);
     let x_7: Obj = l_Nat_ddiv(x_3, x_6);
     rt::lean_dec(x_6);
@@ -2602,7 +2602,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dliquidCapacity(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 3);
     let x_4: Obj = rt::lean_ctor_get(x_2, 0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(75240);
+    let x_5: Obj = rt::lean_box_u64(75240u64);
     let x_6: Obj = l_Nat_dmul(x_4, x_5);
     let x_7: Obj = l_Int_dtoNat(x_3);
     let x_8: Obj = l_Nat_dadd(x_6, x_7);
@@ -3134,11 +3134,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                                         let x_884: Obj = rt::lean_ctor_get(x_6, 0);
                                                                                                                                                                                                                                                                                                         rt::lean_inc(x_884);
-                                                                                                                                                                                                                                                                                                        let x_885: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                                        let x_885: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                                         let x_886: u8 = l_Nat_ddecEq(x_884, x_885);
                                                                                                                                                                                                                                                                                                         match x_886 {
                                                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                                                let x_887: Obj = rt::nat::lean_usize_to_nat(18);
+                                                                                                                                                                                                                                                                                                                let x_887: Obj = rt::lean_box_u64(18u64);
                                                                                                                                                                                                                                                                                                                 let x_888: Obj = l_Nat_dmul(x_887, x_884);
                                                                                                                                                                                                                                                                                                                 rt::lean_dec(x_884);
                                                                                                                                                                                                                                                                                                                 x_874 = x_883;
@@ -3157,7 +3157,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                                                     let x_877: Obj = rt::lean_ctor_get(x_6, 1);
                                                                                                                                                                                                                                                                                                     rt::lean_inc(x_877);
-                                                                                                                                                                                                                                                                                                    let x_878: Obj = rt::nat::lean_usize_to_nat(32);
+                                                                                                                                                                                                                                                                                                    let x_878: Obj = rt::lean_box_u64(32u64);
                                                                                                                                                                                                                                                                                                     let x_879: u8 = l_Nat_ddecEq(x_877, x_875);
                                                                                                                                                                                                                                                                                                     match x_879 {
                                                                                                                                                                                                                                                                                                         0 => {
@@ -3184,7 +3184,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                                                 let x_868: Obj = rt::lean_ctor_get(x_6, 2);
                                                                                                                                                                                                                                                                                                 rt::lean_inc(x_868);
-                                                                                                                                                                                                                                                                                                let x_869: Obj = rt::nat::lean_usize_to_nat(28);
+                                                                                                                                                                                                                                                                                                let x_869: Obj = rt::lean_box_u64(28u64);
                                                                                                                                                                                                                                                                                                 let x_870: u8 = l_Nat_ddecEq(x_868, x_866);
                                                                                                                                                                                                                                                                                                 match x_870 {
                                                                                                                                                                                                                                                                                                     0 => {
@@ -3216,7 +3216,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                             let x_859: u8 = l_Nat_ddecEq(x_858, x_856);
                                                                                                                                                                                                                                                                                             match x_859 {
                                                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                                                    let x_860: Obj = rt::nat::lean_usize_to_nat(44);
+                                                                                                                                                                                                                                                                                                    let x_860: Obj = rt::lean_box_u64(44u64);
                                                                                                                                                                                                                                                                                                     let x_861: Obj = l_Nat_dmul(x_860, x_858);
                                                                                                                                                                                                                                                                                                     rt::lean_dec(x_858);
                                                                                                                                                                                                                                                                                                     let x_862: Obj = l_Nat_dadd(x_857, x_861);
@@ -3245,7 +3245,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                         let x_848: u8 = l_Nat_ddecEq(x_847, x_845);
                                                                                                                                                                                                                                                                                         match x_848 {
                                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                                let x_849: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                                                                                                                                                                                                                                                let x_849: Obj = rt::lean_box_u64(30u64);
                                                                                                                                                                                                                                                                                                 let x_850: Obj = l_Nat_dmul(x_849, x_847);
                                                                                                                                                                                                                                                                                                 rt::lean_dec(x_847);
                                                                                                                                                                                                                                                                                                 let x_851: Obj = l_Nat_dadd(x_846, x_850);
@@ -3274,7 +3274,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                     let x_837: u8 = l_Nat_ddecEq(x_836, x_834);
                                                                                                                                                                                                                                                                                     match x_837 {
                                                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                                                            let x_838: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                                                                                                                                                                                                                                            let x_838: Obj = rt::lean_box_u64(14u64);
                                                                                                                                                                                                                                                                                             let x_839: Obj = l_Nat_dmul(x_838, x_836);
                                                                                                                                                                                                                                                                                             rt::lean_dec(x_836);
                                                                                                                                                                                                                                                                                             let x_840: Obj = l_Nat_dadd(x_835, x_839);
@@ -3303,7 +3303,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                                 let x_826: u8 = l_Nat_ddecEq(x_825, x_823);
                                                                                                                                                                                                                                                                                 match x_826 {
                                                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                                                        let x_827: Obj = rt::nat::lean_usize_to_nat(12);
+                                                                                                                                                                                                                                                                                        let x_827: Obj = rt::lean_box_u64(12u64);
                                                                                                                                                                                                                                                                                         let x_828: Obj = l_Nat_dmul(x_827, x_825);
                                                                                                                                                                                                                                                                                         rt::lean_dec(x_825);
                                                                                                                                                                                                                                                                                         let x_829: Obj = l_Nat_dadd(x_824, x_828);
@@ -3332,7 +3332,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                             let x_815: u8 = l_Nat_ddecEq(x_814, x_812);
                                                                                                                                                                                                                                                                             match x_815 {
                                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                                    let x_816: Obj = rt::nat::lean_usize_to_nat(60);
+                                                                                                                                                                                                                                                                                    let x_816: Obj = rt::lean_box_u64(60u64);
                                                                                                                                                                                                                                                                                     let x_817: Obj = l_Nat_dmul(x_816, x_814);
                                                                                                                                                                                                                                                                                     rt::lean_dec(x_814);
                                                                                                                                                                                                                                                                                     let x_818: Obj = l_Nat_dadd(x_813, x_817);
@@ -3361,7 +3361,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                         let x_804: u8 = l_Nat_ddecEq(x_803, x_801);
                                                                                                                                                                                                                                                                         match x_804 {
                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                let x_805: Obj = rt::nat::lean_usize_to_nat(58);
+                                                                                                                                                                                                                                                                                let x_805: Obj = rt::lean_box_u64(58u64);
                                                                                                                                                                                                                                                                                 let x_806: Obj = l_Nat_dmul(x_805, x_803);
                                                                                                                                                                                                                                                                                 rt::lean_dec(x_803);
                                                                                                                                                                                                                                                                                 let x_807: Obj = l_Nat_dadd(x_802, x_806);
@@ -3390,7 +3390,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                     let x_793: u8 = l_Nat_ddecEq(x_792, x_790);
                                                                                                                                                                                                                                                                     match x_793 {
                                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                                            let x_794: Obj = rt::nat::lean_usize_to_nat(36);
+                                                                                                                                                                                                                                                                            let x_794: Obj = rt::lean_box_u64(36u64);
                                                                                                                                                                                                                                                                             let x_795: Obj = l_Nat_dmul(x_794, x_792);
                                                                                                                                                                                                                                                                             rt::lean_dec(x_792);
                                                                                                                                                                                                                                                                             let x_796: Obj = l_Nat_dadd(x_791, x_795);
@@ -3419,7 +3419,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                                 let x_782: u8 = l_Nat_ddecEq(x_781, x_779);
                                                                                                                                                                                                                                                                 match x_782 {
                                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                                        let x_783: Obj = rt::nat::lean_usize_to_nat(100);
+                                                                                                                                                                                                                                                                        let x_783: Obj = rt::lean_box_u64(100u64);
                                                                                                                                                                                                                                                                         let x_784: Obj = l_Nat_dmul(x_783, x_781);
                                                                                                                                                                                                                                                                         rt::lean_dec(x_781);
                                                                                                                                                                                                                                                                         let x_785: Obj = l_Nat_dadd(x_780, x_784);
@@ -3445,7 +3445,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                             let x_770: Obj = rt::lean_ctor_get(x_6, 11);
                                                                                                                                                                                                                                                             rt::lean_inc(x_770);
-                                                                                                                                                                                                                                                            let x_771: Obj = rt::nat::lean_usize_to_nat(110);
+                                                                                                                                                                                                                                                            let x_771: Obj = rt::lean_box_u64(110u64);
                                                                                                                                                                                                                                                             let x_772: u8 = l_Nat_ddecEq(x_770, x_768);
                                                                                                                                                                                                                                                             match x_772 {
                                                                                                                                                                                                                                                                 0 => {
@@ -3479,7 +3479,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                         let x_760: u8 = l_Nat_ddecEq(x_759, x_757);
                                                                                                                                                                                                                                                         match x_760 {
                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                let x_761: Obj = rt::nat::lean_usize_to_nat(56);
+                                                                                                                                                                                                                                                                let x_761: Obj = rt::lean_box_u64(56u64);
                                                                                                                                                                                                                                                                 let x_762: Obj = l_Nat_dmul(x_761, x_759);
                                                                                                                                                                                                                                                                 rt::lean_dec(x_759);
                                                                                                                                                                                                                                                                 let x_763: Obj = l_Nat_dadd(x_758, x_762);
@@ -3510,7 +3510,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                     let x_748: u8 = l_Nat_ddecEq(x_747, x_745);
                                                                                                                                                                                                                                                     match x_748 {
                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                            let x_749: Obj = rt::nat::lean_usize_to_nat(160);
+                                                                                                                                                                                                                                                            let x_749: Obj = rt::lean_box_u64(160u64);
                                                                                                                                                                                                                                                             let x_750: Obj = l_Nat_dmul(x_749, x_747);
                                                                                                                                                                                                                                                             rt::lean_dec(x_747);
                                                                                                                                                                                                                                                             let x_751: Obj = l_Nat_dadd(x_746, x_750);
@@ -3541,7 +3541,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                                 let x_736: u8 = l_Nat_ddecEq(x_735, x_733);
                                                                                                                                                                                                                                                 match x_736 {
                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                        let x_737: Obj = rt::nat::lean_usize_to_nat(126);
+                                                                                                                                                                                                                                                        let x_737: Obj = rt::lean_box_u64(126u64);
                                                                                                                                                                                                                                                         let x_738: Obj = l_Nat_dmul(x_737, x_735);
                                                                                                                                                                                                                                                         rt::lean_dec(x_735);
                                                                                                                                                                                                                                                         let x_739: Obj = l_Nat_dadd(x_734, x_738);
@@ -3572,7 +3572,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                             let x_724: u8 = l_Nat_ddecEq(x_723, x_721);
                                                                                                                                                                                                                                             match x_724 {
                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                    let x_725: Obj = rt::nat::lean_usize_to_nat(2);
+                                                                                                                                                                                                                                                    let x_725: Obj = rt::lean_box_u64(2u64);
                                                                                                                                                                                                                                                     let x_726: Obj = l_Nat_dmul(x_725, x_723);
                                                                                                                                                                                                                                                     rt::lean_dec(x_723);
                                                                                                                                                                                                                                                     let x_727: Obj = l_Nat_dadd(x_722, x_726);
@@ -3603,7 +3603,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                         let x_712: u8 = l_Nat_ddecEq(x_711, x_709);
                                                                                                                                                                                                                                         match x_712 {
                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                let x_713: Obj = rt::nat::lean_usize_to_nat(101);
+                                                                                                                                                                                                                                                let x_713: Obj = rt::lean_box_u64(101u64);
                                                                                                                                                                                                                                                 let x_714: Obj = l_Nat_dmul(x_713, x_711);
                                                                                                                                                                                                                                                 rt::lean_dec(x_711);
                                                                                                                                                                                                                                                 let x_715: Obj = l_Nat_dadd(x_710, x_714);
@@ -3657,7 +3657,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                let x_689: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                let x_689: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                 let x_690: u8 = l_Nat_ddecEq(x_689, x_687);
                                                                                                                                                                                                                                 match x_690 {
                                                                                                                                                                                                                                     0 => {
@@ -3685,7 +3685,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                                                                             let x_679: u8 = l_Nat_ddecEq(x_678, x_676);
                                                                                                                                                                                                                             match x_679 {
                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                    let x_680: Obj = rt::nat::lean_usize_to_nat(16);
+                                                                                                                                                                                                                                    let x_680: Obj = rt::lean_box_u64(16u64);
                                                                                                                                                                                                                                     let x_681: Obj = l_Nat_dmul(x_680, x_678);
                                                                                                                                                                                                                                     rt::lean_dec(x_678);
                                                                                                                                                                                                                                     let x_682: Obj = l_Nat_dadd(x_677, x_681);
@@ -4069,7 +4069,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                                             }
                                                                                                                                                                         }
                                                                                                                                                                     }
-                                                                                                                                                                    let x_528: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                    let x_528: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                     let x_529: u8 = l_Nat_ddecEq(x_528, x_526);
                                                                                                                                                                     match x_529 {
                                                                                                                                                                         0 => {
@@ -4163,7 +4163,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                         let x_498: u8 = l_Nat_ddecEq(x_490, x_488);
                                                                                                                                                         match x_498 {
                                                                                                                                                             0 => {
-                                                                                                                                                                let x_499: Obj = rt::nat::lean_usize_to_nat(21062);
+                                                                                                                                                                let x_499: Obj = rt::lean_box_u64(21062u64);
                                                                                                                                                                 let x_500: Obj = l_Nat_dmul(x_499, x_490);
                                                                                                                                                                 rt::lean_dec(x_490);
                                                                                                                                                                 x_475 = x_486;
@@ -4190,7 +4190,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                     let x_481: u8 = l_Nat_ddecEq(x_480, x_478);
                                                                                                                                                     match x_481 {
                                                                                                                                                         0 => {
-                                                                                                                                                            let x_482: Obj = rt::nat::lean_usize_to_nat(20806);
+                                                                                                                                                            let x_482: Obj = rt::lean_box_u64(20806u64);
                                                                                                                                                             let x_483: Obj = l_Nat_dmul(x_482, x_480);
                                                                                                                                                             rt::lean_dec(x_480);
                                                                                                                                                             let x_484: Obj = l_Nat_dadd(x_479, x_483);
@@ -4219,7 +4219,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                                 let x_470: u8 = l_Nat_ddecEq(x_469, x_467);
                                                                                                                                                 match x_470 {
                                                                                                                                                     0 => {
-                                                                                                                                                        let x_471: Obj = rt::nat::lean_usize_to_nat(28822);
+                                                                                                                                                        let x_471: Obj = rt::lean_box_u64(28822u64);
                                                                                                                                                         let x_472: Obj = l_Nat_dmul(x_471, x_469);
                                                                                                                                                         rt::lean_dec(x_469);
                                                                                                                                                         let x_473: Obj = l_Nat_dadd(x_468, x_472);
@@ -4248,7 +4248,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                             let x_459: u8 = l_Nat_ddecEq(x_458, x_456);
                                                                                                                                             match x_459 {
                                                                                                                                                 0 => {
-                                                                                                                                                    let x_460: Obj = rt::nat::lean_usize_to_nat(20286);
+                                                                                                                                                    let x_460: Obj = rt::lean_box_u64(20286u64);
                                                                                                                                                     let x_461: Obj = l_Nat_dmul(x_460, x_458);
                                                                                                                                                     rt::lean_dec(x_458);
                                                                                                                                                     let x_462: Obj = l_Nat_dadd(x_457, x_461);
@@ -4277,7 +4277,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                         let x_448: u8 = l_Nat_ddecEq(x_447, x_445);
                                                                                                                                         match x_448 {
                                                                                                                                             0 => {
-                                                                                                                                                let x_449: Obj = rt::nat::lean_usize_to_nat(27376);
+                                                                                                                                                let x_449: Obj = rt::lean_box_u64(27376u64);
                                                                                                                                                 let x_450: Obj = l_Nat_dmul(x_449, x_447);
                                                                                                                                                 rt::lean_dec(x_447);
                                                                                                                                                 let x_451: Obj = l_Nat_dadd(x_446, x_450);
@@ -4306,7 +4306,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                                                                     let x_437: u8 = l_Nat_ddecEq(x_436, x_434);
                                                                                                                                     match x_437 {
                                                                                                                                         0 => {
-                                                                                                                                            let x_438: Obj = rt::nat::lean_usize_to_nat(20835);
+                                                                                                                                            let x_438: Obj = rt::lean_box_u64(20835u64);
                                                                                                                                             let x_439: Obj = l_Nat_dmul(x_438, x_436);
                                                                                                                                             rt::lean_dec(x_436);
                                                                                                                                             let x_440: Obj = l_Nat_dadd(x_435, x_439);
@@ -4721,7 +4721,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_269: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            let x_269: Obj = rt::lean_box_u64(0u64);
                                                                             let x_270: u8 = l_Nat_ddecEq(x_269, x_267);
                                                                             match x_270 {
                                                                                 0 => {
@@ -4750,7 +4750,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                         let x_260: u8 = l_Nat_ddecEq(x_259, x_257);
                                                                         match x_260 {
                                                                             0 => {
-                                                                                let x_261: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                                let x_261: Obj = rt::lean_box_u64(30u64);
                                                                                 let x_262: Obj = l_Nat_dmul(x_261, x_259);
                                                                                 rt::lean_dec(x_259);
                                                                                 x_242 = x_254;
@@ -4779,7 +4779,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                     let x_249: u8 = l_Nat_ddecEq(x_248, x_246);
                                                                     match x_249 {
                                                                         0 => {
-                                                                            let x_250: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                            let x_250: Obj = rt::lean_box_u64(14u64);
                                                                             let x_251: Obj = l_Nat_dmul(x_250, x_248);
                                                                             rt::lean_dec(x_248);
                                                                             let x_252: Obj = l_Nat_dadd(x_247, x_251);
@@ -4810,7 +4810,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                                 let x_237: u8 = l_Nat_ddecEq(x_236, x_234);
                                                                 match x_237 {
                                                                     0 => {
-                                                                        let x_238: Obj = rt::nat::lean_usize_to_nat(12);
+                                                                        let x_238: Obj = rt::lean_box_u64(12u64);
                                                                         let x_239: Obj = l_Nat_dmul(x_238, x_236);
                                                                         rt::lean_dec(x_236);
                                                                         let x_240: Obj = l_Nat_dadd(x_235, x_239);
@@ -4841,7 +4841,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                             let x_225: u8 = l_Nat_ddecEq(x_224, x_222);
                                                             match x_225 {
                                                                 0 => {
-                                                                    let x_226: Obj = rt::nat::lean_usize_to_nat(60);
+                                                                    let x_226: Obj = rt::lean_box_u64(60u64);
                                                                     let x_227: Obj = l_Nat_dmul(x_226, x_224);
                                                                     rt::lean_dec(x_224);
                                                                     let x_228: Obj = l_Nat_dadd(x_223, x_227);
@@ -4872,7 +4872,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                         let x_213: u8 = l_Nat_ddecEq(x_212, x_210);
                                                         match x_213 {
                                                             0 => {
-                                                                let x_214: Obj = rt::nat::lean_usize_to_nat(58);
+                                                                let x_214: Obj = rt::lean_box_u64(58u64);
                                                                 let x_215: Obj = l_Nat_dmul(x_214, x_212);
                                                                 rt::lean_dec(x_212);
                                                                 let x_216: Obj = l_Nat_dadd(x_211, x_215);
@@ -4903,7 +4903,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                     let x_201: u8 = l_Nat_ddecEq(x_200, x_198);
                                                     match x_201 {
                                                         0 => {
-                                                            let x_202: Obj = rt::nat::lean_usize_to_nat(36);
+                                                            let x_202: Obj = rt::lean_box_u64(36u64);
                                                             let x_203: Obj = l_Nat_dmul(x_202, x_200);
                                                             rt::lean_dec(x_200);
                                                             let x_204: Obj = l_Nat_dadd(x_199, x_203);
@@ -4934,7 +4934,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                                 let x_189: u8 = l_Nat_ddecEq(x_188, x_186);
                                                 match x_189 {
                                                     0 => {
-                                                        let x_190: Obj = rt::nat::lean_usize_to_nat(100);
+                                                        let x_190: Obj = rt::lean_box_u64(100u64);
                                                         let x_191: Obj = l_Nat_dmul(x_190, x_188);
                                                         rt::lean_dec(x_188);
                                                         let x_192: Obj = l_Nat_dadd(x_187, x_191);
@@ -4962,7 +4962,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                             }
                                             let x_176: Obj = rt::lean_ctor_get(x_6, 11);
                                             rt::lean_inc(x_176);
-                                            let x_177: Obj = rt::nat::lean_usize_to_nat(110);
+                                            let x_177: Obj = rt::lean_box_u64(110u64);
                                             let x_178: u8 = l_Nat_ddecEq(x_176, x_174);
                                             match x_178 {
                                                 0 => {
@@ -4998,7 +4998,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                         let x_165: u8 = l_Nat_ddecEq(x_164, x_162);
                                         match x_165 {
                                             0 => {
-                                                let x_166: Obj = rt::nat::lean_usize_to_nat(56);
+                                                let x_166: Obj = rt::lean_box_u64(56u64);
                                                 let x_167: Obj = l_Nat_dmul(x_166, x_164);
                                                 rt::lean_dec(x_164);
                                                 let x_168: Obj = l_Nat_dadd(x_163, x_167);
@@ -5031,7 +5031,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                     let x_152: u8 = l_Nat_ddecEq(x_151, x_149);
                                     match x_152 {
                                         0 => {
-                                            let x_153: Obj = rt::nat::lean_usize_to_nat(160);
+                                            let x_153: Obj = rt::lean_box_u64(160u64);
                                             let x_154: Obj = l_Nat_dmul(x_153, x_151);
                                             rt::lean_dec(x_151);
                                             let x_155: Obj = l_Nat_dadd(x_150, x_154);
@@ -5064,7 +5064,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                                 let x_139: u8 = l_Nat_ddecEq(x_138, x_136);
                                 match x_139 {
                                     0 => {
-                                        let x_140: Obj = rt::nat::lean_usize_to_nat(126);
+                                        let x_140: Obj = rt::lean_box_u64(126u64);
                                         let x_141: Obj = l_Nat_dmul(x_140, x_138);
                                         rt::lean_dec(x_138);
                                         let x_142: Obj = l_Nat_dadd(x_137, x_141);
@@ -5097,7 +5097,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                             let x_126: u8 = l_Nat_ddecEq(x_125, x_123);
                             match x_126 {
                                 0 => {
-                                    let x_127: Obj = rt::nat::lean_usize_to_nat(101);
+                                    let x_127: Obj = rt::lean_box_u64(101u64);
                                     let x_128: Obj = l_Nat_dmul(x_127, x_125);
                                     rt::lean_dec(x_125);
                                     let x_129: Obj = l_Nat_dadd(x_124, x_128);
@@ -5130,7 +5130,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                         let x_113: u8 = l_Nat_ddecEq(x_112, x_110);
                         match x_113 {
                             0 => {
-                                let x_114: Obj = rt::nat::lean_usize_to_nat(32);
+                                let x_114: Obj = rt::lean_box_u64(32u64);
                                 let x_115: Obj = l_Nat_dmul(x_114, x_112);
                                 rt::lean_dec(x_112);
                                 let x_116: Obj = l_Nat_dadd(x_111, x_115);
@@ -5158,7 +5158,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                             }
                         }
                     }
-                    let x_100: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_100: Obj = rt::lean_box_u64(0u64);
                     let x_101: u8 = l_Nat_ddecEq(x_100, x_98);
                     match x_101 {
                         0 => {
@@ -5187,7 +5187,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                 }
                 rt::lean_inc(x_62);
                 let x_64: Obj = l_Int_dofNat(x_62);
-                let x_65: Obj = rt::nat::lean_usize_to_nat(101325000);
+                let x_65: Obj = rt::lean_box_u64(101325000u64);
                 let x_66: Obj = l___private_dSand2_dState_d0_dSand2_dstandardBoiling();
                 let x_67: Obj = l___private_dSand2_dState_d0_dSand2_dstandardBoilingFine();
                 let x_68: u8 = 0u8;
@@ -5233,7 +5233,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                         break 'b39;
                     }
                     _ => {
-                        let x_84: Obj = rt::nat::lean_usize_to_nat(981);
+                        let x_84: Obj = rt::lean_box_u64(981u64);
                         let x_85: Obj = l_Nat_ddiv(x_3, x_2);
                         let x_86: Obj = l_Nat_dsub(x_1, x_85);
                         rt::lean_dec(x_85);
@@ -5241,7 +5241,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                         rt::lean_dec(x_86);
                         let x_88: Obj = l_Nat_dmul(x_61, x_87);
                         rt::lean_dec(x_87);
-                        let x_89: Obj = rt::nat::lean_usize_to_nat(100);
+                        let x_89: Obj = rt::lean_box_u64(100u64);
                         let x_90: Obj = l_Nat_ddiv(x_88, x_89);
                         rt::lean_dec(x_88);
                         let x_91: Obj = l_Int_dofNat(x_90);
@@ -5319,7 +5319,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
                 break 'b7;
             }
             _ => {
-                let x_38: Obj = rt::nat::lean_usize_to_nat(160);
+                let x_38: Obj = rt::lean_box_u64(160u64);
                 x_8 = x_26;
                 x_9 = x_27;
                 x_10 = x_28;
@@ -5365,9 +5365,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
     rt::lean_ctor_set(x_20, 13, x_12);
     rt::lean_ctor_set(x_20, 14, x_19);
     rt::lean_ctor_set(x_20, 15, x_14);
-    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<usize>(), x_4);
-    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<usize>() + 1, x_5);
-    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<usize>() + 2, x_8);
+    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<Obj>(), x_4);
+    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<Obj>() + 1, x_5);
+    rt::lean_ctor_set_uint8(x_20, 16 * ::core::mem::size_of::<Obj>() + 2, x_8);
     rt::lean_inc_ref(x_20);
     let x_21: u8 = l_Sand2_dgasCell(x_1, x_2, x_3, x_20);
     match x_21 {
@@ -5408,9 +5408,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeAt(x_1: Obj, x_2: Obj, x_3: Obj, x_
             rt::lean_ctor_set(x_24, 13, x_12);
             rt::lean_ctor_set(x_24, 14, x_19);
             rt::lean_ctor_set(x_24, 15, x_14);
-            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<usize>(), x_4);
-            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<usize>() + 1, x_5);
-            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<usize>() + 2, x_8);
+            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<Obj>(), x_4);
+            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<Obj>() + 1, x_5);
+            rt::lean_ctor_set_uint8(x_24, 16 * ::core::mem::size_of::<Obj>() + 2, x_8);
             return x_24;
         }
     }
@@ -5464,7 +5464,7 @@ pub(crate) unsafe fn l_Sand2_dmakeAt_d__closed__1() -> Obj {
 // Source: lean/Sand2/State.lean:470:1
 static C_l_Sand2_dmakeAt_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeAt_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(180000);
+    let x_1: Obj = rt::lean_box_u64(180000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5478,7 +5478,7 @@ pub(crate) unsafe fn l_Sand2_dmakeAt_d__closed__2() -> Obj {
 // Source: lean/Sand2/State.lean:470:1
 static C_l_Sand2_dmakeAt_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeAt_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(90000);
+    let x_1: Obj = rt::lean_box_u64(90000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5492,7 +5492,7 @@ pub(crate) unsafe fn l_Sand2_dmakeAt_d__closed__3() -> Obj {
 // Source: lean/Sand2/State.lean:470:1
 static C_l_Sand2_dmakeAt_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeAt_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(65000);
+    let x_1: Obj = rt::lean_box_u64(65000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5520,7 +5520,7 @@ pub(crate) unsafe fn l_Sand2_dmakeAt_d__closed__5() -> Obj {
 // Source: lean/Sand2/State.lean:470:1
 static C_l_Sand2_dmakeAt_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeAt_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(13000);
+    let x_1: Obj = rt::lean_box_u64(13000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5534,7 +5534,7 @@ pub(crate) unsafe fn l_Sand2_dmakeAt_d__closed__6() -> Obj {
 // Source: lean/Sand2/State.lean:470:1
 static C_l_Sand2_dmakeAt_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeAt_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(14000);
+    let x_1: Obj = rt::lean_box_u64(14000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5851,11 +5851,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                     'b679: {
                                                                                                                                                                                                                                                                                         let mut x_688: Obj;
                                                                                                                                                                                                                                                                                         'b687: {
-                                                                                                                                                                                                                                                                                            let x_694: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                            let x_694: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                             let x_695: u8 = l_Nat_ddecEq(x_17, x_694);
                                                                                                                                                                                                                                                                                             match x_695 {
                                                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                                                    let x_696: Obj = rt::nat::lean_usize_to_nat(18);
+                                                                                                                                                                                                                                                                                                    let x_696: Obj = rt::lean_box_u64(18u64);
                                                                                                                                                                                                                                                                                                     let x_697: Obj = l_Nat_dmul(x_696, x_17);
                                                                                                                                                                                                                                                                                                     x_688 = x_697;
                                                                                                                                                                                                                                                                                                     break 'b687;
@@ -5866,8 +5866,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                                                        let x_689: Obj = rt::nat::lean_usize_to_nat(32);
-                                                                                                                                                                                                                                                                                        let x_690: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                        let x_689: Obj = rt::lean_box_u64(32u64);
+                                                                                                                                                                                                                                                                                        let x_690: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                         let x_691: u8 = l_Nat_ddecEq(x_18, x_690);
                                                                                                                                                                                                                                                                                         match x_691 {
                                                                                                                                                                                                                                                                                             0 => {
@@ -5886,8 +5886,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                                                    let x_682: Obj = rt::nat::lean_usize_to_nat(28);
-                                                                                                                                                                                                                                                                                    let x_683: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                    let x_682: Obj = rt::lean_box_u64(28u64);
+                                                                                                                                                                                                                                                                                    let x_683: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                     let x_684: u8 = l_Nat_ddecEq(x_19, x_683);
                                                                                                                                                                                                                                                                                     match x_684 {
                                                                                                                                                                                                                                                                                         0 => {
@@ -5908,11 +5908,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                                let x_674: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                let x_674: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                 let x_675: u8 = l_Nat_ddecEq(x_20, x_674);
                                                                                                                                                                                                                                                                                 match x_675 {
                                                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                                                        let x_676: Obj = rt::nat::lean_usize_to_nat(44);
+                                                                                                                                                                                                                                                                                        let x_676: Obj = rt::lean_box_u64(44u64);
                                                                                                                                                                                                                                                                                         let x_677: Obj = l_Nat_dmul(x_676, x_20);
                                                                                                                                                                                                                                                                                         let x_678: Obj = l_Nat_dadd(x_673, x_677);
                                                                                                                                                                                                                                                                                         rt::lean_dec(x_677);
@@ -5930,11 +5930,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                                                            let x_665: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                            let x_665: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                             let x_666: u8 = l_Nat_ddecEq(x_21, x_665);
                                                                                                                                                                                                                                                                             match x_666 {
                                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                                    let x_667: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                                                                                                                                                                                                                                    let x_667: Obj = rt::lean_box_u64(30u64);
                                                                                                                                                                                                                                                                                     let x_668: Obj = l_Nat_dmul(x_667, x_21);
                                                                                                                                                                                                                                                                                     let x_669: Obj = l_Nat_dadd(x_664, x_668);
                                                                                                                                                                                                                                                                                     rt::lean_dec(x_668);
@@ -5952,11 +5952,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                                        let x_656: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                        let x_656: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                         let x_657: u8 = l_Nat_ddecEq(x_22, x_656);
                                                                                                                                                                                                                                                                         match x_657 {
                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                let x_658: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                                                                                                                                                                                                                                let x_658: Obj = rt::lean_box_u64(14u64);
                                                                                                                                                                                                                                                                                 let x_659: Obj = l_Nat_dmul(x_658, x_22);
                                                                                                                                                                                                                                                                                 let x_660: Obj = l_Nat_dadd(x_655, x_659);
                                                                                                                                                                                                                                                                                 rt::lean_dec(x_659);
@@ -5974,11 +5974,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                                    let x_647: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                    let x_647: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                     let x_648: u8 = l_Nat_ddecEq(x_23, x_647);
                                                                                                                                                                                                                                                                     match x_648 {
                                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                                            let x_649: Obj = rt::nat::lean_usize_to_nat(12);
+                                                                                                                                                                                                                                                                            let x_649: Obj = rt::lean_box_u64(12u64);
                                                                                                                                                                                                                                                                             let x_650: Obj = l_Nat_dmul(x_649, x_23);
                                                                                                                                                                                                                                                                             let x_651: Obj = l_Nat_dadd(x_646, x_650);
                                                                                                                                                                                                                                                                             rt::lean_dec(x_650);
@@ -5996,11 +5996,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                let x_638: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                let x_638: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                 let x_639: u8 = l_Nat_ddecEq(x_24, x_638);
                                                                                                                                                                                                                                                                 match x_639 {
                                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                                        let x_640: Obj = rt::nat::lean_usize_to_nat(60);
+                                                                                                                                                                                                                                                                        let x_640: Obj = rt::lean_box_u64(60u64);
                                                                                                                                                                                                                                                                         let x_641: Obj = l_Nat_dmul(x_640, x_24);
                                                                                                                                                                                                                                                                         let x_642: Obj = l_Nat_dadd(x_637, x_641);
                                                                                                                                                                                                                                                                         rt::lean_dec(x_641);
@@ -6018,11 +6018,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                                            let x_629: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                            let x_629: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                             let x_630: u8 = l_Nat_ddecEq(x_25, x_629);
                                                                                                                                                                                                                                                             match x_630 {
                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                    let x_631: Obj = rt::nat::lean_usize_to_nat(58);
+                                                                                                                                                                                                                                                                    let x_631: Obj = rt::lean_box_u64(58u64);
                                                                                                                                                                                                                                                                     let x_632: Obj = l_Nat_dmul(x_631, x_25);
                                                                                                                                                                                                                                                                     let x_633: Obj = l_Nat_dadd(x_628, x_632);
                                                                                                                                                                                                                                                                     rt::lean_dec(x_632);
@@ -6040,11 +6040,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                        let x_620: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                        let x_620: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                         let x_621: u8 = l_Nat_ddecEq(x_26, x_620);
                                                                                                                                                                                                                                                         match x_621 {
                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                let x_622: Obj = rt::nat::lean_usize_to_nat(36);
+                                                                                                                                                                                                                                                                let x_622: Obj = rt::lean_box_u64(36u64);
                                                                                                                                                                                                                                                                 let x_623: Obj = l_Nat_dmul(x_622, x_26);
                                                                                                                                                                                                                                                                 let x_624: Obj = l_Nat_dadd(x_619, x_623);
                                                                                                                                                                                                                                                                 rt::lean_dec(x_623);
@@ -6062,11 +6062,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                    let x_611: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                    let x_611: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                     let x_612: u8 = l_Nat_ddecEq(x_27, x_611);
                                                                                                                                                                                                                                                     match x_612 {
                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                            let x_613: Obj = rt::nat::lean_usize_to_nat(100);
+                                                                                                                                                                                                                                                            let x_613: Obj = rt::lean_box_u64(100u64);
                                                                                                                                                                                                                                                             let x_614: Obj = l_Nat_dmul(x_613, x_27);
                                                                                                                                                                                                                                                             let x_615: Obj = l_Nat_dadd(x_610, x_614);
                                                                                                                                                                                                                                                             rt::lean_dec(x_614);
@@ -6084,8 +6084,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                let x_602: Obj = rt::nat::lean_usize_to_nat(110);
-                                                                                                                                                                                                                                                let x_603: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                let x_602: Obj = rt::lean_box_u64(110u64);
+                                                                                                                                                                                                                                                let x_603: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                 let x_604: u8 = l_Nat_ddecEq(x_28, x_603);
                                                                                                                                                                                                                                                 match x_604 {
                                                                                                                                                                                                                                                     0 => {
@@ -6108,11 +6108,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                            let x_593: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                            let x_593: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                             let x_594: u8 = l_Nat_ddecEq(x_29, x_593);
                                                                                                                                                                                                                                             match x_594 {
                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                    let x_595: Obj = rt::nat::lean_usize_to_nat(56);
+                                                                                                                                                                                                                                                    let x_595: Obj = rt::lean_box_u64(56u64);
                                                                                                                                                                                                                                                     let x_596: Obj = l_Nat_dmul(x_595, x_29);
                                                                                                                                                                                                                                                     let x_597: Obj = l_Nat_dadd(x_592, x_596);
                                                                                                                                                                                                                                                     rt::lean_dec(x_596);
@@ -6132,11 +6132,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                        let x_583: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                        let x_583: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                         let x_584: u8 = l_Nat_ddecEq(x_30, x_583);
                                                                                                                                                                                                                                         match x_584 {
                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                let x_585: Obj = rt::nat::lean_usize_to_nat(160);
+                                                                                                                                                                                                                                                let x_585: Obj = rt::lean_box_u64(160u64);
                                                                                                                                                                                                                                                 let x_586: Obj = l_Nat_dmul(x_585, x_30);
                                                                                                                                                                                                                                                 let x_587: Obj = l_Nat_dadd(x_582, x_586);
                                                                                                                                                                                                                                                 rt::lean_dec(x_586);
@@ -6156,11 +6156,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                    let x_573: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                    let x_573: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                     let x_574: u8 = l_Nat_ddecEq(x_31, x_573);
                                                                                                                                                                                                                                     match x_574 {
                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                            let x_575: Obj = rt::nat::lean_usize_to_nat(126);
+                                                                                                                                                                                                                                            let x_575: Obj = rt::lean_box_u64(126u64);
                                                                                                                                                                                                                                             let x_576: Obj = l_Nat_dmul(x_575, x_31);
                                                                                                                                                                                                                                             let x_577: Obj = l_Nat_dadd(x_572, x_576);
                                                                                                                                                                                                                                             rt::lean_dec(x_576);
@@ -6180,11 +6180,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                let x_563: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                let x_563: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                 let x_564: u8 = l_Nat_ddecEq(x_32, x_563);
                                                                                                                                                                                                                                 match x_564 {
                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                        let x_565: Obj = rt::nat::lean_usize_to_nat(2);
+                                                                                                                                                                                                                                        let x_565: Obj = rt::lean_box_u64(2u64);
                                                                                                                                                                                                                                         let x_566: Obj = l_Nat_dmul(x_565, x_32);
                                                                                                                                                                                                                                         let x_567: Obj = l_Nat_dadd(x_562, x_566);
                                                                                                                                                                                                                                         rt::lean_dec(x_566);
@@ -6204,11 +6204,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                            let x_553: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                            let x_553: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                             let x_554: u8 = l_Nat_ddecEq(x_33, x_553);
                                                                                                                                                                                                                             match x_554 {
                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                    let x_555: Obj = rt::nat::lean_usize_to_nat(101);
+                                                                                                                                                                                                                                    let x_555: Obj = rt::lean_box_u64(101u64);
                                                                                                                                                                                                                                     let x_556: Obj = l_Nat_dmul(x_555, x_33);
                                                                                                                                                                                                                                     let x_557: Obj = l_Nat_dadd(x_552, x_556);
                                                                                                                                                                                                                                     rt::lean_dec(x_556);
@@ -6228,7 +6228,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                        let x_544: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                        let x_544: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                         let x_545: u8 = l_Nat_ddecEq(x_34, x_544);
                                                                                                                                                                                                                         match x_545 {
                                                                                                                                                                                                                             0 => {
@@ -6249,7 +6249,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                         }
                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                    let x_535: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                    let x_535: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                     let x_536: u8 = l_Nat_ddecEq(x_35, x_535);
                                                                                                                                                                                                                     match x_536 {
                                                                                                                                                                                                                         0 => {
@@ -6268,11 +6268,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                         }
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                let x_526: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                let x_526: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                 let x_527: u8 = l_Nat_ddecEq(x_36, x_526);
                                                                                                                                                                                                                 match x_527 {
                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                        let x_528: Obj = rt::nat::lean_usize_to_nat(16);
+                                                                                                                                                                                                                        let x_528: Obj = rt::lean_box_u64(16u64);
                                                                                                                                                                                                                         let x_529: Obj = l_Nat_dmul(x_528, x_36);
                                                                                                                                                                                                                         let x_530: Obj = l_Nat_dadd(x_525, x_529);
                                                                                                                                                                                                                         rt::lean_dec(x_529);
@@ -6288,7 +6288,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                 }
                                                                                                                                                                                                             }
-                                                                                                                                                                                                            let x_519: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                            let x_519: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                             let x_520: u8 = l_Nat_ddecEq(x_37, x_519);
                                                                                                                                                                                                             match x_520 {
                                                                                                                                                                                                                 0 => {
@@ -6305,7 +6305,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                                 }
                                                                                                                                                                                                             }
                                                                                                                                                                                                         }
-                                                                                                                                                                                                        let x_509: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                        let x_509: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                         let x_510: Obj = l_Sand2_dmakeParticle_d__closed__0();
                                                                                                                                                                                                         let x_511: u8 = l_Nat_ddecEq(x_17, x_509);
                                                                                                                                                                                                         match x_511 {
@@ -6328,7 +6328,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                             }
                                                                                                                                                                                                         }
                                                                                                                                                                                                     }
-                                                                                                                                                                                                    let x_501: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                    let x_501: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                     let x_502: u8 = l_Nat_ddecEq(x_20, x_501);
                                                                                                                                                                                                     match x_502 {
                                                                                                                                                                                                         0 => {
@@ -6351,7 +6351,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                         }
                                                                                                                                                                                                     }
                                                                                                                                                                                                 }
-                                                                                                                                                                                                let x_492: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                let x_492: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                 let x_493: u8 = l_Nat_ddecEq(x_21, x_492);
                                                                                                                                                                                                 match x_493 {
                                                                                                                                                                                                     0 => {
@@ -6374,7 +6374,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                     }
                                                                                                                                                                                                 }
                                                                                                                                                                                             }
-                                                                                                                                                                                            let x_483: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                            let x_483: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                             let x_484: u8 = l_Nat_ddecEq(x_22, x_483);
                                                                                                                                                                                             match x_484 {
                                                                                                                                                                                                 0 => {
@@ -6397,7 +6397,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                                 }
                                                                                                                                                                                             }
                                                                                                                                                                                         }
-                                                                                                                                                                                        let x_474: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                        let x_474: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                         let x_475: u8 = l_Nat_ddecEq(x_24, x_474);
                                                                                                                                                                                         match x_475 {
                                                                                                                                                                                             0 => {
@@ -6420,7 +6420,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                             }
                                                                                                                                                                                         }
                                                                                                                                                                                     }
-                                                                                                                                                                                    let x_465: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                    let x_465: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                     let x_466: u8 = l_Nat_ddecEq(x_25, x_465);
                                                                                                                                                                                     match x_466 {
                                                                                                                                                                                         0 => {
@@ -6443,7 +6443,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                         }
                                                                                                                                                                                     }
                                                                                                                                                                                 }
-                                                                                                                                                                                let x_456: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                let x_456: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                 let x_457: u8 = l_Nat_ddecEq(x_26, x_456);
                                                                                                                                                                                 match x_457 {
                                                                                                                                                                                     0 => {
@@ -6466,7 +6466,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                     }
                                                                                                                                                                                 }
                                                                                                                                                                             }
-                                                                                                                                                                            let x_447: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                            let x_447: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                             let x_448: u8 = l_Nat_ddecEq(x_27, x_447);
                                                                                                                                                                             match x_448 {
                                                                                                                                                                                 0 => {
@@ -6489,7 +6489,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                                 }
                                                                                                                                                                             }
                                                                                                                                                                         }
-                                                                                                                                                                        let x_438: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                        let x_438: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                         let x_439: u8 = l_Nat_ddecEq(x_28, x_438);
                                                                                                                                                                         match x_439 {
                                                                                                                                                                             0 => {
@@ -6512,7 +6512,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                             }
                                                                                                                                                                         }
                                                                                                                                                                     }
-                                                                                                                                                                    let x_429: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                    let x_429: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                     let x_430: u8 = l_Nat_ddecEq(x_30, x_429);
                                                                                                                                                                     match x_430 {
                                                                                                                                                                         0 => {
@@ -6535,7 +6535,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                         }
                                                                                                                                                                     }
                                                                                                                                                                 }
-                                                                                                                                                                let x_420: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                let x_420: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                 let x_421: u8 = l_Nat_ddecEq(x_31, x_420);
                                                                                                                                                                 match x_421 {
                                                                                                                                                                     0 => {
@@ -6558,7 +6558,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                     }
                                                                                                                                                                 }
                                                                                                                                                             }
-                                                                                                                                                            let x_411: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                            let x_411: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                             let x_412: u8 = l_Nat_ddecEq(x_33, x_411);
                                                                                                                                                             match x_412 {
                                                                                                                                                                 0 => {
@@ -6581,7 +6581,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                                 }
                                                                                                                                                             }
                                                                                                                                                         }
-                                                                                                                                                        let x_402: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                        let x_402: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                         let x_403: u8 = l_Nat_ddecEq(x_35, x_402);
                                                                                                                                                         match x_403 {
                                                                                                                                                             0 => {
@@ -6604,7 +6604,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }
-                                                                                                                                                    let x_393: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                    let x_393: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                     let x_394: u8 = l_Nat_ddecEq(x_36, x_393);
                                                                                                                                                     match x_394 {
                                                                                                                                                         0 => {
@@ -6627,7 +6627,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                         }
                                                                                                                                                     }
                                                                                                                                                 }
-                                                                                                                                                let x_384: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                let x_384: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                 let x_385: u8 = l_Nat_ddecEq(x_37, x_384);
                                                                                                                                                 match x_385 {
                                                                                                                                                     0 => {
@@ -6661,11 +6661,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                             let x_376: Obj = l_Int_dsub(x_371, x_375);
                                                                                                                                             rt::lean_dec(x_375);
                                                                                                                                             rt::lean_dec(x_371);
-                                                                                                                                            let x_377: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                            let x_377: Obj = rt::lean_box_u64(0u64);
                                                                                                                                             let x_378: u8 = l_Nat_ddecEq(x_18, x_377);
                                                                                                                                             match x_378 {
                                                                                                                                                 0 => {
-                                                                                                                                                    let x_379: Obj = rt::nat::lean_usize_to_nat(21062);
+                                                                                                                                                    let x_379: Obj = rt::lean_box_u64(21062u64);
                                                                                                                                                     let x_380: Obj = l_Nat_dmul(x_379, x_18);
                                                                                                                                                     x_359 = x_376;
                                                                                                                                                     x_360 = x_368;
@@ -6680,11 +6680,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                                 }
                                                                                                                                             }
                                                                                                                                         }
-                                                                                                                                        let x_362: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                        let x_362: Obj = rt::lean_box_u64(0u64);
                                                                                                                                         let x_363: u8 = l_Nat_ddecEq(x_19, x_362);
                                                                                                                                         match x_363 {
                                                                                                                                             0 => {
-                                                                                                                                                let x_364: Obj = rt::nat::lean_usize_to_nat(20806);
+                                                                                                                                                let x_364: Obj = rt::lean_box_u64(20806u64);
                                                                                                                                                 let x_365: Obj = l_Nat_dmul(x_364, x_19);
                                                                                                                                                 let x_366: Obj = l_Nat_dadd(x_361, x_365);
                                                                                                                                                 rt::lean_dec(x_365);
@@ -6702,11 +6702,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                             }
                                                                                                                                         }
                                                                                                                                     }
-                                                                                                                                    let x_353: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                    let x_353: Obj = rt::lean_box_u64(0u64);
                                                                                                                                     let x_354: u8 = l_Nat_ddecEq(x_20, x_353);
                                                                                                                                     match x_354 {
                                                                                                                                         0 => {
-                                                                                                                                            let x_355: Obj = rt::nat::lean_usize_to_nat(28822);
+                                                                                                                                            let x_355: Obj = rt::lean_box_u64(28822u64);
                                                                                                                                             let x_356: Obj = l_Nat_dmul(x_355, x_20);
                                                                                                                                             let x_357: Obj = l_Nat_dadd(x_352, x_356);
                                                                                                                                             rt::lean_dec(x_356);
@@ -6724,11 +6724,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                         }
                                                                                                                                     }
                                                                                                                                 }
-                                                                                                                                let x_344: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                let x_344: Obj = rt::lean_box_u64(0u64);
                                                                                                                                 let x_345: u8 = l_Nat_ddecEq(x_32, x_344);
                                                                                                                                 match x_345 {
                                                                                                                                     0 => {
-                                                                                                                                        let x_346: Obj = rt::nat::lean_usize_to_nat(20286);
+                                                                                                                                        let x_346: Obj = rt::lean_box_u64(20286u64);
                                                                                                                                         let x_347: Obj = l_Nat_dmul(x_346, x_32);
                                                                                                                                         let x_348: Obj = l_Nat_dadd(x_343, x_347);
                                                                                                                                         rt::lean_dec(x_347);
@@ -6746,11 +6746,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                     }
                                                                                                                                 }
                                                                                                                             }
-                                                                                                                            let x_335: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                            let x_335: Obj = rt::lean_box_u64(0u64);
                                                                                                                             let x_336: u8 = l_Nat_ddecEq(x_36, x_335);
                                                                                                                             match x_336 {
                                                                                                                                 0 => {
-                                                                                                                                    let x_337: Obj = rt::nat::lean_usize_to_nat(27376);
+                                                                                                                                    let x_337: Obj = rt::lean_box_u64(27376u64);
                                                                                                                                     let x_338: Obj = l_Nat_dmul(x_337, x_36);
                                                                                                                                     let x_339: Obj = l_Nat_dadd(x_334, x_338);
                                                                                                                                     rt::lean_dec(x_338);
@@ -6768,11 +6768,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         }
-                                                                                                                        let x_326: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                        let x_326: Obj = rt::lean_box_u64(0u64);
                                                                                                                         let x_327: u8 = l_Nat_ddecEq(x_37, x_326);
                                                                                                                         match x_327 {
                                                                                                                             0 => {
-                                                                                                                                let x_328: Obj = rt::nat::lean_usize_to_nat(20835);
+                                                                                                                                let x_328: Obj = rt::lean_box_u64(20835u64);
                                                                                                                                 let x_329: Obj = l_Nat_dmul(x_328, x_37);
                                                                                                                                 let x_330: Obj = l_Nat_dadd(x_325, x_329);
                                                                                                                                 rt::lean_dec(x_329);
@@ -6791,7 +6791,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                         }
                                                                                                                     }
                                                                                                                     let x_315: Obj = l_Int_dofNat(x_314);
-                                                                                                                    let x_316: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                    let x_316: Obj = rt::lean_box_u64(0u64);
                                                                                                                     let x_317: u8 = l_Nat_ddecEq(x_21, x_316);
                                                                                                                     match x_317 {
                                                                                                                         0 => {
@@ -6816,7 +6816,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                         }
                                                                                                                     }
                                                                                                                 }
-                                                                                                                let x_305: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                let x_305: Obj = rt::lean_box_u64(0u64);
                                                                                                                 let x_306: u8 = l_Nat_ddecEq(x_22, x_305);
                                                                                                                 match x_306 {
                                                                                                                     0 => {
@@ -6841,7 +6841,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                     }
                                                                                                                 }
                                                                                                             }
-                                                                                                            let x_295: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                            let x_295: Obj = rt::lean_box_u64(0u64);
                                                                                                             let x_296: u8 = l_Nat_ddecEq(x_23, x_295);
                                                                                                             match x_296 {
                                                                                                                 0 => {
@@ -6866,7 +6866,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                                 }
                                                                                                             }
                                                                                                         }
-                                                                                                        let x_285: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                        let x_285: Obj = rt::lean_box_u64(0u64);
                                                                                                         let x_286: u8 = l_Nat_ddecEq(x_24, x_285);
                                                                                                         match x_286 {
                                                                                                             0 => {
@@ -6891,7 +6891,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                             }
                                                                                                         }
                                                                                                     }
-                                                                                                    let x_275: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                    let x_275: Obj = rt::lean_box_u64(0u64);
                                                                                                     let x_276: u8 = l_Nat_ddecEq(x_25, x_275);
                                                                                                     match x_276 {
                                                                                                         0 => {
@@ -6916,7 +6916,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                         }
                                                                                                     }
                                                                                                 }
-                                                                                                let x_265: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                let x_265: Obj = rt::lean_box_u64(0u64);
                                                                                                 let x_266: u8 = l_Nat_ddecEq(x_26, x_265);
                                                                                                 match x_266 {
                                                                                                     0 => {
@@ -6941,7 +6941,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                     }
                                                                                                 }
                                                                                             }
-                                                                                            let x_255: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                            let x_255: Obj = rt::lean_box_u64(0u64);
                                                                                             let x_256: u8 = l_Nat_ddecEq(x_27, x_255);
                                                                                             match x_256 {
                                                                                                 0 => {
@@ -6966,7 +6966,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                                 }
                                                                                             }
                                                                                         }
-                                                                                        let x_245: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                        let x_245: Obj = rt::lean_box_u64(0u64);
                                                                                         let x_246: u8 = l_Nat_ddecEq(x_28, x_245);
                                                                                         match x_246 {
                                                                                             0 => {
@@ -6991,7 +6991,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                             }
                                                                                         }
                                                                                     }
-                                                                                    let x_235: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                    let x_235: Obj = rt::lean_box_u64(0u64);
                                                                                     let x_236: u8 = l_Nat_ddecEq(x_29, x_235);
                                                                                     match x_236 {
                                                                                         0 => {
@@ -7016,7 +7016,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                         }
                                                                                     }
                                                                                 }
-                                                                                let x_225: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                let x_225: Obj = rt::lean_box_u64(0u64);
                                                                                 let x_226: u8 = l_Nat_ddecEq(x_30, x_225);
                                                                                 match x_226 {
                                                                                     0 => {
@@ -7041,7 +7041,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_215: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            let x_215: Obj = rt::lean_box_u64(0u64);
                                                                             let x_216: u8 = l_Nat_ddecEq(x_31, x_215);
                                                                             match x_216 {
                                                                                 0 => {
@@ -7066,7 +7066,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_205: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                        let x_205: Obj = rt::lean_box_u64(0u64);
                                                                         let x_206: u8 = l_Nat_ddecEq(x_33, x_205);
                                                                         match x_206 {
                                                                             0 => {
@@ -7091,7 +7091,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_195: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                    let x_195: Obj = rt::lean_box_u64(0u64);
                                                                     let x_196: u8 = l_Nat_ddecEq(x_34, x_195);
                                                                     match x_196 {
                                                                         0 => {
@@ -7116,7 +7116,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                         }
                                                                     }
                                                                 }
-                                                                let x_185: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                let x_185: Obj = rt::lean_box_u64(0u64);
                                                                 let x_186: u8 = l_Nat_ddecEq(x_35, x_185);
                                                                 match x_186 {
                                                                     0 => {
@@ -7141,11 +7141,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                     }
                                                                 }
                                                             }
-                                                            let x_177: Obj = rt::nat::lean_usize_to_nat(0);
+                                                            let x_177: Obj = rt::lean_box_u64(0u64);
                                                             let x_178: u8 = l_Nat_ddecEq(x_21, x_177);
                                                             match x_178 {
                                                                 0 => {
-                                                                    let x_179: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                    let x_179: Obj = rt::lean_box_u64(30u64);
                                                                     let x_180: Obj = l_Nat_dmul(x_179, x_21);
                                                                     x_164 = x_176;
                                                                     x_165 = x_174;
@@ -7162,11 +7162,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                                 }
                                                             }
                                                         }
-                                                        let x_168: Obj = rt::nat::lean_usize_to_nat(0);
+                                                        let x_168: Obj = rt::lean_box_u64(0u64);
                                                         let x_169: u8 = l_Nat_ddecEq(x_22, x_168);
                                                         match x_169 {
                                                             0 => {
-                                                                let x_170: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                let x_170: Obj = rt::lean_box_u64(14u64);
                                                                 let x_171: Obj = l_Nat_dmul(x_170, x_22);
                                                                 let x_172: Obj = l_Nat_dadd(x_167, x_171);
                                                                 rt::lean_dec(x_171);
@@ -7186,11 +7186,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                             }
                                                         }
                                                     }
-                                                    let x_158: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_158: Obj = rt::lean_box_u64(0u64);
                                                     let x_159: u8 = l_Nat_ddecEq(x_23, x_158);
                                                     match x_159 {
                                                         0 => {
-                                                            let x_160: Obj = rt::nat::lean_usize_to_nat(12);
+                                                            let x_160: Obj = rt::lean_box_u64(12u64);
                                                             let x_161: Obj = l_Nat_dmul(x_160, x_23);
                                                             let x_162: Obj = l_Nat_dadd(x_157, x_161);
                                                             rt::lean_dec(x_161);
@@ -7210,11 +7210,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                         }
                                                     }
                                                 }
-                                                let x_148: Obj = rt::nat::lean_usize_to_nat(0);
+                                                let x_148: Obj = rt::lean_box_u64(0u64);
                                                 let x_149: u8 = l_Nat_ddecEq(x_24, x_148);
                                                 match x_149 {
                                                     0 => {
-                                                        let x_150: Obj = rt::nat::lean_usize_to_nat(60);
+                                                        let x_150: Obj = rt::lean_box_u64(60u64);
                                                         let x_151: Obj = l_Nat_dmul(x_150, x_24);
                                                         let x_152: Obj = l_Nat_dadd(x_147, x_151);
                                                         rt::lean_dec(x_151);
@@ -7234,11 +7234,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                     }
                                                 }
                                             }
-                                            let x_138: Obj = rt::nat::lean_usize_to_nat(0);
+                                            let x_138: Obj = rt::lean_box_u64(0u64);
                                             let x_139: u8 = l_Nat_ddecEq(x_25, x_138);
                                             match x_139 {
                                                 0 => {
-                                                    let x_140: Obj = rt::nat::lean_usize_to_nat(58);
+                                                    let x_140: Obj = rt::lean_box_u64(58u64);
                                                     let x_141: Obj = l_Nat_dmul(x_140, x_25);
                                                     let x_142: Obj = l_Nat_dadd(x_137, x_141);
                                                     rt::lean_dec(x_141);
@@ -7258,11 +7258,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                                 }
                                             }
                                         }
-                                        let x_128: Obj = rt::nat::lean_usize_to_nat(0);
+                                        let x_128: Obj = rt::lean_box_u64(0u64);
                                         let x_129: u8 = l_Nat_ddecEq(x_26, x_128);
                                         match x_129 {
                                             0 => {
-                                                let x_130: Obj = rt::nat::lean_usize_to_nat(36);
+                                                let x_130: Obj = rt::lean_box_u64(36u64);
                                                 let x_131: Obj = l_Nat_dmul(x_130, x_26);
                                                 let x_132: Obj = l_Nat_dadd(x_127, x_131);
                                                 rt::lean_dec(x_131);
@@ -7282,11 +7282,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                             }
                                         }
                                     }
-                                    let x_118: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_118: Obj = rt::lean_box_u64(0u64);
                                     let x_119: u8 = l_Nat_ddecEq(x_27, x_118);
                                     match x_119 {
                                         0 => {
-                                            let x_120: Obj = rt::nat::lean_usize_to_nat(100);
+                                            let x_120: Obj = rt::lean_box_u64(100u64);
                                             let x_121: Obj = l_Nat_dmul(x_120, x_27);
                                             let x_122: Obj = l_Nat_dadd(x_117, x_121);
                                             rt::lean_dec(x_121);
@@ -7306,8 +7306,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                         }
                                     }
                                 }
-                                let x_108: Obj = rt::nat::lean_usize_to_nat(110);
-                                let x_109: Obj = rt::nat::lean_usize_to_nat(0);
+                                let x_108: Obj = rt::lean_box_u64(110u64);
+                                let x_109: Obj = rt::lean_box_u64(0u64);
                                 let x_110: u8 = l_Nat_ddecEq(x_28, x_109);
                                 match x_110 {
                                     0 => {
@@ -7332,11 +7332,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                     }
                                 }
                             }
-                            let x_98: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_98: Obj = rt::lean_box_u64(0u64);
                             let x_99: u8 = l_Nat_ddecEq(x_29, x_98);
                             match x_99 {
                                 0 => {
-                                    let x_100: Obj = rt::nat::lean_usize_to_nat(56);
+                                    let x_100: Obj = rt::lean_box_u64(56u64);
                                     let x_101: Obj = l_Nat_dmul(x_100, x_29);
                                     let x_102: Obj = l_Nat_dadd(x_97, x_101);
                                     rt::lean_dec(x_101);
@@ -7358,11 +7358,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                                 }
                             }
                         }
-                        let x_87: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_87: Obj = rt::lean_box_u64(0u64);
                         let x_88: u8 = l_Nat_ddecEq(x_30, x_87);
                         match x_88 {
                             0 => {
-                                let x_89: Obj = rt::nat::lean_usize_to_nat(160);
+                                let x_89: Obj = rt::lean_box_u64(160u64);
                                 let x_90: Obj = l_Nat_dmul(x_89, x_30);
                                 let x_91: Obj = l_Nat_dadd(x_86, x_90);
                                 rt::lean_dec(x_90);
@@ -7384,11 +7384,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                             }
                         }
                     }
-                    let x_76: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_76: Obj = rt::lean_box_u64(0u64);
                     let x_77: u8 = l_Nat_ddecEq(x_31, x_76);
                     match x_77 {
                         0 => {
-                            let x_78: Obj = rt::nat::lean_usize_to_nat(126);
+                            let x_78: Obj = rt::lean_box_u64(126u64);
                             let x_79: Obj = l_Nat_dmul(x_78, x_31);
                             let x_80: Obj = l_Nat_dadd(x_75, x_79);
                             rt::lean_dec(x_79);
@@ -7410,11 +7410,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                         }
                     }
                 }
-                let x_65: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_65: Obj = rt::lean_box_u64(0u64);
                 let x_66: u8 = l_Nat_ddecEq(x_33, x_65);
                 match x_66 {
                     0 => {
-                        let x_67: Obj = rt::nat::lean_usize_to_nat(101);
+                        let x_67: Obj = rt::lean_box_u64(101u64);
                         let x_68: Obj = l_Nat_dmul(x_67, x_33);
                         let x_69: Obj = l_Nat_dadd(x_64, x_68);
                         rt::lean_dec(x_68);
@@ -7436,11 +7436,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                     }
                 }
             }
-            let x_54: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_54: Obj = rt::lean_box_u64(0u64);
             let x_55: u8 = l_Nat_ddecEq(x_34, x_54);
             match x_55 {
                 0 => {
-                    let x_56: Obj = rt::nat::lean_usize_to_nat(32);
+                    let x_56: Obj = rt::lean_box_u64(32u64);
                     let x_57: Obj = l_Nat_dmul(x_56, x_34);
                     let x_58: Obj = l_Nat_dadd(x_53, x_57);
                     rt::lean_dec(x_57);
@@ -7462,7 +7462,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
                 }
             }
         }
-        let x_44: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_44: Obj = rt::lean_box_u64(0u64);
         let x_45: u8 = l_Nat_ddecEq(x_35, x_44);
         match x_45 {
             0 => {
@@ -7485,9 +7485,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
             }
         }
     }
-    let x_10: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_10: Obj = rt::lean_box_u64(0u64);
     let x_11: Obj = l_Sand2_dmakeParticle_d__closed__0();
-    let x_12: Obj = rt::nat::lean_usize_to_nat(101325000);
+    let x_12: Obj = rt::lean_box_u64(101325000u64);
     let x_13: Obj = l___private_dSand2_dState_d0_dSand2_dstandardBoiling();
     let x_14: Obj = l___private_dSand2_dState_d0_dSand2_dstandardBoilingFine();
     let x_15: u8 = 0u8;
@@ -7508,9 +7508,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle(x_1: Obj, x_2: Obj, x_3: u
     rt::lean_ctor_set(x_16, 13, x_14);
     rt::lean_ctor_set(x_16, 14, x_10);
     rt::lean_ctor_set(x_16, 15, x_10);
-    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<usize>(), x_3);
-    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<usize>() + 1, x_4);
-    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<usize>() + 2, x_15);
+    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<Obj>(), x_3);
+    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<Obj>() + 1, x_4);
+    rt::lean_ctor_set_uint8(x_16, 16 * ::core::mem::size_of::<Obj>() + 2, x_15);
     return x_16;
 }
 
@@ -7529,7 +7529,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmakeParticle_d__boxed(x_1: Obj, x_2: Ob
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7543,7 +7543,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(100000);
+    let x_1: Obj = rt::lean_box_u64(100000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7571,7 +7571,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__10() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__11__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(494600);
+    let x_1: Obj = rt::lean_box_u64(494600u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7599,7 +7599,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__12() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__13__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(341800);
+    let x_1: Obj = rt::lean_box_u64(341800u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7627,7 +7627,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__14() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__15: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__15__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(824200);
+    let x_1: Obj = rt::lean_box_u64(824200u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7655,7 +7655,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__16() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__17: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__17__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(877000);
+    let x_1: Obj = rt::lean_box_u64(877000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7683,7 +7683,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__18() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__19: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__19__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1206900);
+    let x_1: Obj = rt::lean_box_u64(1206900u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7697,7 +7697,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__19() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(8314);
+    let x_1: Obj = rt::lean_box_u64(8314u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7725,7 +7725,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__20() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__21: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__21__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(167160);
+    let x_1: Obj = rt::lean_box_u64(167160u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7753,7 +7753,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__22() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__23: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__23__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(411120);
+    let x_1: Obj = rt::lean_box_u64(411120u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7781,7 +7781,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__24() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__25: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__25__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(910900);
+    let x_1: Obj = rt::lean_box_u64(910900u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7809,7 +7809,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__26() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__27: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__27__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(20000);
+    let x_1: Obj = rt::lean_box_u64(20000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7837,7 +7837,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__28() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__29: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__29__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(115900);
+    let x_1: Obj = rt::lean_box_u64(115900u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7851,7 +7851,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__29() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(27315);
+    let x_1: Obj = rt::lean_box_u64(27315u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7879,7 +7879,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__30() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__31: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__31__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(393510);
+    let x_1: Obj = rt::lean_box_u64(393510u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7907,7 +7907,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__32() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__33: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__33__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(291830);
+    let x_1: Obj = rt::lean_box_u64(291830u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7950,7 +7950,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__4() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(110530);
+    let x_1: Obj = rt::lean_box_u64(110530u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -7978,7 +7978,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__6() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(74870);
+    let x_1: Obj = rt::lean_box_u64(74870u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -8006,7 +8006,7 @@ pub(crate) unsafe fn l_Sand2_dmakeParticle_d__closed__8() -> Obj {
 // Source: lean/Sand2/State.lean:101:1
 static C_l_Sand2_dmakeParticle_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmakeParticle_d__closed__9__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(414000);
+    let x_1: Obj = rt::lean_box_u64(414000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -8034,9 +8034,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmatterFor(x_1: u8) -> Obj {
             5 => {
                 let x_6: Obj = l_Sand2_dair();
                 let x_7: Obj = rt::lean_ctor_get(x_6, 2);
-                let x_8: Obj = rt::nat::lean_usize_to_nat(0);
-                let x_9: Obj = rt::nat::lean_usize_to_nat(30000);
-                let x_10: Obj = rt::nat::lean_usize_to_nat(10000);
+                let x_8: Obj = rt::lean_box_u64(0u64);
+                let x_9: Obj = rt::lean_box_u64(30000u64);
+                let x_10: Obj = rt::lean_box_u64(10000u64);
                 rt::lean_inc(x_7);
                 let x_11: Obj = rt::lean_alloc_ctor(0, 21, 0);
                 rt::lean_ctor_set(x_11, 0, x_8);
@@ -8066,8 +8066,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmatterFor(x_1: u8) -> Obj {
                 let x_12: Obj = l_Sand2_dair();
                 let x_13: Obj = rt::lean_ctor_get(x_12, 1);
                 let x_14: Obj = rt::lean_ctor_get(x_12, 2);
-                let x_15: Obj = rt::nat::lean_usize_to_nat(0);
-                let x_16: Obj = rt::nat::lean_usize_to_nat(41575);
+                let x_15: Obj = rt::lean_box_u64(0u64);
+                let x_16: Obj = rt::lean_box_u64(41575u64);
                 rt::lean_inc(x_14);
                 rt::lean_inc(x_13);
                 let x_17: Obj = rt::lean_alloc_ctor(0, 21, 0);
@@ -8117,8 +8117,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmatterFor(x_1: u8) -> Obj {
                 let x_22: Obj = l_Sand2_dair();
                 let x_23: Obj = rt::lean_ctor_get(x_22, 1);
                 let x_24: Obj = rt::lean_ctor_get(x_22, 2);
-                let x_25: Obj = rt::nat::lean_usize_to_nat(0);
-                let x_26: Obj = rt::nat::lean_usize_to_nat(20000);
+                let x_25: Obj = rt::lean_box_u64(0u64);
+                let x_26: Obj = rt::lean_box_u64(20000u64);
                 rt::lean_inc(x_24);
                 rt::lean_inc(x_23);
                 let x_27: Obj = rt::lean_alloc_ctor(0, 21, 0);
@@ -8249,8 +8249,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmatterFor_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(23333333);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(23333333u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8285,8 +8285,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(55555555);
+    let x_1: Obj = rt::lean_box_u64(0u64);
+    let x_2: Obj = rt::lean_box_u64(55555555u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_1);
@@ -8321,9 +8321,9 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__1() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__10__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(100000);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(2000000u64);
+    let x_2: Obj = rt::lean_box_u64(100000u64);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_3);
@@ -8358,8 +8358,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__10() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__11__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(140357142);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(140357142u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8394,8 +8394,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__11() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__12: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__12__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(27000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(27000000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8430,8 +8430,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__12() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__13__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_1);
@@ -8466,8 +8466,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__13() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__14: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__14__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8502,8 +8502,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__14() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__15: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__15__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8538,8 +8538,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__15() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__16: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__16__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8574,8 +8574,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__16() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__17: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__17__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(25000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(25000000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8610,8 +8610,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__17() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__18: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__18__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(32750000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(32750000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8646,8 +8646,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__18() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__19: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__19__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(20881188);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(20881188u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8682,8 +8682,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__19() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(57142857);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(57142857u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8718,8 +8718,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__2() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__20: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__20__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(64687500);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(64687500u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8754,8 +8754,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__20() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__21: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__21__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(19545454);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(19545454u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8790,8 +8790,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__21() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__22: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__22__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(25079365);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(25079365u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8826,8 +8826,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__22() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__23: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__23__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(125000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(125000000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8862,8 +8862,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__23() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__24: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__24__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8898,8 +8898,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__24() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__25: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__25__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(41575);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(41575u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8934,8 +8934,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__25() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__26: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__26__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(44166666);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(44166666u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -8970,9 +8970,9 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__26() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(3000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(52588888);
+    let x_1: Obj = rt::lean_box_u64(3000000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
+    let x_3: Obj = rt::lean_box_u64(52588888u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
@@ -9007,8 +9007,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__3() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(36630036);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(36630036u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -9043,8 +9043,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__4() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(50944444);
+    let x_1: Obj = rt::lean_box_u64(0u64);
+    let x_2: Obj = rt::lean_box_u64(50944444u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_1);
@@ -9079,10 +9079,10 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__5() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(6296296);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(12592592);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(18888888);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(6296296u64);
+    let x_2: Obj = rt::lean_box_u64(12592592u64);
+    let x_3: Obj = rt::lean_box_u64(18888888u64);
+    let x_4: Obj = rt::lean_box_u64(0u64);
     let x_5: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_4);
@@ -9117,8 +9117,8 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__6() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(37310344);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(37310344u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_2);
@@ -9153,9 +9153,9 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__7() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__8__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(700000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(54910000);
+    let x_1: Obj = rt::lean_box_u64(700000u64);
+    let x_2: Obj = rt::lean_box_u64(0u64);
+    let x_3: Obj = rt::lean_box_u64(54910000u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
@@ -9190,9 +9190,9 @@ pub(crate) unsafe fn l_Sand2_dmatterFor_d__closed__8() -> Obj {
 // Source: lean/Sand2/State.lean:437:1
 static C_l_Sand2_dmatterFor_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmatterFor_d__closed__9__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1000000);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(20000000);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(1000000u64);
+    let x_2: Obj = rt::lean_box_u64(20000000u64);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: Obj = rt::lean_alloc_ctor(0, 21, 0);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_3);
@@ -9234,14 +9234,14 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnewWorld(x_1: Obj, x_2: Obj) -> Obj {
     rt::lean_dec(x_2);
     rt::lean_dec(x_1);
     let x_5: Obj = l_Array_dofFn_d__redArg(x_4, x_3);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_6: Obj = rt::lean_box_u64(0u64);
     let x_7: u32 = 1511464998u32;
     let x_8: Obj = rt::lean_alloc_ctor(0, 4, 4);
     rt::lean_ctor_set(x_8, 0, x_5);
     rt::lean_ctor_set(x_8, 1, x_6);
     rt::lean_ctor_set(x_8, 2, x_6);
     rt::lean_ctor_set(x_8, 3, x_6);
-    rt::lean_ctor_set_uint32(x_8, 4 * ::core::mem::size_of::<usize>(), x_7);
+    rt::lean_ctor_set_uint32(x_8, 4 * ::core::mem::size_of::<Obj>(), x_7);
     return x_8;
 }
 
@@ -9292,64 +9292,64 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnonWaterCondensedMass(x_1: Obj) -> Obj 
     let x_13: Obj = rt::lean_ctor_get(x_1, 16);
     let x_14: Obj = rt::lean_ctor_get(x_1, 17);
     let x_15: Obj = rt::lean_ctor_get(x_1, 18);
-    let x_16: Obj = rt::nat::lean_usize_to_nat(30);
+    let x_16: Obj = rt::lean_box_u64(30u64);
     let x_17: Obj = l_Nat_dmul(x_16, x_2);
-    let x_18: Obj = rt::nat::lean_usize_to_nat(14);
+    let x_18: Obj = rt::lean_box_u64(14u64);
     let x_19: Obj = l_Nat_dmul(x_18, x_3);
     let x_20: Obj = l_Nat_dadd(x_17, x_19);
     rt::lean_dec(x_19);
     rt::lean_dec(x_17);
-    let x_21: Obj = rt::nat::lean_usize_to_nat(12);
+    let x_21: Obj = rt::lean_box_u64(12u64);
     let x_22: Obj = l_Nat_dmul(x_21, x_4);
     let x_23: Obj = l_Nat_dadd(x_20, x_22);
     rt::lean_dec(x_22);
     rt::lean_dec(x_20);
-    let x_24: Obj = rt::nat::lean_usize_to_nat(60);
+    let x_24: Obj = rt::lean_box_u64(60u64);
     let x_25: Obj = l_Nat_dmul(x_24, x_5);
     let x_26: Obj = l_Nat_dadd(x_23, x_25);
     rt::lean_dec(x_25);
     rt::lean_dec(x_23);
-    let x_27: Obj = rt::nat::lean_usize_to_nat(58);
+    let x_27: Obj = rt::lean_box_u64(58u64);
     let x_28: Obj = l_Nat_dmul(x_27, x_6);
     let x_29: Obj = l_Nat_dadd(x_26, x_28);
     rt::lean_dec(x_28);
     rt::lean_dec(x_26);
-    let x_30: Obj = rt::nat::lean_usize_to_nat(36);
+    let x_30: Obj = rt::lean_box_u64(36u64);
     let x_31: Obj = l_Nat_dmul(x_30, x_7);
     let x_32: Obj = l_Nat_dadd(x_29, x_31);
     rt::lean_dec(x_31);
     rt::lean_dec(x_29);
-    let x_33: Obj = rt::nat::lean_usize_to_nat(100);
+    let x_33: Obj = rt::lean_box_u64(100u64);
     let x_34: Obj = l_Nat_dmul(x_33, x_8);
     let x_35: Obj = l_Nat_dadd(x_32, x_34);
     rt::lean_dec(x_34);
     rt::lean_dec(x_32);
-    let x_36: Obj = rt::nat::lean_usize_to_nat(110);
+    let x_36: Obj = rt::lean_box_u64(110u64);
     let x_37: Obj = l_Nat_dmul(x_36, x_9);
     let x_38: Obj = l_Nat_dadd(x_35, x_37);
     rt::lean_dec(x_37);
     rt::lean_dec(x_35);
-    let x_39: Obj = rt::nat::lean_usize_to_nat(56);
+    let x_39: Obj = rt::lean_box_u64(56u64);
     let x_40: Obj = l_Nat_dmul(x_39, x_10);
     let x_41: Obj = l_Nat_dadd(x_38, x_40);
     rt::lean_dec(x_40);
     rt::lean_dec(x_38);
-    let x_42: Obj = rt::nat::lean_usize_to_nat(160);
+    let x_42: Obj = rt::lean_box_u64(160u64);
     let x_43: Obj = l_Nat_dmul(x_42, x_11);
     let x_44: Obj = l_Nat_dadd(x_41, x_43);
     rt::lean_dec(x_43);
     rt::lean_dec(x_41);
-    let x_45: Obj = rt::nat::lean_usize_to_nat(126);
+    let x_45: Obj = rt::lean_box_u64(126u64);
     let x_46: Obj = l_Nat_dmul(x_45, x_12);
     let x_47: Obj = l_Nat_dadd(x_44, x_46);
     rt::lean_dec(x_46);
     rt::lean_dec(x_44);
-    let x_48: Obj = rt::nat::lean_usize_to_nat(101);
+    let x_48: Obj = rt::lean_box_u64(101u64);
     let x_49: Obj = l_Nat_dmul(x_48, x_13);
     let x_50: Obj = l_Nat_dadd(x_47, x_49);
     rt::lean_dec(x_49);
     rt::lean_dec(x_47);
-    let x_51: Obj = rt::nat::lean_usize_to_nat(32);
+    let x_51: Obj = rt::lean_box_u64(32u64);
     let x_52: Obj = l_Nat_dmul(x_51, x_14);
     let x_53: Obj = l_Nat_dadd(x_50, x_52);
     rt::lean_dec(x_52);
@@ -9417,7 +9417,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpotentialEnergy_d__boxed(x_1: Obj, x_2:
 // Source: lean/Sand2/State.lean:182:1
 static C_l_Sand2_dpotentialEnergy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dpotentialEnergy_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(981);
+    let x_1: Obj = rt::lean_box_u64(981u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -9431,7 +9431,7 @@ pub(crate) unsafe fn l_Sand2_dpotentialEnergy_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:182:1
 static C_l_Sand2_dpotentialEnergy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dpotentialEnergy_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1000000);
+    let x_1: Obj = rt::lean_box_u64(1000000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -9491,7 +9491,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpotentialEnergyFast(x_1: Obj, x_2: Obj,
         }
         _ => {
             rt::lean_dec(x_6);
-            let x_21: Obj = rt::nat::lean_usize_to_nat(981);
+            let x_21: Obj = rt::lean_box_u64(981u64);
             let x_22: Obj = l_Nat_ddiv(x_3, x_2);
             let x_23: Obj = l_Nat_dsub(x_1, x_22);
             rt::lean_dec(x_22);
@@ -9500,7 +9500,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpotentialEnergyFast(x_1: Obj, x_2: Obj,
             let x_25: Obj = l_Nat_dmul(x_5, x_24);
             rt::lean_dec(x_24);
             rt::lean_dec(x_5);
-            let x_26: Obj = rt::nat::lean_usize_to_nat(100);
+            let x_26: Obj = rt::lean_box_u64(100u64);
             let x_27: Obj = l_Nat_ddiv(x_25, x_26);
             rt::lean_dec(x_25);
             let x_28: Obj = l_Int_dofNat(x_27);
@@ -9550,7 +9550,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dread(x_1: Obj, x_2: Obj, x_3: Obj, x_4:
     let x_7: u8 = l_Nat_ddecLt(x_4, x_6);
     match x_7 {
         0 => {
-            let x_8: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_8: Obj = rt::lean_box_u64(0u64);
             let x_9: u8 = 0u8;
             let x_10: Obj = l_Sand2_dmakeAt(x_2, x_1, x_8, x_9, x_7);
             return x_10;
@@ -9586,7 +9586,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dregime(x_1: Obj, x_2: Obj, x_3: Obj, x_
     let x_8: Obj = l_Sand2_dliquidCapacity(x_4);
     let x_9: Obj = l_Nat_dmul(x_8, x_5);
     rt::lean_dec(x_8);
-    let x_10: Obj = rt::nat::lean_usize_to_nat(10000);
+    let x_10: Obj = rt::lean_box_u64(10000u64);
     let x_11: Obj = l_Nat_ddiv(x_9, x_10);
     rt::lean_dec(x_9);
     let x_12: Obj = l_Nat_dadd(x_7, x_11);
@@ -9699,9 +9699,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
     let x_9: Obj = rt::lean_ctor_get(x_1, 11);
     let x_10: Obj = rt::lean_ctor_get(x_1, 12);
     let x_11: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_12: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_13: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_14: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_12: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_13: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_14: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_15: Obj = rt::lean_ctor_get(x_1, 14);
     let x_16: Obj = rt::lean_ctor_get(x_1, 15);
     let mut x_18: Obj;
@@ -10043,11 +10043,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                                 'b688: {
                                                                                                                                                                                                                                                                                     let mut x_697: Obj;
                                                                                                                                                                                                                                                                                     'b696: {
-                                                                                                                                                                                                                                                                                        let x_703: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                        let x_703: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                         let x_704: u8 = l_Nat_ddecEq(x_20, x_703);
                                                                                                                                                                                                                                                                                         match x_704 {
                                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                                let x_705: Obj = rt::nat::lean_usize_to_nat(18);
+                                                                                                                                                                                                                                                                                                let x_705: Obj = rt::lean_box_u64(18u64);
                                                                                                                                                                                                                                                                                                 let x_706: Obj = l_Nat_dmul(x_705, x_20);
                                                                                                                                                                                                                                                                                                 x_697 = x_706;
                                                                                                                                                                                                                                                                                                 break 'b696;
@@ -10058,8 +10058,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                                                    let x_698: Obj = rt::nat::lean_usize_to_nat(32);
-                                                                                                                                                                                                                                                                                    let x_699: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                    let x_698: Obj = rt::lean_box_u64(32u64);
+                                                                                                                                                                                                                                                                                    let x_699: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                     let x_700: u8 = l_Nat_ddecEq(x_21, x_699);
                                                                                                                                                                                                                                                                                     match x_700 {
                                                                                                                                                                                                                                                                                         0 => {
@@ -10078,8 +10078,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                                let x_691: Obj = rt::nat::lean_usize_to_nat(28);
-                                                                                                                                                                                                                                                                                let x_692: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                                let x_691: Obj = rt::lean_box_u64(28u64);
+                                                                                                                                                                                                                                                                                let x_692: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                                 let x_693: u8 = l_Nat_ddecEq(x_22, x_692);
                                                                                                                                                                                                                                                                                 match x_693 {
                                                                                                                                                                                                                                                                                     0 => {
@@ -10100,11 +10100,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                                                            let x_683: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                            let x_683: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                             let x_684: u8 = l_Nat_ddecEq(x_23, x_683);
                                                                                                                                                                                                                                                                             match x_684 {
                                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                                    let x_685: Obj = rt::nat::lean_usize_to_nat(44);
+                                                                                                                                                                                                                                                                                    let x_685: Obj = rt::lean_box_u64(44u64);
                                                                                                                                                                                                                                                                                     let x_686: Obj = l_Nat_dmul(x_685, x_23);
                                                                                                                                                                                                                                                                                     let x_687: Obj = l_Nat_dadd(x_682, x_686);
                                                                                                                                                                                                                                                                                     rt::lean_dec(x_686);
@@ -10122,11 +10122,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                                        let x_674: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                        let x_674: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                         let x_675: u8 = l_Nat_ddecEq(x_24, x_674);
                                                                                                                                                                                                                                                                         match x_675 {
                                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                                let x_676: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                                                                                                                                                                                                                                let x_676: Obj = rt::lean_box_u64(30u64);
                                                                                                                                                                                                                                                                                 let x_677: Obj = l_Nat_dmul(x_676, x_24);
                                                                                                                                                                                                                                                                                 let x_678: Obj = l_Nat_dadd(x_673, x_677);
                                                                                                                                                                                                                                                                                 rt::lean_dec(x_677);
@@ -10144,11 +10144,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                                    let x_665: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                    let x_665: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                     let x_666: u8 = l_Nat_ddecEq(x_25, x_665);
                                                                                                                                                                                                                                                                     match x_666 {
                                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                                            let x_667: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                                                                                                                                                                                                                            let x_667: Obj = rt::lean_box_u64(14u64);
                                                                                                                                                                                                                                                                             let x_668: Obj = l_Nat_dmul(x_667, x_25);
                                                                                                                                                                                                                                                                             let x_669: Obj = l_Nat_dadd(x_664, x_668);
                                                                                                                                                                                                                                                                             rt::lean_dec(x_668);
@@ -10166,11 +10166,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                                let x_656: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                                let x_656: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                                 let x_657: u8 = l_Nat_ddecEq(x_26, x_656);
                                                                                                                                                                                                                                                                 match x_657 {
                                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                                        let x_658: Obj = rt::nat::lean_usize_to_nat(12);
+                                                                                                                                                                                                                                                                        let x_658: Obj = rt::lean_box_u64(12u64);
                                                                                                                                                                                                                                                                         let x_659: Obj = l_Nat_dmul(x_658, x_26);
                                                                                                                                                                                                                                                                         let x_660: Obj = l_Nat_dadd(x_655, x_659);
                                                                                                                                                                                                                                                                         rt::lean_dec(x_659);
@@ -10188,11 +10188,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                                            let x_647: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                            let x_647: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                             let x_648: u8 = l_Nat_ddecEq(x_27, x_647);
                                                                                                                                                                                                                                                             match x_648 {
                                                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                                                    let x_649: Obj = rt::nat::lean_usize_to_nat(60);
+                                                                                                                                                                                                                                                                    let x_649: Obj = rt::lean_box_u64(60u64);
                                                                                                                                                                                                                                                                     let x_650: Obj = l_Nat_dmul(x_649, x_27);
                                                                                                                                                                                                                                                                     let x_651: Obj = l_Nat_dadd(x_646, x_650);
                                                                                                                                                                                                                                                                     rt::lean_dec(x_650);
@@ -10210,11 +10210,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                        let x_638: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                        let x_638: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                         let x_639: u8 = l_Nat_ddecEq(x_28, x_638);
                                                                                                                                                                                                                                                         match x_639 {
                                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                                let x_640: Obj = rt::nat::lean_usize_to_nat(58);
+                                                                                                                                                                                                                                                                let x_640: Obj = rt::lean_box_u64(58u64);
                                                                                                                                                                                                                                                                 let x_641: Obj = l_Nat_dmul(x_640, x_28);
                                                                                                                                                                                                                                                                 let x_642: Obj = l_Nat_dadd(x_637, x_641);
                                                                                                                                                                                                                                                                 rt::lean_dec(x_641);
@@ -10232,11 +10232,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                                    let x_629: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                    let x_629: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                     let x_630: u8 = l_Nat_ddecEq(x_29, x_629);
                                                                                                                                                                                                                                                     match x_630 {
                                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                                            let x_631: Obj = rt::nat::lean_usize_to_nat(36);
+                                                                                                                                                                                                                                                            let x_631: Obj = rt::lean_box_u64(36u64);
                                                                                                                                                                                                                                                             let x_632: Obj = l_Nat_dmul(x_631, x_29);
                                                                                                                                                                                                                                                             let x_633: Obj = l_Nat_dadd(x_628, x_632);
                                                                                                                                                                                                                                                             rt::lean_dec(x_632);
@@ -10254,11 +10254,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                                let x_620: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                                let x_620: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                                 let x_621: u8 = l_Nat_ddecEq(x_30, x_620);
                                                                                                                                                                                                                                                 match x_621 {
                                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                                        let x_622: Obj = rt::nat::lean_usize_to_nat(100);
+                                                                                                                                                                                                                                                        let x_622: Obj = rt::lean_box_u64(100u64);
                                                                                                                                                                                                                                                         let x_623: Obj = l_Nat_dmul(x_622, x_30);
                                                                                                                                                                                                                                                         let x_624: Obj = l_Nat_dadd(x_619, x_623);
                                                                                                                                                                                                                                                         rt::lean_dec(x_623);
@@ -10276,8 +10276,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                            let x_611: Obj = rt::nat::lean_usize_to_nat(110);
-                                                                                                                                                                                                                                            let x_612: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                            let x_611: Obj = rt::lean_box_u64(110u64);
+                                                                                                                                                                                                                                            let x_612: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                             let x_613: u8 = l_Nat_ddecEq(x_31, x_612);
                                                                                                                                                                                                                                             match x_613 {
                                                                                                                                                                                                                                                 0 => {
@@ -10300,11 +10300,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                        let x_602: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                        let x_602: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                         let x_603: u8 = l_Nat_ddecEq(x_32, x_602);
                                                                                                                                                                                                                                         match x_603 {
                                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                                let x_604: Obj = rt::nat::lean_usize_to_nat(56);
+                                                                                                                                                                                                                                                let x_604: Obj = rt::lean_box_u64(56u64);
                                                                                                                                                                                                                                                 let x_605: Obj = l_Nat_dmul(x_604, x_32);
                                                                                                                                                                                                                                                 let x_606: Obj = l_Nat_dadd(x_601, x_605);
                                                                                                                                                                                                                                                 rt::lean_dec(x_605);
@@ -10324,11 +10324,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                             }
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                                    let x_592: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                    let x_592: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                     let x_593: u8 = l_Nat_ddecEq(x_33, x_592);
                                                                                                                                                                                                                                     match x_593 {
                                                                                                                                                                                                                                         0 => {
-                                                                                                                                                                                                                                            let x_594: Obj = rt::nat::lean_usize_to_nat(160);
+                                                                                                                                                                                                                                            let x_594: Obj = rt::lean_box_u64(160u64);
                                                                                                                                                                                                                                             let x_595: Obj = l_Nat_dmul(x_594, x_33);
                                                                                                                                                                                                                                             let x_596: Obj = l_Nat_dadd(x_591, x_595);
                                                                                                                                                                                                                                             rt::lean_dec(x_595);
@@ -10348,11 +10348,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                                let x_582: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                                let x_582: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                                 let x_583: u8 = l_Nat_ddecEq(x_34, x_582);
                                                                                                                                                                                                                                 match x_583 {
                                                                                                                                                                                                                                     0 => {
-                                                                                                                                                                                                                                        let x_584: Obj = rt::nat::lean_usize_to_nat(126);
+                                                                                                                                                                                                                                        let x_584: Obj = rt::lean_box_u64(126u64);
                                                                                                                                                                                                                                         let x_585: Obj = l_Nat_dmul(x_584, x_34);
                                                                                                                                                                                                                                         let x_586: Obj = l_Nat_dadd(x_581, x_585);
                                                                                                                                                                                                                                         rt::lean_dec(x_585);
@@ -10372,11 +10372,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                     }
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                            let x_572: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                            let x_572: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                             let x_573: u8 = l_Nat_ddecEq(x_35, x_572);
                                                                                                                                                                                                                             match x_573 {
                                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                                    let x_574: Obj = rt::nat::lean_usize_to_nat(2);
+                                                                                                                                                                                                                                    let x_574: Obj = rt::lean_box_u64(2u64);
                                                                                                                                                                                                                                     let x_575: Obj = l_Nat_dmul(x_574, x_35);
                                                                                                                                                                                                                                     let x_576: Obj = l_Nat_dadd(x_571, x_575);
                                                                                                                                                                                                                                     rt::lean_dec(x_575);
@@ -10396,11 +10396,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                                 }
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                        let x_562: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                        let x_562: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                         let x_563: u8 = l_Nat_ddecEq(x_36, x_562);
                                                                                                                                                                                                                         match x_563 {
                                                                                                                                                                                                                             0 => {
-                                                                                                                                                                                                                                let x_564: Obj = rt::nat::lean_usize_to_nat(101);
+                                                                                                                                                                                                                                let x_564: Obj = rt::lean_box_u64(101u64);
                                                                                                                                                                                                                                 let x_565: Obj = l_Nat_dmul(x_564, x_36);
                                                                                                                                                                                                                                 let x_566: Obj = l_Nat_dadd(x_561, x_565);
                                                                                                                                                                                                                                 rt::lean_dec(x_565);
@@ -10420,7 +10420,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                             }
                                                                                                                                                                                                                         }
                                                                                                                                                                                                                     }
-                                                                                                                                                                                                                    let x_553: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                    let x_553: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                     let x_554: u8 = l_Nat_ddecEq(x_37, x_553);
                                                                                                                                                                                                                     match x_554 {
                                                                                                                                                                                                                         0 => {
@@ -10441,7 +10441,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                         }
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                 }
-                                                                                                                                                                                                                let x_544: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                                let x_544: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                                 let x_545: u8 = l_Nat_ddecEq(x_38, x_544);
                                                                                                                                                                                                                 match x_545 {
                                                                                                                                                                                                                     0 => {
@@ -10460,11 +10460,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                     }
                                                                                                                                                                                                                 }
                                                                                                                                                                                                             }
-                                                                                                                                                                                                            let x_535: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                            let x_535: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                             let x_536: u8 = l_Nat_ddecEq(x_39, x_535);
                                                                                                                                                                                                             match x_536 {
                                                                                                                                                                                                                 0 => {
-                                                                                                                                                                                                                    let x_537: Obj = rt::nat::lean_usize_to_nat(16);
+                                                                                                                                                                                                                    let x_537: Obj = rt::lean_box_u64(16u64);
                                                                                                                                                                                                                     let x_538: Obj = l_Nat_dmul(x_537, x_39);
                                                                                                                                                                                                                     let x_539: Obj = l_Nat_dadd(x_534, x_538);
                                                                                                                                                                                                                     rt::lean_dec(x_538);
@@ -10480,7 +10480,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                                 }
                                                                                                                                                                                                             }
                                                                                                                                                                                                         }
-                                                                                                                                                                                                        let x_528: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                        let x_528: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                         let x_529: u8 = l_Nat_ddecEq(x_40, x_528);
                                                                                                                                                                                                         match x_529 {
                                                                                                                                                                                                             0 => {
@@ -10497,7 +10497,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                             }
                                                                                                                                                                                                         }
                                                                                                                                                                                                     }
-                                                                                                                                                                                                    let x_518: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                    let x_518: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                     let x_519: Obj = l_Sand2_dmakeParticle_d__closed__0();
                                                                                                                                                                                                     let x_520: u8 = l_Nat_ddecEq(x_20, x_518);
                                                                                                                                                                                                     match x_520 {
@@ -10520,7 +10520,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                         }
                                                                                                                                                                                                     }
                                                                                                                                                                                                 }
-                                                                                                                                                                                                let x_510: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                                let x_510: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                                 let x_511: u8 = l_Nat_ddecEq(x_23, x_510);
                                                                                                                                                                                                 match x_511 {
                                                                                                                                                                                                     0 => {
@@ -10543,7 +10543,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                     }
                                                                                                                                                                                                 }
                                                                                                                                                                                             }
-                                                                                                                                                                                            let x_501: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                            let x_501: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                             let x_502: u8 = l_Nat_ddecEq(x_24, x_501);
                                                                                                                                                                                             match x_502 {
                                                                                                                                                                                                 0 => {
@@ -10566,7 +10566,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                                 }
                                                                                                                                                                                             }
                                                                                                                                                                                         }
-                                                                                                                                                                                        let x_492: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                        let x_492: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                         let x_493: u8 = l_Nat_ddecEq(x_25, x_492);
                                                                                                                                                                                         match x_493 {
                                                                                                                                                                                             0 => {
@@ -10589,7 +10589,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                             }
                                                                                                                                                                                         }
                                                                                                                                                                                     }
-                                                                                                                                                                                    let x_483: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                    let x_483: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                     let x_484: u8 = l_Nat_ddecEq(x_27, x_483);
                                                                                                                                                                                     match x_484 {
                                                                                                                                                                                         0 => {
@@ -10612,7 +10612,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                         }
                                                                                                                                                                                     }
                                                                                                                                                                                 }
-                                                                                                                                                                                let x_474: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                                let x_474: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                                 let x_475: u8 = l_Nat_ddecEq(x_28, x_474);
                                                                                                                                                                                 match x_475 {
                                                                                                                                                                                     0 => {
@@ -10635,7 +10635,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                     }
                                                                                                                                                                                 }
                                                                                                                                                                             }
-                                                                                                                                                                            let x_465: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                            let x_465: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                             let x_466: u8 = l_Nat_ddecEq(x_29, x_465);
                                                                                                                                                                             match x_466 {
                                                                                                                                                                                 0 => {
@@ -10658,7 +10658,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                                 }
                                                                                                                                                                             }
                                                                                                                                                                         }
-                                                                                                                                                                        let x_456: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                        let x_456: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                         let x_457: u8 = l_Nat_ddecEq(x_30, x_456);
                                                                                                                                                                         match x_457 {
                                                                                                                                                                             0 => {
@@ -10681,7 +10681,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                             }
                                                                                                                                                                         }
                                                                                                                                                                     }
-                                                                                                                                                                    let x_447: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                    let x_447: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                     let x_448: u8 = l_Nat_ddecEq(x_31, x_447);
                                                                                                                                                                     match x_448 {
                                                                                                                                                                         0 => {
@@ -10704,7 +10704,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                         }
                                                                                                                                                                     }
                                                                                                                                                                 }
-                                                                                                                                                                let x_438: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                                let x_438: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                                 let x_439: u8 = l_Nat_ddecEq(x_33, x_438);
                                                                                                                                                                 match x_439 {
                                                                                                                                                                     0 => {
@@ -10727,7 +10727,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                     }
                                                                                                                                                                 }
                                                                                                                                                             }
-                                                                                                                                                            let x_429: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                            let x_429: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                             let x_430: u8 = l_Nat_ddecEq(x_34, x_429);
                                                                                                                                                             match x_430 {
                                                                                                                                                                 0 => {
@@ -10750,7 +10750,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                                 }
                                                                                                                                                             }
                                                                                                                                                         }
-                                                                                                                                                        let x_420: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                        let x_420: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                         let x_421: u8 = l_Nat_ddecEq(x_36, x_420);
                                                                                                                                                         match x_421 {
                                                                                                                                                             0 => {
@@ -10773,7 +10773,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }
-                                                                                                                                                    let x_411: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                    let x_411: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                     let x_412: u8 = l_Nat_ddecEq(x_38, x_411);
                                                                                                                                                     match x_412 {
                                                                                                                                                         0 => {
@@ -10796,7 +10796,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                         }
                                                                                                                                                     }
                                                                                                                                                 }
-                                                                                                                                                let x_402: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                                let x_402: Obj = rt::lean_box_u64(0u64);
                                                                                                                                                 let x_403: u8 = l_Nat_ddecEq(x_39, x_402);
                                                                                                                                                 match x_403 {
                                                                                                                                                     0 => {
@@ -10819,7 +10819,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                                     }
                                                                                                                                                 }
                                                                                                                                             }
-                                                                                                                                            let x_393: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                            let x_393: Obj = rt::lean_box_u64(0u64);
                                                                                                                                             let x_394: u8 = l_Nat_ddecEq(x_40, x_393);
                                                                                                                                             match x_394 {
                                                                                                                                                 0 => {
@@ -10853,11 +10853,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                         let x_385: Obj = l_Int_dsub(x_380, x_384);
                                                                                                                                         rt::lean_dec(x_384);
                                                                                                                                         rt::lean_dec(x_380);
-                                                                                                                                        let x_386: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                        let x_386: Obj = rt::lean_box_u64(0u64);
                                                                                                                                         let x_387: u8 = l_Nat_ddecEq(x_21, x_386);
                                                                                                                                         match x_387 {
                                                                                                                                             0 => {
-                                                                                                                                                let x_388: Obj = rt::nat::lean_usize_to_nat(21062);
+                                                                                                                                                let x_388: Obj = rt::lean_box_u64(21062u64);
                                                                                                                                                 let x_389: Obj = l_Nat_dmul(x_388, x_21);
                                                                                                                                                 x_368 = x_377;
                                                                                                                                                 x_369 = x_385;
@@ -10872,11 +10872,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                             }
                                                                                                                                         }
                                                                                                                                     }
-                                                                                                                                    let x_371: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                    let x_371: Obj = rt::lean_box_u64(0u64);
                                                                                                                                     let x_372: u8 = l_Nat_ddecEq(x_22, x_371);
                                                                                                                                     match x_372 {
                                                                                                                                         0 => {
-                                                                                                                                            let x_373: Obj = rt::nat::lean_usize_to_nat(20806);
+                                                                                                                                            let x_373: Obj = rt::lean_box_u64(20806u64);
                                                                                                                                             let x_374: Obj = l_Nat_dmul(x_373, x_22);
                                                                                                                                             let x_375: Obj = l_Nat_dadd(x_370, x_374);
                                                                                                                                             rt::lean_dec(x_374);
@@ -10894,11 +10894,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                         }
                                                                                                                                     }
                                                                                                                                 }
-                                                                                                                                let x_362: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                                let x_362: Obj = rt::lean_box_u64(0u64);
                                                                                                                                 let x_363: u8 = l_Nat_ddecEq(x_23, x_362);
                                                                                                                                 match x_363 {
                                                                                                                                     0 => {
-                                                                                                                                        let x_364: Obj = rt::nat::lean_usize_to_nat(28822);
+                                                                                                                                        let x_364: Obj = rt::lean_box_u64(28822u64);
                                                                                                                                         let x_365: Obj = l_Nat_dmul(x_364, x_23);
                                                                                                                                         let x_366: Obj = l_Nat_dadd(x_361, x_365);
                                                                                                                                         rt::lean_dec(x_365);
@@ -10916,11 +10916,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                     }
                                                                                                                                 }
                                                                                                                             }
-                                                                                                                            let x_353: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                            let x_353: Obj = rt::lean_box_u64(0u64);
                                                                                                                             let x_354: u8 = l_Nat_ddecEq(x_35, x_353);
                                                                                                                             match x_354 {
                                                                                                                                 0 => {
-                                                                                                                                    let x_355: Obj = rt::nat::lean_usize_to_nat(20286);
+                                                                                                                                    let x_355: Obj = rt::lean_box_u64(20286u64);
                                                                                                                                     let x_356: Obj = l_Nat_dmul(x_355, x_35);
                                                                                                                                     let x_357: Obj = l_Nat_dadd(x_352, x_356);
                                                                                                                                     rt::lean_dec(x_356);
@@ -10938,11 +10938,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         }
-                                                                                                                        let x_344: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                        let x_344: Obj = rt::lean_box_u64(0u64);
                                                                                                                         let x_345: u8 = l_Nat_ddecEq(x_39, x_344);
                                                                                                                         match x_345 {
                                                                                                                             0 => {
-                                                                                                                                let x_346: Obj = rt::nat::lean_usize_to_nat(27376);
+                                                                                                                                let x_346: Obj = rt::lean_box_u64(27376u64);
                                                                                                                                 let x_347: Obj = l_Nat_dmul(x_346, x_39);
                                                                                                                                 let x_348: Obj = l_Nat_dadd(x_343, x_347);
                                                                                                                                 rt::lean_dec(x_347);
@@ -10960,11 +10960,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                             }
                                                                                                                         }
                                                                                                                     }
-                                                                                                                    let x_335: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                    let x_335: Obj = rt::lean_box_u64(0u64);
                                                                                                                     let x_336: u8 = l_Nat_ddecEq(x_40, x_335);
                                                                                                                     match x_336 {
                                                                                                                         0 => {
-                                                                                                                            let x_337: Obj = rt::nat::lean_usize_to_nat(20835);
+                                                                                                                            let x_337: Obj = rt::lean_box_u64(20835u64);
                                                                                                                             let x_338: Obj = l_Nat_dmul(x_337, x_40);
                                                                                                                             let x_339: Obj = l_Nat_dadd(x_334, x_338);
                                                                                                                             rt::lean_dec(x_338);
@@ -10983,7 +10983,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                     }
                                                                                                                 }
                                                                                                                 let x_324: Obj = l_Int_dofNat(x_323);
-                                                                                                                let x_325: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                                let x_325: Obj = rt::lean_box_u64(0u64);
                                                                                                                 let x_326: u8 = l_Nat_ddecEq(x_24, x_325);
                                                                                                                 match x_326 {
                                                                                                                     0 => {
@@ -11008,7 +11008,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                     }
                                                                                                                 }
                                                                                                             }
-                                                                                                            let x_314: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                            let x_314: Obj = rt::lean_box_u64(0u64);
                                                                                                             let x_315: u8 = l_Nat_ddecEq(x_25, x_314);
                                                                                                             match x_315 {
                                                                                                                 0 => {
@@ -11033,7 +11033,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                                 }
                                                                                                             }
                                                                                                         }
-                                                                                                        let x_304: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                        let x_304: Obj = rt::lean_box_u64(0u64);
                                                                                                         let x_305: u8 = l_Nat_ddecEq(x_26, x_304);
                                                                                                         match x_305 {
                                                                                                             0 => {
@@ -11058,7 +11058,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                             }
                                                                                                         }
                                                                                                     }
-                                                                                                    let x_294: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                    let x_294: Obj = rt::lean_box_u64(0u64);
                                                                                                     let x_295: u8 = l_Nat_ddecEq(x_27, x_294);
                                                                                                     match x_295 {
                                                                                                         0 => {
@@ -11083,7 +11083,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                         }
                                                                                                     }
                                                                                                 }
-                                                                                                let x_284: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                                let x_284: Obj = rt::lean_box_u64(0u64);
                                                                                                 let x_285: u8 = l_Nat_ddecEq(x_28, x_284);
                                                                                                 match x_285 {
                                                                                                     0 => {
@@ -11108,7 +11108,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                     }
                                                                                                 }
                                                                                             }
-                                                                                            let x_274: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                            let x_274: Obj = rt::lean_box_u64(0u64);
                                                                                             let x_275: u8 = l_Nat_ddecEq(x_29, x_274);
                                                                                             match x_275 {
                                                                                                 0 => {
@@ -11133,7 +11133,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                                 }
                                                                                             }
                                                                                         }
-                                                                                        let x_264: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                        let x_264: Obj = rt::lean_box_u64(0u64);
                                                                                         let x_265: u8 = l_Nat_ddecEq(x_30, x_264);
                                                                                         match x_265 {
                                                                                             0 => {
@@ -11158,7 +11158,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                             }
                                                                                         }
                                                                                     }
-                                                                                    let x_254: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                    let x_254: Obj = rt::lean_box_u64(0u64);
                                                                                     let x_255: u8 = l_Nat_ddecEq(x_31, x_254);
                                                                                     match x_255 {
                                                                                         0 => {
@@ -11183,7 +11183,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                         }
                                                                                     }
                                                                                 }
-                                                                                let x_244: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                let x_244: Obj = rt::lean_box_u64(0u64);
                                                                                 let x_245: u8 = l_Nat_ddecEq(x_32, x_244);
                                                                                 match x_245 {
                                                                                     0 => {
@@ -11208,7 +11208,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_234: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            let x_234: Obj = rt::lean_box_u64(0u64);
                                                                             let x_235: u8 = l_Nat_ddecEq(x_33, x_234);
                                                                             match x_235 {
                                                                                 0 => {
@@ -11233,7 +11233,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_224: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                        let x_224: Obj = rt::lean_box_u64(0u64);
                                                                         let x_225: u8 = l_Nat_ddecEq(x_34, x_224);
                                                                         match x_225 {
                                                                             0 => {
@@ -11258,7 +11258,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_214: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                    let x_214: Obj = rt::lean_box_u64(0u64);
                                                                     let x_215: u8 = l_Nat_ddecEq(x_36, x_214);
                                                                     match x_215 {
                                                                         0 => {
@@ -11283,7 +11283,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                         }
                                                                     }
                                                                 }
-                                                                let x_204: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                let x_204: Obj = rt::lean_box_u64(0u64);
                                                                 let x_205: u8 = l_Nat_ddecEq(x_37, x_204);
                                                                 match x_205 {
                                                                     0 => {
@@ -11308,7 +11308,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                     }
                                                                 }
                                                             }
-                                                            let x_194: Obj = rt::nat::lean_usize_to_nat(0);
+                                                            let x_194: Obj = rt::lean_box_u64(0u64);
                                                             let x_195: u8 = l_Nat_ddecEq(x_38, x_194);
                                                             match x_195 {
                                                                 0 => {
@@ -11333,11 +11333,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                                 }
                                                             }
                                                         }
-                                                        let x_186: Obj = rt::nat::lean_usize_to_nat(0);
+                                                        let x_186: Obj = rt::lean_box_u64(0u64);
                                                         let x_187: u8 = l_Nat_ddecEq(x_24, x_186);
                                                         match x_187 {
                                                             0 => {
-                                                                let x_188: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                let x_188: Obj = rt::lean_box_u64(30u64);
                                                                 let x_189: Obj = l_Nat_dmul(x_188, x_24);
                                                                 x_173 = x_183;
                                                                 x_174 = x_184;
@@ -11354,11 +11354,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                             }
                                                         }
                                                     }
-                                                    let x_177: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_177: Obj = rt::lean_box_u64(0u64);
                                                     let x_178: u8 = l_Nat_ddecEq(x_25, x_177);
                                                     match x_178 {
                                                         0 => {
-                                                            let x_179: Obj = rt::nat::lean_usize_to_nat(14);
+                                                            let x_179: Obj = rt::lean_box_u64(14u64);
                                                             let x_180: Obj = l_Nat_dmul(x_179, x_25);
                                                             let x_181: Obj = l_Nat_dadd(x_176, x_180);
                                                             rt::lean_dec(x_180);
@@ -11378,11 +11378,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                         }
                                                     }
                                                 }
-                                                let x_167: Obj = rt::nat::lean_usize_to_nat(0);
+                                                let x_167: Obj = rt::lean_box_u64(0u64);
                                                 let x_168: u8 = l_Nat_ddecEq(x_26, x_167);
                                                 match x_168 {
                                                     0 => {
-                                                        let x_169: Obj = rt::nat::lean_usize_to_nat(12);
+                                                        let x_169: Obj = rt::lean_box_u64(12u64);
                                                         let x_170: Obj = l_Nat_dmul(x_169, x_26);
                                                         let x_171: Obj = l_Nat_dadd(x_166, x_170);
                                                         rt::lean_dec(x_170);
@@ -11402,11 +11402,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                     }
                                                 }
                                             }
-                                            let x_157: Obj = rt::nat::lean_usize_to_nat(0);
+                                            let x_157: Obj = rt::lean_box_u64(0u64);
                                             let x_158: u8 = l_Nat_ddecEq(x_27, x_157);
                                             match x_158 {
                                                 0 => {
-                                                    let x_159: Obj = rt::nat::lean_usize_to_nat(60);
+                                                    let x_159: Obj = rt::lean_box_u64(60u64);
                                                     let x_160: Obj = l_Nat_dmul(x_159, x_27);
                                                     let x_161: Obj = l_Nat_dadd(x_156, x_160);
                                                     rt::lean_dec(x_160);
@@ -11426,11 +11426,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                                 }
                                             }
                                         }
-                                        let x_147: Obj = rt::nat::lean_usize_to_nat(0);
+                                        let x_147: Obj = rt::lean_box_u64(0u64);
                                         let x_148: u8 = l_Nat_ddecEq(x_28, x_147);
                                         match x_148 {
                                             0 => {
-                                                let x_149: Obj = rt::nat::lean_usize_to_nat(58);
+                                                let x_149: Obj = rt::lean_box_u64(58u64);
                                                 let x_150: Obj = l_Nat_dmul(x_149, x_28);
                                                 let x_151: Obj = l_Nat_dadd(x_146, x_150);
                                                 rt::lean_dec(x_150);
@@ -11450,11 +11450,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                             }
                                         }
                                     }
-                                    let x_137: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_137: Obj = rt::lean_box_u64(0u64);
                                     let x_138: u8 = l_Nat_ddecEq(x_29, x_137);
                                     match x_138 {
                                         0 => {
-                                            let x_139: Obj = rt::nat::lean_usize_to_nat(36);
+                                            let x_139: Obj = rt::lean_box_u64(36u64);
                                             let x_140: Obj = l_Nat_dmul(x_139, x_29);
                                             let x_141: Obj = l_Nat_dadd(x_136, x_140);
                                             rt::lean_dec(x_140);
@@ -11474,11 +11474,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                         }
                                     }
                                 }
-                                let x_127: Obj = rt::nat::lean_usize_to_nat(0);
+                                let x_127: Obj = rt::lean_box_u64(0u64);
                                 let x_128: u8 = l_Nat_ddecEq(x_30, x_127);
                                 match x_128 {
                                     0 => {
-                                        let x_129: Obj = rt::nat::lean_usize_to_nat(100);
+                                        let x_129: Obj = rt::lean_box_u64(100u64);
                                         let x_130: Obj = l_Nat_dmul(x_129, x_30);
                                         let x_131: Obj = l_Nat_dadd(x_126, x_130);
                                         rt::lean_dec(x_130);
@@ -11498,8 +11498,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                     }
                                 }
                             }
-                            let x_117: Obj = rt::nat::lean_usize_to_nat(110);
-                            let x_118: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_117: Obj = rt::lean_box_u64(110u64);
+                            let x_118: Obj = rt::lean_box_u64(0u64);
                             let x_119: u8 = l_Nat_ddecEq(x_31, x_118);
                             match x_119 {
                                 0 => {
@@ -11524,11 +11524,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                                 }
                             }
                         }
-                        let x_107: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_107: Obj = rt::lean_box_u64(0u64);
                         let x_108: u8 = l_Nat_ddecEq(x_32, x_107);
                         match x_108 {
                             0 => {
-                                let x_109: Obj = rt::nat::lean_usize_to_nat(56);
+                                let x_109: Obj = rt::lean_box_u64(56u64);
                                 let x_110: Obj = l_Nat_dmul(x_109, x_32);
                                 let x_111: Obj = l_Nat_dadd(x_106, x_110);
                                 rt::lean_dec(x_110);
@@ -11550,11 +11550,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                             }
                         }
                     }
-                    let x_96: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_96: Obj = rt::lean_box_u64(0u64);
                     let x_97: u8 = l_Nat_ddecEq(x_33, x_96);
                     match x_97 {
                         0 => {
-                            let x_98: Obj = rt::nat::lean_usize_to_nat(160);
+                            let x_98: Obj = rt::lean_box_u64(160u64);
                             let x_99: Obj = l_Nat_dmul(x_98, x_33);
                             let x_100: Obj = l_Nat_dadd(x_95, x_99);
                             rt::lean_dec(x_99);
@@ -11576,11 +11576,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                         }
                     }
                 }
-                let x_85: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_85: Obj = rt::lean_box_u64(0u64);
                 let x_86: u8 = l_Nat_ddecEq(x_34, x_85);
                 match x_86 {
                     0 => {
-                        let x_87: Obj = rt::nat::lean_usize_to_nat(126);
+                        let x_87: Obj = rt::lean_box_u64(126u64);
                         let x_88: Obj = l_Nat_dmul(x_87, x_34);
                         let x_89: Obj = l_Nat_dadd(x_84, x_88);
                         rt::lean_dec(x_88);
@@ -11602,11 +11602,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                     }
                 }
             }
-            let x_74: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_74: Obj = rt::lean_box_u64(0u64);
             let x_75: u8 = l_Nat_ddecEq(x_36, x_74);
             match x_75 {
                 0 => {
-                    let x_76: Obj = rt::nat::lean_usize_to_nat(101);
+                    let x_76: Obj = rt::lean_box_u64(101u64);
                     let x_77: Obj = l_Nat_dmul(x_76, x_36);
                     let x_78: Obj = l_Nat_dadd(x_73, x_77);
                     rt::lean_dec(x_77);
@@ -11628,11 +11628,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                 }
             }
         }
-        let x_63: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_63: Obj = rt::lean_box_u64(0u64);
         let x_64: u8 = l_Nat_ddecEq(x_37, x_63);
         match x_64 {
             0 => {
-                let x_65: Obj = rt::nat::lean_usize_to_nat(32);
+                let x_65: Obj = rt::lean_box_u64(32u64);
                 let x_66: Obj = l_Nat_dmul(x_65, x_37);
                 let x_67: Obj = l_Nat_dadd(x_62, x_66);
                 rt::lean_dec(x_66);
@@ -11654,7 +11654,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
             }
         }
     }
-    let x_47: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_47: Obj = rt::lean_box_u64(0u64);
     let x_48: u8 = l_Nat_ddecEq(x_38, x_47);
     match x_48 {
         0 => {
@@ -11692,9 +11692,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                         rt::lean_ctor_set(x_53, 13, x_11);
                         rt::lean_ctor_set(x_53, 14, x_15);
                         rt::lean_ctor_set(x_53, 15, x_16);
-                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<usize>(), x_12);
-                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<usize>() + 1, x_13);
-                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<usize>() + 2, x_14);
+                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<Obj>(), x_12);
+                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<Obj>() + 1, x_13);
+                        rt::lean_ctor_set_uint8(x_53, 16 * ::core::mem::size_of::<Obj>() + 2, x_14);
                         x_52 = x_53;
                         break 'b51;
                     }
@@ -11733,9 +11733,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
                         rt::lean_ctor_set(x_56, 13, x_11);
                         rt::lean_ctor_set(x_56, 14, x_15);
                         rt::lean_ctor_set(x_56, 15, x_16);
-                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>(), x_12);
-                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>() + 1, x_13);
-                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<usize>() + 2, x_14);
+                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>(), x_12);
+                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>() + 1, x_13);
+                        rt::lean_ctor_set_uint8(x_56, 16 * ::core::mem::size_of::<Obj>() + 2, x_14);
                         x_55 = x_56;
                         break 'b54;
                     }
@@ -11751,9 +11751,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreplaceMatter(x_1: Obj, x_2: Obj) -> Ob
 pub(crate) unsafe extern "C" fn l_Sand2_dsilicaFusion(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_2, 7);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(60);
+    let x_4: Obj = rt::lean_box_u64(60u64);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(15000000);
+    let x_6: Obj = rt::lean_box_u64(15000000u64);
     let x_7: Obj = l_Nat_dmul(x_5, x_6);
     rt::lean_dec(x_5);
     return x_7;
@@ -11774,9 +11774,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsolidDiagram(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
     let x_4: Obj = rt::lean_ctor_get(x_2, 12);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = l_Nat_dshiftRight(x_3, x_5);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(56);
+    let x_7: Obj = rt::lean_box_u64(56u64);
     let x_8: Obj = l_Nat_dmul(x_4, x_7);
     let x_9: u8 = l_Nat_ddecLt(x_6, x_8);
     rt::lean_dec(x_8);
@@ -11785,7 +11785,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsolidDiagram(x_1: Obj) -> Obj {
         0 => {
             let x_10: Obj = l_Sand2_dvaporReference(x_1);
             let x_11: Obj = l_Sand2_dvaporCapacity(x_1);
-            let x_12: Obj = rt::nat::lean_usize_to_nat(170000);
+            let x_12: Obj = rt::lean_box_u64(170000u64);
             let x_13: Obj = l_Nat_dmul(x_11, x_12);
             rt::lean_dec(x_11);
             let x_14: Obj = l_Nat_dadd(x_10, x_13);
@@ -11808,7 +11808,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsolidDiagram(x_1: Obj) -> Obj {
         _ => {
             let x_22: Obj = l_Sand2_dvaporReference(x_1);
             let x_23: Obj = l_Sand2_dvaporCapacity(x_1);
-            let x_24: Obj = rt::nat::lean_usize_to_nat(153800);
+            let x_24: Obj = rt::lean_box_u64(153800u64);
             let x_25: Obj = l_Nat_dmul(x_23, x_24);
             rt::lean_dec(x_23);
             let x_26: Obj = l_Nat_dadd(x_22, x_25);
@@ -11967,11 +11967,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                         'b156: {
                                                                             let mut x_164: Obj;
                                                                             'b163: {
-                                                                                let x_170: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                                let x_170: Obj = rt::lean_box_u64(0u64);
                                                                                 let x_171: u8 = l_Nat_ddecEq(x_2, x_170);
                                                                                 match x_171 {
                                                                                     0 => {
-                                                                                        let x_172: Obj = rt::nat::lean_usize_to_nat(21062);
+                                                                                        let x_172: Obj = rt::lean_box_u64(21062u64);
                                                                                         let x_173: Obj = l_Nat_dmul(x_172, x_2);
                                                                                         rt::lean_dec(x_2);
                                                                                         x_164 = x_173;
@@ -11984,11 +11984,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_165: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                            let x_165: Obj = rt::lean_box_u64(0u64);
                                                                             let x_166: u8 = l_Nat_ddecEq(x_3, x_165);
                                                                             match x_166 {
                                                                                 0 => {
-                                                                                    let x_167: Obj = rt::nat::lean_usize_to_nat(20806);
+                                                                                    let x_167: Obj = rt::lean_box_u64(20806u64);
                                                                                     let x_168: Obj = l_Nat_dmul(x_167, x_3);
                                                                                     rt::lean_dec(x_3);
                                                                                     let x_169: Obj = l_Nat_dadd(x_164, x_168);
@@ -12004,11 +12004,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_158: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                        let x_158: Obj = rt::lean_box_u64(0u64);
                                                                         let x_159: u8 = l_Nat_ddecEq(x_4, x_158);
                                                                         match x_159 {
                                                                             0 => {
-                                                                                let x_160: Obj = rt::nat::lean_usize_to_nat(28822);
+                                                                                let x_160: Obj = rt::lean_box_u64(28822u64);
                                                                                 let x_161: Obj = l_Nat_dmul(x_160, x_4);
                                                                                 rt::lean_dec(x_4);
                                                                                 let x_162: Obj = l_Nat_dadd(x_157, x_161);
@@ -12024,11 +12024,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_151: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                    let x_151: Obj = rt::lean_box_u64(0u64);
                                                                     let x_152: u8 = l_Nat_ddecEq(x_16, x_151);
                                                                     match x_152 {
                                                                         0 => {
-                                                                            let x_153: Obj = rt::nat::lean_usize_to_nat(20286);
+                                                                            let x_153: Obj = rt::lean_box_u64(20286u64);
                                                                             let x_154: Obj = l_Nat_dmul(x_153, x_16);
                                                                             rt::lean_dec(x_16);
                                                                             let x_155: Obj = l_Nat_dadd(x_150, x_154);
@@ -12044,11 +12044,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                         }
                                                                     }
                                                                 }
-                                                                let x_144: Obj = rt::nat::lean_usize_to_nat(0);
+                                                                let x_144: Obj = rt::lean_box_u64(0u64);
                                                                 let x_145: u8 = l_Nat_ddecEq(x_20, x_144);
                                                                 match x_145 {
                                                                     0 => {
-                                                                        let x_146: Obj = rt::nat::lean_usize_to_nat(27376);
+                                                                        let x_146: Obj = rt::lean_box_u64(27376u64);
                                                                         let x_147: Obj = l_Nat_dmul(x_146, x_20);
                                                                         rt::lean_dec(x_20);
                                                                         let x_148: Obj = l_Nat_dadd(x_143, x_147);
@@ -12064,11 +12064,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                                     }
                                                                 }
                                                             }
-                                                            let x_137: Obj = rt::nat::lean_usize_to_nat(0);
+                                                            let x_137: Obj = rt::lean_box_u64(0u64);
                                                             let x_138: u8 = l_Nat_ddecEq(x_21, x_137);
                                                             match x_138 {
                                                                 0 => {
-                                                                    let x_139: Obj = rt::nat::lean_usize_to_nat(20835);
+                                                                    let x_139: Obj = rt::lean_box_u64(20835u64);
                                                                     let x_140: Obj = l_Nat_dmul(x_139, x_21);
                                                                     rt::lean_dec(x_21);
                                                                     let x_141: Obj = l_Nat_dadd(x_136, x_140);
@@ -12085,7 +12085,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                             }
                                                         }
                                                         let x_128: Obj = l_Int_dofNat(x_127);
-                                                        let x_129: Obj = rt::nat::lean_usize_to_nat(0);
+                                                        let x_129: Obj = rt::lean_box_u64(0u64);
                                                         let x_130: u8 = l_Nat_ddecEq(x_5, x_129);
                                                         match x_130 {
                                                             0 => {
@@ -12106,7 +12106,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                             }
                                                         }
                                                     }
-                                                    let x_120: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_120: Obj = rt::lean_box_u64(0u64);
                                                     let x_121: u8 = l_Nat_ddecEq(x_6, x_120);
                                                     match x_121 {
                                                         0 => {
@@ -12127,7 +12127,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                         }
                                                     }
                                                 }
-                                                let x_112: Obj = rt::nat::lean_usize_to_nat(0);
+                                                let x_112: Obj = rt::lean_box_u64(0u64);
                                                 let x_113: u8 = l_Nat_ddecEq(x_7, x_112);
                                                 match x_113 {
                                                     0 => {
@@ -12148,7 +12148,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                     }
                                                 }
                                             }
-                                            let x_104: Obj = rt::nat::lean_usize_to_nat(0);
+                                            let x_104: Obj = rt::lean_box_u64(0u64);
                                             let x_105: u8 = l_Nat_ddecEq(x_8, x_104);
                                             match x_105 {
                                                 0 => {
@@ -12169,7 +12169,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                                 }
                                             }
                                         }
-                                        let x_96: Obj = rt::nat::lean_usize_to_nat(0);
+                                        let x_96: Obj = rt::lean_box_u64(0u64);
                                         let x_97: u8 = l_Nat_ddecEq(x_9, x_96);
                                         match x_97 {
                                             0 => {
@@ -12190,7 +12190,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                             }
                                         }
                                     }
-                                    let x_88: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_88: Obj = rt::lean_box_u64(0u64);
                                     let x_89: u8 = l_Nat_ddecEq(x_10, x_88);
                                     match x_89 {
                                         0 => {
@@ -12211,7 +12211,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                         }
                                     }
                                 }
-                                let x_80: Obj = rt::nat::lean_usize_to_nat(0);
+                                let x_80: Obj = rt::lean_box_u64(0u64);
                                 let x_81: u8 = l_Nat_ddecEq(x_11, x_80);
                                 match x_81 {
                                     0 => {
@@ -12232,7 +12232,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                     }
                                 }
                             }
-                            let x_72: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_72: Obj = rt::lean_box_u64(0u64);
                             let x_73: u8 = l_Nat_ddecEq(x_12, x_72);
                             match x_73 {
                                 0 => {
@@ -12253,7 +12253,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                                 }
                             }
                         }
-                        let x_64: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_64: Obj = rt::lean_box_u64(0u64);
                         let x_65: u8 = l_Nat_ddecEq(x_13, x_64);
                         match x_65 {
                             0 => {
@@ -12274,7 +12274,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                             }
                         }
                     }
-                    let x_56: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_56: Obj = rt::lean_box_u64(0u64);
                     let x_57: u8 = l_Nat_ddecEq(x_14, x_56);
                     match x_57 {
                         0 => {
@@ -12295,7 +12295,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                         }
                     }
                 }
-                let x_48: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_48: Obj = rt::lean_box_u64(0u64);
                 let x_49: u8 = l_Nat_ddecEq(x_15, x_48);
                 match x_49 {
                     0 => {
@@ -12316,7 +12316,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                     }
                 }
             }
-            let x_40: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_40: Obj = rt::lean_box_u64(0u64);
             let x_41: u8 = l_Nat_ddecEq(x_17, x_40);
             match x_41 {
                 0 => {
@@ -12337,7 +12337,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
                 }
             }
         }
-        let x_32: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_32: Obj = rt::lean_box_u64(0u64);
         let x_33: u8 = l_Nat_ddecEq(x_18, x_32);
         match x_33 {
             0 => {
@@ -12358,7 +12358,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
             }
         }
     }
-    let x_24: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_24: Obj = rt::lean_box_u64(0u64);
     let x_25: u8 = l_Nat_ddecEq(x_19, x_24);
     match x_25 {
         0 => {
@@ -12383,7 +12383,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryCapacity(x_1: Obj) -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(110000);
+    let x_1: Obj = rt::lean_box_u64(110000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12397,7 +12397,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(32000);
+    let x_1: Obj = rt::lean_box_u64(32000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12411,7 +12411,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__1() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__10__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(43800);
+    let x_1: Obj = rt::lean_box_u64(43800u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12425,7 +12425,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__10() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__11: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__11__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(8520);
+    let x_1: Obj = rt::lean_box_u64(8520u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12439,7 +12439,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__11() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__12: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__12__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(28000);
+    let x_1: Obj = rt::lean_box_u64(28000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12453,7 +12453,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__12() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__13: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__13__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(51000);
+    let x_1: Obj = rt::lean_box_u64(51000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12467,7 +12467,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__13() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(101000);
+    let x_1: Obj = rt::lean_box_u64(101000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12481,7 +12481,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__2() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(81900);
+    let x_1: Obj = rt::lean_box_u64(81900u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12495,7 +12495,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__3() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(104000);
+    let x_1: Obj = rt::lean_box_u64(104000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12509,7 +12509,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__4() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(25200);
+    let x_1: Obj = rt::lean_box_u64(25200u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12523,7 +12523,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__5() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(93500);
+    let x_1: Obj = rt::lean_box_u64(93500u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12537,7 +12537,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__6() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(84000);
+    let x_1: Obj = rt::lean_box_u64(84000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12551,7 +12551,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__7() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__8__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(126000);
+    let x_1: Obj = rt::lean_box_u64(126000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12565,7 +12565,7 @@ pub(crate) unsafe fn l_Sand2_dsparseDryCapacity_d__closed__8() -> Obj {
 // Source: lean/Sand2/State.lean:22:1
 static C_l_Sand2_dsparseDryCapacity_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsparseDryCapacity_d__closed__9__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(49300);
+    let x_1: Obj = rt::lean_box_u64(49300u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -12623,11 +12623,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                                 'b98: {
                                                     let mut x_106: Obj;
                                                     'b105: {
-                                                        let x_112: Obj = rt::nat::lean_usize_to_nat(0);
+                                                        let x_112: Obj = rt::lean_box_u64(0u64);
                                                         let x_113: u8 = l_Nat_ddecEq(x_2, x_112);
                                                         match x_113 {
                                                             0 => {
-                                                                let x_114: Obj = rt::nat::lean_usize_to_nat(30);
+                                                                let x_114: Obj = rt::lean_box_u64(30u64);
                                                                 let x_115: Obj = l_Nat_dmul(x_114, x_2);
                                                                 x_106 = x_115;
                                                                 break 'b105;
@@ -12638,11 +12638,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                                             }
                                                         }
                                                     }
-                                                    let x_107: Obj = rt::nat::lean_usize_to_nat(0);
+                                                    let x_107: Obj = rt::lean_box_u64(0u64);
                                                     let x_108: u8 = l_Nat_ddecEq(x_3, x_107);
                                                     match x_108 {
                                                         0 => {
-                                                            let x_109: Obj = rt::nat::lean_usize_to_nat(14);
+                                                            let x_109: Obj = rt::lean_box_u64(14u64);
                                                             let x_110: Obj = l_Nat_dmul(x_109, x_3);
                                                             let x_111: Obj = l_Nat_dadd(x_106, x_110);
                                                             rt::lean_dec(x_110);
@@ -12656,11 +12656,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                                         }
                                                     }
                                                 }
-                                                let x_100: Obj = rt::nat::lean_usize_to_nat(0);
+                                                let x_100: Obj = rt::lean_box_u64(0u64);
                                                 let x_101: u8 = l_Nat_ddecEq(x_4, x_100);
                                                 match x_101 {
                                                     0 => {
-                                                        let x_102: Obj = rt::nat::lean_usize_to_nat(12);
+                                                        let x_102: Obj = rt::lean_box_u64(12u64);
                                                         let x_103: Obj = l_Nat_dmul(x_102, x_4);
                                                         let x_104: Obj = l_Nat_dadd(x_99, x_103);
                                                         rt::lean_dec(x_103);
@@ -12674,11 +12674,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                                     }
                                                 }
                                             }
-                                            let x_93: Obj = rt::nat::lean_usize_to_nat(0);
+                                            let x_93: Obj = rt::lean_box_u64(0u64);
                                             let x_94: u8 = l_Nat_ddecEq(x_5, x_93);
                                             match x_94 {
                                                 0 => {
-                                                    let x_95: Obj = rt::nat::lean_usize_to_nat(60);
+                                                    let x_95: Obj = rt::lean_box_u64(60u64);
                                                     let x_96: Obj = l_Nat_dmul(x_95, x_5);
                                                     let x_97: Obj = l_Nat_dadd(x_92, x_96);
                                                     rt::lean_dec(x_96);
@@ -12692,11 +12692,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                                 }
                                             }
                                         }
-                                        let x_86: Obj = rt::nat::lean_usize_to_nat(0);
+                                        let x_86: Obj = rt::lean_box_u64(0u64);
                                         let x_87: u8 = l_Nat_ddecEq(x_6, x_86);
                                         match x_87 {
                                             0 => {
-                                                let x_88: Obj = rt::nat::lean_usize_to_nat(58);
+                                                let x_88: Obj = rt::lean_box_u64(58u64);
                                                 let x_89: Obj = l_Nat_dmul(x_88, x_6);
                                                 let x_90: Obj = l_Nat_dadd(x_85, x_89);
                                                 rt::lean_dec(x_89);
@@ -12710,11 +12710,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                             }
                                         }
                                     }
-                                    let x_79: Obj = rt::nat::lean_usize_to_nat(0);
+                                    let x_79: Obj = rt::lean_box_u64(0u64);
                                     let x_80: u8 = l_Nat_ddecEq(x_7, x_79);
                                     match x_80 {
                                         0 => {
-                                            let x_81: Obj = rt::nat::lean_usize_to_nat(36);
+                                            let x_81: Obj = rt::lean_box_u64(36u64);
                                             let x_82: Obj = l_Nat_dmul(x_81, x_7);
                                             let x_83: Obj = l_Nat_dadd(x_78, x_82);
                                             rt::lean_dec(x_82);
@@ -12728,11 +12728,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                         }
                                     }
                                 }
-                                let x_72: Obj = rt::nat::lean_usize_to_nat(0);
+                                let x_72: Obj = rt::lean_box_u64(0u64);
                                 let x_73: u8 = l_Nat_ddecEq(x_8, x_72);
                                 match x_73 {
                                     0 => {
-                                        let x_74: Obj = rt::nat::lean_usize_to_nat(100);
+                                        let x_74: Obj = rt::lean_box_u64(100u64);
                                         let x_75: Obj = l_Nat_dmul(x_74, x_8);
                                         let x_76: Obj = l_Nat_dadd(x_71, x_75);
                                         rt::lean_dec(x_75);
@@ -12746,8 +12746,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                     }
                                 }
                             }
-                            let x_65: Obj = rt::nat::lean_usize_to_nat(110);
-                            let x_66: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_65: Obj = rt::lean_box_u64(110u64);
+                            let x_66: Obj = rt::lean_box_u64(0u64);
                             let x_67: u8 = l_Nat_ddecEq(x_9, x_66);
                             match x_67 {
                                 0 => {
@@ -12766,11 +12766,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                                 }
                             }
                         }
-                        let x_58: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_58: Obj = rt::lean_box_u64(0u64);
                         let x_59: u8 = l_Nat_ddecEq(x_10, x_58);
                         match x_59 {
                             0 => {
-                                let x_60: Obj = rt::nat::lean_usize_to_nat(56);
+                                let x_60: Obj = rt::lean_box_u64(56u64);
                                 let x_61: Obj = l_Nat_dmul(x_60, x_10);
                                 let x_62: Obj = l_Nat_dadd(x_57, x_61);
                                 rt::lean_dec(x_61);
@@ -12786,11 +12786,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                             }
                         }
                     }
-                    let x_50: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_50: Obj = rt::lean_box_u64(0u64);
                     let x_51: u8 = l_Nat_ddecEq(x_11, x_50);
                     match x_51 {
                         0 => {
-                            let x_52: Obj = rt::nat::lean_usize_to_nat(160);
+                            let x_52: Obj = rt::lean_box_u64(160u64);
                             let x_53: Obj = l_Nat_dmul(x_52, x_11);
                             let x_54: Obj = l_Nat_dadd(x_49, x_53);
                             rt::lean_dec(x_53);
@@ -12806,11 +12806,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                         }
                     }
                 }
-                let x_42: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_42: Obj = rt::lean_box_u64(0u64);
                 let x_43: u8 = l_Nat_ddecEq(x_12, x_42);
                 match x_43 {
                     0 => {
-                        let x_44: Obj = rt::nat::lean_usize_to_nat(126);
+                        let x_44: Obj = rt::lean_box_u64(126u64);
                         let x_45: Obj = l_Nat_dmul(x_44, x_12);
                         let x_46: Obj = l_Nat_dadd(x_41, x_45);
                         rt::lean_dec(x_45);
@@ -12826,11 +12826,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                     }
                 }
             }
-            let x_34: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_34: Obj = rt::lean_box_u64(0u64);
             let x_35: u8 = l_Nat_ddecEq(x_13, x_34);
             match x_35 {
                 0 => {
-                    let x_36: Obj = rt::nat::lean_usize_to_nat(101);
+                    let x_36: Obj = rt::lean_box_u64(101u64);
                     let x_37: Obj = l_Nat_dmul(x_36, x_13);
                     let x_38: Obj = l_Nat_dadd(x_33, x_37);
                     rt::lean_dec(x_37);
@@ -12846,11 +12846,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
                 }
             }
         }
-        let x_26: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_26: Obj = rt::lean_box_u64(0u64);
         let x_27: u8 = l_Nat_ddecEq(x_14, x_26);
         match x_27 {
             0 => {
-                let x_28: Obj = rt::nat::lean_usize_to_nat(32);
+                let x_28: Obj = rt::lean_box_u64(32u64);
                 let x_29: Obj = l_Nat_dmul(x_28, x_14);
                 let x_30: Obj = l_Nat_dadd(x_25, x_29);
                 rt::lean_dec(x_29);
@@ -12866,7 +12866,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsparseDryMass(x_1: Obj) -> Obj {
             }
         }
     }
-    let x_19: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_19: Obj = rt::lean_box_u64(0u64);
     let x_20: u8 = l_Nat_ddecEq(x_15, x_19);
     match x_20 {
         0 => {
@@ -12920,7 +12920,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureFromEnthalpy(x_1: Obj, x_2: 
         let x_38: Obj = rt::lean_ctor_get(x_1, 0);
         let x_39: Obj = rt::lean_ctor_get(x_38, 7);
         let x_40: Obj = rt::lean_ctor_get(x_38, 12);
-        let x_41: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_41: Obj = rt::lean_box_u64(0u64);
         let x_42: u8 = l_Nat_ddecEq(x_40, x_41);
         match x_42 {
             0 => {
@@ -12939,7 +12939,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureFromEnthalpy(x_1: Obj, x_2: 
             let x_5: Obj = l_Sand2_dvaporReference(x_1);
             let x_6: Obj = l_Sand2_dvaporCapacity(x_1);
             let x_7: Obj = l_Sand2_dironFusion(x_1);
-            let x_8: Obj = rt::nat::lean_usize_to_nat(170000);
+            let x_8: Obj = rt::lean_box_u64(170000u64);
             let x_9: Obj = l_Nat_dmul(x_6, x_8);
             let x_10: Obj = l_Nat_dadd(x_5, x_9);
             rt::lean_dec(x_9);
@@ -12958,7 +12958,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureFromEnthalpy(x_1: Obj, x_2: 
                     rt::lean_dec(x_16);
                     match x_17 {
                         0 => {
-                            let x_18: Obj = rt::nat::lean_usize_to_nat(153800);
+                            let x_18: Obj = rt::lean_box_u64(153800u64);
                             let x_19: Obj = l_Nat_dmul(x_6, x_18);
                             rt::lean_dec(x_6);
                             let x_20: Obj = l_Nat_dadd(x_5, x_19);
@@ -13045,7 +13045,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtemperatureFromEnthalpy_d__boxed(x_1: O
 // Source: lean/Sand2/State.lean:325:1
 static C_l_Sand2_dtemperatureFromEnthalpy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dtemperatureFromEnthalpy_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(153800);
+    let x_1: Obj = rt::lean_box_u64(153800u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -13059,7 +13059,7 @@ pub(crate) unsafe fn l_Sand2_dtemperatureFromEnthalpy_d__closed__0() -> Obj {
 // Source: lean/Sand2/State.lean:325:1
 static C_l_Sand2_dtemperatureFromEnthalpy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dtemperatureFromEnthalpy_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(170000);
+    let x_1: Obj = rt::lean_box_u64(170000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -13095,7 +13095,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalEnergy(x_1: Obj, x_2: Obj, x_3: 
             let mut x_47: Obj;
             let mut x_48: Obj;
             'b46: {
-                let x_52: Obj = rt::nat::lean_usize_to_nat(0);
+                let x_52: Obj = rt::lean_box_u64(0u64);
                 let x_53: Obj = l_Sand2_dmakeParticle_d__closed__0();
                 let mut x_55: Obj;
                 'b54: {
@@ -13162,7 +13162,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalEnergy(x_1: Obj, x_2: Obj, x_3: 
             let x_49: Obj = l_Nat_dadd(x_47, x_48);
             rt::lean_dec(x_48);
             rt::lean_dec(x_47);
-            let x_50: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_50: Obj = rt::lean_box_u64(1u64);
             let x_51: u8 = l_Nat_ddecLe(x_50, x_5);
             match x_51 {
                 0 => {
@@ -13178,7 +13178,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalEnergy(x_1: Obj, x_2: Obj, x_3: 
                 }
             }
         }
-        let x_42: Obj = __sand2_nat_literal_53616e64322d53746174652e7273_20000000000();
+        let x_42: Obj = rt::lean_box_u64(20000000000u64);
         let x_43: Obj = l_Nat_dmul(x_41, x_42);
         rt::lean_dec(x_41);
         let x_44: Obj = l_Nat_ddiv(x_40, x_43);
@@ -13222,7 +13222,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalEnergy(x_1: Obj, x_2: Obj, x_3: 
         }
         _ => {
             rt::lean_dec(x_10);
-            let x_30: Obj = rt::nat::lean_usize_to_nat(981);
+            let x_30: Obj = rt::lean_box_u64(981u64);
             let x_31: Obj = l_Nat_ddiv(x_3, x_2);
             let x_32: Obj = l_Nat_dsub(x_1, x_31);
             rt::lean_dec(x_31);
@@ -13231,7 +13231,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalEnergy(x_1: Obj, x_2: Obj, x_3: 
             let x_34: Obj = l_Nat_dmul(x_5, x_33);
             rt::lean_dec(x_33);
             rt::lean_dec(x_5);
-            let x_35: Obj = rt::nat::lean_usize_to_nat(100);
+            let x_35: Obj = rt::lean_box_u64(100u64);
             let x_36: Obj = l_Nat_ddiv(x_34, x_35);
             rt::lean_dec(x_34);
             let x_37: Obj = l_Int_dofNat(x_36);
@@ -13260,7 +13260,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporCapacity(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 3);
     let x_4: Obj = rt::lean_ctor_get(x_2, 0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(27686);
+    let x_5: Obj = rt::lean_box_u64(27686u64);
     let x_6: Obj = l_Nat_dmul(x_4, x_5);
     let x_7: Obj = l_Int_dtoNat(x_3);
     let x_8: Obj = l_Nat_dadd(x_6, x_7);
@@ -13283,7 +13283,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporCapacity_d__boxed(x_1: Obj) -> Obj
 pub(crate) unsafe extern "C" fn l_Sand2_dvaporReference(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_2, 0);
-    let x_4: Obj = __sand2_nat_literal_53616e64322d53746174652e7273_4829103090();
+    let x_4: Obj = rt::lean_box_u64(4829103090u64);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
     return x_5;
 }
@@ -13306,7 +13306,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFast(x_1: Obj, x_2: Obj) -> O
     let mut x_7: Obj;
     let mut x_8: Obj;
     'b6: {
-        let x_11: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_11: Obj = rt::lean_box_u64(0u64);
         let x_12: u8 = l_Nat_ddecEq(x_5, x_11);
         match x_12 {
             0 => {
@@ -13321,7 +13321,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFast(x_1: Obj, x_2: Obj) -> O
                             let x_29: Obj = l_Sand2_dliquidCapacity(x_1);
                             let x_30: Obj = l_Nat_dmul(x_29, x_4);
                             rt::lean_dec(x_29);
-                            let x_31: Obj = rt::nat::lean_usize_to_nat(10000);
+                            let x_31: Obj = rt::lean_box_u64(10000u64);
                             let x_32: Obj = l_Nat_ddiv(x_30, x_31);
                             rt::lean_dec(x_30);
                             let x_33: Obj = l_Nat_dadd(x_28, x_32);
@@ -13368,7 +13368,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFast(x_1: Obj, x_2: Obj) -> O
                                 rt::lean_dec(x_20);
                                 let x_22: Obj = l_Nat_dmul(x_5, x_21);
                                 rt::lean_dec(x_21);
-                                let x_23: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_23: Obj = rt::lean_box_u64(1u64);
                                 let x_24: Obj = l_Int_dsub(x_17, x_14);
                                 rt::lean_dec(x_14);
                                 rt::lean_dec(x_17);
@@ -13444,7 +13444,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFromEnthalpy(x_1: Obj, x_2: O
     let mut x_7: Obj;
     let mut x_8: Obj;
     'b6: {
-        let x_11: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_11: Obj = rt::lean_box_u64(0u64);
         let x_12: u8 = l_Nat_ddecEq(x_5, x_11);
         match x_12 {
             0 => {
@@ -13452,7 +13452,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFromEnthalpy(x_1: Obj, x_2: O
                 let x_14: Obj = l_Sand2_dliquidCapacity(x_1);
                 let x_15: Obj = l_Nat_dmul(x_14, x_4);
                 rt::lean_dec(x_14);
-                let x_16: Obj = rt::nat::lean_usize_to_nat(10000);
+                let x_16: Obj = rt::lean_box_u64(10000u64);
                 let x_17: Obj = l_Nat_ddiv(x_15, x_16);
                 rt::lean_dec(x_15);
                 let x_18: Obj = l_Nat_dadd(x_13, x_17);
@@ -13496,7 +13496,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFromEnthalpy(x_1: Obj, x_2: O
                                 rt::lean_dec(x_25);
                                 let x_27: Obj = l_Nat_dmul(x_5, x_26);
                                 rt::lean_dec(x_26);
-                                let x_28: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_28: Obj = rt::lean_box_u64(1u64);
                                 let x_29: Obj = l_Int_dsub(x_21, x_23);
                                 rt::lean_dec(x_23);
                                 rt::lean_dec(x_21);
@@ -13568,7 +13568,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterFromEnthalpy_d__boxed(x_1: Ob
 pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterMoles(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_ctor_get(x_4, 0);
     let x_6: Obj = rt::lean_ctor_get(x_5, 0);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: u8 = l_Nat_ddecEq(x_6, x_7);
     match x_8 {
         0 => {
@@ -13602,7 +13602,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dvaporWaterMoles_d__boxed(x_1: Obj, x_2:
 pub(crate) unsafe extern "C" fn l_Sand2_dvaporous(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> u8 {
     let x_5: Obj = rt::lean_ctor_get(x_4, 0);
     let x_6: Obj = rt::lean_ctor_get(x_5, 0);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: u8 = l_Nat_ddecLt(x_7, x_6);
     match x_8 {
         0 => {
@@ -13638,7 +13638,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterBoilStart(x_1: Obj) -> Obj {
     let x_4: Obj = l_Sand2_dliquidCapacity(x_1);
     let x_5: Obj = l_Nat_dmul(x_4, x_2);
     rt::lean_dec(x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(10000);
+    let x_6: Obj = rt::lean_box_u64(10000u64);
     let x_7: Obj = l_Nat_ddiv(x_5, x_6);
     rt::lean_dec(x_5);
     let x_8: Obj = l_Nat_dadd(x_3, x_7);
@@ -13661,9 +13661,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterBoilStart_d__boxed(x_1: Obj) -> Ob
 pub(crate) unsafe extern "C" fn l_Sand2_dwaterFusion(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_2, 0);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(18);
+    let x_4: Obj = rt::lean_box_u64(18u64);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(33400000);
+    let x_6: Obj = rt::lean_box_u64(33400000u64);
     let x_7: Obj = l_Nat_dmul(x_5, x_6);
     rt::lean_dec(x_5);
     return x_7;
@@ -13685,7 +13685,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFast(x_1: Obj, x_2: Obj
     let x_4: Obj = rt::lean_ctor_get(x_1, 3);
     let x_5: Obj = rt::lean_ctor_get(x_1, 13);
     let x_6: Obj = rt::lean_ctor_get(x_3, 0);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: u8 = l_Nat_ddecEq(x_6, x_7);
     match x_8 {
         0 => {
@@ -13711,7 +13711,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFast(x_1: Obj, x_2: Obj
                                     let x_18: Obj = l_Sand2_dvaporCapacity(x_1);
                                     rt::lean_dec_ref(x_1);
                                     let x_19: Obj = l_Nat_dmul(x_18, x_5);
-                                    let x_20: Obj = rt::nat::lean_usize_to_nat(10000);
+                                    let x_20: Obj = rt::lean_box_u64(10000u64);
                                     let mut x_22: Obj;
                                     'b21: {
                                         let x_35: Obj = l_Nat_ddiv(x_19, x_20);
@@ -13808,10 +13808,10 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFast(x_1: Obj, x_2: Obj
                     rt::lean_inc(x_4);
                     rt::lean_dec_ref(x_1);
                     let x_45: Obj = l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0();
-                    let x_46: Obj = rt::nat::lean_usize_to_nat(18);
+                    let x_46: Obj = rt::lean_box_u64(18u64);
                     let x_47: Obj = l_Nat_dmul(x_6, x_46);
                     rt::lean_dec(x_6);
-                    let x_48: Obj = rt::nat::lean_usize_to_nat(2100);
+                    let x_48: Obj = rt::lean_box_u64(2100u64);
                     let x_49: Obj = l_Nat_dmul(x_47, x_48);
                     rt::lean_dec(x_47);
                     let x_50: Obj = l_Int_dtoNat(x_4);
@@ -13876,14 +13876,14 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFromInternalEnergy(x_1:
     rt::lean_inc(x_5);
     let x_6: Obj = rt::lean_ctor_get(x_3, 0);
     rt::lean_inc(x_6);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: u8 = l_Nat_ddecEq(x_6, x_7);
     match x_8 {
         0 => {
             let x_9: Obj = l_Sand2_dwaterFusion(x_1);
             let x_10: Obj = l_Sand2_dliquidCapacity(x_1);
             let x_11: Obj = l_Nat_dmul(x_10, x_5);
-            let x_12: Obj = rt::nat::lean_usize_to_nat(10000);
+            let x_12: Obj = rt::lean_box_u64(10000u64);
             let x_13: Obj = l_Nat_ddiv(x_11, x_12);
             rt::lean_dec(x_11);
             let x_14: Obj = l_Nat_dadd(x_9, x_13);
@@ -14015,10 +14015,10 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFromInternalEnergy(x_1:
                     rt::lean_dec(x_9);
                     rt::lean_dec(x_5);
                     let x_43: Obj = l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0();
-                    let x_44: Obj = rt::nat::lean_usize_to_nat(18);
+                    let x_44: Obj = rt::lean_box_u64(18u64);
                     let x_45: Obj = l_Nat_dmul(x_6, x_44);
                     rt::lean_dec(x_6);
-                    let x_46: Obj = rt::nat::lean_usize_to_nat(2100);
+                    let x_46: Obj = rt::lean_box_u64(2100u64);
                     let x_47: Obj = l_Nat_dmul(x_45, x_46);
                     rt::lean_dec(x_45);
                     let x_48: Obj = l_Int_dtoNat(x_4);
@@ -14079,7 +14079,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterTemperatureFromInternalEnergy_d__b
 // Source: lean/Sand2/State.lean:280:1
 static C_l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -14093,7 +14093,7 @@ pub(crate) unsafe fn l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__0() 
 // Source: lean/Sand2/State.lean:280:1
 static C_l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dwaterTemperatureFromInternalEnergy_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(10000);
+    let x_1: Obj = rt::lean_box_u64(10000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -14128,7 +14128,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwrite_d__redArg(x_1: Obj, x_2: Obj, x_3
     let x_5: Obj = rt::lean_ctor_get(x_1, 1);
     let x_6: Obj = rt::lean_ctor_get(x_1, 2);
     let x_7: Obj = rt::lean_ctor_get(x_1, 3);
-    let x_8: u32 = rt::lean_ctor_get_uint32(x_1, 4 * ::core::mem::size_of::<usize>());
+    let x_8: u32 = rt::lean_ctor_get_uint32(x_1, 4 * ::core::mem::size_of::<Obj>());
     let mut x_10: Obj;
     let mut x_11: u8;
     'b9: {
@@ -14166,7 +14166,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwrite_d__redArg(x_1: Obj, x_2: Obj, x_3
                 rt::lean_ctor_set(x_15, 1, x_5);
                 rt::lean_ctor_set(x_15, 2, x_6);
                 rt::lean_ctor_set(x_15, 3, x_7);
-                rt::lean_ctor_set_uint32(x_15, 4 * ::core::mem::size_of::<usize>(), x_8);
+                rt::lean_ctor_set_uint32(x_15, 4 * ::core::mem::size_of::<Obj>(), x_8);
                 x_14 = x_15;
                 break 'b13;
             }
@@ -14201,7 +14201,7 @@ pub(crate) unsafe fn l___private_dSand2_dState_d0_dSand2_dstandardBoiling() -> O
 // Source: lean/Sand2/State.lean:98:1
 static C_l___private_dSand2_dState_d0_dSand2_dstandardBoiling_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dState_d0_dSand2_dstandardBoiling_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(101325000);
+    let x_1: Obj = rt::lean_box_u64(101325000u64);
     let x_2: Obj = l_Sand2_dsaturationTemperatureFast(x_1);
     return x_2;
 }
@@ -14227,7 +14227,7 @@ pub(crate) unsafe fn l___private_dSand2_dState_d0_dSand2_dstandardBoilingFine() 
 // Source: lean/Sand2/State.lean:99:1
 static C_l___private_dSand2_dState_d0_dSand2_dstandardBoilingFine_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dState_d0_dSand2_dstandardBoilingFine_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(101325000);
+    let x_1: Obj = rt::lean_box_u64(101325000u64);
     let x_2: Obj = l_Sand2_dsaturationTemperatureFineFast(x_1);
     return x_2;
 }
@@ -14359,23 +14359,3 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dState_d0_dSand2_dwaterTemper
     return x_8;
 }
 
-
-// Sand2 automatic persistent Nat literal normalization v1
-static __SAND2_NAT_LITERAL_53616E64322D53746174652E7273_10000000000: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d53746174652e7273_10000000000() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("10000000000") }
-__SAND2_NAT_LITERAL_53616E64322D53746174652E7273_10000000000.get(initialize)
-}
-static __SAND2_NAT_LITERAL_53616E64322D53746174652E7273_20000000000: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d53746174652e7273_20000000000() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("20000000000") }
-__SAND2_NAT_LITERAL_53616E64322D53746174652E7273_20000000000.get(initialize)
-}
-static __SAND2_NAT_LITERAL_53616E64322D53746174652E7273_4829103090: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d53746174652e7273_4829103090() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("4829103090") }
-__SAND2_NAT_LITERAL_53616E64322D53746174652E7273_4829103090.get(initialize)
-}

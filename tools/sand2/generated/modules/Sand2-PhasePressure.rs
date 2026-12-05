@@ -17,13 +17,13 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
     let x_14: Obj = rt::lean_ctor_get(x_1, 11);
     let x_15: Obj = rt::lean_ctor_get(x_1, 12);
     let x_16: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_17: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_18: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_17: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_18: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_20: Obj = rt::lean_ctor_get(x_1, 14);
     let x_21: Obj = rt::lean_ctor_get(x_1, 15);
     let x_22: Obj = rt::lean_ctor_get(x_3, 0);
-    let x_23: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_23: Obj = rt::lean_box_u64(0u64);
     let x_24: u8 = l_Nat_ddecEq(x_22, x_23);
     match x_24 {
         0 => {
@@ -82,9 +82,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                         rt::lean_inc(x_69);
                         let x_70: Obj = rt::lean_ctor_get(x_57, 13);
                         rt::lean_inc(x_70);
-                        let x_71: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<usize>());
-                        let x_72: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<usize>() + 1);
-                        let x_73: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<usize>() + 2);
+                        let x_71: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<Obj>());
+                        let x_72: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<Obj>() + 1);
+                        let x_73: u8 = rt::lean_ctor_get_uint8(x_57, 16 * ::core::mem::size_of::<Obj>() + 2);
                         let x_74: Obj = rt::lean_ctor_get(x_57, 14);
                         rt::lean_inc(x_74);
                         let x_75: Obj = rt::lean_ctor_get(x_57, 15);
@@ -184,9 +184,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                     rt::lean_ctor_set(x_52, 13, x_39);
                     rt::lean_ctor_set(x_52, 14, x_43);
                     rt::lean_ctor_set(x_52, 15, x_44);
-                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>(), x_40);
-                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>() + 1, x_41);
-                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<usize>() + 2, x_42);
+                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>(), x_40);
+                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>() + 1, x_41);
+                    rt::lean_ctor_set_uint8(x_52, 16 * ::core::mem::size_of::<Obj>() + 2, x_42);
                     return x_52;
                 }
                 _ => {
@@ -212,9 +212,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                     rt::lean_ctor_set(x_54, 13, x_39);
                     rt::lean_ctor_set(x_54, 14, x_43);
                     rt::lean_ctor_set(x_54, 15, x_44);
-                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<usize>(), x_40);
-                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<usize>() + 1, x_41);
-                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<usize>() + 2, x_42);
+                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<Obj>(), x_40);
+                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<Obj>() + 1, x_41);
+                    rt::lean_ctor_set_uint8(x_54, 16 * ::core::mem::size_of::<Obj>() + 2, x_42);
                     return x_54;
                 }
             }
@@ -268,7 +268,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                                 let x_179: u8 = l_Nat_ddecEq(x_178, x_23);
                                                                 match x_179 {
                                                                     0 => {
-                                                                        let x_180: Obj = rt::nat::lean_usize_to_nat(180);
+                                                                        let x_180: Obj = rt::lean_box_u64(180u64);
                                                                         let x_181: Obj = l_Nat_dmul(x_180, x_178);
                                                                         rt::lean_dec(x_178);
                                                                         x_172 = x_181;
@@ -286,7 +286,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                             let x_174: u8 = l_Nat_ddecEq(x_173, x_23);
                                                             match x_174 {
                                                                 0 => {
-                                                                    let x_175: Obj = rt::nat::lean_usize_to_nat(175);
+                                                                    let x_175: Obj = rt::lean_box_u64(175u64);
                                                                     let x_176: Obj = l_Nat_dmul(x_175, x_173);
                                                                     rt::lean_dec(x_173);
                                                                     let x_177: Obj = l_Nat_dadd(x_172, x_176);
@@ -307,7 +307,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                         let x_167: u8 = l_Nat_ddecEq(x_166, x_23);
                                                         match x_167 {
                                                             0 => {
-                                                                let x_168: Obj = rt::nat::lean_usize_to_nat(273);
+                                                                let x_168: Obj = rt::lean_box_u64(273u64);
                                                                 let x_169: Obj = l_Nat_dmul(x_168, x_166);
                                                                 rt::lean_dec(x_166);
                                                                 let x_170: Obj = l_Nat_dadd(x_165, x_169);
@@ -328,7 +328,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                     let x_160: u8 = l_Nat_ddecEq(x_159, x_23);
                                                     match x_160 {
                                                         0 => {
-                                                            let x_161: Obj = rt::nat::lean_usize_to_nat(80);
+                                                            let x_161: Obj = rt::lean_box_u64(80u64);
                                                             let x_162: Obj = l_Nat_dmul(x_161, x_159);
                                                             rt::lean_dec(x_159);
                                                             let x_163: Obj = l_Nat_dadd(x_158, x_162);
@@ -349,7 +349,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                 let x_153: u8 = l_Nat_ddecEq(x_152, x_23);
                                                 match x_153 {
                                                     0 => {
-                                                        let x_154: Obj = rt::nat::lean_usize_to_nat(178);
+                                                        let x_154: Obj = rt::lean_box_u64(178u64);
                                                         let x_155: Obj = l_Nat_dmul(x_154, x_152);
                                                         rt::lean_dec(x_152);
                                                         let x_156: Obj = l_Nat_dadd(x_151, x_155);
@@ -370,7 +370,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                             let x_146: u8 = l_Nat_ddecEq(x_145, x_23);
                                             match x_146 {
                                                 0 => {
-                                                    let x_147: Obj = rt::nat::lean_usize_to_nat(166);
+                                                    let x_147: Obj = rt::lean_box_u64(166u64);
                                                     let x_148: Obj = l_Nat_dmul(x_147, x_145);
                                                     rt::lean_dec(x_145);
                                                     let x_149: Obj = l_Nat_dadd(x_144, x_148);
@@ -391,7 +391,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                         let x_139: u8 = l_Nat_ddecEq(x_138, x_23);
                                         match x_139 {
                                             0 => {
-                                                let x_140: Obj = rt::nat::lean_usize_to_nat(510);
+                                                let x_140: Obj = rt::lean_box_u64(510u64);
                                                 let x_141: Obj = l_Nat_dmul(x_140, x_138);
                                                 rt::lean_dec(x_138);
                                                 let x_142: Obj = l_Nat_dadd(x_137, x_141);
@@ -412,7 +412,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                     let x_132: u8 = l_Nat_ddecEq(x_131, x_23);
                                     match x_132 {
                                         0 => {
-                                            let x_133: Obj = rt::nat::lean_usize_to_nat(400);
+                                            let x_133: Obj = rt::lean_box_u64(400u64);
                                             let x_134: Obj = l_Nat_dmul(x_133, x_131);
                                             rt::lean_dec(x_131);
                                             let x_135: Obj = l_Nat_dadd(x_130, x_134);
@@ -433,7 +433,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                 let x_125: u8 = l_Nat_ddecEq(x_124, x_23);
                                 match x_125 {
                                     0 => {
-                                        let x_126: Obj = rt::nat::lean_usize_to_nat(480);
+                                        let x_126: Obj = rt::lean_box_u64(480u64);
                                         let x_127: Obj = l_Nat_dmul(x_126, x_124);
                                         rt::lean_dec(x_124);
                                         let x_128: Obj = l_Nat_dadd(x_123, x_127);
@@ -455,7 +455,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                             let x_118: u8 = l_Nat_ddecEq(x_117, x_23);
                             match x_118 {
                                 0 => {
-                                    let x_119: Obj = rt::nat::lean_usize_to_nat(550);
+                                    let x_119: Obj = rt::lean_box_u64(550u64);
                                     let x_120: Obj = l_Nat_dmul(x_119, x_117);
                                     rt::lean_dec(x_117);
                                     let x_121: Obj = l_Nat_dadd(x_116, x_120);
@@ -573,9 +573,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                                 rt::lean_ctor_set(x_191, 13, x_16);
                                                 rt::lean_ctor_set(x_191, 14, x_20);
                                                 rt::lean_ctor_set(x_191, 15, x_21);
-                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<usize>(), x_17);
-                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<usize>() + 1, x_18);
-                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<usize>() + 2, x_19);
+                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<Obj>(), x_17);
+                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<Obj>() + 1, x_18);
+                                                rt::lean_ctor_set_uint8(x_191, 16 * ::core::mem::size_of::<Obj>() + 2, x_19);
                                                 x_190 = x_191;
                                                 break 'b189;
                                             }
@@ -612,9 +612,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                         rt::lean_ctor_set(x_88, 13, x_16);
                         rt::lean_ctor_set(x_88, 14, x_20);
                         rt::lean_ctor_set(x_88, 15, x_21);
-                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<usize>(), x_17);
-                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<usize>() + 1, x_18);
-                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<usize>() + 2, x_19);
+                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<Obj>(), x_17);
+                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<Obj>() + 1, x_18);
+                        rt::lean_ctor_set_uint8(x_88, 16 * ::core::mem::size_of::<Obj>() + 2, x_19);
                         return x_88;
                     }
                     _ => {
@@ -700,9 +700,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
                                     rt::lean_ctor_set(x_95, 13, x_16);
                                     rt::lean_ctor_set(x_95, 14, x_20);
                                     rt::lean_ctor_set(x_95, 15, x_21);
-                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<usize>(), x_17);
-                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<usize>() + 1, x_18);
-                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<usize>() + 2, x_19);
+                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<Obj>(), x_17);
+                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<Obj>() + 1, x_18);
+                                    rt::lean_ctor_set_uint8(x_95, 16 * ::core::mem::size_of::<Obj>() + 2, x_19);
                                     x_94 = x_95;
                                     break 'b93;
                                 }
@@ -736,9 +736,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFast(x_1: Obj, x_2: 
             rt::lean_ctor_set(x_82, 13, x_16);
             rt::lean_ctor_set(x_82, 14, x_20);
             rt::lean_ctor_set(x_82, 15, x_21);
-            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>(), x_17);
-            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>() + 1, x_18);
-            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<usize>() + 2, x_19);
+            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>(), x_17);
+            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>() + 1, x_18);
+            rt::lean_ctor_set_uint8(x_82, 16 * ::core::mem::size_of::<Obj>() + 2, x_19);
             return x_82;
         }
     }
@@ -762,13 +762,13 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
     let x_14: Obj = rt::lean_ctor_get(x_1, 11);
     let x_15: Obj = rt::lean_ctor_get(x_1, 12);
     let x_16: Obj = rt::lean_ctor_get(x_1, 13);
-    let x_17: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>());
-    let x_18: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 1);
-    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<usize>() + 2);
+    let x_17: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>());
+    let x_18: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 1);
+    let x_19: u8 = rt::lean_ctor_get_uint8(x_1, 16 * ::core::mem::size_of::<Obj>() + 2);
     let x_20: Obj = rt::lean_ctor_get(x_1, 14);
     let x_21: Obj = rt::lean_ctor_get(x_1, 15);
     let x_22: Obj = rt::lean_ctor_get(x_3, 0);
-    let x_23: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_23: Obj = rt::lean_box_u64(0u64);
     let mut x_25: Obj;
     let mut x_26: Obj;
     let mut x_27: u8;
@@ -1093,9 +1093,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                                                         rt::lean_inc(x_374);
                                                         let x_375: Obj = rt::lean_ctor_get(x_362, 13);
                                                         rt::lean_inc(x_375);
-                                                        let x_376: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<usize>());
-                                                        let x_377: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<usize>() + 1);
-                                                        let x_378: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<usize>() + 2);
+                                                        let x_376: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<Obj>());
+                                                        let x_377: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<Obj>() + 1);
+                                                        let x_378: u8 = rt::lean_ctor_get_uint8(x_362, 16 * ::core::mem::size_of::<Obj>() + 2);
                                                         let x_379: Obj = rt::lean_ctor_get(x_362, 14);
                                                         rt::lean_inc(x_379);
                                                         let x_380: Obj = rt::lean_ctor_get(x_362, 15);
@@ -1173,7 +1173,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                                             let x_356: u8 = l_Nat_ddecEq(x_353, x_23);
                                             match x_356 {
                                                 0 => {
-                                                    let x_357: Obj = rt::nat::lean_usize_to_nat(180);
+                                                    let x_357: Obj = rt::lean_box_u64(180u64);
                                                     let x_358: Obj = l_Nat_dmul(x_357, x_353);
                                                     rt::lean_dec(x_353);
                                                     x_296 = x_341;
@@ -1250,7 +1250,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                                         let x_327: u8 = l_Nat_ddecEq(x_318, x_23);
                                         match x_327 {
                                             0 => {
-                                                let x_328: Obj = rt::nat::lean_usize_to_nat(175);
+                                                let x_328: Obj = rt::lean_box_u64(175u64);
                                                 let x_329: Obj = l_Nat_dmul(x_328, x_318);
                                                 rt::lean_dec(x_318);
                                                 let x_330: Obj = l_Nat_dadd(x_317, x_329);
@@ -1325,7 +1325,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                                     let x_291: u8 = l_Nat_ddecEq(x_265, x_23);
                                     match x_291 {
                                         0 => {
-                                            let x_292: Obj = rt::nat::lean_usize_to_nat(273);
+                                            let x_292: Obj = rt::lean_box_u64(273u64);
                                             let x_293: Obj = l_Nat_dmul(x_292, x_265);
                                             rt::lean_dec(x_265);
                                             let x_294: Obj = l_Nat_dadd(x_290, x_293);
@@ -1398,7 +1398,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                                 let x_257: u8 = l_Nat_ddecEq(x_235, x_23);
                                 match x_257 {
                                     0 => {
-                                        let x_258: Obj = rt::nat::lean_usize_to_nat(80);
+                                        let x_258: Obj = rt::lean_box_u64(80u64);
                                         let x_259: Obj = l_Nat_dmul(x_258, x_235);
                                         rt::lean_dec(x_235);
                                         let x_260: Obj = l_Nat_dadd(x_256, x_259);
@@ -1469,7 +1469,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                             let x_224: u8 = l_Nat_ddecEq(x_201, x_23);
                             match x_224 {
                                 0 => {
-                                    let x_225: Obj = rt::nat::lean_usize_to_nat(178);
+                                    let x_225: Obj = rt::lean_box_u64(178u64);
                                     let x_226: Obj = l_Nat_dmul(x_225, x_201);
                                     rt::lean_dec(x_201);
                                     let x_227: Obj = l_Nat_dadd(x_223, x_226);
@@ -1538,7 +1538,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                         let x_192: u8 = l_Nat_ddecEq(x_169, x_23);
                         match x_192 {
                             0 => {
-                                let x_193: Obj = rt::nat::lean_usize_to_nat(166);
+                                let x_193: Obj = rt::lean_box_u64(166u64);
                                 let x_194: Obj = l_Nat_dmul(x_193, x_169);
                                 rt::lean_dec(x_169);
                                 let x_195: Obj = l_Nat_dadd(x_191, x_194);
@@ -1605,7 +1605,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                     let x_161: u8 = l_Nat_ddecEq(x_139, x_23);
                     match x_161 {
                         0 => {
-                            let x_162: Obj = rt::nat::lean_usize_to_nat(510);
+                            let x_162: Obj = rt::lean_box_u64(510u64);
                             let x_163: Obj = l_Nat_dmul(x_162, x_139);
                             rt::lean_dec(x_139);
                             let x_164: Obj = l_Nat_dadd(x_160, x_163);
@@ -1670,7 +1670,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
                 let x_131: u8 = l_Nat_ddecEq(x_110, x_23);
                 match x_131 {
                     0 => {
-                        let x_132: Obj = rt::nat::lean_usize_to_nat(400);
+                        let x_132: Obj = rt::lean_box_u64(400u64);
                         let x_133: Obj = l_Nat_dmul(x_132, x_110);
                         rt::lean_dec(x_110);
                         let x_134: Obj = l_Nat_dadd(x_130, x_133);
@@ -1733,7 +1733,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
             let x_102: u8 = l_Nat_ddecEq(x_82, x_23);
             match x_102 {
                 0 => {
-                    let x_103: Obj = rt::nat::lean_usize_to_nat(480);
+                    let x_103: Obj = rt::lean_box_u64(480u64);
                     let x_104: Obj = l_Nat_dmul(x_103, x_82);
                     rt::lean_dec(x_82);
                     let x_105: Obj = l_Nat_dadd(x_101, x_104);
@@ -1794,7 +1794,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
         let x_74: u8 = l_Nat_ddecEq(x_55, x_23);
         match x_74 {
             0 => {
-                let x_75: Obj = rt::nat::lean_usize_to_nat(550);
+                let x_75: Obj = rt::lean_box_u64(550u64);
                 let x_76: Obj = l_Nat_dmul(x_75, x_55);
                 rt::lean_dec(x_55);
                 let x_77: Obj = l_Nat_dadd(x_73, x_76);
@@ -1875,9 +1875,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
             rt::lean_ctor_set(x_48, 13, x_42);
             rt::lean_ctor_set(x_48, 14, x_44);
             rt::lean_ctor_set(x_48, 15, x_37);
-            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<usize>(), x_28);
-            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<usize>() + 1, x_27);
-            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<usize>() + 2, x_41);
+            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<Obj>(), x_28);
+            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<Obj>() + 1, x_27);
+            rt::lean_ctor_set_uint8(x_48, 16 * ::core::mem::size_of::<Obj>() + 2, x_41);
             return x_48;
         }
         _ => {
@@ -1903,9 +1903,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dequilibriumParticleFromInternalEnergy(x
             rt::lean_ctor_set(x_50, 13, x_42);
             rt::lean_ctor_set(x_50, 14, x_44);
             rt::lean_ctor_set(x_50, 15, x_37);
-            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<usize>(), x_28);
-            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<usize>() + 1, x_27);
-            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<usize>() + 2, x_41);
+            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<Obj>(), x_28);
+            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<Obj>() + 1, x_27);
+            rt::lean_ctor_set_uint8(x_50, 16 * ::core::mem::size_of::<Obj>() + 2, x_41);
             return x_50;
         }
     }
@@ -1929,7 +1929,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dflashPressureSearch(x_1: Obj, x_2: Obj)
     rt::lean_closure_set(x_3, 0, x_1);
     rt::lean_closure_set(x_3, 1, x_2);
     let x_4: Obj = l_Sand2_dflashPressureSearch_d__closed__0();
-    let x_5: Obj = rt::nat::lean_usize_to_nat(32);
+    let x_5: Obj = rt::lean_box_u64(32u64);
     let x_6: Obj = l_Sand2_drefineBracket(x_3, x_5, x_4);
     let x_7: Obj = rt::lean_ctor_get(x_6, 1);
     rt::lean_inc(x_7);
@@ -1943,7 +1943,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dflashPressureSearch(x_1: Obj, x_2: Obj)
 static C_l_Sand2_dflashPressureSearch_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dflashPressureSearch_d__closed__0__init() -> Obj {
     let x_1: Obj = l_Sand2_dmaximumSaturationPressure();
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 2, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_1);
@@ -1981,7 +1981,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dflashPressureSearch_d__lam__0_d__boxed(
 pub(crate) unsafe extern "C" fn l_Sand2_dflashPressureSearchFast(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_3, 0);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let mut x_7: u8;
     'b6: {
         let x_12: u8 = l_Nat_ddecEq(x_4, x_5);
@@ -2004,7 +2004,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dflashPressureSearchFast(x_1: Obj, x_2: 
         0 => {
             rt::lean_inc(x_2);
             let x_8: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext(x_1, x_2);
-            let x_9: Obj = rt::nat::lean_usize_to_nat(32);
+            let x_9: Obj = rt::lean_box_u64(32u64);
             let x_10: Obj = l_Sand2_dmaximumSaturationPressure();
             let x_11: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_8, x_2, x_9, x_5, x_10);
             rt::lean_dec(x_2);
@@ -2033,7 +2033,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpredictedFlashPartialPressure(x_1: Obj,
     let x_10: Obj = l_Nat_dmul(x_9, x_6);
     rt::lean_dec(x_6);
     rt::lean_dec(x_9);
-    let x_11: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_11: Obj = rt::lean_box_u64(1u64);
     let x_12: u8 = l_Nat_ddecLe(x_11, x_8);
     match x_12 {
         0 => {
@@ -2070,7 +2070,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
     let x_7: Obj = rt::lean_ctor_get(x_1, 9);
     rt::lean_inc(x_7);
     rt::lean_dec_ref(x_1);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_8: Obj = rt::lean_box_u64(0u64);
     let mut x_10: Obj;
     'b9: {
         let x_16: u8 = l_Nat_ddecEq(x_4, x_8);
@@ -2101,7 +2101,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
                                         rt::lean_dec(x_24);
                                         let mut x_27: Obj;
                                         'b26: {
-                                            let x_30: Obj = rt::nat::lean_usize_to_nat(1);
+                                            let x_30: Obj = rt::lean_box_u64(1u64);
                                             let x_31: Obj = l_Int_dsub(x_17, x_21);
                                             rt::lean_dec(x_17);
                                             let x_32: Obj = l_Int_dtoNat(x_31);
@@ -2161,7 +2161,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
             }
         }
     }
-    let x_11: Obj = rt::nat::lean_usize_to_nat(180);
+    let x_11: Obj = rt::lean_box_u64(180u64);
     let x_12: Obj = l_Nat_dmul(x_11, x_10);
     let x_13: Obj = l_Nat_dadd(x_12, x_6);
     rt::lean_dec(x_6);
@@ -2215,7 +2215,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
             let x_11: Obj = rt::lean_ctor_get(x_1, 11);
             rt::lean_inc(x_11);
             rt::lean_dec_ref(x_1);
-            let x_12: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_12: Obj = rt::lean_box_u64(0u64);
             let x_13: u8 = l_Nat_ddecEq(x_4, x_12);
             rt::lean_dec(x_4);
             match x_13 {
@@ -2232,7 +2232,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
                             match x_17 {
                                 0 => {
                                     let x_18: Obj = l_Nat_dmul(x_6, x_2);
-                                    let x_19: Obj = rt::nat::lean_usize_to_nat(10000);
+                                    let x_19: Obj = rt::lean_box_u64(10000u64);
                                     let mut x_21: Obj;
                                     'b20: {
                                         let x_33: Obj = l_Nat_ddiv(x_18, x_19);
@@ -2398,12 +2398,12 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
     let mut x_10: Obj;
     let mut x_11: Obj;
     'b9: {
-        let x_14: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_14: Obj = rt::lean_box_u64(0u64);
         let x_15: u8 = l_Nat_ddecEq(x_4, x_14);
         match x_15 {
             0 => {
                 let x_16: Obj = l_Nat_dmul(x_6, x_3);
-                let x_17: Obj = rt::nat::lean_usize_to_nat(10000);
+                let x_17: Obj = rt::lean_box_u64(10000u64);
                 let x_18: Obj = l_Nat_ddiv(x_16, x_17);
                 rt::lean_dec(x_16);
                 let x_19: Obj = l_Nat_dadd(x_5, x_18);
@@ -2453,7 +2453,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dctx
                                 rt::lean_dec(x_26);
                                 let x_28: Obj = l_Nat_dmul(x_4, x_27);
                                 rt::lean_dec(x_27);
-                                let x_29: Obj = rt::nat::lean_usize_to_nat(1);
+                                let x_29: Obj = rt::lean_box_u64(1u64);
                                 let x_30: Obj = l_Int_dsub(x_23, x_20);
                                 rt::lean_dec(x_20);
                                 rt::lean_dec(x_23);
@@ -2529,7 +2529,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
     'b5: {
         let x_19: Obj = rt::lean_ctor_get(x_1, 0);
         let x_20: Obj = rt::lean_ctor_get(x_1, 2);
-        let x_21: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_21: Obj = rt::lean_box_u64(0u64);
         let mut x_23: Obj;
         'b22: {
             let mut x_36: Obj;
@@ -2584,13 +2584,13 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                     match x_38 {
                         0 => {
                             rt::lean_dec(x_3);
-                            let x_39: Obj = rt::nat::lean_usize_to_nat(32);
+                            let x_39: Obj = rt::lean_box_u64(32u64);
                             rt::lean_inc(x_36);
                             let x_40: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_1, x_2, x_39, x_21, x_36);
                             return x_40;
                         }
                         _ => {
-                            let x_41: Obj = rt::nat::lean_usize_to_nat(65536);
+                            let x_41: Obj = rt::lean_box_u64(65536u64);
                             let x_42: Obj = l_Nat_dadd(x_3, x_41);
                             let x_43: u8 = l_Nat_ddecLe(x_36, x_42);
                             match x_43 {
@@ -2611,7 +2611,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                     }
                 }
                 _ => {
-                    let x_44: Obj = rt::nat::lean_usize_to_nat(65536);
+                    let x_44: Obj = rt::lean_box_u64(65536u64);
                     let x_45: u8 = l_Nat_ddecLe(x_3, x_44);
                     match x_45 {
                         0 => {
@@ -2641,12 +2641,12 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                 match x_28 {
                     0 => {
                         rt::lean_dec(x_3);
-                        let x_29: Obj = rt::nat::lean_usize_to_nat(32);
+                        let x_29: Obj = rt::lean_box_u64(32u64);
                         let x_30: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_1, x_2, x_29, x_21, x_24);
                         return x_30;
                     }
                     _ => {
-                        let x_31: Obj = rt::nat::lean_usize_to_nat(17);
+                        let x_31: Obj = rt::lean_box_u64(17u64);
                         let x_32: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_1, x_2, x_31, x_24, x_3);
                         return x_32;
                     }
@@ -2654,7 +2654,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
             }
             _ => {
                 rt::lean_dec(x_24);
-                let x_33: Obj = rt::nat::lean_usize_to_nat(32);
+                let x_33: Obj = rt::lean_box_u64(32u64);
                 let x_34: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_1, x_2, x_33, x_21, x_3);
                 return x_34;
             }
@@ -2668,8 +2668,8 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
     rt::lean_dec(x_9);
     match x_10 {
         0 => {
-            let x_11: Obj = rt::nat::lean_usize_to_nat(17);
-            let x_12: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_11: Obj = rt::lean_box_u64(17u64);
+            let x_12: Obj = rt::lean_box_u64(1u64);
             let x_13: Obj = l_Nat_dadd(x_3, x_12);
             rt::lean_dec(x_3);
             let x_14: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(x_1, x_2, x_11, x_13, x_7);
@@ -2677,8 +2677,8 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
         }
         _ => {
             rt::lean_dec(x_3);
-            let x_15: Obj = rt::nat::lean_usize_to_nat(32);
-            let x_16: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_15: Obj = rt::lean_box_u64(32u64);
+            let x_16: Obj = rt::lean_box_u64(1u64);
             let x_17: Obj = l_Nat_dadd(x_7, x_16);
             rt::lean_dec(x_7);
             rt::lean_inc(x_6);
@@ -2722,7 +2722,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                 let mut x_37: u8;
                 'b35: {
                     let x_40: Obj = l_Nat_dmul(x_6, x_11);
-                    let x_41: Obj = rt::nat::lean_usize_to_nat(10000);
+                    let x_41: Obj = rt::lean_box_u64(10000u64);
                     let x_42: Obj = l_Nat_ddiv(x_40, x_41);
                     rt::lean_dec(x_40);
                     let x_43: Obj = l_Nat_dadd(x_5, x_42);
@@ -2761,7 +2761,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                                 }
                             }
                             let x_71: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dctxVapor(x_1, x_3, x_11);
-                            let x_72: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_72: Obj = rt::lean_box_u64(0u64);
                             let x_73: u8 = l_Nat_ddecEq(x_4, x_72);
                             match x_73 {
                                 0 => {
@@ -2813,8 +2813,8 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                                 }
                             }
                         }
-                        let x_59: Obj = __sand2_nat_literal_53616e64322d506861736550726573737572652e7273_10000000000();
-                        let x_60: Obj = rt::nat::lean_usize_to_nat(1000);
+                        let x_59: Obj = rt::lean_box_u64(10000000000u64);
+                        let x_60: Obj = rt::lean_box_u64(1000u64);
                         let x_61: Obj = l_Nat_dadd(x_54, x_60);
                         rt::lean_dec(x_54);
                         let x_62: u8 = l_Nat_ddecLe(x_59, x_61);
@@ -2915,7 +2915,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
             rt::lean_dec(x_28);
             let x_31: Obj = l_Int_dnatAbs(x_30);
             rt::lean_dec(x_30);
-            let x_32: Obj = rt::nat::lean_usize_to_nat(5000);
+            let x_32: Obj = rt::lean_box_u64(5000u64);
             let x_33: u8 = l_Nat_ddecLe(x_31, x_32);
             rt::lean_dec(x_31);
             match x_33 {
@@ -2965,7 +2965,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
     rt::lean_dec(x_14);
     let x_17: Obj = l_Int_dnatAbs(x_16);
     rt::lean_dec(x_16);
-    let x_18: Obj = rt::nat::lean_usize_to_nat(5000);
+    let x_18: Obj = rt::lean_box_u64(5000u64);
     let x_19: u8 = l_Nat_ddecLe(x_17, x_18);
     rt::lean_dec(x_17);
     match x_19 {
@@ -2995,7 +2995,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
 // Source: lean/Sand2/PhasePressure.lean:272:1
 pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj, mut x_5: Obj) -> Obj {
     'tail: loop {
-        let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_6: Obj = rt::lean_box_u64(0u64);
         let x_7: u8 = l_Nat_ddecEq(x_3, x_6);
         match x_7 {
             1 => {
@@ -3008,7 +3008,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
                 let x_8: u8 = l_Nat_ddecEq(x_4, x_5);
                 match x_8 {
                     0 => {
-                        let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_9: Obj = rt::lean_box_u64(1u64);
                         let x_10: Obj = l_Nat_dsub(x_3, x_9);
                         rt::lean_dec(x_3);
                         let x_11: Obj = l_Nat_dsub(x_5, x_4);
@@ -3079,7 +3079,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
 // Lean: _private.Sand2.PhasePressure.0.Sand2.flashRefineLoop.match_1.splitter
 // Source: lean/Sand2/PhasePressure.lean
 pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop_dmatch__1_dsplitter(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let x_8: u8 = l_Nat_ddecEq(x_2, x_7);
     match x_8 {
         1 => {
@@ -3089,7 +3089,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
         }
         _ => {
             rt::lean_dec(x_5);
-            let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_10: Obj = rt::lean_box_u64(1u64);
             let x_11: Obj = l_Nat_dsub(x_2, x_10);
             let x_12: Obj = rt::lean_apply_3(x_6, x_11, x_3, x_4);
             return x_12;
@@ -3110,7 +3110,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
 // Compiled from: _private.Sand2.PhasePressure.0.Sand2.flashRefineLoop.match_1.splitter
 // Source: lean/Sand2/PhasePressure.lean
 pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dflashRefineLoop_dmatch__1_dsplitter_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
-    let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_6: Obj = rt::lean_box_u64(0u64);
     let x_7: u8 = l_Nat_ddecEq(x_1, x_6);
     match x_7 {
         1 => {
@@ -3120,7 +3120,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dfla
         }
         _ => {
             rt::lean_dec(x_4);
-            let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_9: Obj = rt::lean_box_u64(1u64);
             let x_10: Obj = l_Nat_dsub(x_1, x_9);
             let x_11: Obj = rt::lean_apply_3(x_5, x_10, x_2, x_3);
             return x_11;
@@ -3178,7 +3178,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
             let mut x_100: u8;
             let mut x_101: Obj;
             'b94: {
-                let x_104: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_104: Obj = rt::lean_box_u64(1u64);
                 let mut x_106: Obj;
                 let mut x_107: Obj;
                 let mut x_108: Obj;
@@ -3198,9 +3198,9 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
                             let x_158: Obj = l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__4();
                             let mut x_160: Obj;
                             'b159: {
-                                let x_162: Obj = rt::nat::lean_usize_to_nat(18);
+                                let x_162: Obj = rt::lean_box_u64(18u64);
                                 let x_163: Obj = l_Nat_dmul(x_5, x_162);
-                                let x_164: Obj = rt::nat::lean_usize_to_nat(2100);
+                                let x_164: Obj = rt::lean_box_u64(2100u64);
                                 let x_165: Obj = l_Nat_dmul(x_163, x_164);
                                 rt::lean_dec(x_163);
                                 let x_166: Obj = l_Int_dtoNat(x_4);
@@ -3236,11 +3236,11 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
                                 }
                             }
                         }
-                        let x_139: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_139: Obj = rt::lean_box_u64(0u64);
                         let x_140: u8 = l_Nat_ddecEq(x_7, x_139);
                         match x_140 {
                             0 => {
-                                let x_141: Obj = rt::nat::lean_usize_to_nat(170000);
+                                let x_141: Obj = rt::lean_box_u64(170000u64);
                                 let x_142: Obj = l_Nat_dmul(x_19, x_141);
                                 let x_143: Obj = l_Nat_dadd(x_18, x_142);
                                 rt::lean_dec(x_142);
@@ -3355,7 +3355,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
                 let x_111: u8 = l_Nat_ddecEq(x_11, x_106);
                 match x_111 {
                     0 => {
-                        let x_112: Obj = rt::nat::lean_usize_to_nat(153800);
+                        let x_112: Obj = rt::lean_box_u64(153800u64);
                         let x_113: Obj = l_Nat_dmul(x_19, x_112);
                         let x_114: Obj = l_Nat_dadd(x_18, x_113);
                         rt::lean_dec(x_113);
@@ -3472,43 +3472,43 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
                 }
             }
         }
-        let x_67: Obj = rt::nat::lean_usize_to_nat(175);
+        let x_67: Obj = rt::lean_box_u64(175u64);
         let x_68: Obj = l_Nat_dmul(x_67, x_6);
-        let x_69: Obj = rt::nat::lean_usize_to_nat(273);
+        let x_69: Obj = rt::lean_box_u64(273u64);
         let x_70: Obj = l_Nat_dmul(x_69, x_64);
         rt::lean_dec(x_64);
         let x_71: Obj = l_Nat_dadd(x_68, x_70);
         rt::lean_dec(x_70);
         rt::lean_dec(x_68);
-        let x_72: Obj = rt::nat::lean_usize_to_nat(80);
+        let x_72: Obj = rt::lean_box_u64(80u64);
         let x_73: Obj = l_Nat_dmul(x_72, x_66);
         rt::lean_dec(x_66);
         let x_74: Obj = l_Nat_dadd(x_71, x_73);
         rt::lean_dec(x_73);
         rt::lean_dec(x_71);
-        let x_75: Obj = rt::nat::lean_usize_to_nat(178);
+        let x_75: Obj = rt::lean_box_u64(178u64);
         let x_76: Obj = l_Nat_dmul(x_75, x_9);
-        let x_77: Obj = rt::nat::lean_usize_to_nat(166);
+        let x_77: Obj = rt::lean_box_u64(166u64);
         let x_78: Obj = l_Nat_dmul(x_77, x_8);
         let x_79: Obj = l_Nat_dadd(x_76, x_78);
         rt::lean_dec(x_78);
         rt::lean_dec(x_76);
-        let x_80: Obj = rt::nat::lean_usize_to_nat(510);
+        let x_80: Obj = rt::lean_box_u64(510u64);
         let x_81: Obj = l_Nat_dmul(x_80, x_10);
         let x_82: Obj = l_Nat_dadd(x_79, x_81);
         rt::lean_dec(x_81);
         rt::lean_dec(x_79);
-        let x_83: Obj = rt::nat::lean_usize_to_nat(400);
+        let x_83: Obj = rt::lean_box_u64(400u64);
         let x_84: Obj = l_Nat_dmul(x_83, x_12);
         let x_85: Obj = l_Nat_dadd(x_82, x_84);
         rt::lean_dec(x_84);
         rt::lean_dec(x_82);
-        let x_86: Obj = rt::nat::lean_usize_to_nat(480);
+        let x_86: Obj = rt::lean_box_u64(480u64);
         let x_87: Obj = l_Nat_dmul(x_86, x_13);
         let x_88: Obj = l_Nat_dadd(x_85, x_87);
         rt::lean_dec(x_87);
         rt::lean_dec(x_85);
-        let x_89: Obj = rt::nat::lean_usize_to_nat(550);
+        let x_89: Obj = rt::lean_box_u64(550u64);
         let x_90: Obj = l_Nat_dmul(x_89, x_14);
         let x_91: Obj = l_Nat_dadd(x_88, x_90);
         rt::lean_dec(x_90);
@@ -3553,7 +3553,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
         }
     }
     let x_25: Obj = l_Sand2_dironFusion(x_1);
-    let x_26: Obj = rt::nat::lean_usize_to_nat(170000);
+    let x_26: Obj = rt::lean_box_u64(170000u64);
     let x_27: Obj = l_Nat_dmul(x_19, x_26);
     let x_28: Obj = l_Nat_dadd(x_18, x_27);
     rt::lean_dec(x_27);
@@ -3573,7 +3573,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
             rt::lean_dec(x_34);
             match x_35 {
                 0 => {
-                    let x_36: Obj = rt::nat::lean_usize_to_nat(153800);
+                    let x_36: Obj = rt::lean_box_u64(153800u64);
                     let x_37: Obj = l_Nat_dmul(x_19, x_36);
                     let x_38: Obj = l_Nat_dadd(x_18, x_37);
                     rt::lean_dec(x_37);
@@ -3702,7 +3702,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dmak
 // Source: lean/Sand2/PhasePressure.lean:63:1
 static C_l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(153800);
+    let x_1: Obj = rt::lean_box_u64(153800u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -3731,7 +3731,7 @@ pub(crate) unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashConte
 // Source: lean/Sand2/PhasePressure.lean:63:1
 static C_l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(170000);
+    let x_1: Obj = rt::lean_box_u64(170000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -3760,7 +3760,7 @@ pub(crate) unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashConte
 // Source: lean/Sand2/PhasePressure.lean:63:1
 static C_l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dmakeFlashContext_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -3800,12 +3800,12 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
         let x_24: Obj = rt::lean_ctor_get(x_1, 11);
         rt::lean_inc(x_24);
         rt::lean_dec_ref(x_1);
-        let x_25: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_25: Obj = rt::lean_box_u64(0u64);
         let x_26: u8 = l_Nat_ddecEq(x_14, x_25);
         match x_26 {
             0 => {
                 let x_27: Obj = l_Nat_dmul(x_17, x_3);
-                let x_28: Obj = rt::nat::lean_usize_to_nat(10000);
+                let x_28: Obj = rt::lean_box_u64(10000u64);
                 let x_29: Obj = l_Nat_ddiv(x_27, x_28);
                 rt::lean_dec(x_27);
                 let x_30: Obj = l_Nat_dadd(x_16, x_29);
@@ -3879,7 +3879,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
                                             rt::lean_dec(x_83);
                                             let x_85: Obj = l_Nat_dmul(x_14, x_84);
                                             rt::lean_dec(x_84);
-                                            let x_86: Obj = rt::nat::lean_usize_to_nat(1);
+                                            let x_86: Obj = rt::lean_box_u64(1u64);
                                             let x_87: Obj = l_Int_dsub(x_80, x_31);
                                             rt::lean_dec(x_80);
                                             let x_88: Obj = l_Int_dtoNat(x_87);
@@ -3942,7 +3942,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
                         0 => {
                             let x_67: Obj = l_Nat_dsub(x_14, x_65);
                             rt::lean_dec(x_14);
-                            let x_68: Obj = rt::nat::lean_usize_to_nat(180);
+                            let x_68: Obj = rt::lean_box_u64(180u64);
                             let x_69: Obj = l_Nat_dmul(x_68, x_67);
                             let x_70: Obj = l_Nat_dadd(x_69, x_21);
                             rt::lean_dec(x_21);
@@ -4169,7 +4169,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
     let x_10: Obj = l_Nat_dmul(x_9, x_6);
     rt::lean_dec(x_6);
     rt::lean_dec(x_9);
-    let x_11: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_11: Obj = rt::lean_box_u64(1u64);
     let x_12: u8 = l_Nat_ddecLe(x_11, x_5);
     match x_12 {
         0 => {
@@ -4200,7 +4200,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
 // Source: lean/Sand2/PhasePressure.lean:91:1
 static C_l___private_dSand2_dPhasePressure_d0_dSand2_dpredictedFlashAtFine_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dSand2_dPhasePressure_d0_dSand2_dpredictedFlashAtFine_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -4273,11 +4273,3 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dPhasePressure_d0_dSand2_dpre
     return x_4;
 }
 
-
-// Sand2 automatic persistent Nat literal normalization v1
-static __SAND2_NAT_LITERAL_53616E64322D506861736550726573737572652E7273_10000000000: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d506861736550726573737572652e7273_10000000000() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("10000000000") }
-__SAND2_NAT_LITERAL_53616E64322D506861736550726573737572652E7273_10000000000.get(initialize)
-}

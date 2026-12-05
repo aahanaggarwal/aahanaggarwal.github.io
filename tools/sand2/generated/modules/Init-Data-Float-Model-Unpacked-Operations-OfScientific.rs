@@ -3,7 +3,7 @@
 // Lean: Float.Model.UnpackedFloat.ofScientific
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Operations/OfScientific.lean:19:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dofScientific(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_4: Obj = rt::lean_box_u64(0u64);
     let x_5: u8 = l_Nat_ddecEq(x_2, x_4);
     match x_5 {
         0 => {
@@ -32,8 +32,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dofScientific(x_1:
                                     let x_18: Obj = rt::lean_alloc_ctor(3, 2, 1);
                                     rt::lean_ctor_set(x_18, 0, x_2);
                                     rt::lean_ctor_set(x_18, 1, x_15);
-                                    rt::lean_ctor_set_uint8(x_18, 2 * ::core::mem::size_of::<usize>(), x_17);
-                                    let x_19: Obj = rt::nat::lean_usize_to_nat(10);
+                                    rt::lean_ctor_set_uint8(x_18, 2 * ::core::mem::size_of::<Obj>(), x_17);
+                                    let x_19: Obj = rt::lean_box_u64(10u64);
                                     let x_20: Obj = l_Int_dneg(x_3);
                                     let x_21: Obj = l_Int_dtoNat(x_20);
                                     rt::lean_dec(x_20);
@@ -42,7 +42,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dofScientific(x_1:
                                     let x_23: Obj = rt::lean_alloc_ctor(3, 2, 1);
                                     rt::lean_ctor_set(x_23, 0, x_22);
                                     rt::lean_ctor_set(x_23, 1, x_15);
-                                    rt::lean_ctor_set_uint8(x_23, 2 * ::core::mem::size_of::<usize>(), x_17);
+                                    rt::lean_ctor_set_uint8(x_23, 2 * ::core::mem::size_of::<Obj>(), x_17);
                                     let x_24: Obj = l_Float_dModel_dUnpackedFloat_ddiv(x_1, x_18, x_23);
                                     return x_24;
                                 }
@@ -57,15 +57,15 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dofScientific(x_1:
                                     let x_30: Obj = rt::lean_alloc_ctor(3, 2, 1);
                                     rt::lean_ctor_set(x_30, 0, x_27);
                                     rt::lean_ctor_set(x_30, 1, x_29);
-                                    rt::lean_ctor_set_uint8(x_30, 2 * ::core::mem::size_of::<usize>(), x_25);
-                                    let x_31: Obj = rt::nat::lean_usize_to_nat(10);
+                                    rt::lean_ctor_set_uint8(x_30, 2 * ::core::mem::size_of::<Obj>(), x_25);
+                                    let x_31: Obj = rt::lean_box_u64(10u64);
                                     let x_32: Obj = l_Int_dtoNat(x_3);
                                     let x_33: Obj = l_Nat_dpow(x_31, x_32);
                                     rt::lean_dec(x_32);
                                     let x_34: Obj = rt::lean_alloc_ctor(3, 2, 1);
                                     rt::lean_ctor_set(x_34, 0, x_33);
                                     rt::lean_ctor_set(x_34, 1, x_15);
-                                    rt::lean_ctor_set_uint8(x_34, 2 * ::core::mem::size_of::<usize>(), x_25);
+                                    rt::lean_ctor_set_uint8(x_34, 2 * ::core::mem::size_of::<Obj>(), x_25);
                                     let x_35: Obj = l_Float_dModel_dUnpackedFloat_dmul(x_1, x_30, x_34);
                                     return x_35;
                                 }
@@ -99,7 +99,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dofScientific(x_1:
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Operations/OfScientific.lean:19:1
 static C_l_Float_dModel_dUnpackedFloat_dofScientific_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dUnpackedFloat_dofScientific_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_1: Obj = rt::lean_box_u64(2u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -113,7 +113,7 @@ pub(crate) unsafe fn l_Float_dModel_dUnpackedFloat_dofScientific_d__closed__0() 
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Operations/OfScientific.lean:19:1
 static C_l_Float_dModel_dUnpackedFloat_dofScientific_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dUnpackedFloat_dofScientific_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

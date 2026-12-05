@@ -241,7 +241,7 @@ pub(crate) unsafe fn l_Float_dexactlyRepresentablePowersOfTen_d__closed__22() ->
 // Source: <lean>/Init/Data/OfScientific.lean:17:1
 static C_l_Float_dexactlyRepresentablePowersOfTen_d__closed__23: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dexactlyRepresentablePowersOfTen_d__closed__23__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(23);
+    let x_1: Obj = rt::lean_box_u64(23u64);
     let x_2: Obj = l_Array_dmkEmpty(rt::lean_box(0), x_1);
     let x_3: Obj = l_Float_dexactlyRepresentablePowersOfTen_d__closed__23_d__boxed__const__23();
     let x_4: Obj = l_Array_dpush(rt::lean_box(0), x_2, x_3);
@@ -720,7 +720,7 @@ pub(crate) unsafe fn l_Float_dexactlyRepresentablePowersOfTen_d__closed__9() -> 
 // Source: <lean>/Init/Data/OfScientific.lean:63:1
 pub(crate) unsafe extern "C" fn l_Float_dofNat(x_1: Obj) -> f64 {
     let x_2: u8 = 0u8;
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: f64 = l_Float_dofScientific(x_1, x_2, x_3);
     return x_4;
 }
@@ -731,14 +731,14 @@ pub(crate) unsafe extern "C" fn l_Float_dofScientific(x_1: Obj, x_2: u8, x_3: Ob
     let mut x_5: Obj;
     'b4: {
         'b8: {
-            let x_11: Obj = __sand2_nat_literal_496e69742d446174612d4f66536369656e74696669632e7273_9007199254740992();
+            let x_11: Obj = rt::lean_box_u64(9007199254740992u64);
             let x_12: u8 = l_Nat_ddecLt(x_1, x_11);
             match x_12 {
                 0 => {
                     break 'b8;
                 }
                 _ => {
-                    let x_13: Obj = rt::nat::lean_usize_to_nat(22);
+                    let x_13: Obj = rt::lean_box_u64(22u64);
                     let x_14: u8 = l_Nat_ddecLe(x_3, x_13);
                     match x_14 {
                         0 => {
@@ -791,11 +791,3 @@ pub(crate) unsafe extern "C" fn l_Float_dofScientific(x_1: Obj, x_2: u8, x_3: Ob
     return x_7;
 }
 
-
-// Sand2 automatic persistent Nat literal normalization v1
-static __SAND2_NAT_LITERAL_496E69742D446174612D4F66536369656E74696669632E7273_9007199254740992: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_496e69742d446174612d4f66536369656e74696669632e7273_9007199254740992() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("9007199254740992") }
-__SAND2_NAT_LITERAL_496E69742D446174612D4F66536369656E74696669632E7273_9007199254740992.get(initialize)
-}

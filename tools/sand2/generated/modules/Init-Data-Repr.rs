@@ -67,67 +67,67 @@ pub(crate) unsafe extern "C" fn l_List_dmapTR_dloop_d__at___d__private_dInit_dDa
 // Lean: Nat.digitChar
 // Source: <lean>/Init/Data/Repr.lean:169:1
 pub(crate) unsafe extern "C" fn l_Nat_ddigitChar(x_1: Obj) -> u32 {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: u8 = l_Nat_ddecEq(x_1, x_2);
     match x_3 {
         0 => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_4: Obj = rt::lean_box_u64(1u64);
             let x_5: u8 = l_Nat_ddecEq(x_1, x_4);
             match x_5 {
                 0 => {
-                    let x_6: Obj = rt::nat::lean_usize_to_nat(2);
+                    let x_6: Obj = rt::lean_box_u64(2u64);
                     let x_7: u8 = l_Nat_ddecEq(x_1, x_6);
                     match x_7 {
                         0 => {
-                            let x_8: Obj = rt::nat::lean_usize_to_nat(3);
+                            let x_8: Obj = rt::lean_box_u64(3u64);
                             let x_9: u8 = l_Nat_ddecEq(x_1, x_8);
                             match x_9 {
                                 0 => {
-                                    let x_10: Obj = rt::nat::lean_usize_to_nat(4);
+                                    let x_10: Obj = rt::lean_box_u64(4u64);
                                     let x_11: u8 = l_Nat_ddecEq(x_1, x_10);
                                     match x_11 {
                                         0 => {
-                                            let x_12: Obj = rt::nat::lean_usize_to_nat(5);
+                                            let x_12: Obj = rt::lean_box_u64(5u64);
                                             let x_13: u8 = l_Nat_ddecEq(x_1, x_12);
                                             match x_13 {
                                                 0 => {
-                                                    let x_14: Obj = rt::nat::lean_usize_to_nat(6);
+                                                    let x_14: Obj = rt::lean_box_u64(6u64);
                                                     let x_15: u8 = l_Nat_ddecEq(x_1, x_14);
                                                     match x_15 {
                                                         0 => {
-                                                            let x_16: Obj = rt::nat::lean_usize_to_nat(7);
+                                                            let x_16: Obj = rt::lean_box_u64(7u64);
                                                             let x_17: u8 = l_Nat_ddecEq(x_1, x_16);
                                                             match x_17 {
                                                                 0 => {
-                                                                    let x_18: Obj = rt::nat::lean_usize_to_nat(8);
+                                                                    let x_18: Obj = rt::lean_box_u64(8u64);
                                                                     let x_19: u8 = l_Nat_ddecEq(x_1, x_18);
                                                                     match x_19 {
                                                                         0 => {
-                                                                            let x_20: Obj = rt::nat::lean_usize_to_nat(9);
+                                                                            let x_20: Obj = rt::lean_box_u64(9u64);
                                                                             let x_21: u8 = l_Nat_ddecEq(x_1, x_20);
                                                                             match x_21 {
                                                                                 0 => {
-                                                                                    let x_22: Obj = rt::nat::lean_usize_to_nat(10);
+                                                                                    let x_22: Obj = rt::lean_box_u64(10u64);
                                                                                     let x_23: u8 = l_Nat_ddecEq(x_1, x_22);
                                                                                     match x_23 {
                                                                                         0 => {
-                                                                                            let x_24: Obj = rt::nat::lean_usize_to_nat(11);
+                                                                                            let x_24: Obj = rt::lean_box_u64(11u64);
                                                                                             let x_25: u8 = l_Nat_ddecEq(x_1, x_24);
                                                                                             match x_25 {
                                                                                                 0 => {
-                                                                                                    let x_26: Obj = rt::nat::lean_usize_to_nat(12);
+                                                                                                    let x_26: Obj = rt::lean_box_u64(12u64);
                                                                                                     let x_27: u8 = l_Nat_ddecEq(x_1, x_26);
                                                                                                     match x_27 {
                                                                                                         0 => {
-                                                                                                            let x_28: Obj = rt::nat::lean_usize_to_nat(13);
+                                                                                                            let x_28: Obj = rt::lean_box_u64(13u64);
                                                                                                             let x_29: u8 = l_Nat_ddecEq(x_1, x_28);
                                                                                                             match x_29 {
                                                                                                                 0 => {
-                                                                                                                    let x_30: Obj = rt::nat::lean_usize_to_nat(14);
+                                                                                                                    let x_30: Obj = rt::lean_box_u64(14u64);
                                                                                                                     let x_31: u8 = l_Nat_ddecEq(x_1, x_30);
                                                                                                                     match x_31 {
                                                                                                                         0 => {
-                                                                                                                            let x_32: Obj = rt::nat::lean_usize_to_nat(15);
+                                                                                                                            let x_32: Obj = rt::lean_box_u64(15u64);
                                                                                                                             let x_33: u8 = l_Nat_ddecEq(x_1, x_32);
                                                                                                                             match x_33 {
                                                                                                                                 0 => {
@@ -243,7 +243,7 @@ pub(crate) unsafe extern "C" fn l_Nat_dreprFast(x_1: Obj) -> Obj {
             let x_6: u8 = l_Nat_ddecLt(x_1, x_5);
             match x_6 {
                 0 => {
-                    let x_7: Obj = rt::nat::lean_usize_to_nat(10);
+                    let x_7: Obj = rt::lean_box_u64(10u64);
                     let x_8: Obj = l_Nat_dtoDigits(x_7, x_1);
                     let x_9: Obj = l_String_dofList(x_8);
                     return x_9;
@@ -285,7 +285,7 @@ pub(crate) unsafe fn l_Nat_dreprFast_d__closed__0() -> Obj {
 static C_l_Nat_dreprFast_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Nat_dreprFast_d__closed__1__init() -> Obj {
     let x_1: Obj = l_System_dPlatform_dnumBits();
-    let x_2: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_2: Obj = rt::lean_box_u64(2u64);
     let x_3: Obj = l_Nat_dpow(x_2, x_1);
     return x_3;
 }
@@ -297,7 +297,7 @@ pub(crate) unsafe fn l_Nat_dreprFast_d__closed__1() -> Obj {
 // Lean: Nat.toDigits
 // Source: <lean>/Init/Data/Repr.lean:207:1
 pub(crate) unsafe extern "C" fn l_Nat_dtoDigits(x_1: Obj, x_2: Obj) -> Obj {
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(1u64);
     let x_4: Obj = l_Nat_dadd(x_2, x_3);
     let x_5: Obj = rt::lean_box(0);
     let x_6: Obj = l_Nat_dtoDigitsCore(x_1, x_4, x_2, x_5);
@@ -308,7 +308,7 @@ pub(crate) unsafe extern "C" fn l_Nat_dtoDigits(x_1: Obj, x_2: Obj) -> Obj {
 // Source: <lean>/Init/Data/Repr.lean:199:1
 pub(crate) unsafe extern "C" fn l_Nat_dtoDigitsCore(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj) -> Obj {
     'tail: loop {
-        let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_5: Obj = rt::lean_box_u64(0u64);
         let x_6: u8 = l_Nat_ddecEq(x_2, x_5);
         match x_6 {
             1 => {
@@ -325,7 +325,7 @@ pub(crate) unsafe extern "C" fn l_Nat_dtoDigitsCore(mut x_1: Obj, mut x_2: Obj, 
                 let x_10: u8 = l_Nat_ddecEq(x_9, x_5);
                 match x_10 {
                     0 => {
-                        let x_11: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_11: Obj = rt::lean_box_u64(1u64);
                         let x_12: Obj = l_Nat_dsub(x_2, x_11);
                         rt::lean_dec(x_2);
                         let x_13: Obj = rt::lean_box_uint32(x_8);
@@ -360,7 +360,7 @@ pub(crate) unsafe extern "C" fn l_Nat_dtoDigitsCore(mut x_1: Obj, mut x_2: Obj, 
 // Lean: Repr.addAppParen
 // Source: <lean>/Init/Data/Repr.lean:83:1
 pub(crate) unsafe extern "C" fn l_Repr_daddAppParen(x_1: Obj, x_2: Obj) -> Obj {
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1024);
+    let x_3: Obj = rt::lean_box_u64(1024u64);
     let x_4: u8 = l_Nat_ddecLe(x_3, x_2);
     match x_4 {
         0 => {
@@ -382,7 +382,7 @@ pub(crate) unsafe extern "C" fn l_Repr_daddAppParen(x_1: Obj, x_2: Obj) -> Obj {
             let x_11: u8 = 0u8;
             let x_12: Obj = rt::lean_alloc_ctor(6, 1, 1);
             rt::lean_ctor_set(x_12, 0, x_10);
-            rt::lean_ctor_set_uint8(x_12, ::core::mem::size_of::<usize>(), x_11);
+            rt::lean_ctor_set_uint8(x_12, ::core::mem::size_of::<Obj>(), x_11);
             return x_12;
         }
     }
@@ -497,7 +497,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRepr_d0_dNat_dreprArray() -> Obj {
 // Source: <lean>/Init/Data/Repr.lean:234:1
 static C_l___private_dInit_dData_dRepr_d0_dNat_dreprArray_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRepr_d0_dNat_dreprArray_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(128);
+    let x_1: Obj = rt::lean_box_u64(128u64);
     let x_2: Obj = l_List_drange(x_1);
     return x_2;
 }

@@ -25,7 +25,7 @@ pub(crate) unsafe fn l_FloatArray_dempty() -> Obj {
 // Source: <lean>/Init/Data/FloatArray/Basic.lean:33:1
 static C_l_FloatArray_dempty_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_FloatArray_dempty_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_FloatArray_demptyWithCapacity(x_1);
     return x_2;
 }

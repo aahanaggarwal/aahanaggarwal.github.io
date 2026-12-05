@@ -20,7 +20,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec(x_
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Sign.lean:68:1
 static C_l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_BitVec_dofNat(x_1, x_1);
     return x_2;
 }
@@ -34,8 +34,8 @@ pub(crate) unsafe fn l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec_d__closed__0(
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Sign.lean:68:1
 static C_l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dUnpackedFloat_dSign_dtoBitVec_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(0u64);
+    let x_2: Obj = rt::lean_box_u64(1u64);
     let x_3: Obj = l_BitVec_dofNat(x_2, x_1);
     return x_3;
 }

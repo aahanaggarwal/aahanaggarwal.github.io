@@ -87,7 +87,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkAlreadyExists(x_1: u32, x_2: Obj)
     let x_4: Obj = rt::lean_alloc_ctor(0, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -99,7 +99,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkAlreadyExistsFile(x_1: Obj, x_2: 
     let x_5: Obj = rt::lean_alloc_ctor(0, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -115,7 +115,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkEofError(x_1: Obj) -> Obj {
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkHardwareFault(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(5, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -124,7 +124,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkHardwareFault(x_1: u32, x_2: Obj)
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkIllegalOperation(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(7, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -135,7 +135,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkInappropriateType(x_1: u32, x_2: 
     let x_4: Obj = rt::lean_alloc_ctor(15, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -147,7 +147,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkInappropriateTypeFile(x_1: Obj, x
     let x_5: Obj = rt::lean_alloc_ctor(15, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -157,7 +157,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkInterrupted(x_1: Obj, x_2: u32, x
     let x_4: Obj = rt::lean_alloc_ctor(10, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_1);
     rt::lean_ctor_set(x_4, 1, x_3);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_4;
 }
 
@@ -168,7 +168,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkInvalidArgument(x_1: u32, x_2: Ob
     let x_4: Obj = rt::lean_alloc_ctor(12, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -180,7 +180,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkInvalidArgumentFile(x_1: Obj, x_2
     let x_5: Obj = rt::lean_alloc_ctor(12, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -190,7 +190,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkNoFileOrDirectory(x_1: Obj, x_2: 
     let x_4: Obj = rt::lean_alloc_ctor(11, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_1);
     rt::lean_ctor_set(x_4, 1, x_3);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_4;
 }
 
@@ -201,7 +201,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkNoSuchThing(x_1: u32, x_2: Obj) -
     let x_4: Obj = rt::lean_alloc_ctor(16, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -213,7 +213,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkNoSuchThingFile(x_1: Obj, x_2: u3
     let x_5: Obj = rt::lean_alloc_ctor(16, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -222,7 +222,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkNoSuchThingFile(x_1: Obj, x_2: u3
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkOtherError(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(1, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -233,7 +233,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkPermissionDenied(x_1: u32, x_2: O
     let x_4: Obj = rt::lean_alloc_ctor(13, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -245,7 +245,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkPermissionDeniedFile(x_1: Obj, x_
     let x_5: Obj = rt::lean_alloc_ctor(13, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -254,7 +254,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkPermissionDeniedFile(x_1: Obj, x_
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkProtocolError(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(8, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -263,7 +263,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkProtocolError(x_1: u32, x_2: Obj)
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceBusy(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(2, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -274,7 +274,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceExhausted(x_1: u32, x_2: 
     let x_4: Obj = rt::lean_alloc_ctor(14, 2, 4);
     rt::lean_ctor_set(x_4, 0, x_3);
     rt::lean_ctor_set(x_4, 1, x_2);
-    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_4, 2 * ::core::mem::size_of::<Obj>(), x_1);
     return x_4;
 }
 
@@ -286,7 +286,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceExhaustedFile(x_1: Obj, x
     let x_5: Obj = rt::lean_alloc_ctor(14, 2, 4);
     rt::lean_ctor_set(x_5, 0, x_4);
     rt::lean_ctor_set(x_5, 1, x_3);
-    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<usize>(), x_2);
+    rt::lean_ctor_set_uint32(x_5, 2 * ::core::mem::size_of::<Obj>(), x_2);
     return x_5;
 }
 
@@ -295,7 +295,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceExhaustedFile(x_1: Obj, x
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceVanished(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(3, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -304,7 +304,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkResourceVanished(x_1: u32, x_2: O
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkTimeExpired(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(9, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -313,7 +313,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkTimeExpired(x_1: u32, x_2: Obj) -
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkUnsatisfiedConstraints(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(6, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -322,7 +322,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dmkUnsatisfiedConstraints(x_1: u32, 
 pub(crate) unsafe extern "C" fn l_IO_dError_dmkUnsupportedOperation(x_1: u32, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(4, 1, 4);
     rt::lean_ctor_set(x_3, 0, x_2);
-    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<usize>(), x_1);
+    rt::lean_ctor_set_uint32(x_3, ::core::mem::size_of::<Obj>(), x_1);
     return x_3;
 }
 
@@ -390,7 +390,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 rt::lean_inc(x_7);
                 match rt::lean_obj_tag(x_7) {
                     0 => {
-                        let x_8: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_8: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_9: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_9);
                         rt::lean_dec_ref(x_1);
@@ -401,7 +401,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                         return x_12;
                     }
                     _ => {
-                        let x_13: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_13: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_14: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_14);
                         rt::lean_dec_ref(x_1);
@@ -449,7 +449,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 }
             }
             1 => {
-                let x_25: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_25: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_26: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_26);
                 rt::lean_dec_ref(x_1);
@@ -458,7 +458,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 break 'b2;
             }
             2 => {
-                let x_27: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_27: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_28: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_28);
                 rt::lean_dec_ref(x_1);
@@ -469,7 +469,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_31;
             }
             3 => {
-                let x_32: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_32: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_33: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_33);
                 rt::lean_dec_ref(x_1);
@@ -480,7 +480,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_36;
             }
             4 => {
-                let x_37: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_37: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_38: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_38);
                 rt::lean_dec_ref(x_1);
@@ -491,7 +491,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_41;
             }
             5 => {
-                let x_42: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_42: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 rt::lean_dec_ref(x_1);
                 let x_43: Obj = l_IO_dError_dtoString_d__closed__4();
                 let x_44: Obj = rt::lean_box(0);
@@ -499,7 +499,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_45;
             }
             6 => {
-                let x_46: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_46: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 rt::lean_dec_ref(x_1);
                 let x_47: Obj = l_IO_dError_dtoString_d__closed__5();
                 let x_48: Obj = rt::lean_box(0);
@@ -507,7 +507,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_49;
             }
             7 => {
-                let x_50: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_50: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_51: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_51);
                 rt::lean_dec_ref(x_1);
@@ -518,7 +518,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_54;
             }
             8 => {
-                let x_55: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_55: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_56: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_56);
                 rt::lean_dec_ref(x_1);
@@ -529,7 +529,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 return x_59;
             }
             9 => {
-                let x_60: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<usize>());
+                let x_60: u32 = rt::lean_ctor_get_uint32(x_1, ::core::mem::size_of::<Obj>());
                 let x_61: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_61);
                 rt::lean_dec_ref(x_1);
@@ -542,7 +542,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
             10 => {
                 let x_65: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_65);
-                let x_66: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                let x_66: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                 let x_67: Obj = rt::lean_ctor_get(x_1, 1);
                 rt::lean_inc_ref(x_67);
                 rt::lean_dec_ref(x_1);
@@ -556,7 +556,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
             11 => {
                 let x_71: Obj = rt::lean_ctor_get(x_1, 0);
                 rt::lean_inc_ref(x_71);
-                let x_72: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                let x_72: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                 rt::lean_dec_ref(x_1);
                 let x_73: Obj = l_IO_dError_dtoString_d__closed__10();
                 let x_74: Obj = rt::lean_box(0);
@@ -569,7 +569,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 rt::lean_inc(x_76);
                 match rt::lean_obj_tag(x_76) {
                     0 => {
-                        let x_77: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_77: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_78: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_78);
                         rt::lean_dec_ref(x_1);
@@ -580,7 +580,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                         return x_81;
                     }
                     _ => {
-                        let x_82: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_82: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_83: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_83);
                         rt::lean_dec_ref(x_1);
@@ -631,7 +631,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 let x_94: Obj = rt::lean_ctor_get(x_1, 0);
                 match rt::lean_obj_tag(x_94) {
                     0 => {
-                        let x_95: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_95: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_96: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_96);
                         rt::lean_dec_ref(x_1);
@@ -641,7 +641,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                     }
                     _ => {
                         rt::lean_inc_ref(x_94);
-                        let x_97: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_97: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_98: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_98);
                         rt::lean_dec_ref(x_1);
@@ -660,7 +660,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 rt::lean_inc(x_102);
                 match rt::lean_obj_tag(x_102) {
                     0 => {
-                        let x_103: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_103: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_104: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_104);
                         rt::lean_dec_ref(x_1);
@@ -671,7 +671,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                         return x_107;
                     }
                     _ => {
-                        let x_108: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_108: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_109: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_109);
                         rt::lean_dec_ref(x_1);
@@ -723,7 +723,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 rt::lean_inc(x_120);
                 match rt::lean_obj_tag(x_120) {
                     0 => {
-                        let x_121: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_121: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_122: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_122);
                         rt::lean_dec_ref(x_1);
@@ -734,7 +734,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                         return x_125;
                     }
                     _ => {
-                        let x_126: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_126: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_127: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_127);
                         rt::lean_dec_ref(x_1);
@@ -786,7 +786,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                 rt::lean_inc(x_138);
                 match rt::lean_obj_tag(x_138) {
                     0 => {
-                        let x_139: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_139: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_140: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_140);
                         rt::lean_dec_ref(x_1);
@@ -797,7 +797,7 @@ pub(crate) unsafe extern "C" fn l_IO_dError_dtoString(x_1: Obj) -> Obj {
                         return x_143;
                     }
                     _ => {
-                        let x_144: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<usize>());
+                        let x_144: u32 = rt::lean_ctor_get_uint32(x_1, 2 * ::core::mem::size_of::<Obj>());
                         let x_145: Obj = rt::lean_ctor_get(x_1, 1);
                         rt::lean_inc_ref(x_145);
                         rt::lean_dec_ref(x_1);
@@ -1080,7 +1080,7 @@ pub(crate) unsafe extern "C" fn l_IO_duserError(x_1: Obj) -> Obj {
 // Lean: _private.Init.System.IOError.0.IO.Error.downCaseFirst
 // Source: <lean>/Init/System/IOError.lean:254:1
 pub(crate) unsafe extern "C" fn l___private_dInit_dSystem_dIOError_d0_dIO_dError_ddownCaseFirst(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: u32 = l_String_dPos_dRaw_dget(x_1, x_2);
     let x_4: u32 = 65u32;
     let x_5: u8 = l_UInt32_ddecLe(x_4, x_3);

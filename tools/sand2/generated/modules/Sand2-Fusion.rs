@@ -40,15 +40,15 @@ pub(crate) unsafe extern "C" fn l_Sand2_dFusionPhase_dctorElim_d__redArg_d__boxe
 pub(crate) unsafe extern "C" fn l_Sand2_dFusionPhase_dctorIdx(x_1: u8) -> Obj {
     match x_1 {
         0 => {
-            let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_2: Obj = rt::lean_box_u64(0u64);
             return x_2;
         }
         1 => {
-            let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_3: Obj = rt::lean_box_u64(1u64);
             return x_3;
         }
         _ => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_4: Obj = rt::lean_box_u64(2u64);
             return x_4;
         }
     }
@@ -134,11 +134,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dFusionPhase_dmelting_delim_d__redArg_d_
 // Lean: Sand2.FusionPhase.ofNat
 // Source: lean/Sand2/Fusion.lean
 pub(crate) unsafe extern "C" fn l_Sand2_dFusionPhase_dofNat(x_1: Obj) -> u8 {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: u8 = l_Nat_dble(x_1, x_2);
     match x_3 {
         0 => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_4: Obj = rt::lean_box_u64(1u64);
             let x_5: u8 = l_Nat_dble(x_1, x_4);
             match x_5 {
                 0 => {
@@ -207,15 +207,15 @@ pub(crate) unsafe extern "C" fn l_Sand2_dFusionPhase_dsolid_delim_d__redArg_d__b
 pub(crate) unsafe extern "C" fn l_Sand2_dfusionRank(x_1: u8) -> Obj {
     match x_1 {
         0 => {
-            let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_2: Obj = rt::lean_box_u64(0u64);
             return x_2;
         }
         1 => {
-            let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_3: Obj = rt::lean_box_u64(1u64);
             return x_3;
         }
         _ => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_4: Obj = rt::lean_box_u64(2u64);
             return x_4;
         }
     }
@@ -335,7 +335,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
             'b17: {
                 match x_1 {
                     0 => {
-                        let x_24: Obj = rt::nat::lean_usize_to_nat(1024);
+                        let x_24: Obj = rt::lean_box_u64(1024u64);
                         let x_25: u8 = l_Nat_ddecLe(x_24, x_2);
                         match x_25 {
                             0 => {
@@ -351,7 +351,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
                         }
                     }
                     1 => {
-                        let x_28: Obj = rt::nat::lean_usize_to_nat(1024);
+                        let x_28: Obj = rt::lean_box_u64(1024u64);
                         let x_29: u8 = l_Nat_ddecLe(x_28, x_2);
                         match x_29 {
                             0 => {
@@ -367,7 +367,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
                         }
                     }
                     _ => {
-                        let x_32: Obj = rt::nat::lean_usize_to_nat(1024);
+                        let x_32: Obj = rt::lean_box_u64(1024u64);
                         let x_33: u8 = l_Nat_ddecLe(x_32, x_2);
                         match x_33 {
                             0 => {
@@ -392,7 +392,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
             let x_21: u8 = 0u8;
             let x_22: Obj = rt::lean_alloc_ctor(6, 1, 1);
             rt::lean_ctor_set(x_22, 0, x_20);
-            rt::lean_ctor_set_uint8(x_22, ::core::mem::size_of::<usize>(), x_21);
+            rt::lean_ctor_set_uint8(x_22, ::core::mem::size_of::<Obj>(), x_21);
             let x_23: Obj = l_Repr_daddAppParen(x_22, x_2);
             return x_23;
         }
@@ -404,7 +404,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
         let x_14: u8 = 0u8;
         let x_15: Obj = rt::lean_alloc_ctor(6, 1, 1);
         rt::lean_ctor_set(x_15, 0, x_13);
-        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<usize>(), x_14);
+        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<Obj>(), x_14);
         let x_16: Obj = l_Repr_daddAppParen(x_15, x_2);
         return x_16;
     }
@@ -416,7 +416,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinstReprFusionPhase_drepr(x_1: u8, x_2:
     let x_7: u8 = 0u8;
     let x_8: Obj = rt::lean_alloc_ctor(6, 1, 1);
     rt::lean_ctor_set(x_8, 0, x_6);
-    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<usize>(), x_7);
+    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<Obj>(), x_7);
     let x_9: Obj = l_Repr_daddAppParen(x_8, x_2);
     return x_9;
 }
@@ -520,7 +520,7 @@ pub(crate) unsafe fn l_Sand2_dinstReprFusionPhase_drepr_d__closed__5() -> Obj {
 // Source: lean/Sand2/Fusion.lean:9:30
 static C_l_Sand2_dinstReprFusionPhase_drepr_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinstReprFusionPhase_drepr_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_1: Obj = rt::lean_box_u64(2u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -534,7 +534,7 @@ pub(crate) unsafe fn l_Sand2_dinstReprFusionPhase_drepr_d__closed__6() -> Obj {
 // Source: lean/Sand2/Fusion.lean:9:30
 static C_l_Sand2_dinstReprFusionPhase_drepr_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinstReprFusionPhase_drepr_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

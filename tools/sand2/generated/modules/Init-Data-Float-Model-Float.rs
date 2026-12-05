@@ -24,8 +24,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dpack(x_1: Obj) -> u64 {
 // Source: <lean>/Init/Data/Float/Model/Float.lean:43:1
 static C_l_Float_dModel_dunpack_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Float_dModel_dunpack_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(11);
-    let x_2: Obj = rt::nat::lean_usize_to_nat(52);
+    let x_1: Obj = rt::lean_box_u64(11u64);
+    let x_2: Obj = rt::lean_box_u64(52u64);
     let x_3: Obj = rt::lean_alloc_ctor(0, 2, 0);
     rt::lean_ctor_set(x_3, 0, x_2);
     rt::lean_ctor_set(x_3, 1, x_1);

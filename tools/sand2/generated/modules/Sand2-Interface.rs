@@ -685,9 +685,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dclearSimulation(x_1: Obj) -> Obj {
 pub(crate) unsafe extern "C" fn l_Sand2_dcountSimulation(x_1: Obj) -> u32 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_4: Obj = rt::lean_box_u64(0u64);
     let x_5: Obj = l_Nat_dmul(x_2, x_3);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_6: Obj = rt::lean_box_u64(1u64);
     let x_7: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_7, 0, x_4);
     rt::lean_ctor_set(x_7, 1, x_5);
@@ -1333,9 +1333,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddigestSimulation(x_1: Obj) -> u64 {
     let x_16: Obj = l_Int_dofNat(x_10);
     let x_17: u64 = l_Sand2_dmixHash(x_15, x_16);
     rt::lean_dec(x_16);
-    let x_18: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_18: Obj = rt::lean_box_u64(0u64);
     let x_19: Obj = l_Nat_dmul(x_3, x_4);
-    let x_20: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_20: Obj = rt::lean_box_u64(1u64);
     let mut x_22: Obj;
     'b21: {
         match x_7 {
@@ -1381,7 +1381,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfillRect(x_1: Obj, x_2: Obj, x_3: Obj, 
     let x_8: Obj = rt::lean_ctor_get(x_1, 1);
     rt::lean_inc(x_8);
     let x_9: Obj = rt::lean_ctor_get(x_1, 2);
-    let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_10: Obj = rt::lean_box_u64(1u64);
     let mut x_12: Obj;
     let mut x_13: Obj;
     'b11: {
@@ -1482,7 +1482,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfillRect_d__boxed(x_1: Obj, x_2: Obj, x
 // Lean: Sand2.fixedTwo
 // Source: lean/Sand2/Interface.lean:176:1
 pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(100);
+    let x_2: Obj = rt::lean_box_u64(100u64);
     let x_3: Obj = l_Nat_ddiv(x_1, x_2);
     let x_4: Obj = l_Nat_dreprFast(x_3);
     let x_5: Obj = l_Sand2_dfixedTwo_d__closed__0();
@@ -1490,7 +1490,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dfixedTwo(x_1: Obj) -> Obj {
     let x_7: Obj = l_Nat_dmod(x_1, x_2);
     let mut x_9: Obj;
     'b8: {
-        let x_13: Obj = rt::nat::lean_usize_to_nat(10);
+        let x_13: Obj = rt::lean_box_u64(10u64);
         let x_14: u8 = l_Nat_ddecLt(x_7, x_13);
         match x_14 {
             0 => {
@@ -1593,7 +1593,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                     let mut x_63: Obj;
                     let mut x_64: Obj;
                     'b62: {
-                        let x_76: Obj = rt::nat::lean_usize_to_nat(1);
+                        let x_76: Obj = rt::lean_box_u64(1u64);
                         let mut x_78: Obj;
                         'b77: {
                             let x_83: Obj = l_Nat_dsub(x_5, x_76);
@@ -1643,7 +1643,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                         0 => {
                             let x_69: Obj = rt::lean_ctor_get(x_66, 10);
                             rt::lean_inc(x_69);
-                            let x_70: Obj = rt::nat::lean_usize_to_nat(10000);
+                            let x_70: Obj = rt::lean_box_u64(10000u64);
                             let x_71: Obj = l_Nat_ddiv(x_69, x_70);
                             rt::lean_dec(x_69);
                             let x_72: Obj = l_Sand2_dfixedTwo(x_71);
@@ -1670,7 +1670,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                 }
                 match x_48 {
                     0 => {
-                        let x_50: Obj = rt::nat::lean_usize_to_nat(0);
+                        let x_50: Obj = rt::lean_box_u64(0u64);
                         rt::lean_inc_ref(x_45);
                         let x_51: Obj = l_Sand2_dliquidVolumeFast(x_5, x_4, x_47, x_45);
                         let x_52: u8 = l_Nat_ddecLt(x_50, x_51);
@@ -1685,13 +1685,13 @@ pub(crate) unsafe extern "C" fn l_Sand2_dinspectSimulation(x_1: Obj, x_2: u32, x
                             }
                             _ => {
                                 let x_53: Obj = l_Sand2_dinspectSimulation_d__closed__0();
-                                let x_54: Obj = rt::nat::lean_usize_to_nat(10000);
+                                let x_54: Obj = rt::lean_box_u64(10000u64);
                                 rt::lean_inc_ref(x_45);
                                 let x_55: Obj = l_Sand2_doccupiedLiquidVolume(x_5, x_4, x_47, x_45);
                                 let x_56: Obj = l_Nat_dmul(x_55, x_54);
                                 rt::lean_dec(x_55);
-                                let x_57: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
-                                let x_58: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_5000000000();
+                                let x_57: Obj = rt::lean_box_u64(10000000000u64);
+                                let x_58: Obj = rt::lean_box_u64(5000000000u64);
                                 let x_59: Obj = l_Nat_dadd(x_56, x_58);
                                 rt::lean_dec(x_56);
                                 let x_60: Obj = l_Nat_ddiv(x_59, x_57);
@@ -1858,15 +1858,15 @@ pub(crate) unsafe fn l_Sand2_dinspectSimulation_d__closed__4() -> Obj {
 // Lean: Sand2.massText
 // Source: lean/Sand2/Interface.lean:181:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmassText(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(1000000000);
+    let x_2: Obj = rt::lean_box_u64(1000000000u64);
     let x_3: u8 = l_Nat_ddecLe(x_2, x_1);
     match x_3 {
         0 => {
-            let x_4: Obj = rt::nat::lean_usize_to_nat(1000000);
+            let x_4: Obj = rt::lean_box_u64(1000000u64);
             let x_5: u8 = l_Nat_ddecLe(x_4, x_1);
             match x_5 {
                 0 => {
-                    let x_6: Obj = rt::nat::lean_usize_to_nat(10);
+                    let x_6: Obj = rt::lean_box_u64(10u64);
                     let x_7: Obj = l_Nat_ddiv(x_1, x_6);
                     let x_8: Obj = l_Sand2_dfixedTwo(x_7);
                     rt::lean_dec(x_7);
@@ -1875,7 +1875,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmassText(x_1: Obj) -> Obj {
                     return x_10;
                 }
                 _ => {
-                    let x_11: Obj = rt::nat::lean_usize_to_nat(10000);
+                    let x_11: Obj = rt::lean_box_u64(10000u64);
                     let x_12: Obj = l_Nat_ddiv(x_1, x_11);
                     let x_13: Obj = l_Sand2_dfixedTwo(x_12);
                     rt::lean_dec(x_12);
@@ -1886,7 +1886,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmassText(x_1: Obj) -> Obj {
             }
         }
         _ => {
-            let x_16: Obj = rt::nat::lean_usize_to_nat(10000000);
+            let x_16: Obj = rt::lean_box_u64(10000000u64);
             let x_17: Obj = l_Nat_ddiv(x_1, x_16);
             let x_18: Obj = l_Sand2_dfixedTwo(x_17);
             rt::lean_dec(x_17);
@@ -1950,9 +1950,9 @@ pub(crate) unsafe fn l_Sand2_dmassText_d__closed__2() -> Obj {
 pub(crate) unsafe extern "C" fn l_Sand2_dmaxLiquidVolumeSimulation(x_1: Obj) -> u64 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_4: Obj = rt::lean_box_u64(0u64);
     let x_5: Obj = l_Nat_dmul(x_2, x_3);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_6: Obj = rt::lean_box_u64(1u64);
     let x_7: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_7, 0, x_4);
     rt::lean_ctor_set(x_7, 1, x_5);
@@ -2034,7 +2034,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnewSimulation(x_1: u32, x_2: u32) -> Ob
     let mut x_4: Obj;
     let mut x_5: Obj;
     'b3: {
-        let x_8: Obj = rt::nat::lean_usize_to_nat(16);
+        let x_8: Obj = rt::lean_box_u64(16u64);
         let mut x_10: Obj;
         let mut x_11: Obj;
         'b9: {
@@ -2042,7 +2042,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnewSimulation(x_1: u32, x_2: u32) -> Ob
             'b13: {
                 let mut x_19: Obj;
                 'b18: {
-                    let x_21: Obj = rt::nat::lean_usize_to_nat(192);
+                    let x_21: Obj = rt::lean_box_u64(192u64);
                     let x_22: Obj = l_UInt32_dtoNat(x_1);
                     let x_23: u8 = l_Nat_ddecLe(x_21, x_22);
                     match x_23 {
@@ -2070,7 +2070,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnewSimulation(x_1: u32, x_2: u32) -> Ob
                     }
                 }
             }
-            let x_15: Obj = rt::nat::lean_usize_to_nat(128);
+            let x_15: Obj = rt::lean_box_u64(128u64);
             let x_16: Obj = l_UInt32_dtoNat(x_2);
             let x_17: u8 = l_Nat_ddecLe(x_15, x_16);
             match x_17 {
@@ -2204,12 +2204,12 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation(x_1: Obj, x_2:
                     rt::lean_inc(x_7);
                     let x_13: Obj = l_Sand2_dfluidGeometry(x_7, x_8, x_9);
                     let x_14: u64 = 14695981039346656037u64;
-                    let x_15: Obj = rt::nat::lean_usize_to_nat(0);
+                    let x_15: Obj = rt::lean_box_u64(0u64);
                     let x_16: u32 = 0u32;
                     let x_17: u8 = l_UInt32_ddecEq(x_2, x_16);
                     match x_17 {
                         0 => {
-                            let x_18: Obj = rt::nat::lean_usize_to_nat(1);
+                            let x_18: Obj = rt::lean_box_u64(1u64);
                             'b19: {
                                 'b29: {
                                     let x_40: u32 = 1u32;
@@ -2290,7 +2290,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation(x_1: Obj, x_2:
                                 let x_31: u32 = 2u32;
                                 let x_32: u8 = l_UInt32_ddecEq(x_2, x_31);
                                 let x_33: Obj = l_Sand2_dviscositySystem(x_13, x_30, x_32);
-                                let x_34: Obj = rt::nat::lean_usize_to_nat(128);
+                                let x_34: Obj = rt::lean_box_u64(128u64);
                                 let x_35: f64 = l_Sand2_dnumericalProbeSimulation_d__closed__3();
                                 let x_36: Obj = l_Sand2_dpressureSolve(x_33, x_34, x_35);
                                 rt::lean_dec_ref(x_33);
@@ -2342,7 +2342,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation(x_1: Obj, x_2:
                             let x_56: Obj = l_Nat_dmul(x_7, x_8);
                             rt::lean_dec(x_8);
                             rt::lean_dec(x_7);
-                            let x_57: Obj = rt::nat::lean_usize_to_nat(1);
+                            let x_57: Obj = rt::lean_box_u64(1u64);
                             let x_58: Obj = rt::lean_alloc_ctor(0, 3, 0);
                             rt::lean_ctor_set(x_58, 0, x_15);
                             rt::lean_ctor_set(x_58, 1, x_56);
@@ -2481,7 +2481,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dnumericalProbeSimulation_d__boxed(x_1: 
 // Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__0: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__0__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: f64 = l_Float_dofNat(x_1);
     return x_2;
 }
@@ -2524,9 +2524,9 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__2() -> f64 {
 // Source: lean/Sand2/Interface.lean:238:1
 static C_l_Sand2_dnumericalProbeSimulation_d__closed__3: rt::LazyScalar<f64> = rt::LazyScalar::new();
 unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__3__init() -> f64 {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(8);
+    let x_1: Obj = rt::lean_box_u64(8u64);
     let x_2: u8 = 1u8;
-    let x_3: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_3: Obj = rt::lean_box_u64(1u64);
     let x_4: f64 = l_Float_dofScientific(x_3, x_2, x_1);
     return x_4;
 }
@@ -2540,9 +2540,9 @@ pub(crate) unsafe fn l_Sand2_dnumericalProbeSimulation_d__closed__3() -> f64 {
 pub(crate) unsafe extern "C" fn l_Sand2_doracle(x_1: u32, x_2: u32) -> Obj {
     let x_3: Obj = l_Sand2_doracle_d__closed__0();
     let x_4: Obj = l_Sand2_dsceneSimulation(x_3, x_1);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: Obj = l_UInt32_dtoNat(x_2);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_7: Obj = rt::lean_box_u64(1u64);
     let x_8: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_8, 0, x_5);
     rt::lean_ctor_set(x_8, 1, x_6);
@@ -2605,8 +2605,8 @@ pub(crate) unsafe fn l_Sand2_doracle_d__closed__1() -> Obj {
 // Source: lean/Sand2/Interface.lean:17:1
 pub(crate) unsafe extern "C" fn l_Sand2_dpaintSimulation(x_1: Obj, x_2: u32, x_3: u32, x_4: u32, x_5: u32) -> Obj {
     let x_6: u8 = l_Sand2_ddecodeMaterial(x_5);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(16);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_7: Obj = rt::lean_box_u64(16u64);
+    let x_8: Obj = rt::lean_box_u64(1u64);
     let mut x_10: Obj;
     let mut x_11: Obj;
     let mut x_12: Obj;
@@ -3002,12 +3002,12 @@ pub(crate) unsafe extern "C" fn l_Sand2_drenderSimulation(x_1: Obj, x_2: u32) ->
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_1, 1);
     let x_5: Obj = l_Nat_dmul(x_3, x_4);
-    let x_6: Obj = rt::nat::lean_usize_to_nat(4);
+    let x_6: Obj = rt::lean_box_u64(4u64);
     let x_7: Obj = l_Nat_dmul(x_5, x_6);
     let x_8: Obj = l_ByteArray_demptyWithCapacity(x_7);
     rt::lean_dec(x_7);
-    let x_9: Obj = rt::nat::lean_usize_to_nat(0);
-    let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_9: Obj = rt::lean_box_u64(0u64);
+    let x_10: Obj = rt::lean_box_u64(1u64);
     let x_11: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_11, 0, x_9);
     rt::lean_ctor_set(x_11, 1, x_5);
@@ -3037,43 +3037,43 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
     let x_5: Obj = rt::lean_ctor_get(x_3, 1);
     rt::lean_inc(x_5);
     let x_6: Obj = l_UInt32_dtoNat(x_2);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_7: Obj = rt::lean_box_u64(1u64);
     let x_8: u8 = l_Nat_ddecEq(x_6, x_7);
     match x_8 {
         0 => {
-            let x_9: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_9: Obj = rt::lean_box_u64(2u64);
             let x_10: u8 = l_Nat_ddecEq(x_6, x_9);
             match x_10 {
                 0 => {
-                    let x_11: Obj = rt::nat::lean_usize_to_nat(3);
+                    let x_11: Obj = rt::lean_box_u64(3u64);
                     let x_12: u8 = l_Nat_ddecEq(x_6, x_11);
                     match x_12 {
                         0 => {
-                            let x_13: Obj = rt::nat::lean_usize_to_nat(4);
+                            let x_13: Obj = rt::lean_box_u64(4u64);
                             let x_14: u8 = l_Nat_ddecEq(x_6, x_13);
                             match x_14 {
                                 0 => {
-                                    let x_15: Obj = rt::nat::lean_usize_to_nat(5);
+                                    let x_15: Obj = rt::lean_box_u64(5u64);
                                     let x_16: u8 = l_Nat_ddecEq(x_6, x_15);
                                     match x_16 {
                                         0 => {
-                                            let x_17: Obj = rt::nat::lean_usize_to_nat(6);
+                                            let x_17: Obj = rt::lean_box_u64(6u64);
                                             let x_18: u8 = l_Nat_ddecEq(x_6, x_17);
                                             match x_18 {
                                                 0 => {
-                                                    let x_19: Obj = rt::nat::lean_usize_to_nat(7);
+                                                    let x_19: Obj = rt::lean_box_u64(7u64);
                                                     let x_20: u8 = l_Nat_ddecEq(x_6, x_19);
                                                     match x_20 {
                                                         0 => {
-                                                            let x_21: Obj = rt::nat::lean_usize_to_nat(8);
+                                                            let x_21: Obj = rt::lean_box_u64(8u64);
                                                             let x_22: u8 = l_Nat_ddecEq(x_6, x_21);
                                                             match x_22 {
                                                                 0 => {
-                                                                    let x_23: Obj = rt::nat::lean_usize_to_nat(9);
+                                                                    let x_23: Obj = rt::lean_box_u64(9u64);
                                                                     let x_24: u8 = l_Nat_ddecEq(x_6, x_23);
                                                                     match x_24 {
                                                                         0 => {
-                                                                            let x_25: Obj = rt::nat::lean_usize_to_nat(10);
+                                                                            let x_25: Obj = rt::lean_box_u64(10u64);
                                                                             let x_26: u8 = l_Nat_ddecEq(x_6, x_25);
                                                                             rt::lean_dec(x_6);
                                                                             match x_26 {
@@ -3230,7 +3230,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
                                 }
                                 _ => {
                                     rt::lean_dec(x_6);
-                                    let x_100: Obj = rt::nat::lean_usize_to_nat(5);
+                                    let x_100: Obj = rt::lean_box_u64(5u64);
                                     let x_101: Obj = l_Nat_ddiv(x_4, x_100);
                                     let x_102: Obj = l_Nat_dshiftRight(x_5, x_7);
                                     let x_103: Obj = l_Nat_dmul(x_4, x_13);
@@ -3262,7 +3262,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
                         }
                         _ => {
                             rt::lean_dec(x_6);
-                            let x_120: Obj = rt::nat::lean_usize_to_nat(4);
+                            let x_120: Obj = rt::lean_box_u64(4u64);
                             let x_121: Obj = l_Nat_dshiftRight(x_4, x_9);
                             let x_122: Obj = l_Nat_dmul(x_5, x_9);
                             rt::lean_dec(x_5);
@@ -3285,7 +3285,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
                             let x_133: u8 = 5u8;
                             let x_134: Obj = l_Sand2_dfillRect(x_128, x_130, x_131, x_132, x_123, x_133);
                             let x_135: Obj = l_Nat_dsub(x_123, x_9);
-                            let x_136: Obj = rt::nat::lean_usize_to_nat(5);
+                            let x_136: Obj = rt::lean_box_u64(5u64);
                             let x_137: Obj = l_Nat_dadd(x_121, x_136);
                             let x_138: u8 = 7u8;
                             let x_139: Obj = l_Sand2_dfillRect(x_134, x_121, x_135, x_137, x_123, x_138);
@@ -3297,7 +3297,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
                     rt::lean_dec(x_6);
                     let x_140: Obj = l_Nat_dshiftRight(x_4, x_9);
                     let x_141: Obj = l_Nat_dshiftRight(x_5, x_7);
-                    let x_142: Obj = rt::nat::lean_usize_to_nat(3);
+                    let x_142: Obj = rt::lean_box_u64(3u64);
                     let x_143: Obj = l_Nat_dmul(x_4, x_142);
                     let x_144: Obj = l_Nat_dshiftRight(x_143, x_9);
                     rt::lean_dec(x_143);
@@ -3324,8 +3324,8 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
         }
         _ => {
             rt::lean_dec(x_6);
-            let x_156: Obj = rt::nat::lean_usize_to_nat(2);
-            let x_157: Obj = rt::nat::lean_usize_to_nat(3);
+            let x_156: Obj = rt::lean_box_u64(2u64);
+            let x_157: Obj = rt::lean_box_u64(3u64);
             let x_158: Obj = l_Nat_ddiv(x_5, x_157);
             let x_159: Obj = l_Nat_ddiv(x_4, x_157);
             let x_160: Obj = l_Nat_dsub(x_5, x_156);
@@ -3345,9 +3345,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsceneSimulation(x_1: Obj, x_2: u32) -> 
             rt::lean_dec(x_4);
             let x_171: Obj = l_Nat_dshiftRight(x_170, x_156);
             rt::lean_dec(x_170);
-            let x_172: Obj = rt::nat::lean_usize_to_nat(8);
+            let x_172: Obj = rt::lean_box_u64(8u64);
             let x_173: Obj = l_Nat_dadd(x_171, x_172);
-            let x_174: Obj = rt::nat::lean_usize_to_nat(6);
+            let x_174: Obj = rt::lean_box_u64(6u64);
             let x_175: Obj = l_Nat_dadd(x_158, x_174);
             let x_176: u8 = 1u8;
             let x_177: Obj = l_Sand2_dfillRect(x_169, x_171, x_158, x_173, x_175, x_176);
@@ -3532,7 +3532,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtimeMillisecondsSimulation_d__boxed(x_1
 pub(crate) unsafe extern "C" fn l_Sand2_dwaterInRegionSimulation(x_1: Obj, x_2: u32, x_3: u32, x_4: u32, x_5: u32) -> u64 {
     let x_6: Obj = rt::lean_ctor_get(x_1, 1);
     rt::lean_inc(x_6);
-    let x_7: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_7: Obj = rt::lean_box_u64(0u64);
     let mut x_9: Obj;
     let mut x_10: Obj;
     'b8: {
@@ -3570,7 +3570,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dwaterInRegionSimulation(x_1: Obj, x_2: 
             }
         }
     }
-    let x_11: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_11: Obj = rt::lean_box_u64(1u64);
     rt::lean_inc(x_9);
     let x_12: Obj = rt::lean_alloc_ctor(0, 3, 0);
     rt::lean_ctor_set(x_12, 0, x_9);
@@ -3647,7 +3647,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                             let x_19: u8 = l_Sand2_dinstBEqMaterial_dbeq(x_17, x_18);
                             match x_19 {
                                 0 => {
-                                    let x_20: Obj = rt::nat::lean_usize_to_nat(1);
+                                    let x_20: Obj = rt::lean_box_u64(1u64);
                                     let x_21: Obj = l_Nat_dadd(x_5, x_20);
                                     rt::lean_dec(x_5);
                                     x_10 = x_21;
@@ -3754,9 +3754,9 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
             rt::lean_inc(x_19);
             let x_20: Obj = rt::lean_ctor_get(x_10, 13);
             rt::lean_inc(x_20);
-            let x_21: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>());
-            let x_22: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>() + 1);
-            let x_23: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>() + 2);
+            let x_21: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>());
+            let x_22: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>() + 1);
+            let x_23: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>() + 2);
             let x_24: Obj = rt::lean_ctor_get(x_10, 14);
             rt::lean_inc(x_24);
             let x_25: Obj = rt::lean_ctor_get(x_10, 15);
@@ -4095,7 +4095,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 return x_7;
             }
             _ => {
-                let x_12: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_12: Obj = rt::lean_box_u64(1u64);
                 let mut x_14: Obj;
                 let mut x_15: Obj;
                 let mut x_16: Obj;
@@ -4581,7 +4581,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 let x_18: Obj = l_Int_dofNat(x_10);
                 let x_19: Obj = l_Int_dsub(x_18, x_1);
                 rt::lean_dec(x_18);
-                let x_20: Obj = rt::nat::lean_usize_to_nat(2);
+                let x_20: Obj = rt::lean_box_u64(2u64);
                 let x_21: Obj = l_Int_dpow(x_19, x_20);
                 rt::lean_dec(x_19);
                 rt::lean_inc(x_2);
@@ -4675,7 +4675,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 return x_8;
             }
             _ => {
-                let x_13: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_13: Obj = rt::lean_box_u64(1u64);
                 let mut x_15: Obj;
                 let mut x_16: Obj;
                 let mut x_17: Obj;
@@ -4778,7 +4778,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpaintSimulation_dspec__1_d__redArg_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_dpaintSimulation_dspec__1_d__redArg_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_1: Obj = rt::lean_box_u64(1u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -4929,16 +4929,16 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                                                                                         match x_172 {
                                                                                                             0 => {
                                                                                                                 rt::lean_dec_ref(x_99);
-                                                                                                                let x_173: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                let x_173: Obj = rt::lean_box_u64(256u64);
                                                                                                                 x_131 = x_173;
                                                                                                                 break 'b130;
                                                                                                             }
                                                                                                             _ => {
-                                                                                                                let x_174: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                let x_174: Obj = rt::lean_box_u64(256u64);
                                                                                                                 let x_175: Obj = l_Sand2_doccupiedLiquidVolume(x_2, x_1, x_7, x_99);
                                                                                                                 let x_176: Obj = l_Nat_dmul(x_175, x_174);
                                                                                                                 rt::lean_dec(x_175);
-                                                                                                                let x_177: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
+                                                                                                                let x_177: Obj = rt::lean_box_u64(10000000000u64);
                                                                                                                 let x_178: Obj = l_Nat_ddiv(x_176, x_177);
                                                                                                                 rt::lean_dec(x_176);
                                                                                                                 let x_179: u8 = l_Nat_ddecLe(x_174, x_178);
@@ -5463,7 +5463,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
             }
             _ => {
                 let x_11: Obj = rt::lean_ctor_get(x_1, 0);
-                let x_12: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_12: Obj = rt::lean_box_u64(1u64);
                 let mut x_14: Obj;
                 let mut x_15: Obj;
                 'b13: {
@@ -5602,9 +5602,9 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                 rt::lean_inc(x_19);
                 let x_20: Obj = rt::lean_ctor_get(x_10, 13);
                 rt::lean_inc(x_20);
-                let x_21: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>());
-                let x_22: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>() + 1);
-                let x_23: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<usize>() + 2);
+                let x_21: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>());
+                let x_22: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>() + 1);
+                let x_23: u8 = rt::lean_ctor_get_uint8(x_10, 16 * ::core::mem::size_of::<Obj>() + 2);
                 let x_24: Obj = rt::lean_ctor_get(x_10, 14);
                 rt::lean_inc(x_24);
                 let x_25: Obj = rt::lean_ctor_get(x_10, 15);
@@ -5886,7 +5886,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                     let x_18: Obj = l_Int_dofNat(x_10);
                     let x_19: Obj = l_Int_dsub(x_18, x_1);
                     rt::lean_dec(x_18);
-                    let x_20: Obj = rt::nat::lean_usize_to_nat(2);
+                    let x_20: Obj = rt::lean_box_u64(2u64);
                     let x_21: Obj = l_Int_dpow(x_19, x_20);
                     rt::lean_dec(x_19);
                     rt::lean_inc(x_2);
@@ -6106,16 +6106,16 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
                                                                                                             match x_172 {
                                                                                                                 0 => {
                                                                                                                     rt::lean_dec_ref(x_99);
-                                                                                                                    let x_173: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                    let x_173: Obj = rt::lean_box_u64(256u64);
                                                                                                                     x_131 = x_173;
                                                                                                                     break 'b130;
                                                                                                                 }
                                                                                                                 _ => {
-                                                                                                                    let x_174: Obj = rt::nat::lean_usize_to_nat(256);
+                                                                                                                    let x_174: Obj = rt::lean_box_u64(256u64);
                                                                                                                     let x_175: Obj = l_Sand2_doccupiedLiquidVolume(x_2, x_1, x_7, x_99);
                                                                                                                     let x_176: Obj = l_Nat_dmul(x_175, x_174);
                                                                                                                     rt::lean_dec(x_175);
-                                                                                                                    let x_177: Obj = __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000();
+                                                                                                                    let x_177: Obj = rt::lean_box_u64(10000000000u64);
                                                                                                                     let x_178: Obj = l_Nat_ddiv(x_176, x_177);
                                                                                                                     rt::lean_dec(x_176);
                                                                                                                     let x_179: u8 = l_Nat_ddecLe(x_174, x_178);
@@ -6536,7 +6536,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6550,7 +6550,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(255);
+    let x_1: Obj = rt::lean_box_u64(255u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6564,7 +6564,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__2__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(80000000);
+    let x_1: Obj = rt::lean_box_u64(80000000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6578,7 +6578,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__3__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2000000);
+    let x_1: Obj = rt::lean_box_u64(2000000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6592,7 +6592,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(6);
+    let x_1: Obj = rt::lean_box_u64(6u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6606,7 +6606,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(10);
+    let x_1: Obj = rt::lean_box_u64(10u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6620,7 +6620,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(256);
+    let x_1: Obj = rt::lean_box_u64(256u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6634,7 +6634,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(2000);
+    let x_1: Obj = rt::lean_box_u64(2000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6648,7 +6648,7 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 // Source: <lean>/Init/Data/Range/Basic.lean:37:25
 static C_l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___d__private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRange_dforIn_x27__dloop_d__at___dSand2_drenderSimulation_dspec__0_dspec__0_d__redArg_d__closed__8__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(400);
+    let x_1: Obj = rt::lean_box_u64(400u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -6659,21 +6659,9 @@ pub(crate) unsafe fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dLegacy_dRang
 
 
 // Sand2 automatic persistent Nat literal normalization v1
-static __SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_10000000000: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d496e746572666163652e7273_10000000000() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("10000000000") }
-__SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_10000000000.get(initialize)
-}
 static __SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_18446744073709551616: rt::LazyObj = rt::LazyObj::new();
 #[inline]
 unsafe fn __sand2_nat_literal_53616e64322d496e746572666163652e7273_18446744073709551616() -> Obj {
 unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("18446744073709551616") }
 __SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_18446744073709551616.get(initialize)
-}
-static __SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_5000000000: rt::LazyObj = rt::LazyObj::new();
-#[inline]
-unsafe fn __sand2_nat_literal_53616e64322d496e746572666163652e7273_5000000000() -> Obj {
-unsafe fn initialize() -> Obj { rt::nat::lean_cstr_to_nat("5000000000") }
-__SAND2_NAT_LITERAL_53616E64322D496E746572666163652E7273_5000000000.get(initialize)
 }

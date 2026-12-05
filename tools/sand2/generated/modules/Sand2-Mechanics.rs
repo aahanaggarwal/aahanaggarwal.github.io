@@ -3,9 +3,9 @@
 // Lean: Sand2.elapsedMilliseconds
 // Source: lean/Sand2/Mechanics.lean:9:1
 pub(crate) unsafe extern "C" fn l_Sand2_delapsedMilliseconds(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(1000);
+    let x_2: Obj = rt::lean_box_u64(1000u64);
     let x_3: Obj = l_Nat_dmul(x_1, x_2);
-    let x_4: Obj = rt::nat::lean_usize_to_nat(600);
+    let x_4: Obj = rt::lean_box_u64(600u64);
     let x_5: Obj = l_Nat_ddiv(x_3, x_4);
     rt::lean_dec(x_3);
     return x_5;
@@ -37,7 +37,7 @@ pub(crate) unsafe fn l_Sand2_dgravityKick() -> Obj {
 // Source: lean/Sand2/Mechanics.lean:16:1
 static C_l_Sand2_dgravityKick_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dgravityKick_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(9810000);
+    let x_1: Obj = rt::lean_box_u64(9810000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -51,7 +51,7 @@ pub(crate) unsafe fn l_Sand2_dgravityKick_d__closed__0() -> Obj {
 // Source: lean/Sand2/Mechanics.lean:16:1
 static C_l_Sand2_dgravityKick_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dgravityKick_d__closed__1__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(600);
+    let x_1: Obj = rt::lean_box_u64(600u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -127,7 +127,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepDisplacement_d__boxed(x_1: Obj, x_2
 // Source: lean/Sand2/Mechanics.lean:22:1
 static C_l_Sand2_dstepDisplacement_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dstepDisplacement_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(12);
+    let x_1: Obj = rt::lean_box_u64(12u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -153,7 +153,7 @@ pub(crate) unsafe fn l_Sand2_dterminalSpeed() -> Obj {
 // Source: lean/Sand2/Mechanics.lean:18:1
 static C_l_Sand2_dterminalSpeed_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dterminalSpeed_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(3000000);
+    let x_1: Obj = rt::lean_box_u64(3000000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -166,7 +166,7 @@ pub(crate) unsafe fn l_Sand2_dterminalSpeed_d__closed__0() -> Obj {
 // Source: lean/Sand2/Mechanics.lean:5:1
 static C_l_Sand2_dticksPerSecond: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dticksPerSecond__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(600);
+    let x_1: Obj = rt::lean_box_u64(600u64);
     return x_1;
 }
 #[inline]
@@ -177,7 +177,7 @@ pub(crate) unsafe fn l_Sand2_dticksPerSecond() -> Obj {
 // Lean: Sand2.uniformFall
 // Source: lean/Sand2/Mechanics.lean:46:1
 pub(crate) unsafe extern "C" fn l_Sand2_duniformFall(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: u8 = l_Nat_ddecEq(x_1, x_2);
     match x_3 {
         1 => {
@@ -185,7 +185,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_duniformFall(x_1: Obj) -> Obj {
             return x_4;
         }
         _ => {
-            let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_5: Obj = rt::lean_box_u64(1u64);
             let x_6: Obj = l_Nat_dsub(x_1, x_5);
             let x_7: Obj = l_Sand2_duniformFall(x_6);
             rt::lean_dec(x_6);
@@ -255,7 +255,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_duniformFall_d__boxed(x_1: Obj) -> Obj {
 // Source: lean/Sand2/Mechanics.lean:46:1
 static C_l_Sand2_duniformFall_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_duniformFall_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

@@ -13,7 +13,7 @@ pub(crate) unsafe extern "C" fn l_BitVec_dappend_d__redArg(x_1: Obj, x_2: Obj, x
 // Lean: BitVec.neg
 // Source: <lean>/Init/Data/BitVec/Basic.lean:227:1
 pub(crate) unsafe extern "C" fn l_BitVec_dneg(x_1: Obj, x_2: Obj) -> Obj {
-    let x_3: Obj = rt::nat::lean_usize_to_nat(2);
+    let x_3: Obj = rt::lean_box_u64(2u64);
     let x_4: Obj = l_Nat_dpow(x_3, x_1);
     let x_5: Obj = l_Nat_dsub(x_4, x_2);
     rt::lean_dec(x_4);

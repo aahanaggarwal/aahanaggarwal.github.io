@@ -3,11 +3,11 @@
 // Lean: Float.Model.UnpackedFloat.accuracyOfFraction
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Operations/Div.lean:17:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_daccuracyOfFraction(x_1: Obj, x_2: Obj) -> Obj {
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: u8 = l_Nat_ddecEq(x_1, x_3);
     match x_4 {
         0 => {
-            let x_5: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_5: Obj = rt::lean_box_u64(2u64);
             let x_6: Obj = l_Nat_dmul(x_5, x_1);
             let x_7: u8 = l_Nat_ddecLt(x_6, x_2);
             match x_7 {
@@ -162,7 +162,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                     let x_16: u8 = rt::lean_ctor_get_uint8(x_2, 0);
                     match x_16 {
                         0 => {
-                            let x_17: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_17: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             match x_17 {
                                 0 => {
@@ -194,7 +194,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                                     }
                                 }
                             }
-                            let x_22: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_22: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             let mut x_24: Obj;
                             'b23: {
@@ -295,7 +295,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                     let x_39: u8 = rt::lean_ctor_get_uint8(x_2, 0);
                     match x_39 {
                         0 => {
-                            let x_40: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_40: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             match x_40 {
                                 0 => {
@@ -327,7 +327,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                                     }
                                 }
                             }
-                            let x_45: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_45: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             let mut x_47: Obj;
                             'b46: {
@@ -353,7 +353,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
         _ => {
             match rt::lean_obj_tag(x_3) {
                 0 => {
-                    let x_50: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_50: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     rt::lean_dec_ref(x_2);
                     match x_50 {
                         0 => {
@@ -448,7 +448,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                     return x_3;
                 }
                 2 => {
-                    let x_68: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_68: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     rt::lean_dec_ref(x_2);
                     match x_68 {
                         0 => {
@@ -539,13 +539,13 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_ddiv(x_1: Obj, x_2
                     }
                 }
                 _ => {
-                    let x_86: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_86: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     let x_87: Obj = rt::lean_ctor_get(x_2, 0);
                     rt::lean_inc(x_87);
                     let x_88: Obj = rt::lean_ctor_get(x_2, 1);
                     rt::lean_inc(x_88);
                     rt::lean_dec_ref(x_2);
-                    let x_89: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                    let x_89: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                     let x_90: Obj = rt::lean_ctor_get(x_3, 0);
                     rt::lean_inc(x_90);
                     let x_91: Obj = rt::lean_ctor_get(x_3, 1);

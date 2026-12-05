@@ -22,7 +22,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpack(x_1: Obj, x_
             return x_7;
         }
         _ => {
-            let x_8: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+            let x_8: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
             let x_9: Obj = rt::lean_ctor_get(x_2, 0);
             let x_10: Obj = rt::lean_ctor_get(x_2, 1);
             let x_11: Obj = rt::lean_ctor_get(x_1, 0);
@@ -38,9 +38,9 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpack(x_1: Obj, x_
             rt::lean_dec(x_15);
             let x_18: Obj = l_Int_dtoNat(x_17);
             rt::lean_dec(x_17);
-            let x_19: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_19: Obj = rt::lean_box_u64(2u64);
             let x_20: Obj = l_Nat_dpow(x_19, x_12);
-            let x_21: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_21: Obj = rt::lean_box_u64(1u64);
             let x_22: Obj = l_Nat_dadd(x_18, x_21);
             let x_23: u8 = l_Nat_ddecLe(x_20, x_22);
             rt::lean_dec(x_22);
@@ -57,7 +57,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpack(x_1: Obj, x_
                     match x_27 {
                         0 => {
                             rt::lean_dec(x_18);
-                            let x_28: Obj = rt::nat::lean_usize_to_nat(0);
+                            let x_28: Obj = rt::lean_box_u64(0u64);
                             let x_29: Obj = l_BitVec_dofNat(x_12, x_28);
                             let x_30: Obj = l_BitVec_dofNat(x_11, x_9);
                             let x_31: Obj = l_Float_dModel_dUnpackedFloat_dpackComponents(x_1, x_8, x_29, x_30);
@@ -107,11 +107,11 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpackComponents(x_
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpackedInfinity(x_1: Obj, x_2: u8) -> Obj {
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_1, 1);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = l_BitVec_dofNat(x_4, x_5);
     let x_7: Obj = l_BitVec_dneg(x_4, x_6);
     rt::lean_dec(x_6);
-    let x_8: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_8: Obj = rt::lean_box_u64(0u64);
     let x_9: Obj = l_BitVec_dofNat(x_3, x_8);
     let x_10: Obj = l_Float_dModel_dUnpackedFloat_dpackComponents(x_1, x_2, x_7, x_9);
     rt::lean_dec(x_9);
@@ -125,7 +125,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpackedNaN(x_1: Ob
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
     let x_3: Obj = rt::lean_ctor_get(x_1, 1);
     let x_4: u8 = 1u8;
-    let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_5: Obj = rt::lean_box_u64(1u64);
     let x_6: Obj = l_BitVec_dofNat(x_3, x_5);
     let x_7: Obj = l_BitVec_dneg(x_3, x_6);
     rt::lean_dec(x_6);
@@ -145,7 +145,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpackedNaN(x_1: Ob
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dpackedZero(x_1: Obj, x_2: u8) -> Obj {
     let x_3: Obj = rt::lean_ctor_get(x_1, 0);
     let x_4: Obj = rt::lean_ctor_get(x_1, 1);
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: Obj = l_BitVec_dofNat(x_4, x_5);
     let x_7: Obj = l_BitVec_dofNat(x_3, x_5);
     let x_8: Obj = l_Float_dModel_dUnpackedFloat_dpackComponents(x_1, x_2, x_6, x_7);

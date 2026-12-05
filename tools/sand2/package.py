@@ -21,6 +21,7 @@ SOURCE_FILES = [
     'tools/sand2/build.sh', 'tools/sand2/package.py', 'tools/sand2/check-wasm.mjs',
 ]
 SOURCE_FILES += [str(p.relative_to(ROOT)) for p in sorted((CRATE / 'lean/Sand2').glob('*.lean'))]
+SOURCE_FILES += [str(p.relative_to(ROOT)) for p in sorted((CRATE / 'vendor').rglob('*')) if p.is_file()]
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -54,7 +55,7 @@ for path in sorted((CRATE / 'lean/Sand2').glob('*.lean')):
             raise SystemExit(f'Theorem missing from kernel axiom audit: {name}')
         handwritten.update(matches)
 record = {
-    'format': 1, 'generator': 'lungo 1.117.0 with persistent Nat literals and generic exact integer runtime fast paths', 'lean': '4.34.1',
+    'format': 1, 'generator': 'local lungo 1.117.0 fork with 64-bit tagged Obj and inline i128 MPZ runtime', 'lean': '4.34.1',
     'rust': subprocess.check_output(['rustc', '--version'], text=True).strip(),
     'target': 'wasm32-wasip1',
     'reference_evaluator': 'Independent Lean native C compiler; no Lungo code in the reference evaluator',
@@ -65,10 +66,11 @@ record = {
         'persistent_literals': sum(len(re.findall(r'unsafe fn __sand2_nat_literal_', p.read_text())) for p in GENERATED.rglob('*.rs')),
     },
     'runtime_optimization': {
+        'lungo_fork': 'wasm/sand2/vendor/{lungo,lungo-runtime,lungo-codegen}',
         'arithmetic': 'wasm/sand2/src/runtime_arithmetic.rs',
         'allocation': 'wasm/sand2/src/allocation_pool.rs',
-        'scope': 'Generic exact integer operations with arbitrary-precision fallback and bounded allocation reuse; no Rust physics',
-        'validation': 'Integer differential tests against the original runtime; allocator boundary tests; Lean C/native Rust/Wasm world-state comparisons',
+        'scope': 'Generic 64-bit tagged Obj (63-bit Nat, 63-bit signed Int), inline i128 MPZ, stack-buffered drop/apply, and bounded allocation reuse; no Rust physics',
+        'validation': 'Differential integer boundary tests against BigInt; allocator boundary tests; Lean C/native Rust/Wasm world-state comparisons',
     },
     'proofs': sorted(handwritten), 'audited_theorems_including_generated': len(audited),
     'trust': 'Lean kernel; standard propext, Quot.sound and Classical.choice only; no sorryAx or custom axioms',

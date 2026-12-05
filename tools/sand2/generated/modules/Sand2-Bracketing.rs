@@ -4,7 +4,7 @@
 // Source: lean/Sand2/Bracketing.lean:38:1
 pub(crate) unsafe extern "C" fn l_Sand2_drefineBracket(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj) -> Obj {
     'tail: loop {
-        let x_4: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_4: Obj = rt::lean_box_u64(0u64);
         let x_5: u8 = l_Nat_ddecEq(x_2, x_4);
         match x_5 {
             1 => {
@@ -13,7 +13,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drefineBracket(mut x_1: Obj, mut x_2: Ob
                 return x_3;
             }
             _ => {
-                let x_6: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_6: Obj = rt::lean_box_u64(1u64);
                 let x_7: Obj = l_Nat_dsub(x_2, x_6);
                 rt::lean_dec(x_2);
                 rt::lean_inc_ref(x_1);
@@ -63,7 +63,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtightenBracket(x_1: Obj, x_2: Obj) -> O
                 }
             }
             let x_9: Obj = l_Nat_dsub(x_4, x_3);
-            let x_10: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_10: Obj = rt::lean_box_u64(1u64);
             let x_11: Obj = l_Nat_dshiftRight(x_9, x_10);
             rt::lean_dec(x_9);
             let x_12: Obj = l_Nat_dadd(x_3, x_11);
@@ -128,7 +128,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtightenBracket(x_1: Obj, x_2: Obj) -> O
 // Lean: _private.Sand2.Bracketing.0.Sand2.refineBracket.match_1.splitter
 // Source: lean/Sand2/Bracketing.lean
 pub(crate) unsafe extern "C" fn l___private_dSand2_dBracketing_d0_dSand2_drefineBracket_dmatch__1_dsplitter(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
-    let x_6: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_6: Obj = rt::lean_box_u64(0u64);
     let x_7: u8 = l_Nat_ddecEq(x_2, x_6);
     match x_7 {
         1 => {
@@ -138,7 +138,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dBracketing_d0_dSand2_drefine
         }
         _ => {
             rt::lean_dec(x_4);
-            let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_9: Obj = rt::lean_box_u64(1u64);
             let x_10: Obj = l_Nat_dsub(x_2, x_9);
             let x_11: Obj = rt::lean_apply_2(x_5, x_10, x_3);
             return x_11;
@@ -159,7 +159,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dBracketing_d0_dSand2_drefine
 // Compiled from: _private.Sand2.Bracketing.0.Sand2.refineBracket.match_1.splitter
 // Source: lean/Sand2/Bracketing.lean
 pub(crate) unsafe extern "C" fn l___private_dSand2_dBracketing_d0_dSand2_drefineBracket_dmatch__1_dsplitter_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
-    let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: u8 = l_Nat_ddecEq(x_1, x_5);
     match x_6 {
         1 => {
@@ -169,7 +169,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dBracketing_d0_dSand2_drefine
         }
         _ => {
             rt::lean_dec(x_3);
-            let x_8: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_8: Obj = rt::lean_box_u64(1u64);
             let x_9: Obj = l_Nat_dsub(x_1, x_8);
             let x_10: Obj = rt::lean_apply_2(x_4, x_9, x_2);
             return x_10;

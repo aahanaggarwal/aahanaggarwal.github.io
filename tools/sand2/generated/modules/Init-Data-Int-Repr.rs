@@ -13,7 +13,7 @@ pub(crate) unsafe extern "C" fn l_Int_drepr(x_1: Obj) -> Obj {
         }
         _ => {
             let x_6: Obj = l_Int_dnatAbs(x_1);
-            let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_7: Obj = rt::lean_box_u64(1u64);
             let x_8: Obj = l_Nat_dsub(x_6, x_7);
             rt::lean_dec(x_6);
             let x_9: Obj = l_Int_drepr_d__closed__1();
@@ -32,7 +32,7 @@ pub(crate) unsafe extern "C" fn l_Int_drepr(x_1: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Repr.lean:14:1
 static C_l_Int_drepr_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Int_drepr_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

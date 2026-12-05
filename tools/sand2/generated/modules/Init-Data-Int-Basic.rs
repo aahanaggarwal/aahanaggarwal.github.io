@@ -4,7 +4,7 @@
 // Source: <lean>/Init/Data/Int/Basic.lean:152:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dadd(x_1: Obj, x_2: Obj) -> Obj {
-    let r: Obj = crate::runtime_arithmetic::lean_int_add(x_1, x_2);
+    let r: Obj = rt::intrinsics::lean_int_add(x_1, x_2);
     r
 }
 
@@ -20,7 +20,7 @@ pub(crate) unsafe extern "C" fn l_Int_ddecEq(x_1: Obj, x_2: Obj) -> u8 {
 // Source: <lean>/Init/Data/Int/Basic.lean:290:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_ddecLe(x_1: Obj, x_2: Obj) -> u8 {
-    let r: u8 = crate::runtime_arithmetic::lean_int_dec_le(x_1, x_2);
+    let r: u8 = rt::intrinsics::lean_int_dec_le(x_1, x_2);
     r
 }
 
@@ -28,7 +28,7 @@ pub(crate) unsafe extern "C" fn l_Int_ddecLe(x_1: Obj, x_2: Obj) -> u8 {
 // Source: <lean>/Init/Data/Int/Basic.lean:303:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_ddecLt(x_1: Obj, x_2: Obj) -> u8 {
-    let r: u8 = crate::runtime_arithmetic::lean_int_dec_lt(x_1, x_2);
+    let r: u8 = rt::intrinsics::lean_int_dec_lt(x_1, x_2);
     r
 }
 
@@ -37,7 +37,7 @@ pub(crate) unsafe extern "C" fn l_Int_ddecLt(x_1: Obj, x_2: Obj) -> u8 {
 // Source: <lean>/Init/Data/Int/Basic.lean:76:1
 static C_l_Int_dinstInhabited_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Int_dinstInhabited_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_1: Obj = rt::lean_box_u64(0u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -50,7 +50,7 @@ pub(crate) unsafe fn l_Int_dinstInhabited_d__closed__0() -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:174:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dmul(x_1: Obj, x_2: Obj) -> Obj {
-    let r: Obj = crate::runtime_arithmetic::lean_int_mul(x_1, x_2);
+    let r: Obj = rt::intrinsics::lean_int_mul(x_1, x_2);
     r
 }
 
@@ -58,7 +58,7 @@ pub(crate) unsafe extern "C" fn l_Int_dmul(x_1: Obj, x_2: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:317:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dnatAbs(x_1: Obj) -> Obj {
-    let r: Obj = crate::runtime_arithmetic::lean_nat_abs(x_1);
+    let r: Obj = rt::intrinsics::lean_nat_abs(x_1);
     r
 }
 
@@ -66,14 +66,14 @@ pub(crate) unsafe extern "C" fn l_Int_dnatAbs(x_1: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:108:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dneg(x_1: Obj) -> Obj {
-    let r: Obj = crate::runtime_arithmetic::lean_int_neg(x_1);
+    let r: Obj = rt::intrinsics::lean_int_neg(x_1);
     r
 }
 
 // Lean: Int.negOfNat
 // Source: <lean>/Init/Data/Int/Basic.lean:95:1
 pub(crate) unsafe extern "C" fn l_Int_dnegOfNat(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: u8 = l_Nat_ddecEq(x_1, x_2);
     match x_3 {
         1 => {
@@ -81,7 +81,7 @@ pub(crate) unsafe extern "C" fn l_Int_dnegOfNat(x_1: Obj) -> Obj {
             return x_4;
         }
         _ => {
-            let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_5: Obj = rt::lean_box_u64(1u64);
             let x_6: Obj = l_Nat_dsub(x_1, x_5);
             let x_7: Obj = l_Int_dnegSucc(x_6);
             return x_7;
@@ -108,7 +108,7 @@ pub(crate) unsafe extern "C" fn l_Int_dofNat(x_1: Obj) -> Obj {
 // Lean: Int.pow
 // Source: <lean>/Init/Data/Int/Basic.lean:394:1
 pub(crate) unsafe extern "C" fn l_Int_dpow(x_1: Obj, x_2: Obj) -> Obj {
-    let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_3: Obj = rt::lean_box_u64(0u64);
     let x_4: Obj = l_Int_dinstInhabited_d__closed__0();
     let x_5: u8 = l_Int_ddecLt(x_1, x_4);
     match x_5 {
@@ -120,7 +120,7 @@ pub(crate) unsafe extern "C" fn l_Int_dpow(x_1: Obj, x_2: Obj) -> Obj {
             return x_8;
         }
         _ => {
-            let x_9: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_9: Obj = rt::lean_box_u64(2u64);
             let x_10: Obj = l_Nat_dmod(x_2, x_9);
             let x_11: u8 = l_Nat_ddecEq(x_10, x_3);
             rt::lean_dec(x_10);
@@ -150,14 +150,14 @@ pub(crate) unsafe extern "C" fn l_Int_dpow(x_1: Obj, x_2: Obj) -> Obj {
 // Source: <lean>/Init/Data/Int/Basic.lean:197:1
 #[inline(always)]
 pub(crate) unsafe extern "C" fn l_Int_dsub(x_1: Obj, x_2: Obj) -> Obj {
-    let r: Obj = crate::runtime_arithmetic::lean_int_sub(x_1, x_2);
+    let r: Obj = rt::intrinsics::lean_int_sub(x_1, x_2);
     r
 }
 
 // Lean: Int.toNat
 // Source: <lean>/Init/Data/Int/Basic.lean:358:1
 pub(crate) unsafe extern "C" fn l_Int_dtoNat(x_1: Obj) -> Obj {
-    let x_2: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_2: Obj = rt::lean_box_u64(0u64);
     let x_3: Obj = l_Int_dinstInhabited_d__closed__0();
     let x_4: u8 = l_Int_ddecLt(x_1, x_3);
     match x_4 {

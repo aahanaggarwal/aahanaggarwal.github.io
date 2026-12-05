@@ -24,7 +24,7 @@ pub(crate) unsafe extern "C" fn l_Array_dreplicate(x_1: Obj, x_2: Obj, x_3: Obj)
 // Source: <lean>/Init/Data/Array/Basic.lean:333:3
 pub(crate) unsafe extern "C" fn l___private_dInit_dData_dArray_dBasic_d0_dArray_dofFn_dgo_d__redArg(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj) -> Obj {
     'tail: loop {
-        let x_5: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_5: Obj = rt::lean_box_u64(0u64);
         let x_6: u8 = l_Nat_ddecEq(x_4, x_5);
         match x_6 {
             1 => {
@@ -33,7 +33,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dArray_dBasic_d0_dArray_
                 return x_3;
             }
             _ => {
-                let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_7: Obj = rt::lean_box_u64(1u64);
                 let x_8: Obj = l_Nat_dsub(x_4, x_7);
                 rt::lean_dec(x_4);
                 let x_9: Obj = l_Nat_dsub(x_1, x_8);

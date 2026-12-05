@@ -16,14 +16,14 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dAccuracy_droundTo
                     return x_1;
                 }
                 1 => {
-                    let x_4: Obj = rt::nat::lean_usize_to_nat(2);
+                    let x_4: Obj = rt::lean_box_u64(2u64);
                     let x_5: Obj = l_Nat_dmod(x_1, x_4);
                     let x_6: Obj = l_Nat_dadd(x_1, x_5);
                     rt::lean_dec(x_5);
                     return x_6;
                 }
                 _ => {
-                    let x_7: Obj = rt::nat::lean_usize_to_nat(1);
+                    let x_7: Obj = rt::lean_box_u64(1u64);
                     let x_8: Obj = l_Nat_dadd(x_1, x_7);
                     return x_8;
                 }
@@ -35,10 +35,10 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dAccuracy_droundTo
 // Lean: Float.Model.UnpackedFloat.ExtendedMantissa.accuracy
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Round.lean:72:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_daccuracy(x_1: Obj) -> Obj {
-    let x_2: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<usize>());
+    let x_2: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<Obj>());
     match x_2 {
         0 => {
-            let x_3: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<usize>() + 1);
+            let x_3: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<Obj>() + 1);
             match x_3 {
                 0 => {
                     let x_4: Obj = rt::lean_box(0);
@@ -51,7 +51,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
             }
         }
         _ => {
-            let x_6: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<usize>() + 1);
+            let x_6: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<Obj>() + 1);
             match x_6 {
                 0 => {
                     let x_7: Obj = l_Float_dModel_dUnpackedFloat_dExtendedMantissa_daccuracy_d__closed__1();
@@ -119,8 +119,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
             let x_3: u8 = 0u8;
             let x_4: Obj = rt::lean_alloc_ctor(0, 1, 2);
             rt::lean_ctor_set(x_4, 0, x_1);
-            rt::lean_ctor_set_uint8(x_4, ::core::mem::size_of::<usize>(), x_3);
-            rt::lean_ctor_set_uint8(x_4, ::core::mem::size_of::<usize>() + 1, x_3);
+            rt::lean_ctor_set_uint8(x_4, ::core::mem::size_of::<Obj>(), x_3);
+            rt::lean_ctor_set_uint8(x_4, ::core::mem::size_of::<Obj>() + 1, x_3);
             return x_4;
         }
         _ => {
@@ -131,8 +131,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
                     let x_7: u8 = 1u8;
                     let x_8: Obj = rt::lean_alloc_ctor(0, 1, 2);
                     rt::lean_ctor_set(x_8, 0, x_1);
-                    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<usize>(), x_6);
-                    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<usize>() + 1, x_7);
+                    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<Obj>(), x_6);
+                    rt::lean_ctor_set_uint8(x_8, ::core::mem::size_of::<Obj>() + 1, x_7);
                     return x_8;
                 }
                 1 => {
@@ -140,16 +140,16 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
                     let x_10: u8 = 0u8;
                     let x_11: Obj = rt::lean_alloc_ctor(0, 1, 2);
                     rt::lean_ctor_set(x_11, 0, x_1);
-                    rt::lean_ctor_set_uint8(x_11, ::core::mem::size_of::<usize>(), x_9);
-                    rt::lean_ctor_set_uint8(x_11, ::core::mem::size_of::<usize>() + 1, x_10);
+                    rt::lean_ctor_set_uint8(x_11, ::core::mem::size_of::<Obj>(), x_9);
+                    rt::lean_ctor_set_uint8(x_11, ::core::mem::size_of::<Obj>() + 1, x_10);
                     return x_11;
                 }
                 _ => {
                     let x_12: u8 = 1u8;
                     let x_13: Obj = rt::lean_alloc_ctor(0, 1, 2);
                     rt::lean_ctor_set(x_13, 0, x_1);
-                    rt::lean_ctor_set_uint8(x_13, ::core::mem::size_of::<usize>(), x_12);
-                    rt::lean_ctor_set_uint8(x_13, ::core::mem::size_of::<usize>() + 1, x_12);
+                    rt::lean_ctor_set_uint8(x_13, ::core::mem::size_of::<Obj>(), x_12);
+                    rt::lean_ctor_set_uint8(x_13, ::core::mem::size_of::<Obj>() + 1, x_12);
                     return x_13;
                 }
             }
@@ -171,8 +171,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
 // Source: <lean>/Init/Data/Float/Model/Unpacked/Round.lean:96:1
 pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_dshiftRightOne(x_1: Obj) -> Obj {
     let x_2: Obj = rt::lean_ctor_get(x_1, 0);
-    let x_3: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<usize>());
-    let x_4: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<usize>() + 1);
+    let x_3: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<Obj>());
+    let x_4: u8 = rt::lean_ctor_get_uint8(x_1, ::core::mem::size_of::<Obj>() + 1);
     let mut x_6: Obj;
     let mut x_7: u8;
     'b5: {
@@ -192,14 +192,14 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
             }
         }
     }
-    let x_8: Obj = rt::nat::lean_usize_to_nat(2);
-    let x_9: Obj = rt::nat::lean_usize_to_nat(1);
+    let x_8: Obj = rt::lean_box_u64(2u64);
+    let x_9: Obj = rt::lean_box_u64(1u64);
     let x_10: Obj = l_Nat_dshiftRight(x_2, x_9);
     let mut x_12: u8;
     'b11: {
         let x_19: Obj = l_Nat_dmod(x_2, x_8);
         rt::lean_dec(x_2);
-        let x_20: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_20: Obj = rt::lean_box_u64(0u64);
         let x_21: u8 = l_Nat_ddecEq(x_19, x_20);
         rt::lean_dec(x_19);
         match x_21 {
@@ -228,13 +228,13 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
                     _ => {
                         let x_15: Obj = rt::lean_alloc_ctor(0, 1, 2);
                         rt::lean_ctor_set(x_15, 0, x_10);
-                        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<usize>() + 1, x_4);
+                        rt::lean_ctor_set_uint8(x_15, ::core::mem::size_of::<Obj>() + 1, x_4);
                         x_14 = x_15;
                         break 'b13;
                     }
                 }
             }
-            rt::lean_ctor_set_uint8(x_14, ::core::mem::size_of::<usize>(), x_12);
+            rt::lean_ctor_set_uint8(x_14, ::core::mem::size_of::<Obj>(), x_12);
             return x_14;
         }
         _ => {
@@ -254,8 +254,8 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dExtendedMantissa_
                     }
                 }
             }
-            rt::lean_ctor_set_uint8(x_17, ::core::mem::size_of::<usize>(), x_12);
-            rt::lean_ctor_set_uint8(x_17, ::core::mem::size_of::<usize>() + 1, x_3);
+            rt::lean_ctor_set_uint8(x_17, ::core::mem::size_of::<Obj>(), x_12);
+            rt::lean_ctor_set_uint8(x_17, ::core::mem::size_of::<Obj>() + 1, x_3);
             return x_17;
         }
     }
@@ -283,14 +283,14 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_droundWithAccuracy
     let x_14: Obj = rt::lean_ctor_get(x_12, 0);
     rt::lean_inc(x_14);
     rt::lean_dec(x_12);
-    let x_15: Obj = rt::nat::lean_usize_to_nat(0);
+    let x_15: Obj = rt::lean_box_u64(0u64);
     let x_16: u8 = l_Nat_ddecEq(x_14, x_15);
     match x_16 {
         0 => {
             let x_17: Obj = rt::lean_alloc_ctor(3, 2, 1);
             rt::lean_ctor_set(x_17, 0, x_14);
             rt::lean_ctor_set(x_17, 1, x_13);
-            rt::lean_ctor_set_uint8(x_17, 2 * ::core::mem::size_of::<usize>(), x_2);
+            rt::lean_ctor_set_uint8(x_17, 2 * ::core::mem::size_of::<Obj>(), x_2);
             return x_17;
         }
         _ => {
@@ -337,7 +337,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dshiftToTargetExpo
 // Source: <lean>/Init/Data/Nat/Basic.lean:78:25
 pub(crate) unsafe extern "C" fn l___private_dInit_dData_dNat_dBasic_d0_dNat_drepeatTR_dloop_d__at___dFloat_dModel_dUnpackedFloat_dshiftToExponent_dspec__0(mut x_1: Obj, mut x_2: Obj) -> Obj {
     'tail: loop {
-        let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_3: Obj = rt::lean_box_u64(0u64);
         let x_4: u8 = l_Nat_ddecEq(x_1, x_3);
         match x_4 {
             1 => {
@@ -345,7 +345,7 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dNat_dBasic_d0_dNat_drep
                 return x_2;
             }
             _ => {
-                let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_5: Obj = rt::lean_box_u64(1u64);
                 let x_6: Obj = l_Nat_dsub(x_1, x_5);
                 rt::lean_dec(x_1);
                 let x_7: Obj = l_Float_dModel_dUnpackedFloat_dExtendedMantissa_dshiftRightOne(x_2);

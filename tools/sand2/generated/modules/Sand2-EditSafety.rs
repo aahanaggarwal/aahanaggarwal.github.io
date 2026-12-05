@@ -130,7 +130,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dsafePair_d__boxed(x_1: Obj, x_2: Obj, x
 // Source: lean/Sand2/EditSafety.lean:8:1
 static C_l_Sand2_dsafePair_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dsafePair_d__closed__0__init() -> Obj {
-    let x_1: Obj = rt::nat::lean_usize_to_nat(27315);
+    let x_1: Obj = rt::lean_box_u64(27315u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }

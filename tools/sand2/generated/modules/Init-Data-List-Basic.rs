@@ -12,7 +12,7 @@ pub(crate) unsafe extern "C" fn l_List_drange(x_1: Obj) -> Obj {
 // Source: <lean>/Init/Data/List/Basic.lean:2105:3
 pub(crate) unsafe extern "C" fn l_List_drange_dloop(mut x_1: Obj, mut x_2: Obj) -> Obj {
     'tail: loop {
-        let x_3: Obj = rt::nat::lean_usize_to_nat(0);
+        let x_3: Obj = rt::lean_box_u64(0u64);
         let x_4: u8 = l_Nat_ddecEq(x_1, x_3);
         match x_4 {
             1 => {
@@ -20,7 +20,7 @@ pub(crate) unsafe extern "C" fn l_List_drange_dloop(mut x_1: Obj, mut x_2: Obj) 
                 return x_2;
             }
             _ => {
-                let x_5: Obj = rt::nat::lean_usize_to_nat(1);
+                let x_5: Obj = rt::lean_box_u64(1u64);
                 let x_6: Obj = l_Nat_dsub(x_1, x_5);
                 rt::lean_dec(x_1);
                 rt::lean_inc(x_6);

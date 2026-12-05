@@ -12,7 +12,7 @@ open Chemistry
 
 private def emptyGasParticle : Particle := makeParticle {} 0
 
-@[inline] def gasPacketAtTemp (height width i j : Nat) (source : Particle) (matter : Mixture) (t : Int) : Particle :=
+@[noinline] def gasPacketAtTemp (height width i j : Nat) (source : Particle) (matter : Mixture) (t : Int) : Particle :=
   let p := makeParticle matter 0
   let dm := p.mass
   let px := if source.px == 0 then 0 else source.vx*(dm : Int)

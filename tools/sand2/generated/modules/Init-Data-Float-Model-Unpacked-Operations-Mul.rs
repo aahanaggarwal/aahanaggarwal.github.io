@@ -43,7 +43,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                     let x_8: u8 = rt::lean_ctor_get_uint8(x_2, 0);
                     match x_8 {
                         0 => {
-                            let x_9: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_9: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             match x_9 {
                                 0 => {
@@ -75,7 +75,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                                     }
                                 }
                             }
-                            let x_14: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_14: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             let mut x_16: Obj;
                             'b15: {
@@ -141,7 +141,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                     let x_23: u8 = rt::lean_ctor_get_uint8(x_2, 0);
                     match x_23 {
                         0 => {
-                            let x_24: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_24: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             match x_24 {
                                 0 => {
@@ -173,7 +173,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                                     }
                                 }
                             }
-                            let x_29: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                            let x_29: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                             rt::lean_dec_ref(x_3);
                             let mut x_31: Obj;
                             'b30: {
@@ -199,7 +199,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
         _ => {
             match rt::lean_obj_tag(x_3) {
                 0 => {
-                    let x_34: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_34: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     rt::lean_dec_ref(x_2);
                     match x_34 {
                         0 => {
@@ -258,7 +258,7 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                     return x_3;
                 }
                 2 => {
-                    let x_44: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_44: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     rt::lean_dec_ref(x_2);
                     match x_44 {
                         0 => {
@@ -313,13 +313,13 @@ pub(crate) unsafe extern "C" fn l_Float_dModel_dUnpackedFloat_dmul(x_1: Obj, x_2
                     }
                 }
                 _ => {
-                    let x_54: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<usize>());
+                    let x_54: u8 = rt::lean_ctor_get_uint8(x_2, 2 * ::core::mem::size_of::<Obj>());
                     let x_55: Obj = rt::lean_ctor_get(x_2, 0);
                     rt::lean_inc(x_55);
                     let x_56: Obj = rt::lean_ctor_get(x_2, 1);
                     rt::lean_inc(x_56);
                     rt::lean_dec_ref(x_2);
-                    let x_57: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<usize>());
+                    let x_57: u8 = rt::lean_ctor_get_uint8(x_3, 2 * ::core::mem::size_of::<Obj>());
                     let x_58: Obj = rt::lean_ctor_get(x_3, 0);
                     rt::lean_inc(x_58);
                     let x_59: Obj = rt::lean_ctor_get(x_3, 1);

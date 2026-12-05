@@ -4,7 +4,7 @@
 // Source: <lean>/Init/Data/ByteArray/Extra.lean:15:1
 pub(crate) unsafe extern "C" fn l_ByteArray_dtoUInt64LE_x21_(x_1: Obj) -> u64 {
     let x_2: Obj = l_ByteArray_dsize(x_1);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(8);
+    let x_3: Obj = rt::lean_box_u64(8u64);
     let x_4: u8 = l_Nat_ddecEq(x_2, x_3);
     match x_4 {
         0 => {
@@ -13,48 +13,48 @@ pub(crate) unsafe extern "C" fn l_ByteArray_dtoUInt64LE_x21_(x_1: Obj) -> u64 {
             return x_6;
         }
         _ => {
-            let x_7: Obj = rt::nat::lean_usize_to_nat(7);
+            let x_7: Obj = rt::lean_box_u64(7u64);
             let x_8: u8 = l_ByteArray_dget_x21_(x_1, x_7);
             let x_9: u64 = l_UInt8_dtoUInt64(x_8);
             let x_10: u64 = 56u64;
             let x_11: u64 = l_UInt64_dshiftLeft(x_9, x_10);
-            let x_12: Obj = rt::nat::lean_usize_to_nat(6);
+            let x_12: Obj = rt::lean_box_u64(6u64);
             let x_13: u8 = l_ByteArray_dget_x21_(x_1, x_12);
             let x_14: u64 = l_UInt8_dtoUInt64(x_13);
             let x_15: u64 = 48u64;
             let x_16: u64 = l_UInt64_dshiftLeft(x_14, x_15);
             let x_17: u64 = l_UInt64_dlor(x_11, x_16);
-            let x_18: Obj = rt::nat::lean_usize_to_nat(5);
+            let x_18: Obj = rt::lean_box_u64(5u64);
             let x_19: u8 = l_ByteArray_dget_x21_(x_1, x_18);
             let x_20: u64 = l_UInt8_dtoUInt64(x_19);
             let x_21: u64 = 40u64;
             let x_22: u64 = l_UInt64_dshiftLeft(x_20, x_21);
             let x_23: u64 = l_UInt64_dlor(x_17, x_22);
-            let x_24: Obj = rt::nat::lean_usize_to_nat(4);
+            let x_24: Obj = rt::lean_box_u64(4u64);
             let x_25: u8 = l_ByteArray_dget_x21_(x_1, x_24);
             let x_26: u64 = l_UInt8_dtoUInt64(x_25);
             let x_27: u64 = 32u64;
             let x_28: u64 = l_UInt64_dshiftLeft(x_26, x_27);
             let x_29: u64 = l_UInt64_dlor(x_23, x_28);
-            let x_30: Obj = rt::nat::lean_usize_to_nat(3);
+            let x_30: Obj = rt::lean_box_u64(3u64);
             let x_31: u8 = l_ByteArray_dget_x21_(x_1, x_30);
             let x_32: u64 = l_UInt8_dtoUInt64(x_31);
             let x_33: u64 = 24u64;
             let x_34: u64 = l_UInt64_dshiftLeft(x_32, x_33);
             let x_35: u64 = l_UInt64_dlor(x_29, x_34);
-            let x_36: Obj = rt::nat::lean_usize_to_nat(2);
+            let x_36: Obj = rt::lean_box_u64(2u64);
             let x_37: u8 = l_ByteArray_dget_x21_(x_1, x_36);
             let x_38: u64 = l_UInt8_dtoUInt64(x_37);
             let x_39: u64 = 16u64;
             let x_40: u64 = l_UInt64_dshiftLeft(x_38, x_39);
             let x_41: u64 = l_UInt64_dlor(x_35, x_40);
-            let x_42: Obj = rt::nat::lean_usize_to_nat(1);
+            let x_42: Obj = rt::lean_box_u64(1u64);
             let x_43: u8 = l_ByteArray_dget_x21_(x_1, x_42);
             let x_44: u64 = l_UInt8_dtoUInt64(x_43);
             let x_45: u64 = 8u64;
             let x_46: u64 = l_UInt64_dshiftLeft(x_44, x_45);
             let x_47: u64 = l_UInt64_dlor(x_41, x_46);
-            let x_48: Obj = rt::nat::lean_usize_to_nat(0);
+            let x_48: Obj = rt::lean_box_u64(0u64);
             let x_49: u8 = l_ByteArray_dget_x21_(x_1, x_48);
             let x_50: u64 = l_UInt8_dtoUInt64(x_49);
             let x_51: u64 = l_UInt64_dlor(x_47, x_50);
@@ -108,8 +108,8 @@ pub(crate) unsafe fn l_ByteArray_dtoUInt64LE_x21__d__closed__2() -> Obj {
 static C_l_ByteArray_dtoUInt64LE_x21__d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_ByteArray_dtoUInt64LE_x21__d__closed__3__init() -> Obj {
     let x_1: Obj = l_ByteArray_dtoUInt64LE_x21__d__closed__2();
-    let x_2: Obj = rt::nat::lean_usize_to_nat(2);
-    let x_3: Obj = rt::nat::lean_usize_to_nat(21);
+    let x_2: Obj = rt::lean_box_u64(2u64);
+    let x_3: Obj = rt::lean_box_u64(21u64);
     let x_4: Obj = l_ByteArray_dtoUInt64LE_x21__d__closed__1();
     let x_5: Obj = l_ByteArray_dtoUInt64LE_x21__d__closed__0();
     let x_6: Obj = l_mkPanicMessageWithDecl(x_5, x_4, x_3, x_2, x_1);
