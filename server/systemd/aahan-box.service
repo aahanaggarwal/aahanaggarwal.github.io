@@ -1,0 +1,18 @@
+[Unit]
+Description=aahan.dev callybox Rust backend (ping, vitals, Tidbyt, guestbook, private hub)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/aahan/code/aahanaggarwal.github.io
+ExecStart=/home/aahan/code/aahanaggarwal.github.io/server/target/release/aahan-box
+Environment=AAHAN_BOX_CONFIG=/home/aahan/.config/aahan-box/config.json
+Environment=AAHAN_BOX_DATA_DIR=/home/aahan/.local/share/aahan-box
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

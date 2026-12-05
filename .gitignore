@@ -34,9 +34,11 @@ sand/pkg
 pong/pkg
 tron/pkg
 
-# Minification
+# Build output
 dist/
-tools/optimizer/target/
+tools/site-gen/target/
+server/target/
+.wrangler/
 
 # Project-local build toolchains and Sand Game 2 caches
 .tools/

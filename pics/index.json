@@ -1,188 +1,189 @@
 {
-    "base_url": "https://res.cloudinary.com/du0hvfp0k/image/upload",
-    "albums": [
-        {
-            "name": "chicago-2018",
-            "images": [
-                "v1763675002/chicago-2018/chicago-2018/1.jpg",
-                "v1763675003/chicago-2018/chicago-2018/2.jpg",
-                "v1763675004/chicago-2018/chicago-2018/3.jpg",
-                "v1763675007/chicago-2018/chicago-2018/4.jpg"
-            ]
-        },
-        {
-            "name": "grand-canyon-2021",
-            "images": [
-                "v1763675008/grand-canyon-2021/grand-canyon-2021/5.jpg",
-                "v1763675009/grand-canyon-2021/grand-canyon-2021/6.jpg",
-                "v1763675010/grand-canyon-2021/grand-canyon-2021/7.jpg",
-                "v1763675011/grand-canyon-2021/grand-canyon-2021/8.jpg"
-            ]
-        },
-        {
-            "name": "india-2023",
-            "images": [
-                "v1763675012/india-2023/india-2023/9.jpg",
-                "v1763675013/india-2023/india-2023/10.jpg",
-                "v1763675014/india-2023/india-2023/11.jpg",
-                "v1763675015/india-2023/india-2023/12.jpg",
-                "v1763675016/india-2023/india-2023/13.jpg",
-                "v1763675017/india-2023/india-2023/14.jpg",
-                "v1763675018/india-2023/india-2023/15.jpg",
-                "v1763675019/india-2023/india-2023/16.jpg",
-                "v1763675022/india-2023/india-2023/17.jpg"
-            ]
-        },
-        {
-            "name": "japan-2024",
-            "images": [
-                "v1763675023/japan-2024/japan-2024/18.jpg",
-                "v1763675025/japan-2024/japan-2024/19.jpg",
-                "v1763675026/japan-2024/japan-2024/20.jpg",
-                "v1763675027/japan-2024/japan-2024/21.jpg",
-                "v1763675028/japan-2024/japan-2024/22.jpg",
-                "v1763675029/japan-2024/japan-2024/23.jpg",
-                "v1763675030/japan-2024/japan-2024/24.jpg",
-                "v1763675031/japan-2024/japan-2024/25.jpg",
-                "v1763675032/japan-2024/japan-2024/26.jpg",
-                "v1763675033/japan-2024/japan-2024/27.jpg",
-                "v1763675034/japan-2024/japan-2024/28.jpg",
-                "v1763675035/japan-2024/japan-2024/29.jpg",
-                "v1763675037/japan-2024/japan-2024/30.jpg",
-                "v1763675038/japan-2024/japan-2024/31.jpg",
-                "v1763675040/japan-2024/japan-2024/32.jpg"
-            ]
-        },
-        {
-            "name": "kashmir-2017",
-            "images": [
-                "v1763675040/kashmir-2017/kashmir-2017/33.jpg",
-                "v1763675042/kashmir-2017/kashmir-2017/34.jpg",
-                "v1763675043/kashmir-2017/kashmir-2017/35.jpg",
-                "v1763675046/kashmir-2017/kashmir-2017/36.jpg",
-                "v1763675047/kashmir-2017/kashmir-2017/37.jpg",
-                "v1763675048/kashmir-2017/kashmir-2017/38.jpg"
-            ]
-        },
-        {
-            "name": "paris-2025",
-            "images": [
-                "v1763675049/paris-2025/paris-2025/39.jpg",
-                "v1763675051/paris-2025/paris-2025/40.jpg",
-                "v1763675051/paris-2025/paris-2025/41.jpg",
-                "v1763675053/paris-2025/paris-2025/42.jpg",
-                "v1763675056/paris-2025/paris-2025/43.jpg",
-                "v1763675057/paris-2025/paris-2025/44.jpg",
-                "v1763675058/paris-2025/paris-2025/45.jpg",
-                "v1763675059/paris-2025/paris-2025/46.jpg",
-                "v1763675061/paris-2025/paris-2025/47.jpg",
-                "v1763675062/paris-2025/paris-2025/48.jpg",
-                "v1763675062/paris-2025/paris-2025/49.jpg",
-                "v1763675063/paris-2025/paris-2025/50.jpg"
-            ]
-        },
-        {
-            "name": "sedona-2023",
-            "images": [
-                "v1763675064/sedona-2023/sedona-2023/51.jpg",
-                "v1763675065/sedona-2023/sedona-2023/52.jpg",
-                "v1763675066/sedona-2023/sedona-2023/53.jpg"
-            ]
-        },
-        {
-            "name": "washington-dc-2025",
-            "images": [
-                "v1763675067/washington-dc-2025/washington-dc-2025/54.jpg",
-                "v1763675068/washington-dc-2025/washington-dc-2025/55.jpg",
-                "v1763675069/washington-dc-2025/washington-dc-2025/56.jpg",
-                "v1763675070/washington-dc-2025/washington-dc-2025/57.jpg",
-                "v1763675070/washington-dc-2025/washington-dc-2025/58.jpg",
-                "v1763675071/washington-dc-2025/washington-dc-2025/59.jpg",
-                "v1763675072/washington-dc-2025/washington-dc-2025/60.jpg",
-                "v1763675072/washington-dc-2025/washington-dc-2025/61.jpg",
-                "v1763675074/washington-dc-2025/washington-dc-2025/62.jpg",
-                "v1763675074/washington-dc-2025/washington-dc-2025/63.jpg",
-                "v1763675075/washington-dc-2025/washington-dc-2025/64.jpg",
-                "v1763675076/washington-dc-2025/washington-dc-2025/65.jpg"
-            ]
-        },
-        {
-            "name": "yellowstone-2023",
-            "images": [
-                "v1763675076/yellowstone-2023/yellowstone-2023/66.jpg",
-                "v1763675077/yellowstone-2023/yellowstone-2023/67.jpg",
-                "v1763675078/yellowstone-2023/yellowstone-2023/68.jpg",
-                "v1763675080/yellowstone-2023/yellowstone-2023/69.jpg",
-                "v1763675081/yellowstone-2023/yellowstone-2023/70.jpg",
-                "v1763675082/yellowstone-2023/yellowstone-2023/71.jpg"
-            ]
-        },
-        {
-            "name": "rome-2025",
-            "images": [
-                "v1763675083/rome-2025/rome-2025/72.jpg",
-                "v1763675085/rome-2025/rome-2025/73.jpg",
-                "v1763675086/rome-2025/rome-2025/74.jpg",
-                "v1763675087/rome-2025/rome-2025/75.jpg",
-                "v1763675088/rome-2025/rome-2025/76.jpg",
-                "v1763675089/rome-2025/rome-2025/77.jpg",
-                "v1763675090/rome-2025/rome-2025/78.jpg",
-                "v1763675091/rome-2025/rome-2025/79.jpg",
-                "v1763675092/rome-2025/rome-2025/80.jpg",
-                "v1763675093/rome-2025/rome-2025/81.jpg",
-                "v1763675094/rome-2025/rome-2025/82.jpg",
-                "v1763675094/rome-2025/rome-2025/83.jpg"
-            ]
-        },
-        {
-            "name": "athens-2025",
-            "images": [
-                "v1765554898/athens-2025/athens-2025/84.jpg",
-                "v1765554899/athens-2025/athens-2025/85.jpg",
-                "v1765554900/athens-2025/athens-2025/86.jpg",
-                "v1765554902/athens-2025/athens-2025/87.jpg",
-                "v1765554903/athens-2025/athens-2025/88.jpg",
-                "v1765554904/athens-2025/athens-2025/89.jpg",
-                "v1765554906/athens-2025/athens-2025/90.jpg",
-                "v1765554907/athens-2025/athens-2025/91.jpg",
-                "v1765554909/athens-2025/athens-2025/92.jpg",
-                "v1765554910/athens-2025/athens-2025/93.jpg",
-                "v1765554912/athens-2025/athens-2025/94.jpg",
-                "v1765554913/athens-2025/athens-2025/95.jpg",
-                "v1765554914/athens-2025/athens-2025/96.jpg",
-                "v1765554914/athens-2025/athens-2025/97.jpg",
-                "v1765554916/athens-2025/athens-2025/98.jpg",
-                "v1765554917/athens-2025/athens-2025/99.jpg"
-            ]
-        },
-        {
-            "name": "tromso-2026",
-            "images": [
-                "v1774061984/tromso-2026/tromso-2026/100.jpg",
-                "v1774061985/tromso-2026/tromso-2026/101.jpg",
-                "v1774061986/tromso-2026/tromso-2026/102.jpg",
-                "v1774061986/tromso-2026/tromso-2026/103.jpg",
-                "v1774061988/tromso-2026/tromso-2026/104.jpg",
-                "v1774061989/tromso-2026/tromso-2026/105.jpg",
-                "v1774061990/tromso-2026/tromso-2026/106.jpg",
-                "v1774061991/tromso-2026/tromso-2026/107.jpg",
-                "v1774061992/tromso-2026/tromso-2026/108.jpg"
-            ]
-        },
-        {
-            "name": "london-2025",
-            "images": [
-                "v1774062014/london-2025/london-2025/109.jpg",
-                "v1774062015/london-2025/london-2025/110.jpg",
-                "v1774062017/london-2025/london-2025/111.jpg",
-                "v1774062018/london-2025/london-2025/112.jpg",
-                "v1774062019/london-2025/london-2025/113.jpg",
-                "v1774062020/london-2025/london-2025/114.jpg",
-                "v1774062021/london-2025/london-2025/115.jpg",
-                "v1774062022/london-2025/london-2025/116.jpg",
-                "v1774062023/london-2025/london-2025/117.jpg",
-                "v1774062024/london-2025/london-2025/118.jpg"
-            ]
-        }
-    ]
+  "base_url": "/media",
+  "total_bytes": 117870448,
+  "albums": [
+    {
+      "name": "chicago-2018",
+      "images": [
+        "chicago-2018/1.jpg",
+        "chicago-2018/2.jpg",
+        "chicago-2018/3.jpg",
+        "chicago-2018/4.jpg"
+      ]
+    },
+    {
+      "name": "grand-canyon-2021",
+      "images": [
+        "grand-canyon-2021/1.jpg",
+        "grand-canyon-2021/2.jpg",
+        "grand-canyon-2021/3.jpg",
+        "grand-canyon-2021/4.jpg"
+      ]
+    },
+    {
+      "name": "india-2023",
+      "images": [
+        "india-2023/1.jpg",
+        "india-2023/2.jpg",
+        "india-2023/3.jpg",
+        "india-2023/4.jpg",
+        "india-2023/5.jpg",
+        "india-2023/6.jpg",
+        "india-2023/7.jpg",
+        "india-2023/8.jpg",
+        "india-2023/9.jpg"
+      ]
+    },
+    {
+      "name": "japan-2024",
+      "images": [
+        "japan-2024/1.jpg",
+        "japan-2024/2.jpg",
+        "japan-2024/3.jpg",
+        "japan-2024/4.jpg",
+        "japan-2024/5.jpg",
+        "japan-2024/6.jpg",
+        "japan-2024/7.jpg",
+        "japan-2024/8.jpg",
+        "japan-2024/9.jpg",
+        "japan-2024/10.jpg",
+        "japan-2024/11.jpg",
+        "japan-2024/12.jpg",
+        "japan-2024/13.jpg",
+        "japan-2024/14.jpg",
+        "japan-2024/15.jpg"
+      ]
+    },
+    {
+      "name": "kashmir-2017",
+      "images": [
+        "kashmir-2017/1.jpg",
+        "kashmir-2017/2.jpg",
+        "kashmir-2017/3.jpg",
+        "kashmir-2017/4.jpg",
+        "kashmir-2017/5.jpg",
+        "kashmir-2017/6.jpg"
+      ]
+    },
+    {
+      "name": "paris-2025",
+      "images": [
+        "paris-2025/1.jpg",
+        "paris-2025/2.jpg",
+        "paris-2025/3.jpg",
+        "paris-2025/4.jpg",
+        "paris-2025/5.jpg",
+        "paris-2025/6.jpg",
+        "paris-2025/7.jpg",
+        "paris-2025/8.jpg",
+        "paris-2025/9.jpg",
+        "paris-2025/10.jpg",
+        "paris-2025/11.jpg",
+        "paris-2025/12.jpg"
+      ]
+    },
+    {
+      "name": "sedona-2023",
+      "images": [
+        "sedona-2023/1.jpg",
+        "sedona-2023/2.jpg",
+        "sedona-2023/3.jpg"
+      ]
+    },
+    {
+      "name": "washington-dc-2025",
+      "images": [
+        "washington-dc-2025/1.jpg",
+        "washington-dc-2025/2.jpg",
+        "washington-dc-2025/3.jpg",
+        "washington-dc-2025/4.jpg",
+        "washington-dc-2025/5.jpg",
+        "washington-dc-2025/6.jpg",
+        "washington-dc-2025/7.jpg",
+        "washington-dc-2025/8.jpg",
+        "washington-dc-2025/9.jpg",
+        "washington-dc-2025/10.jpg",
+        "washington-dc-2025/11.jpg",
+        "washington-dc-2025/12.jpg"
+      ]
+    },
+    {
+      "name": "yellowstone-2023",
+      "images": [
+        "yellowstone-2023/1.jpg",
+        "yellowstone-2023/2.jpg",
+        "yellowstone-2023/3.jpg",
+        "yellowstone-2023/4.jpg",
+        "yellowstone-2023/5.jpg",
+        "yellowstone-2023/6.jpg"
+      ]
+    },
+    {
+      "name": "rome-2025",
+      "images": [
+        "rome-2025/1.jpg",
+        "rome-2025/2.jpg",
+        "rome-2025/3.jpg",
+        "rome-2025/4.jpg",
+        "rome-2025/5.jpg",
+        "rome-2025/6.jpg",
+        "rome-2025/7.jpg",
+        "rome-2025/8.jpg",
+        "rome-2025/9.jpg",
+        "rome-2025/10.jpg",
+        "rome-2025/11.jpg",
+        "rome-2025/12.jpg"
+      ]
+    },
+    {
+      "name": "athens-2025",
+      "images": [
+        "athens-2025/1.jpg",
+        "athens-2025/2.jpg",
+        "athens-2025/3.jpg",
+        "athens-2025/4.jpg",
+        "athens-2025/5.jpg",
+        "athens-2025/6.jpg",
+        "athens-2025/7.jpg",
+        "athens-2025/8.jpg",
+        "athens-2025/9.jpg",
+        "athens-2025/10.jpg",
+        "athens-2025/11.jpg",
+        "athens-2025/12.jpg",
+        "athens-2025/13.jpg",
+        "athens-2025/14.jpg",
+        "athens-2025/15.jpg",
+        "athens-2025/16.jpg"
+      ]
+    },
+    {
+      "name": "tromso-2026",
+      "images": [
+        "tromso-2026/1.jpg",
+        "tromso-2026/2.jpg",
+        "tromso-2026/3.jpg",
+        "tromso-2026/4.jpg",
+        "tromso-2026/5.jpg",
+        "tromso-2026/6.jpg",
+        "tromso-2026/7.jpg",
+        "tromso-2026/8.jpg",
+        "tromso-2026/9.jpg"
+      ]
+    },
+    {
+      "name": "london-2025",
+      "images": [
+        "london-2025/1.jpg",
+        "london-2025/2.jpg",
+        "london-2025/3.jpg",
+        "london-2025/4.jpg",
+        "london-2025/5.jpg",
+        "london-2025/6.jpg",
+        "london-2025/7.jpg",
+        "london-2025/8.jpg",
+        "london-2025/9.jpg",
+        "london-2025/10.jpg"
+      ]
+    }
+  ]
 }

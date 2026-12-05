@@ -1,0 +1,26 @@
+<div id="tron-container">
+  <div id="tron-lobby">
+    <h1 class="tron-title decrypt-effect">TRON</h1>
+    <div id="tron-menu">
+      <button id="btn-local" type="button" class="tron-btn">LOCAL GAME</button>
+      <button id="btn-create" type="button" class="tron-btn">CREATE ROOM</button>
+      <div id="join-row">
+        <input id="room-input" type="text" maxlength="4" placeholder="CODE" autocomplete="off" spellcheck="false" />
+        <button id="btn-join" type="button" class="tron-btn">JOIN</button>
+      </div>
+    </div>
+    <div id="tron-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="tron-game" style="display:none;">
+    <div id="tron-scores">
+      <span id="p1-score" class="tron-p1">P1: 0</span>
+      <span id="tron-round"></span>
+      <span id="p2-score" class="tron-p2">P2: 0</span>
+    </div>
+    <canvas id="tron-canvas" width="800" height="600"></canvas>
+    <div id="tron-overlay"></div>
+    <div class="controls-hint" id="tron-controls"></div>
+  </div>
+  <button id="btn-leave" type="button" class="tron-btn" hidden>LEAVE ROOM</button>
+</div>

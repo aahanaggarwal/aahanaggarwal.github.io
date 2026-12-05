@@ -1,0 +1,16 @@
+[Unit]
+Description=Cloudflare Tunnel for callybox (box.aahan.dev -> 127.0.0.1:8780)
+After=network-online.target aahan-box.service
+Wants=aahan-box.service
+
+[Service]
+Type=simple
+EnvironmentFile=/home/aahan/.config/aahan-box/cloudflared.env
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate run
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

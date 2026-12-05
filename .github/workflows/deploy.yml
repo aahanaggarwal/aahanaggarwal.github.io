@@ -1,17 +1,12 @@
-name: Deploy to GitHub Pages
+name: Deploy aahan.dev
 
 on:
   push:
     branches: [ "master" ]
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
-  group: "pages"
+  group: "aahan-dev-deploy"
   cancel-in-progress: false
 
 jobs:
@@ -26,8 +21,20 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            wasm/target/
+            tools/site-gen/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('wasm/Cargo.lock', 'tools/site-gen/Cargo.lock') }}
+
       - name: Install wasm-pack
-        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+        run: command -v wasm-pack || curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
 
       - name: Build Wasm
         working-directory: wasm
@@ -37,21 +44,10 @@ jobs:
           wasm-pack build pong --target web --out-dir ../../pong/pkg
           wasm-pack build tron --target web --out-dir ../../tron/pkg
 
-
-      - name: Optimize Assets
-        run: cargo run --manifest-path tools/optimizer/Cargo.toml
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Test & Build Site (Rust site-gen)
+        run: |
+          cargo test --manifest-path tools/site-gen/Cargo.toml
+          cargo run --release --manifest-path tools/site-gen/Cargo.toml -- build
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
@@ -59,11 +55,3 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=aahan-dev --branch=master
-
-      - name: Purge Cloudflare edge cache
-        run: |
-          curl -sf -X POST \
-            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
-            -H "Content-Type: application/json" \
-            -d '{"purge_everything":true}' \
-            "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache"
