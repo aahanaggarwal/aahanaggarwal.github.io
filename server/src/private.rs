@@ -1,17 +1,16 @@
 use crate::r2::process_photo_to_webp;
+use crate::smtp::send_otp_email;
 use crate::AppState;
-use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
-use argon2::Argon2;
 use axum::body::Bytes;
 use axum::extract::{Path, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::{Html, IntoResponse, Json, Redirect, Response};
 use base64::Engine;
 use hmac::{Hmac, Mac};
-use rand_core::OsRng;
+use rand_core::{OsRng, RngCore};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
-use sha2::Sha256;
+use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -21,21 +20,16 @@ type HmacSha256 = Hmac<Sha256>;
 
 const SESSION_COOKIE: &str = "aahan_session";
 const SESSION_TTL_SECS: i64 = 30 * 24 * 3600;
-const MAX_LOGIN_FAILS: usize = 5;
-const LOGIN_WINDOW: Duration = Duration::from_secs(900);
+const OTP_TTL: Duration = Duration::from_secs(600);
+const MAX_OTP_SEND_PER_WINDOW: usize = 3;
+const MAX_OTP_VERIFY_FAILS: usize = 5;
+const RATE_WINDOW: Duration = Duration::from_secs(900);
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Role {
     Owner,
     Shared,
-}
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct UserAccount {
-    pub email: String,
-    pub role: Role,
-    pub password_hash: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -45,60 +39,119 @@ pub struct AuthUser {
     pub exp: i64,
 }
 
-pub struct LoginLimiter {
-    attempts: Mutex<HashMap<String, Vec<Instant>>>,
+struct PendingOtp {
+    code_hash: [u8; 32],
+    role: Role,
+    expires_at: Instant,
+    failed_attempts: usize,
 }
 
-impl LoginLimiter {
+pub struct OtpStore {
+    pending: Mutex<HashMap<String, PendingOtp>>,
+    send_limits: Mutex<HashMap<String, Vec<Instant>>>,
+    verify_limits: Mutex<HashMap<String, Vec<Instant>>>,
+}
+
+impl OtpStore {
     pub fn new() -> Self {
         Self {
-            attempts: Mutex::new(HashMap::new()),
+            pending: Mutex::new(HashMap::new()),
+            send_limits: Mutex::new(HashMap::new()),
+            verify_limits: Mutex::new(HashMap::new()),
         }
     }
 
-    pub fn is_locked(&self, ip: &str) -> bool {
-        let Ok(mut map) = self.attempts.lock() else {
+    pub fn allow_send(&self, key: &str) -> bool {
+        check_and_record(&self.send_limits, key, MAX_OTP_SEND_PER_WINDOW)
+    }
+
+    pub fn is_verify_locked(&self, ip: &str) -> bool {
+        let Ok(mut map) = self.verify_limits.lock() else {
             return true;
         };
         let now = Instant::now();
-        let entry = map.entry(ip.to_string()).or_default();
-        entry.retain(|t| now.duration_since(*t) < LOGIN_WINDOW);
-        entry.len() >= MAX_LOGIN_FAILS
+        let hits = map.entry(ip.to_string()).or_default();
+        hits.retain(|t| now.duration_since(*t) < RATE_WINDOW);
+        hits.len() >= MAX_OTP_VERIFY_FAILS
     }
 
-    pub fn record_failure(&self, ip: &str) {
-        if let Ok(mut map) = self.attempts.lock() {
-            let now = Instant::now();
-            let entry = map.entry(ip.to_string()).or_default();
-            entry.retain(|t| now.duration_since(*t) < LOGIN_WINDOW);
-            entry.push(now);
-        }
+    pub fn record_verify_fail(&self, ip: &str) {
+        let _ = check_and_record(&self.verify_limits, ip, MAX_OTP_VERIFY_FAILS + 1);
     }
 
-    pub fn clear(&self, ip: &str) {
-        if let Ok(mut map) = self.attempts.lock() {
+    pub fn clear_verify_fails(&self, ip: &str) {
+        if let Ok(mut map) = self.verify_limits.lock() {
             map.remove(ip);
         }
     }
+
+    pub fn issue(&self, email: &str, role: Role, secret: &str) -> String {
+        let code_num = OsRng.next_u32() % 1_000_000;
+        let code = format!("{code_num:06}");
+        let code_hash = hash_otp(secret, email, &code);
+        if let Ok(mut map) = self.pending.lock() {
+            map.insert(
+                email.to_string(),
+                PendingOtp {
+                    code_hash,
+                    role,
+                    expires_at: Instant::now() + OTP_TTL,
+                    failed_attempts: 0,
+                },
+            );
+        }
+        code
+    }
+
+    pub fn verify_and_consume(&self, email: &str, code: &str, secret: &str) -> Option<Role> {
+        let Ok(mut map) = self.pending.lock() else {
+            return None;
+        };
+        let entry = map.get_mut(email)?;
+        if Instant::now() > entry.expires_at {
+            map.remove(email);
+            return None;
+        }
+        let provided = hash_otp(secret, email, code);
+        if bool::from(provided.ct_eq(&entry.code_hash)) {
+            let role = entry.role.clone();
+            map.remove(email);
+            return Some(role);
+        }
+        entry.failed_attempts += 1;
+        if entry.failed_attempts >= MAX_OTP_VERIFY_FAILS {
+            map.remove(email);
+        }
+        None
+    }
 }
 
-pub fn hash_password(password: &str) -> anyhow::Result<String> {
-    let salt = SaltString::generate(&mut OsRng);
-    let argon2 = Argon2::default();
-    let hash = argon2
-        .hash_password(password.as_bytes(), &salt)
-        .map_err(|e| anyhow::anyhow!("Argon2 hash failed: {e}"))?
-        .to_string();
-    Ok(hash)
-}
-
-pub fn verify_password(password: &str, phc_hash: &str) -> bool {
-    let Ok(parsed) = PasswordHash::new(phc_hash) else {
+fn check_and_record(
+    lock: &Mutex<HashMap<String, Vec<Instant>>>,
+    key: &str,
+    limit: usize,
+) -> bool {
+    let Ok(mut map) = lock.lock() else {
         return false;
     };
-    Argon2::default()
-        .verify_password(password.as_bytes(), &parsed)
-        .is_ok()
+    let now = Instant::now();
+    let hits = map.entry(key.to_string()).or_default();
+    hits.retain(|t| now.duration_since(*t) < RATE_WINDOW);
+    if hits.len() >= limit {
+        return false;
+    }
+    hits.push(now);
+    true
+}
+
+fn hash_otp(secret: &str, email: &str, code: &str) -> [u8; 32] {
+    let mut hasher = Sha256::new();
+    hasher.update(secret.as_bytes());
+    hasher.update(b":otp:");
+    hasher.update(email.as_bytes());
+    hasher.update(b":");
+    hasher.update(code.as_bytes());
+    hasher.finalize().into()
 }
 
 pub fn sign_session(user: &AuthUser, secret: &str) -> anyhow::Result<String> {
@@ -134,6 +187,23 @@ pub fn verify_session(token: &str, secret: &str) -> Option<AuthUser> {
     Some(user)
 }
 
+fn role_for_email(email: &str, state: &AppState) -> Option<Role> {
+    if !state.config.owner_email.is_empty()
+        && email.eq_ignore_ascii_case(&state.config.owner_email)
+    {
+        return Some(Role::Owner);
+    }
+    if state
+        .config
+        .shared_emails
+        .iter()
+        .any(|e| e.eq_ignore_ascii_case(email))
+    {
+        return Some(Role::Shared);
+    }
+    None
+}
+
 fn verify_origin_secret(headers: &HeaderMap, state: &AppState) -> bool {
     let expected = state.config.origin_secret.as_bytes();
     if expected.is_empty() {
@@ -163,13 +233,14 @@ pub fn authenticate(headers: &HeaderMap, state: &AppState) -> Result<AuthUser, S
     if !verify_origin_secret(headers, state) {
         return Err(StatusCode::UNAUTHORIZED);
     }
-
     if let Some(tok) = read_cookie(headers, SESSION_COOKIE) {
         if let Some(user) = verify_session(&tok, &state.config.origin_secret) {
-            return Ok(user);
+            // Re-check allowlist so removing an email revokes access immediately
+            if role_for_email(&user.email, state).is_some() {
+                return Ok(user);
+            }
         }
     }
-
     Err(StatusCode::UNAUTHORIZED)
 }
 
@@ -181,15 +252,7 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
         return Redirect::to("/private/").into_response();
     }
 
-    let configured = !state.config.users.is_empty();
-    let notice = if configured {
-        ""
-    } else {
-        r#"<p class="err">No local passphrase configured yet.</p>"#
-    };
-
-    let html = format!(
-        r#"<!doctype html>
+    let html = r#"<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -199,8 +262,8 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" />
   <style>
-    * {{ box-sizing: border-box; }}
-    body {{
+    * { box-sizing: border-box; }
+    body {
       background: #0a0a0a;
       color: #00ff41;
       font-family: "Fira Code", monospace;
@@ -210,16 +273,16 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-    }}
-    body::before {{
+    }
+    body::before {
       content: " ";
       position: fixed;
       inset: 0;
       background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%);
       background-size: 100% 2px;
       pointer-events: none;
-    }}
-    .card {{
+    }
+    .card {
       width: 100%;
       max-width: 420px;
       border: 1px solid #00ff41;
@@ -228,16 +291,16 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
       background: rgba(10, 10, 10, 0.96);
       position: relative;
       z-index: 1;
-    }}
-    h1 {{
+    }
+    h1 {
       margin: 0 0 0.4rem 0;
       font-size: 1.5rem;
       letter-spacing: 0.1em;
       text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
-    }}
-    .sub {{ opacity: 0.65; font-size: 0.85rem; margin: 0 0 1.5rem 0; }}
-    label {{ display: block; font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.35rem; letter-spacing: 0.08em; }}
-    input {{
+    }
+    .sub { opacity: 0.65; font-size: 0.85rem; margin: 0 0 1.5rem 0; }
+    label { display: block; font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.35rem; letter-spacing: 0.08em; }
+    input {
       width: 100%;
       background: rgba(0, 255, 65, 0.05);
       border: 1px solid #00ff41;
@@ -247,12 +310,17 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
       padding: 0.6rem 0.75rem;
       margin-bottom: 1rem;
       outline: none;
-    }}
-    input:focus {{
+    }
+    input#code {
+      font-size: 1.4rem;
+      letter-spacing: 0.45em;
+      text-align: center;
+    }
+    input:focus {
       background: rgba(0, 255, 65, 0.12);
       box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
-    }}
-    button {{
+    }
+    button {
       width: 100%;
       background: transparent;
       border: 2px solid #00ff41;
@@ -263,82 +331,153 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
       letter-spacing: 0.12em;
       padding: 0.7rem 1rem;
       cursor: pointer;
-    }}
-    button:hover:not(:disabled) {{
+    }
+    button:hover:not(:disabled) {
       background: #00ff41;
       color: #0a0a0a;
       box-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
-    }}
-    button:disabled {{ opacity: 0.4; cursor: not-allowed; }}
-    #login-status {{ margin-top: 1rem; font-size: 0.85rem; min-height: 1.2em; }}
-    .err {{ color: #ff5555; }}
-    .back {{ display: inline-block; margin-top: 1.25rem; font-size: 0.85rem; color: #00ff41; opacity: 0.75; text-decoration: none; }}
-    .back:hover {{ opacity: 1; text-decoration: underline; }}
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .link-btn {
+      margin-top: 0.75rem;
+      border: none;
+      font-size: 0.8rem;
+      padding: 0.35rem;
+      opacity: 0.75;
+    }
+    .link-btn:hover { background: transparent; color: #00ff41; box-shadow: none; text-decoration: underline; opacity: 1; }
+    #login-status { margin-top: 1rem; font-size: 0.85rem; min-height: 1.2em; }
+    .err { color: #ff5555; }
+    .back { display: inline-block; margin-top: 1.25rem; font-size: 0.85rem; color: #00ff41; opacity: 0.75; text-decoration: none; }
+    .back:hover { opacity: 1; text-decoration: underline; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main class="card">
     <h1>// AUTHENTICATE</h1>
     <p class="sub">AAHAN.DEV PRIVATE TERMINAL</p>
-    {notice}
-    <form id="login-form">
-      <label for="email">IDENTITY</label>
-      <input id="email" name="email" type="email" value="aahan.aggarwal99@gmail.com" autocomplete="username" required />
-      <label for="password">PASSPHRASE</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" autofocus required />
-      <button type="submit" {disabled}>[ ENTER ]</button>
-      <div id="login-status" role="status" aria-live="polite"></div>
+
+    <form id="email-form">
+      <label for="email">EMAIL</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" autofocus required />
+      <button type="submit" id="send-btn">[ SEND CODE ]</button>
     </form>
+
+    <form id="code-form" hidden>
+      <label for="code">6-DIGIT CODE</label>
+      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required />
+      <button type="submit" id="verify-btn">[ VERIFY ]</button>
+      <button type="button" class="link-btn" id="back-email">Use a different email</button>
+    </form>
+
+    <div id="login-status" role="status" aria-live="polite"></div>
     <a class="back" href="/">&lt;&lt; Return to aahan.dev</a>
   </main>
   <script>
-    const form = document.getElementById("login-form");
+    const emailForm = document.getElementById("email-form");
+    const codeForm = document.getElementById("code-form");
+    const emailInput = document.getElementById("email");
+    const codeInput = document.getElementById("code");
+    const sendBtn = document.getElementById("send-btn");
+    const verifyBtn = document.getElementById("verify-btn");
     const st = document.getElementById("login-status");
-    form.addEventListener("submit", async (e) => {{
+    let activeEmail = "";
+
+    emailForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      st.textContent = "VERIFYING...";
+      activeEmail = emailInput.value.trim();
+      if (!activeEmail) return;
+      sendBtn.disabled = true;
       st.className = "";
-      try {{
-        const res = await fetch("/private/login", {{
+      st.textContent = "TRANSMITTING CODE...";
+      try {
+        const res = await fetch("/private/login/request", {
           method: "POST",
-          headers: {{ "Content-Type": "application/json" }},
-          body: JSON.stringify({{
-            email: document.getElementById("email").value.trim(),
-            password: document.getElementById("password").value
-          }})
-        }});
-        const data = await res.json().catch(() => ({{}}));
-        if (!res.ok) {{
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: activeEmail })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
           st.className = "err";
-          st.textContent = data.error || "ACCESS DENIED";
+          st.textContent = data.error || "REQUEST FAILED";
+          sendBtn.disabled = false;
           return;
-        }}
-        st.textContent = "ACCESS GRANTED.";
-        window.location.replace("/private/");
-      }} catch {{
+        }
+        emailForm.hidden = true;
+        codeForm.hidden = false;
+        codeInput.value = "";
+        codeInput.focus();
+        st.textContent = data.message || "CHECK YOUR EMAIL FOR A 6-DIGIT CODE.";
+      } catch {
         st.className = "err";
         st.textContent = "CONNECTION ERROR";
-      }}
-    }});
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+
+    codeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = codeInput.value.replace(/\D/g, "");
+      if (code.length !== 6) {
+        st.className = "err";
+        st.textContent = "ENTER ALL 6 DIGITS.";
+        return;
+      }
+      verifyBtn.disabled = true;
+      st.className = "";
+      st.textContent = "VERIFYING...";
+      try {
+        const res = await fetch("/private/login/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: activeEmail, code })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          st.className = "err";
+          st.textContent = data.error || "INVALID CODE";
+          verifyBtn.disabled = false;
+          return;
+        }
+        st.textContent = "ACCESS GRANTED.";
+        window.location.replace("/private/");
+      } catch {
+        st.className = "err";
+        st.textContent = "CONNECTION ERROR";
+        verifyBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("back-email").addEventListener("click", () => {
+      codeForm.hidden = true;
+      emailForm.hidden = false;
+      st.textContent = "";
+      emailInput.focus();
+    });
   </script>
 </body>
-</html>"#,
-        disabled = if configured { "" } else { "disabled" },
-    );
+</html>"#;
 
     Html(html).into_response()
 }
 
 #[derive(Deserialize)]
-pub struct LoginBody {
+pub struct OtpRequestBody {
     email: String,
-    password: String,
 }
 
-pub async fn login_submit(
+#[derive(Deserialize)]
+pub struct OtpVerifyBody {
+    email: String,
+    code: String,
+}
+
+pub async fn otp_request(
     State(state): State<Arc<AppState>>,
     headers: HeaderMap,
-    Json(body): Json<LoginBody>,
+    Json(body): Json<OtpRequestBody>,
 ) -> Response {
     if !verify_origin_secret(&headers, &state) {
         return (StatusCode::UNAUTHORIZED, Json(json!({ "error": "unauthorized" }))).into_response();
@@ -348,55 +487,104 @@ pub async fn login_submit(
         .get("cf-connecting-ip")
         .or_else(|| headers.get("x-forwarded-for"))
         .and_then(|v| v.to_str().ok())
-        .unwrap_or("local")
-        .to_string();
+        .unwrap_or("local");
 
-    if state.login_limiter.is_locked(&client_ip) {
+    let email = body.email.trim().to_lowercase();
+    if !email.contains('@') || email.len() > 254 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Enter a valid email address." })),
+        )
+            .into_response();
+    }
+
+    if !state.otp.allow_send(&format!("ip:{client_ip}"))
+        || !state.otp.allow_send(&format!("email:{email}"))
+    {
         return (
             StatusCode::TOO_MANY_REQUESTS,
-            Json(json!({ "error": "Too many attempts. Locked for 15 minutes." })),
+            Json(json!({ "error": "Too many code requests. Wait 15 minutes." })),
+        )
+            .into_response();
+    }
+
+    if let Some(role) = role_for_email(&email, &state) {
+        let code = state.otp.issue(&email, role, &state.config.origin_secret);
+        let smtp_path = state.smtp_config_path.clone();
+        let to_email = email.clone();
+        if let Err(err) = send_otp_email(&smtp_path, &to_email, &code).await {
+            eprintln!("OTP email delivery failed: {err}");
+            return (
+                StatusCode::BAD_GATEWAY,
+                Json(json!({ "error": "Email delivery failed. Try again shortly." })),
+            )
+                .into_response();
+        }
+    } else {
+        // Constant delay so unauthorized emails cannot be enumerated by timing
+        tokio::time::sleep(Duration::from_millis(350)).await;
+    }
+
+    (
+        StatusCode::OK,
+        Json(json!({
+            "ok": true,
+            "message": "If authorized, a 6-digit code was sent."
+        })),
+    )
+        .into_response()
+}
+
+pub async fn otp_verify(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Json(body): Json<OtpVerifyBody>,
+) -> Response {
+    if !verify_origin_secret(&headers, &state) {
+        return (StatusCode::UNAUTHORIZED, Json(json!({ "error": "unauthorized" }))).into_response();
+    }
+
+    let client_ip = headers
+        .get("cf-connecting-ip")
+        .or_else(|| headers.get("x-forwarded-for"))
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("local");
+
+    if state.otp.is_verify_locked(client_ip) {
+        return (
+            StatusCode::TOO_MANY_REQUESTS,
+            Json(json!({ "error": "Too many failed attempts. Locked for 15 minutes." })),
         )
             .into_response();
     }
 
     let email = body.email.trim().to_lowercase();
-    let matched = state
-        .config
-        .users
-        .iter()
-        .find(|u| u.email.eq_ignore_ascii_case(&email))
-        .cloned();
+    let code: String = body.code.chars().filter(|c| c.is_ascii_digit()).collect();
+    if code.len() != 6 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Enter a 6-digit code." })),
+        )
+            .into_response();
+    }
 
-    let password = body.password;
-    let verified = match matched {
-        Some(acc) => {
-            let hash = acc.password_hash.clone();
-            let ok = tokio::task::spawn_blocking(move || verify_password(&password, &hash))
-                .await
-                .unwrap_or(false);
-            if ok {
-                Some(acc)
-            } else {
-                None
-            }
-        }
-        None => None,
-    };
-
-    let Some(account) = verified else {
-        state.login_limiter.record_failure(&client_ip);
+    let Some(role) = state
+        .otp
+        .verify_and_consume(&email, &code, &state.config.origin_secret)
+    else {
+        state.otp.record_verify_fail(client_ip);
         tokio::time::sleep(Duration::from_millis(400)).await;
         return (
             StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Invalid credentials." })),
+            Json(json!({ "error": "Invalid or expired code." })),
         )
             .into_response();
     };
 
-    state.login_limiter.clear(&client_ip);
+    state.otp.clear_verify_fails(client_ip);
     let user = AuthUser {
-        email: account.email.to_lowercase(),
-        role: account.role,
+        email,
+        role,
         exp: chrono::Utc::now().timestamp() + SESSION_TTL_SECS,
     };
     let Ok(token) = sign_session(&user, &state.config.origin_secret) else {
@@ -665,10 +853,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn hashes_and_verifies_argon2_password() {
-        let hash = hash_password("correct-horse-battery-staple").unwrap();
-        assert!(verify_password("correct-horse-battery-staple", &hash));
-        assert!(!verify_password("wrong-password", &hash));
+    fn issues_verifies_and_consumes_single_use_otp() {
+        let store = OtpStore::new();
+        let code = store.issue("aahan.aggarwal99@gmail.com", Role::Owner, "sec");
+        assert_eq!(code.len(), 6);
+        assert!(store
+            .verify_and_consume("aahan.aggarwal99@gmail.com", "000000", "sec")
+            .is_none()
+            || code == "000000");
+        let role = store.verify_and_consume("aahan.aggarwal99@gmail.com", &code, "sec");
+        assert_eq!(role, Some(Role::Owner));
+        // Second use must fail
+        assert!(store
+            .verify_and_consume("aahan.aggarwal99@gmail.com", &code, "sec")
+            .is_none());
     }
 
     #[test]

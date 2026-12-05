@@ -1,6 +1,7 @@
 mod guestbook;
 mod private;
 mod r2;
+mod smtp;
 mod tidbyt;
 mod vitals;
 
@@ -11,7 +12,7 @@ use axum::response::{IntoResponse, Json};
 use axum::routing::{delete, get, post};
 use axum::Router;
 use guestbook::GuestbookStore;
-use private::{LoginLimiter, UserAccount};
+use private::OtpStore;
 use serde::Deserialize;
 use serde_json::json;
 use std::collections::HashMap;
@@ -26,9 +27,11 @@ pub struct BoxConfig {
     #[serde(default = "default_listen")]
     pub listen_addr: String,
     #[serde(default)]
-    pub origin_secret: String,
+    pub owner_email: String,
     #[serde(default)]
-    pub users: Vec<UserAccount>,
+    pub shared_emails: Vec<String>,
+    #[serde(default)]
+    pub origin_secret: String,
 }
 
 fn default_listen() -> String {
@@ -39,17 +42,19 @@ impl Default for BoxConfig {
     fn default() -> Self {
         Self {
             listen_addr: default_listen(),
+            owner_email: "aahan.aggarwal99@gmail.com".to_string(),
+            shared_emails: Vec::new(),
             origin_secret: String::new(),
-            users: Vec::new(),
         }
     }
 }
 
 pub struct AppState {
     pub config: BoxConfig,
+    pub smtp_config_path: PathBuf,
     pub vitals: VitalsReader,
     pub guestbook: GuestbookStore,
-    pub login_limiter: LoginLimiter,
+    pub otp: OtpStore,
     pub http: reqwest::Client,
 }
 
@@ -70,24 +75,13 @@ async fn main() -> Result<()> {
         std::fs::write(&args[3], &encoded.full_webp)?;
         return Ok(());
     }
-    if args.first().map(String::as_str) == Some("hash-password-file") && args.len() == 2 {
-        let pw = std::fs::read_to_string(&args[1])?;
-        let pw = pw.trim_end_matches(&['\r', '\n'][..]);
-        if pw.len() < 8 {
-            anyhow::bail!("Passphrase must be at least 8 characters.");
-        }
-        println!("{}", private::hash_password(pw)?);
-        return Ok(());
-    }
 
     let _ = rustls_rustcrypto::provider().install_default();
 
+    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
     let config_path = std::env::var("AAHAN_BOX_CONFIG")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            PathBuf::from(home).join(".config/aahan-box/config.json")
-        });
+        .unwrap_or_else(|_| PathBuf::from(&home).join(".config/aahan-box/config.json"));
 
     let config: BoxConfig = if config_path.is_file() {
         let raw = std::fs::read_to_string(&config_path)?;
@@ -96,12 +90,13 @@ async fn main() -> Result<()> {
         BoxConfig::default()
     };
 
+    let smtp_config_path = std::env::var("AAHAN_SMTP_CONFIG")
+        .map(PathBuf::from)
+        .unwrap_or_else(|_| PathBuf::from(&home).join(".config/callybox/email.json"));
+
     let data_dir = std::env::var("AAHAN_BOX_DATA_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| {
-            let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            PathBuf::from(home).join(".local/share/aahan-box")
-        });
+        .unwrap_or_else(|_| PathBuf::from(&home).join(".local/share/aahan-box"));
     std::fs::create_dir_all(&data_dir)?;
 
     let guestbook = GuestbookStore::open(&data_dir.join("guestbook.json"))?;
@@ -113,9 +108,10 @@ async fn main() -> Result<()> {
     let addr: SocketAddr = config.listen_addr.parse()?;
     let state = Arc::new(AppState {
         config,
+        smtp_config_path,
         vitals: VitalsReader::new(),
         guestbook,
-        login_limiter: LoginLimiter::new(),
+        otp: OtpStore::new(),
         http,
     });
 
@@ -127,7 +123,9 @@ async fn main() -> Result<()> {
         .route("/api/guestbook", get(api_guestbook_list).post(api_guestbook_post))
         .route("/private", get(private::hub_page))
         .route("/private/", get(private::hub_page))
-        .route("/private/login", get(private::login_page).post(private::login_submit))
+        .route("/private/login", get(private::login_page))
+        .route("/private/login/request", post(private::otp_request))
+        .route("/private/login/verify", post(private::otp_verify))
         .route("/private/logout", post(private::logout))
         .route("/private/api/guestbook/{id}", delete(private::delete_guestbook))
         .route("/private/api/pics/convert", post(private::convert_photo_webp))
