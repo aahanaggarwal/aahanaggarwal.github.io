@@ -1,9 +1,10 @@
 <main class="box-page">
-  <header>
+  <header class="page-header">
     <h1><span class="glitch decrypt-effect">Guestbook</span></h1>
+    <span class="page-meta">SIGNAL LOG · CALLYBOX</span>
   </header>
 
-  <section>
+  <section class="panel-card">
     <h2>// Transmit</h2>
     <form id="guestbook-form" class="guestbook-form">
       <div class="guestbook-row">
@@ -14,12 +15,12 @@
         <label for="gb-message">SIGNAL</label>
         <input id="gb-message" name="message" type="text" maxlength="280" placeholder="leave a transmission..." required />
       </div>
-      <button type="submit" class="tron-btn guestbook-submit">[ SEND ]</button>
+      <button type="submit" class="btn-terminal guestbook-submit">[ SEND ]</button>
       <div id="gb-status" role="status" aria-live="polite"></div>
     </form>
   </section>
 
-  <section>
+  <section class="panel-card">
     <h2>// Log</h2>
     <ul id="guestbook-list" class="guestbook-list">
       <li>Connecting to callybox...</li>

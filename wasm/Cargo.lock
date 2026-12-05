@@ -130,6 +130,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "mirror-wasm"
+version = "0.1.0"
+dependencies = [
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "nom"
 version = "1.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

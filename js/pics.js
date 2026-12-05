@@ -12,7 +12,7 @@ function renderAscii(img, canvas) {
   const displayH = img.clientHeight;
   if (displayW <= 0 || displayH <= 0) return;
 
-  const cols = 80;
+  const cols = 72;
   const renderedRatio = displayW / displayH;
   const rows = Math.max(1, Math.round(cols / renderedRatio));
 
@@ -49,7 +49,7 @@ function renderAscii(img, canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  ctx.fillStyle = "rgba(0, 0, 0, 0.9)";
+  ctx.fillStyle = "rgba(6, 9, 7, 0.92)";
   ctx.fillRect(0, 0, displayW, displayH);
   ctx.fillStyle = "#00ff41";
 
@@ -69,30 +69,38 @@ function renderAscii(img, canvas) {
   canvas.dataset.rendered = "1";
 }
 
-function wireGalleryItems(gallery, openModal) {
-  gallery.querySelectorAll(".ascii-container").forEach((wrapper) => {
-    if (wrapper.dataset.wired === "1") return;
-    wrapper.dataset.wired = "1";
-    const img = wrapper.querySelector("img");
-    const canvas = wrapper.querySelector(".ascii-canvas");
-    if (!img || !canvas) return;
+function wireGalleryItems(gallery, openAt) {
+  gallery.querySelectorAll("details").forEach((details) => {
+    const albumName = details.dataset.album || "";
+    const imgs = Array.from(details.querySelectorAll(".ascii-container img"));
+    const items = imgs.map((img) => ({
+      src: img.dataset.fullSrc || img.src,
+      alt: img.alt || "",
+      album: albumName,
+    }));
 
-    const triggerAscii = () => {
-      if (img.complete && img.naturalWidth > 0) {
-        renderAscii(img, canvas);
-      } else {
-        img.addEventListener("load", () => renderAscii(img, canvas), { once: true });
-      }
-    };
+    details.querySelectorAll(".ascii-container").forEach((wrapper, index) => {
+      if (wrapper.dataset.wired === "1") return;
+      wrapper.dataset.wired = "1";
+      const img = wrapper.querySelector("img");
+      const canvas = wrapper.querySelector(".ascii-canvas");
+      if (!img || !canvas) return;
 
-    wrapper.addEventListener("mouseenter", triggerAscii, { once: true });
-    img.addEventListener("click", () => {
-      openModal(img.dataset.fullSrc || img.src, img.alt);
+      const triggerAscii = () => {
+        if (img.complete && img.naturalWidth > 0) {
+          renderAscii(img, canvas);
+        } else {
+          img.addEventListener("load", () => renderAscii(img, canvas), { once: true });
+        }
+      };
+
+      wrapper.addEventListener("mouseenter", triggerAscii, { once: true });
+      img.addEventListener("click", () => openAt(items, index));
     });
   });
 }
 
-function buildGalleryDom(gallery, manifest, openModal) {
+function buildGalleryDom(gallery, manifest, openAt) {
   const albums = [...(manifest.albums || [])].sort((a, b) => {
     const ya = extractYear(a.name);
     const yb = extractYear(b.name);
@@ -102,17 +110,32 @@ function buildGalleryDom(gallery, manifest, openModal) {
     return yb - ya;
   });
 
-  // Preserve open state of any albums the user already expanded
   const openNames = new Set(
-    Array.from(gallery.querySelectorAll("details[open] > summary")).map((s) => s.textContent)
+    Array.from(gallery.querySelectorAll("details[open]")).map((d) => d.dataset.album)
   );
 
   const frag = document.createDocumentFragment();
   for (const album of albums) {
     const details = document.createElement("details");
+    details.dataset.album = album.name;
     if (openNames.has(album.name)) details.open = true;
+
     const summary = document.createElement("summary");
-    summary.textContent = album.name;
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "album-title";
+    const chev = document.createElement("span");
+    chev.className = "album-chevron";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "▸";
+    const nameText = document.createElement("span");
+    nameText.textContent = album.name;
+    titleSpan.append(chev, nameText);
+
+    const countSpan = document.createElement("span");
+    countSpan.className = "album-count";
+    countSpan.textContent = `${(album.images || []).length} PHOTOS`;
+    summary.append(titleSpan, countSpan);
+
     const imagesDiv = document.createElement("div");
     imagesDiv.className = "album-images";
 
@@ -125,6 +148,7 @@ function buildGalleryDom(gallery, manifest, openModal) {
       img.crossOrigin = "anonymous";
       img.src = `/media/thumbs/${file}`;
       img.dataset.fullSrc = `/media/full/${file}`;
+      img.dataset.album = album.name;
       img.alt = `${album.name} - ${file}`;
       const canvas = document.createElement("canvas");
       canvas.className = "ascii-canvas";
@@ -138,70 +162,104 @@ function buildGalleryDom(gallery, manifest, openModal) {
 
   gallery.innerHTML = "";
   gallery.appendChild(frag);
-  wireGalleryItems(gallery, openModal);
+  wireGalleryItems(gallery, openAt);
 }
 
 export function run() {
   const gallery = document.getElementById("gallery");
   const modal = document.getElementById("modal");
   const modalImg = document.getElementById("modal-img");
+  const modalCaption = document.getElementById("modal-caption");
   const closeBtn = document.getElementById("close-modal");
+  const prevBtn = document.getElementById("modal-prev");
+  const nextBtn = document.getElementById("modal-next");
   if (!gallery) return () => {};
 
-  let clearTimer = null;
   let resetSrcTimer = null;
   let stopped = false;
+  let currentItems = [];
+  let currentIndex = 0;
 
-  const openModal = (src, alt) => {
-    if (!modal || !modalImg) return;
-    clearTimeout(clearTimer);
+  const showCurrent = () => {
+    const item = currentItems[currentIndex];
+    if (!item || !modalImg) return;
+    modalImg.src = item.src;
+    modalImg.alt = item.alt;
+    if (modalCaption) {
+      const num = String(currentIndex + 1).padStart(2, "0");
+      const total = String(currentItems.length).padStart(2, "0");
+      modalCaption.textContent = `${num} / ${total}${item.album ? ` · ${item.album}` : ""}`;
+    }
+    const multi = currentItems.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+  };
+
+  const openAt = (items, index) => {
+    if (!modal || !modalImg || !items.length) return;
     clearTimeout(resetSrcTimer);
-    modalImg.src = src;
-    modalImg.alt = alt || "";
+    currentItems = items;
+    currentIndex = index;
+    showCurrent();
     modal.classList.add("show");
-    clearTimer = setTimeout(() => modal.classList.add("clear"), 600);
+  };
+
+  const step = (delta) => {
+    if (!currentItems.length) return;
+    currentIndex = (currentIndex + delta + currentItems.length) % currentItems.length;
+    showCurrent();
   };
 
   const closeModal = () => {
     if (!modal || !modalImg) return;
-    clearTimeout(clearTimer);
-    modal.classList.remove("show", "clear");
+    modal.classList.remove("show");
     resetSrcTimer = setTimeout(() => {
       if (!modal.classList.contains("show")) modalImg.src = "";
-    }, 300);
+    }, 240);
   };
 
   const onCloseClick = () => closeModal();
+  const onPrevClick = (e) => {
+    e.stopPropagation();
+    step(-1);
+  };
+  const onNextClick = (e) => {
+    e.stopPropagation();
+    step(1);
+  };
   const onModalClick = (e) => {
     if (e.target === modal) closeModal();
   };
   const onKeyDown = (e) => {
-    if (e.key === "Escape" && modal?.classList.contains("show")) {
-      closeModal();
-    }
+    if (!modal?.classList.contains("show")) return;
+    if (e.key === "Escape") closeModal();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
   };
 
   closeBtn?.addEventListener("click", onCloseClick);
+  prevBtn?.addEventListener("click", onPrevClick);
+  nextBtn?.addEventListener("click", onNextClick);
   modal?.addEventListener("click", onModalClick);
   document.addEventListener("keydown", onKeyDown);
 
-  wireGalleryItems(gallery, openModal);
+  wireGalleryItems(gallery, openAt);
 
-  // Refresh dynamically from R2 manifest so newly uploaded albums show immediately
   fetch("/media/index.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((manifest) => {
       if (!stopped && manifest && Array.isArray(manifest.albums) && manifest.albums.length > 0) {
-        buildGalleryDom(gallery, manifest, openModal);
+        buildGalleryDom(gallery, manifest, openAt);
       }
     })
     .catch(() => {});
 
   return () => {
     stopped = true;
-    clearTimeout(clearTimer);
     clearTimeout(resetSrcTimer);
     closeBtn?.removeEventListener("click", onCloseClick);
+    prevBtn?.removeEventListener("click", onPrevClick);
+    nextBtn?.removeEventListener("click", onNextClick);
     modal?.removeEventListener("click", onModalClick);
     document.removeEventListener("keydown", onKeyDown);
   };

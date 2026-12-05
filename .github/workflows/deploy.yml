@@ -43,6 +43,7 @@ jobs:
           wasm-pack build sand --target web --out-dir ../../sand/pkg
           wasm-pack build pong --target web --out-dir ../../pong/pkg
           wasm-pack build tron --target web --out-dir ../../tron/pkg
+          wasm-pack build mirror --target web --out-dir ../../mirror/pkg
 
       - name: Test & Build Site (Rust site-gen)
         run: |

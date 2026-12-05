@@ -11,7 +11,7 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Component, Path, PathBuf};
 use walkdir::WalkDir;
@@ -157,6 +157,16 @@ fn build_site() -> Result<()> {
             description: "Terminal signal log backed by callybox.",
             page_key: "guestbook",
             pause_circuit: false,
+            body_class: "",
+            extra_css: vec![],
+        },
+        PageSpec {
+            out_path: "mirror/index.html",
+            fragment_path: "site/pages/mirror.html",
+            title: "Mirror - Aahan Aggarwal",
+            description: "Real-time Rust and WebAssembly CRT webcam filter.",
+            page_key: "mirror",
+            pause_circuit: true,
             body_class: "",
             extra_css: vec![],
         },
@@ -312,32 +322,37 @@ fn render_shell(
 </head>
 <body class="{body_classes}">
   <nav id="top-nav" aria-label="Primary">
-    <div class="nav-logo"><a href="/">AAHAN.DEV</a></div>
+    <div class="nav-logo"><a href="/"><span class="nav-logo-dot" aria-hidden="true"></span>AAHAN.DEV</a></div>
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/pics/">Pics</a></li>
       <li class="dropdown">
-        <button type="button" class="dropbtn" aria-expanded="false" aria-haspopup="true">Tools</button>
+        <button type="button" class="dropbtn" aria-expanded="false" aria-haspopup="true">Tools <span class="drop-caret" aria-hidden="true">▾</span></button>
         <div class="dropdown-content">
-          <a href="/graph/">Graph</a>
-          <a href="/sand/">Sand</a>
-          <a href="/sand2/">Sand 2</a>
-          <a href="/pong/">Pong</a>
-          <a href="/tron/">Tron</a>
-          <a href="/tidbyt/">Tidbyt</a>
-          <a href="/guestbook/">Guestbook</a>
+          <a href="/graph/"><span>Graph</span><span class="nav-tag">WASM</span></a>
+          <a href="/sand/"><span>Sand</span><span class="nav-tag">WASM</span></a>
+          <a href="/sand2/"><span>Sand 2</span><span class="nav-tag">LEAN</span></a>
+          <a href="/pong/"><span>Pong</span><span class="nav-tag">WASM</span></a>
+          <a href="/tron/"><span>Tron</span><span class="nav-tag">LIVE</span></a>
+          <a href="/mirror/"><span>Mirror</span><span class="nav-tag">WASM</span></a>
+          <a href="/tidbyt/"><span>Tidbyt</span><span class="nav-tag">BOX</span></a>
+          <a href="/guestbook/"><span>Guestbook</span><span class="nav-tag">BOX</span></a>
         </div>
       </li>
     </ul>
   </nav>
-  <div id="hud-coords">X: 0000 Y: 0000</div>
-  <button id="hud-ping" type="button" hidden title="Click to toggle callybox vitals"></button>
-  <div id="hud-vitals" hidden></div>
-  <div id="hud-timer">SESSION: 00:00:00</div>
   <canvas id="circuit"></canvas>
   <div id="cursor"></div>
+  <div id="cursor-ring"></div>
   <div id="content" data-page="{page_key}" data-pause-circuit="{pause_attr}" data-body-class="{body_class}" data-page-css="{page_css_attr}">
     {content_html}
+  </div>
+  <div id="hud-vitals" hidden></div>
+  <div id="hud-coords">X: 0000 Y: 0000</div>
+  <button id="hud-ping" type="button" hidden title="Toggle callybox telemetry"></button>
+  <div id="hud-right">
+    <button id="hud-crt" type="button" title="Toggle CRT scanlines">CRT: ON</button>
+    <span id="hud-timer">SESSION: 00:00:00</span>
   </div>
   <script type="module" src="/js/main.js"></script>
 </body>
@@ -370,11 +385,14 @@ fn build_pics(main_css_href: &str) -> Result<()> {
         }
     });
 
+    let total_photos: usize = data.albums.iter().map(|a| a.images.len()).sum();
     let mut gallery = String::new();
     for album in &data.albums {
-        gallery.push_str("<details><summary>");
-        gallery.push_str(&escape_html(&album.name));
-        gallery.push_str(r#"</summary><div class="album-images">"#);
+        let count = album.images.len();
+        gallery.push_str(&format!(
+            r#"<details data-album="{name}"><summary><span class="album-title"><span class="album-chevron" aria-hidden="true">▸</span><span>{name}</span></span><span class="album-count">{count} PHOTOS</span></summary><div class="album-images">"#,
+            name = escape_html(&album.name),
+        ));
         for file in &album.images {
             let (thumb, full) = if data.base_url == "/media" {
                 (format!("/media/thumbs/{file}"), format!("/media/full/{file}"))
@@ -389,9 +407,10 @@ fn build_pics(main_css_href: &str) -> Result<()> {
                 (src.clone(), src)
             };
             gallery.push_str(&format!(
-                r#"<div class="ascii-container"><img loading="lazy" decoding="async" crossorigin="anonymous" src="{thumb}" data-full-src="{full}" alt="{alt}" /><canvas class="ascii-canvas"></canvas></div>"#,
+                r#"<div class="ascii-container"><img loading="lazy" decoding="async" crossorigin="anonymous" src="{thumb}" data-full-src="{full}" data-album="{album_attr}" alt="{alt}" /><canvas class="ascii-canvas"></canvas></div>"#,
                 thumb = escape_attr(&thumb),
                 full = escape_attr(&full),
+                album_attr = escape_attr(&album.name),
                 alt = escape_attr(&format!("{} - {}", album.name, file)),
             ));
         }
@@ -399,9 +418,21 @@ fn build_pics(main_css_href: &str) -> Result<()> {
     }
 
     let fragment = format!(
-        r#"<header><h1><span class="glitch decrypt-effect">Pictures</span></h1></header>
-<main><div id="gallery">{gallery}</div></main>
-<div id="modal"><span id="close-modal">&times;</span><img id="modal-img" alt="" /></div>"#
+        r#"<div class="page-shell">
+  <header class="page-header">
+    <h1><span class="glitch decrypt-effect">Pictures</span></h1>
+    <span class="page-meta">{albums} ALBUMS · {total_photos} PHOTOS</span>
+  </header>
+  <main><div id="gallery">{gallery}</div></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="close-modal" class="modal-btn" type="button" aria-label="Close">&times;</button>
+  <button id="modal-prev" class="modal-btn" type="button" aria-label="Previous photo">&lt;</button>
+  <img id="modal-img" alt="" />
+  <button id="modal-next" class="modal-btn" type="button" aria-label="Next photo">&gt;</button>
+  <div id="modal-caption"></div>
+</div>"#,
+        albums = data.albums.len(),
     );
 
     let html_doc = render_shell(
@@ -425,7 +456,7 @@ fn collect_asset_files() -> Result<Vec<PathBuf>> {
         .filter(|p| p.is_file())
         .collect();
 
-    let asset_dirs = ["js", "graph/pkg", "sand", "sand2", "pong", "tron"];
+    let asset_dirs = ["js", "graph/pkg", "sand", "sand2", "pong", "tron", "mirror"];
     for dir in asset_dirs {
         let root = Path::new(dir);
         if !root.is_dir() {
@@ -581,17 +612,57 @@ fn handle_http(mut stream: TcpStream) -> Result<()> {
     if reader.read_line(&mut request_line)? == 0 {
         return Ok(());
     }
+    let mut headers_raw = Vec::new();
+    let mut content_length: usize = 0;
     let mut line = String::new();
     loop {
         line.clear();
         if reader.read_line(&mut line)? == 0 || line == "\r\n" || line == "\n" {
             break;
         }
+        if let Some((k, v)) = line.split_once(':') {
+            if k.trim().eq_ignore_ascii_case("content-length") {
+                content_length = v.trim().parse().unwrap_or(0);
+            }
+        }
+        headers_raw.push(line.clone());
     }
 
     let mut parts = request_line.split_whitespace();
     let method = parts.next().unwrap_or("");
     let raw_target = parts.next().unwrap_or("/");
+
+    // Proxy /api/* and /private* to local aahan-box (127.0.0.1:8780) during local dev
+    if raw_target.starts_with("/api/") || raw_target == "/private" || raw_target.starts_with("/private/") {
+        let mut req_body = vec![0u8; content_length];
+        if content_length > 0 {
+            reader.read_exact(&mut req_body)?;
+        }
+        return proxy_local_box(&mut stream, method, raw_target, &headers_raw, &req_body);
+    }
+
+    // Proxy /media/* same-origin from live R2 CDN during local dev so /pics/ images
+    // and crossorigin="anonymous" ASCII hover canvases both work with zero CORS issues
+    if raw_target.starts_with("/media/") {
+        let url = format!("https://aahan.dev{raw_target}");
+        let output = std::process::Command::new("curl")
+            .args(["-fsSL", &url])
+            .output();
+        return match output {
+            Ok(out) if out.status.success() => {
+                let mime = if raw_target.ends_with(".json") {
+                    "application/json; charset=utf-8"
+                } else if raw_target.ends_with(".webp") {
+                    "image/webp"
+                } else {
+                    "image/jpeg"
+                };
+                write_response(&mut stream, 200, mime, &out.stdout, method == "HEAD")
+            }
+            _ => write_response(&mut stream, 404, "text/plain", b"Media not found", method == "HEAD"),
+        };
+    }
+
     if method != "GET" && method != "HEAD" {
         return write_response(&mut stream, 405, "text/plain", b"Method Not Allowed", method == "HEAD");
     }
@@ -612,6 +683,54 @@ fn handle_http(mut stream: TcpStream) -> Result<()> {
     let body = fs::read(&file_path).unwrap_or_else(|_| b"Not Found".to_vec());
     let mime = mime_for_path(&file_path);
     write_response(&mut stream, status, mime, &body, method == "HEAD")
+}
+
+fn proxy_local_box(
+    client: &mut TcpStream,
+    method: &str,
+    target: &str,
+    headers_raw: &[String],
+    req_body: &[u8],
+) -> Result<()> {
+    let Ok(mut upstream) = TcpStream::connect("127.0.0.1:8780") else {
+        return write_response(
+            client,
+            503,
+            "application/json; charset=utf-8",
+            br#"{"ok":false,"error":"local aahan-box offline"}"#,
+            method == "HEAD",
+        );
+    };
+
+    let origin_secret = std::env::var("HOME")
+        .ok()
+        .and_then(|h| fs::read_to_string(Path::new(&h).join(".config/aahan-box/config.json")).ok())
+        .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+        .and_then(|v| v.get("origin_secret")?.as_str().map(String::from))
+        .unwrap_or_default();
+
+    let mut req = format!("{method} {target} HTTP/1.1\r\nHost: 127.0.0.1:8780\r\nConnection: close\r\n");
+    if !origin_secret.is_empty() {
+        req.push_str(&format!("x-aahan-origin-secret: {origin_secret}\r\n"));
+    }
+    for h in headers_raw {
+        let lower = h.to_ascii_lowercase();
+        if lower.starts_with("host:") || lower.starts_with("connection:") {
+            continue;
+        }
+        req.push_str(h);
+    }
+    req.push_str("\r\n");
+    upstream.write_all(req.as_bytes())?;
+    if !req_body.is_empty() {
+        upstream.write_all(req_body)?;
+    }
+    upstream.flush()?;
+
+    let mut resp_bytes = Vec::new();
+    upstream.read_to_end(&mut resp_bytes)?;
+    client.write_all(&resp_bytes)?;
+    Ok(())
 }
 
 fn sanitize_url_path(req_path: &str) -> PathBuf {

@@ -41,6 +41,7 @@ if [ "${1:-}" != "--no-wasm" ]; then
     wasm-pack build "$ROOT/wasm/sand" --target web --out-dir "$ROOT/sand/pkg"
     wasm-pack build "$ROOT/wasm/pong" --target web --out-dir "$ROOT/pong/pkg"
     wasm-pack build "$ROOT/wasm/tron" --target web --out-dir "$ROOT/tron/pkg"
+    wasm-pack build "$ROOT/wasm/mirror" --target web --out-dir "$ROOT/mirror/pkg"
 fi
 
 echo "Building site with Rust site-gen..."

@@ -1,12 +1,15 @@
 <main class="box-page">
-  <header>
+  <header class="page-header">
     <h1><span class="glitch decrypt-effect">Tidbyt</span></h1>
+    <span class="page-meta">64 × 32 LED · CALLYBOX</span>
   </header>
 
   <section class="tidbyt-stage">
-    <div class="tidbyt-frame">
-      <img id="tidbyt-img" alt="Live 64x32 Tidbyt display" width="640" height="320" hidden />
-      <div id="tidbyt-placeholder">CONNECTING TO CALLYBOX...</div>
+    <div class="tidbyt-bezel">
+      <div class="tidbyt-frame">
+        <img id="tidbyt-img" alt="Live 64x32 Tidbyt display" width="640" height="320" hidden />
+        <div id="tidbyt-placeholder">CONNECTING TO CALLYBOX...</div>
+      </div>
     </div>
     <div class="tidbyt-meta" id="tidbyt-status" role="status" aria-live="polite">
       STATUS: CONNECTING...

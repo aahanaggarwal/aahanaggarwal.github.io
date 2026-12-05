@@ -1,0 +1,33 @@
+<main class="box-page mirror-page">
+  <header class="page-header">
+    <h1><span class="glitch decrypt-effect" data-text="MIRROR">Mirror</span></h1>
+    <span class="page-meta">RUST/WASM · 100% LOCAL IN BROWSER</span>
+  </header>
+
+  <section class="mirror-stage">
+    <div class="mirror-viewport">
+      <canvas id="mirror-canvas" width="640" height="480" hidden></canvas>
+      <pre id="mirror-text" hidden></pre>
+      <div id="mirror-idle">
+        <p>Camera feed stays 100% local in WebAssembly.</p>
+        <button id="mirror-start" type="button" class="btn-terminal">[ START CAMERA ]</button>
+      </div>
+    </div>
+
+    <div class="mirror-controls">
+      <div class="mirror-modes" role="group" aria-label="Filter mode">
+        <button type="button" class="mirror-mode active" data-mode="dither">DITHER</button>
+        <button type="button" class="mirror-mode" data-mode="edges">EDGES</button>
+        <button type="button" class="mirror-mode" data-mode="braille">BRAILLE</button>
+        <button type="button" class="mirror-mode" data-mode="ascii">ASCII</button>
+      </div>
+      <label class="mirror-slider-lbl">
+        LEVEL <input id="mirror-threshold" type="range" min="30" max="220" value="120" />
+      </label>
+      <button id="mirror-flip" type="button" class="mirror-action">FLIP: ON</button>
+      <button id="mirror-snap" type="button" class="mirror-action" disabled>SAVE PNG</button>
+      <button id="mirror-stop" type="button" class="mirror-action" hidden>STOP</button>
+    </div>
+    <div id="mirror-status" class="tidbyt-meta" role="status" aria-live="polite"></div>
+  </section>
+</main>

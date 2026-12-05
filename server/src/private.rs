@@ -1,5 +1,6 @@
 use crate::r2::process_photo_to_webp;
 use crate::smtp::send_otp_email;
+use crate::tidbyt::push_doodle_rgb;
 use crate::AppState;
 use axum::body::Bytes;
 use axum::extract::{Path, State};
@@ -262,98 +263,147 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" />
   <style>
+    :root {
+      --bg: #050806;
+      --accent: #00ff41;
+      --accent-bright: #5cff8d;
+      --cyan: #00f0ff;
+      --glow: rgba(0, 255, 65, 0.65);
+      --glow-subtle: rgba(0, 255, 65, 0.2);
+      --text: #dcffe6;
+      --text-strong: #f4fff7;
+      --muted: #76a885;
+      --border: rgba(0, 255, 65, 0.35);
+      --border-strong: rgba(0, 255, 65, 0.75);
+      --danger: #ff4d4d;
+    }
     * { box-sizing: border-box; }
     body {
-      background: #0a0a0a;
-      color: #00ff41;
-      font-family: "Fira Code", monospace;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Fira Code", ui-monospace, monospace;
+      font-size: 18px;
+      line-height: 1.7;
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      padding: 5.5rem clamp(1.5rem, 6vw, 5.5rem) 4rem;
     }
     body::before {
-      content: " ";
+      content: "";
       position: fixed;
       inset: 0;
-      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.25) 50%);
-      background-size: 100% 2px;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.24) 2px, rgba(0,0,0,0.24) 3px),
+        linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,255,65,0.015), rgba(0,200,255,0.03));
+      background-size: 100% 3px, 4px 100%;
       pointer-events: none;
+      opacity: 0.72;
+      z-index: 9990;
     }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.62) 100%);
+      pointer-events: none;
+      z-index: 9991;
+    }
+    .topnav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(5, 8, 6, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.55), 0 1px 12px var(--glow-subtle);
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1001;
+    }
+    .topnav a {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-shadow: 0 0 10px var(--glow-subtle);
+    }
+    .topnav a:hover { background: var(--accent); color: var(--bg); padding: 0.2rem 0.45rem; text-shadow: none; }
     .card {
-      width: 100%;
-      max-width: 420px;
-      border: 1px solid #00ff41;
-      box-shadow: 0 0 24px rgba(0, 255, 65, 0.25);
-      padding: 2rem;
-      background: rgba(10, 10, 10, 0.96);
+      max-width: 640px;
+      margin-top: 2rem;
       position: relative;
       z-index: 1;
     }
     h1 {
-      margin: 0 0 0.4rem 0;
-      font-size: 1.5rem;
-      letter-spacing: 0.1em;
-      text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+      margin: 0 0 0.5rem 0;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-shadow: 0 0 18px var(--glow), 0 0 36px rgba(0, 255, 65, 0.25);
     }
-    .sub { opacity: 0.65; font-size: 0.85rem; margin: 0 0 1.5rem 0; }
-    label { display: block; font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.35rem; letter-spacing: 0.08em; }
+    .sub { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.14em; margin: 0 0 2.25rem 0; border-bottom: 1px solid var(--border-strong); padding-bottom: 0.8rem; }
+    label { display: block; font-size: 0.9rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.12em; }
     input {
       width: 100%;
       background: rgba(0, 255, 65, 0.05);
-      border: 1px solid #00ff41;
-      color: #00ff41;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-strong);
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 0.6rem 0.75rem;
-      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 1.35rem;
       outline: none;
     }
     input#code {
-      font-size: 1.4rem;
-      letter-spacing: 0.45em;
+      font-size: 1.8rem;
+      letter-spacing: 0.5em;
       text-align: center;
+      color: var(--accent);
     }
     input:focus {
-      background: rgba(0, 255, 65, 0.12);
-      box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--glow-subtle);
     }
     button {
-      width: 100%;
       background: transparent;
-      border: 2px solid #00ff41;
-      color: #00ff41;
+      border: 2px solid var(--accent);
+      color: var(--accent);
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 0.75rem 1.75rem;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
     button:hover:not(:disabled) {
-      background: #00ff41;
-      color: #0a0a0a;
-      box-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 18px var(--glow);
     }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
     .link-btn {
-      margin-top: 0.75rem;
+      margin-left: 1rem;
       border: none;
-      font-size: 0.8rem;
-      padding: 0.35rem;
-      opacity: 0.75;
+      font-size: 0.9rem;
+      padding: 0.4rem;
+      color: var(--muted);
     }
-    .link-btn:hover { background: transparent; color: #00ff41; box-shadow: none; text-decoration: underline; opacity: 1; }
-    #login-status { margin-top: 1rem; font-size: 0.85rem; min-height: 1.2em; }
-    .err { color: #ff5555; }
-    .back { display: inline-block; margin-top: 1.25rem; font-size: 0.85rem; color: #00ff41; opacity: 0.75; text-decoration: none; }
-    .back:hover { opacity: 1; text-decoration: underline; }
+    .link-btn:hover { background: transparent; color: var(--accent); box-shadow: none; text-decoration: underline; }
+    #login-status { margin-top: 1.25rem; font-size: 1rem; min-height: 1.4em; color: var(--accent-bright); }
+    .err { color: var(--danger) !important; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
+  <nav class="topnav">
+    <a href="/">AAHAN.DEV</a>
+    <a href="/">HOME</a>
+  </nav>
   <main class="card">
     <h1>// AUTHENTICATE</h1>
     <p class="sub">AAHAN.DEV PRIVATE TERMINAL</p>
@@ -372,7 +422,6 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
     </form>
 
     <div id="login-status" role="status" aria-live="polite"></div>
-    <a class="back" href="/">&lt;&lt; Return to aahan.dev</a>
   </main>
   <script>
     const emailForm = document.getElementById("email-form");
@@ -688,7 +737,7 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
 
     let role_label = if is_owner { "OWNER" } else { "SHARED" };
     let html = format!(
-        r#"<!doctype html>
+        r##"<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -698,20 +747,103 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" />
   <style>
-    body {{ background:#0a0a0a; color:#00ff41; font-family:"Fira Code",monospace; margin:0; padding:2rem; max-width:900px; margin-inline:auto; }}
-    a {{ color:#00ff41; }}
-    .topbar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }}
-    .panel {{ border:1px solid #00ff41; padding:1rem 1.25rem; margin-top:1.5rem; box-shadow: 0 0 12px rgba(0,255,65,0.15); }}
-    .row {{ display:flex; gap:0.75rem; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; }}
-    input, button {{ background:#0a0a0a; color:#00ff41; border:1px solid #00ff41; font-family:inherit; padding:0.4rem 0.7rem; }}
-    button:hover:not(:disabled) {{ background:#00ff41; color:#0a0a0a; cursor:pointer; }}
+    :root {{
+      --bg: #050806;
+      --accent: #00ff41;
+      --glow: rgba(0, 255, 65, 0.65);
+      --glow-subtle: rgba(0, 255, 65, 0.2);
+      --text: #dcffe6;
+      --text-strong: #f4fff7;
+      --muted: #76a885;
+      --border: rgba(0, 255, 65, 0.35);
+      --border-strong: rgba(0, 255, 65, 0.75);
+    }}
+    * {{ box-sizing: border-box; }}
+    body {{
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Fira Code", ui-monospace, monospace;
+      font-size: 18px;
+      line-height: 1.75;
+      margin: 0;
+      min-height: 100vh;
+      padding: 5.5rem clamp(1.5rem, 6vw, 5.5rem) 4.5rem;
+    }}
+    body::before {{
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.24) 2px, rgba(0,0,0,0.24) 3px),
+        linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,255,65,0.015), rgba(0,200,255,0.03));
+      background-size: 100% 3px, 4px 100%;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 9990;
+    }}
+    body::after {{
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.62) 100%);
+      pointer-events: none;
+      z-index: 9991;
+    }}
+    .topnav {{
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: rgba(5, 8, 6, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.55), 0 1px 12px var(--glow-subtle);
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1001;
+    }}
+    .topnav a {{ color: var(--accent); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.16em; text-decoration: none; }}
+    .topnav a:hover {{ background: var(--accent); color: var(--bg); padding: 0.2rem 0.45rem; }}
+    .wrap {{ max-width: 1020px; position: relative; z-index: 1; }}
+    a {{ color: var(--accent); text-decoration: none; text-shadow: 0 0 8px var(--glow-subtle); padding: 0.05rem 0.15rem; }}
+    a:hover {{ background: var(--accent); color: var(--bg); text-shadow: none; box-shadow: 0 0 14px var(--glow); }}
+    h1 {{ margin: 0 0 0.5rem; color: var(--accent); font-size: clamp(2.4rem, 5.5vw, 3.8rem); text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 0 18px var(--glow), 0 0 36px rgba(0,255,65,0.25); }}
+    h2 {{ margin: 0 0 1.1rem; color: var(--accent); font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: 0.05em; border-bottom: 1px solid var(--border-strong); padding-bottom: 0.5rem; text-shadow: 0 0 10px var(--glow-subtle); }}
+    .topbar {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem; margin-bottom:2.75rem; }}
+    .panel {{ margin-bottom: 3rem; }}
+    .row {{ display:flex; gap:1rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap; max-width:720px; }}
+    .row label {{ min-width:95px; font-size:0.9rem; letter-spacing:0.1em; color:var(--accent); }}
+    input {{ flex:1; background:rgba(0,255,65,0.05); color:var(--text-strong); border:1.5px solid var(--border-strong); font-family:inherit; font-size:1rem; padding:0.6rem 0.85rem; outline:none; }}
+    input:focus {{ border-color:var(--accent); box-shadow: 0 0 14px var(--glow-subtle); }}
+    button {{ background:transparent; color:var(--accent); border:2px solid var(--accent); font-family:inherit; font-size:0.95rem; font-weight:700; letter-spacing:0.12em; padding:0.6rem 1.35rem; cursor:pointer; transition:all 0.15s ease; }}
+    button:hover:not(:disabled) {{ background:var(--accent); color:var(--bg); box-shadow:0 0 16px var(--glow); }}
     button:disabled {{ opacity:0.4; }}
-    .meta {{ opacity:0.75; font-size:0.9em; }}
-    ul {{ list-style:none; padding:0; }}
-    li {{ margin:0.4rem 0; display:flex; justify-content:space-between; gap:1rem; }}
+    .meta {{ color: var(--muted); font-size:0.98rem; margin:0 0 1rem 0; }}
+    ul {{ list-style-type: ">> "; padding-left:1.8rem; margin:0; }}
+    li {{ padding:0.35rem 0; display:flex; justify-content:space-between; align-items:center; gap:1rem; }}
+    .del-gb {{ padding: 0.25rem 0.65rem; font-size: 0.8rem; border-width: 1.5px; }}
+    .doodle-wrap {{ margin-top:1rem; display:flex; flex-direction:column; gap:1.1rem; }}
+    .doodle-bezel {{ background: linear-gradient(155deg, #17201a 0%, #090d0a 100%); border:1.5px solid var(--border-strong); border-radius:10px; padding:1.15rem; max-width:720px; box-shadow: 0 20px 55px rgba(0,0,0,0.8), 0 0 28px var(--glow-subtle); }}
+    #doodle-canvas {{ width:100%; height:auto; display:block; image-rendering:pixelated; touch-action:none; cursor:crosshair; border:2px solid #020402; }}
+    .doodle-tools {{ display:flex; flex-direction:column; gap:0.85rem; max-width:720px; }}
+    .doodle-palette {{ display:flex; flex-wrap:wrap; gap:0.55rem; }}
+    .swatch {{ width:34px; height:34px; padding:0; border:2px solid rgba(255,255,255,0.25); }}
+    .swatch.active {{ border-color:#fff; box-shadow:0 0 12px rgba(255,255,255,0.85); transform:scale(1.1); }}
+    .doodle-actions {{ display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem; }}
+    .doodle-size-lbl {{ font-size:0.9rem; color:var(--accent); display:inline-flex; align-items:center; gap:0.5rem; }}
+    select {{ background:#050806; color:var(--accent); border:1.5px solid var(--border-strong); font-family:inherit; font-size:0.95rem; padding:0.45rem 0.65rem; }}
+    @media (max-width: 768px) {{
+      body {{ font-size: 16px; padding: 4.5rem 1.1rem 3.5rem; }}
+    }}
   </style>
 </head>
 <body>
+  <nav class="topnav">
+    <a href="/">AAHAN.DEV</a>
+    <a href="/">HOME</a>
+  </nav>
+  <div class="wrap">
   <header class="topbar">
     <div>
       <h1>// PRIVATE HUB</h1>
@@ -730,8 +862,141 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
       <li><a href="/guestbook/">Guestbook</a></li>
     </ul>
   </section>
+
+  <section class="panel">
+    <h2>// Beam 64×32 Doodle to Physical Tidbyt</h2>
+    <p class="meta">Draw on the 64×32 LED grid (left-click draw, right-click erase). Shows once on your desk Tidbyt, then returns to your normal dashboard.</p>
+    <div class="doodle-wrap">
+      <div class="doodle-bezel">
+        <canvas id="doodle-canvas" width="640" height="320"></canvas>
+      </div>
+      <div class="doodle-tools">
+        <div id="doodle-palette" class="doodle-palette"></div>
+        <div class="doodle-actions">
+          <label class="doodle-size-lbl">BRUSH <select id="doodle-brush"><option value="1" selected>1px</option><option value="2">2px</option><option value="3">3px</option></select></label>
+          <button type="button" id="doodle-clear">[ CLEAR ]</button>
+          <button type="button" id="doodle-beam">[ BEAM TO TIDBYT ]</button>
+        </div>
+        <div id="doodle-status" class="meta" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
   {owner_sections}
   <script>
+    // --- 64x32 Tidbyt Pixel Doodle ---
+    (function initDoodle() {{
+      const canvas = document.getElementById("doodle-canvas");
+      const palEl = document.getElementById("doodle-palette");
+      const statusEl = document.getElementById("doodle-status");
+      if (!canvas || !palEl) return;
+      const ctx = canvas.getContext("2d");
+      const W = 64, H = 32, SCALE = 10;
+      const pixels = new Uint8Array(W * H * 3); // RGB initialized to black
+      const COLORS = [
+        "#00ff41", "#00f0ff", "#ff2a85", "#ffb84d",
+        "#ffffff", "#ff4444", "#a855f7", "#38bdf8",
+        "#fde047", "#4ade80", "#fb923c", "#000000"
+      ];
+      let activeColor = [0, 255, 65];
+      let drawing = false;
+      let eraseMode = false;
+
+      const hexToRgb = (hex) => [
+        parseInt(hex.slice(1, 3), 16),
+        parseInt(hex.slice(3, 5), 16),
+        parseInt(hex.slice(5, 7), 16),
+      ];
+
+      COLORS.forEach((hex, i) => {{
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch" + (i === 0 ? " active" : "");
+        btn.style.background = hex;
+        btn.title = hex === "#000000" ? "Eraser (Black)" : hex;
+        btn.addEventListener("click", () => {{
+          palEl.querySelectorAll(".swatch").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeColor = hexToRgb(hex);
+        }});
+        palEl.appendChild(btn);
+      }});
+
+      const render = () => {{
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, W * SCALE, H * SCALE);
+        for (let y = 0; y < H; y++) {{
+          for (let x = 0; x < W; x++) {{
+            const o = (y * W + x) * 3;
+            const r = pixels[o], g = pixels[o + 1], b = pixels[o + 2];
+            if (r || g || b) {{
+              ctx.fillStyle = `rgb(${{r}},${{g}},${{b}})`;
+              ctx.fillRect(x * SCALE + 1, y * SCALE + 1, SCALE - 2, SCALE - 2);
+            }} else {{
+              ctx.fillStyle = "#0e1510";
+              ctx.fillRect(x * SCALE + 1, y * SCALE + 1, SCALE - 2, SCALE - 2);
+            }}
+          }}
+        }}
+      }};
+
+      const paintAt = (e) => {{
+        const rect = canvas.getBoundingClientRect();
+        const cx = Math.floor(((e.clientX - rect.left) / rect.width) * W);
+        const cy = Math.floor(((e.clientY - rect.top) / rect.height) * H);
+        const brush = parseInt(document.getElementById("doodle-brush").value, 10) || 1;
+        const col = eraseMode ? [0, 0, 0] : activeColor;
+        const r = Math.floor(brush / 2);
+        for (let dy = -r; dy <= r; dy++) {{
+          for (let dx = -r; dx <= r; dx++) {{
+            const x = cx + dx, y = cy + dy;
+            if (x >= 0 && x < W && y >= 0 && y < H) {{
+              const o = (y * W + x) * 3;
+              pixels[o] = col[0]; pixels[o + 1] = col[1]; pixels[o + 2] = col[2];
+            }}
+          }}
+        }}
+        render();
+      }};
+
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+      canvas.addEventListener("pointerdown", (e) => {{
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        eraseMode = e.button === 2;
+        paintAt(e);
+      }});
+      canvas.addEventListener("pointermove", (e) => {{ if (drawing) paintAt(e); }});
+      canvas.addEventListener("pointerup", () => {{ drawing = false; }});
+      canvas.addEventListener("pointercancel", () => {{ drawing = false; }});
+
+      document.getElementById("doodle-clear").addEventListener("click", () => {{
+        pixels.fill(0);
+        render();
+        statusEl.textContent = "CLEARED.";
+      }});
+
+      document.getElementById("doodle-beam").addEventListener("click", async () => {{
+        statusEl.textContent = "BEAMING TO PHYSICAL TIDBYT...";
+        let bin = "";
+        for (let i = 0; i < pixels.length; i++) bin += String.fromCharCode(pixels[i]);
+        try {{
+          const res = await fetch("/private/api/tidbyt/doodle", {{
+            method: "POST",
+            headers: {{ "Content-Type": "application/json" }},
+            body: JSON.stringify({{ rgb_b64: btoa(bin) }})
+          }});
+          const data = await res.json().catch(() => ({{}}));
+          if (!res.ok) throw new Error(data.error || "Push failed");
+          statusEl.textContent = "BEAMED! LOOK AT YOUR TIDBYT.";
+        }} catch (err) {{
+          statusEl.textContent = "ERROR: " + err.message;
+        }}
+      }});
+
+      render();
+    }})();
+
     const form = document.getElementById("r2-upload-form");
     if (form) {{
       form.addEventListener("submit", async (e) => {{
@@ -758,8 +1023,9 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
       }});
     }});
   </script>
+  </div>
 </body>
-</html>"#,
+</html>"##,
         email = escape_html(&user.email),
     );
 
@@ -839,6 +1105,42 @@ pub async fn convert_photo_webp(
         })),
     )
         .into_response()
+}
+
+#[derive(Deserialize)]
+pub struct DoodleBody {
+    rgb_b64: String,
+}
+
+pub async fn push_tidbyt_doodle(
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    Json(body): Json<DoodleBody>,
+) -> impl IntoResponse {
+    // Allowed for both Owner and Shared (e.g. you + girlfriend!)
+    if let Err(code) = authenticate(&headers, &state) {
+        return (code, Json(json!({ "error": "unauthorized" }))).into_response();
+    }
+
+    let rgb = match base64::engine::general_purpose::STANDARD.decode(&body.rgb_b64) {
+        Ok(bytes) if bytes.len() == 64 * 32 * 3 => bytes,
+        _ => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({ "error": "expected 64x32 RGB pixel buffer (6144 bytes)" })),
+            )
+                .into_response();
+        }
+    };
+
+    match push_doodle_rgb(&state.http, &rgb).await {
+        Ok(()) => (StatusCode::OK, Json(json!({ "ok": true }))).into_response(),
+        Err(err) => (
+            StatusCode::BAD_GATEWAY,
+            Json(json!({ "error": err.to_string() })),
+        )
+            .into_response(),
+    }
 }
 
 fn escape_html(s: &str) -> String {

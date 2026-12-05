@@ -4,6 +4,7 @@ members = [
     "sand",
     "pong",
     "tron",
+    "mirror",
 ]
 resolver = "2"
 

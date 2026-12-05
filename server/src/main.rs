@@ -129,6 +129,7 @@ async fn main() -> Result<()> {
         .route("/private/logout", post(private::logout))
         .route("/private/api/guestbook/{id}", delete(private::delete_guestbook))
         .route("/private/api/pics/convert", post(private::convert_photo_webp))
+        .route("/private/api/tidbyt/doodle", post(private::push_tidbyt_doodle))
         .layer(DefaultBodyLimit::max(30 * 1024 * 1024))
         .with_state(state);
 

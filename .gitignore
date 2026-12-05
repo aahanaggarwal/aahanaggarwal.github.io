@@ -33,6 +33,7 @@ graph/pkg
 sand/pkg
 pong/pkg
 tron/pkg
+mirror/pkg
 
 # Build output
 dist/

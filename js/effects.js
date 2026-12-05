@@ -1,8 +1,8 @@
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+";
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/<>[]";
 const activeIntervals = new WeakMap();
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function runDecryptEffect(element) {
+export function runDecryptEffect(element, speed = 0.4, tickMs = 40) {
   if (!element) return;
   const originalText = element.dataset.originalText || element.textContent || "";
   if (!originalText.trim()) return;
@@ -27,7 +27,7 @@ export function runDecryptEffect(element) {
     element.textContent = originalText
       .split("")
       .map((ch, idx) => {
-        if (idx < iterations || ch === " ") return originalText[idx];
+        if (idx < iterations || ch === " " || ch === "/") return originalText[idx];
         return CHARS[Math.floor(Math.random() * CHARS.length)];
       })
       .join("");
@@ -38,14 +38,35 @@ export function runDecryptEffect(element) {
       activeIntervals.delete(element);
       return;
     }
-    iterations += 0.35;
-  }, 50);
+    iterations += speed;
+  }, tickMs);
 
   activeIntervals.set(element, id);
 }
 
 export function initDecryptEffects(root = document) {
-  root.querySelectorAll(".decrypt-effect").forEach(runDecryptEffect);
+  root.querySelectorAll(".decrypt-effect").forEach((el) => runDecryptEffect(el, 0.35, 45));
+
+  // Snappy cybernetic scramble on hover for links
+  root.querySelectorAll(".scramble-hover").forEach((el) => {
+    if (el.dataset.scrambleBound === "1") return;
+    el.dataset.scrambleBound = "1";
+    el.addEventListener("mouseenter", () => {
+      if (reducedMotion()) return;
+      runDecryptEffect(el, 0.85, 24);
+    });
+  });
+
+  // Trigger glitch burst when hovering hero glitch titles
+  root.querySelectorAll(".glitch").forEach((el) => {
+    if (el.dataset.glitchBound === "1") return;
+    el.dataset.glitchBound = "1";
+    el.addEventListener("mouseenter", () => {
+      if (reducedMotion()) return;
+      el.classList.add("active");
+      setTimeout(() => el.classList.remove("active"), 550);
+    });
+  });
 }
 
 export function initGlitchPulse() {
@@ -55,6 +76,6 @@ export function initGlitchPulse() {
     const title = document.querySelector("#content .glitch");
     if (!title) return;
     title.classList.add("active");
-    setTimeout(() => title.classList.remove("active"), 1000);
-  }, 4000);
+    setTimeout(() => title.classList.remove("active"), 650);
+  }, 4500);
 }
