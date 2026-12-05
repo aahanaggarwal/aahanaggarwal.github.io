@@ -140,13 +140,20 @@ export async function run() {
   };
 
   startBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (statusEl) statusEl.textContent = "CAMERA UNAVAILABLE IN THIS BROWSER / CONTEXT.";
+      return;
+    }
     if (statusEl) statusEl.textContent = "INITIALIZING WASM + CAMERA...";
     try {
-      wasm = await ensureWasm();
-      stream = await navigator.mediaDevices.getUserMedia({
+      // Request camera synchronously inside the user gesture (required by Safari) while WASM loads.
+      const mediaPromise = navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
         audio: false,
       });
+      const [wasmMod, mediaStream] = await Promise.all([ensureWasm(), mediaPromise]);
+      wasm = wasmMod;
+      stream = mediaStream;
       video.srcObject = stream;
       await video.play();
       running = true;

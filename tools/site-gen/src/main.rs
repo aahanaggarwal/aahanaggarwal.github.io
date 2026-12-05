@@ -52,7 +52,10 @@ struct Album {
 fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        None | Some("build") => build_site(),
+        None | Some("build") => {
+            let skip_sand2_check = args.iter().any(|a| a == "--skip-sand2-check");
+            build_site(skip_sand2_check)
+        }
         Some("serve") => {
             let port: u16 = args
                 .get(1)
@@ -60,13 +63,15 @@ fn main() -> Result<()> {
                 .unwrap_or(8000);
             serve_dist(port)
         }
-        Some(other) => bail!("Unknown subcommand '{other}'. Usage: site-gen [build | serve [port]]"),
+        Some(other) => bail!("Unknown subcommand '{other}'. Usage: site-gen [build [--skip-sand2-check] | serve [port]]"),
     }
 }
 
-fn build_site() -> Result<()> {
+fn build_site(skip_sand2_check: bool) -> Result<()> {
     let start = std::time::Instant::now();
-    verify_sand2_artifacts()?;
+    if !skip_sand2_check {
+        verify_sand2_artifacts()?;
+    }
 
     println!("Building aahan.dev into {DIST_DIR}/...");
     if Path::new(DIST_DIR).exists() {
@@ -74,9 +79,10 @@ fn build_site() -> Result<()> {
     }
     fs::create_dir_all(format!("{DIST_DIR}/assets"))?;
 
-    // 1. Content-hash & minify stylesheets
+    // 1. Content-hash & minify stylesheets + core JS modules
     let main_css_href = build_hashed_css(Path::new("style.css"), "style")?;
     let sand2_css_href = build_hashed_css(Path::new("sand2/style.css"), "sand2")?;
+    let main_js_href = build_hashed_js_dir(Path::new("js"))?;
 
     // 2. Render static fragment pages
     let pages = [
@@ -189,6 +195,7 @@ fn build_site() -> Result<()> {
             page.title,
             page.description,
             &main_css_href,
+            &main_js_href,
             &page.extra_css,
             page.page_key,
             page.pause_circuit,
@@ -199,7 +206,7 @@ fn build_site() -> Result<()> {
     }
 
     // 3. Pre-render Pics gallery from pics/index.json
-    build_pics(&main_css_href)?;
+    build_pics(&main_css_href, &main_js_href)?;
 
     // 4. Minify JS modules & copy static / WASM assets in parallel
     let asset_files = collect_asset_files()?;
@@ -278,11 +285,50 @@ fn build_hashed_css(src: &Path, stem: &str) -> Result<String> {
     Ok(format!("/assets/{file_name}"))
 }
 
+fn build_hashed_js_dir(src_dir: &Path) -> Result<String> {
+    let mut paths: Vec<PathBuf> = fs::read_dir(src_dir)
+        .with_context(|| format!("Failed to read JS dir {}", src_dir.display()))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_file() && p.extension().and_then(|s| s.to_str()) == Some("js"))
+        .collect();
+    paths.sort();
+
+    let mut minified_files: Vec<(String, Vec<u8>)> = Vec::with_capacity(paths.len());
+    let mut hasher = Sha256::new();
+    for path in &paths {
+        let name = path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .context("Invalid JS file name")?
+            .to_string();
+        let out = minify_js_bytes(path)?;
+        hasher.update(name.as_bytes());
+        hasher.update([0u8]);
+        hasher.update(&out);
+        minified_files.push((name, out));
+    }
+
+    let digest = hasher.finalize();
+    let mut hash = String::with_capacity(8);
+    for b in &digest[..4] {
+        hash.push_str(&format!("{b:02x}"));
+    }
+
+    let out_dir = Path::new(DIST_DIR).join("assets").join("js").join(&hash);
+    fs::create_dir_all(&out_dir)?;
+    for (name, bytes) in minified_files {
+        fs::write(out_dir.join(name), bytes)?;
+    }
+
+    Ok(format!("/assets/js/{hash}/main.js"))
+}
+
 #[allow(clippy::too_many_arguments)]
 fn render_shell(
     title: &str,
     description: &str,
     main_css_href: &str,
+    main_js_href: &str,
     extra_css: &[String],
     page_key: &str,
     pause_circuit: bool,
@@ -354,12 +400,13 @@ fn render_shell(
     <button id="hud-crt" type="button" title="Toggle CRT scanlines">CRT: ON</button>
     <span id="hud-timer">SESSION: 00:00:00</span>
   </div>
-  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="{main_js}"></script>
 </body>
 </html>"#,
         title = escape_html(title),
         description = escape_attr(description),
         main_css = escape_attr(main_css_href),
+        main_js = escape_attr(main_js_href),
         extra_links = extra_links,
         body_classes = escape_attr(&body_classes),
         page_key = escape_attr(page_key),
@@ -370,7 +417,7 @@ fn render_shell(
     )
 }
 
-fn build_pics(main_css_href: &str) -> Result<()> {
+fn build_pics(main_css_href: &str, main_js_href: &str) -> Result<()> {
     let raw = fs::read_to_string("pics/index.json").context("Missing pics/index.json")?;
     let mut data: PicsIndex = serde_json::from_str(&raw).context("Invalid pics/index.json")?;
 
@@ -439,6 +486,7 @@ fn build_pics(main_css_href: &str) -> Result<()> {
         "Pictures - Aahan Aggarwal",
         "Photo albums by Aahan Aggarwal.",
         main_css_href,
+        main_js_href,
         &[],
         "pics",
         false,
@@ -456,7 +504,7 @@ fn collect_asset_files() -> Result<Vec<PathBuf>> {
         .filter(|p| p.is_file())
         .collect();
 
-    let asset_dirs = ["js", "graph/pkg", "sand", "sand2", "pong", "tron", "mirror"];
+    let asset_dirs = ["graph/pkg", "sand", "sand2", "pong", "tron", "mirror"];
     for dir in asset_dirs {
         let root = Path::new(dir);
         if !root.is_dir() {
@@ -510,7 +558,7 @@ fn write_minified_html(dest: &Path, html_src: &str) -> Result<()> {
     Ok(())
 }
 
-fn minify_js_file(src: &Path, dest: &Path) -> Result<()> {
+fn minify_js_bytes(src: &Path) -> Result<Vec<u8>> {
     let source_text = fs::read_to_string(src)?;
     let allocator = Allocator::default();
     let source_type = SourceType::from_path(src)
@@ -520,8 +568,7 @@ fn minify_js_file(src: &Path, dest: &Path) -> Result<()> {
     let ret = Parser::new(&allocator, &source_text, source_type).parse();
     if !ret.errors.is_empty() {
         eprintln!("Warning: JS parse error in {}, copying raw", src.display());
-        fs::copy(src, dest)?;
-        return Ok(());
+        return Ok(source_text.as_bytes().to_vec());
     }
 
     let mut program = ret.program;
@@ -541,7 +588,12 @@ fn minify_js_file(src: &Path, dest: &Path) -> Result<()> {
         })
         .build(&program);
 
-    fs::write(dest, minified.source_text)?;
+    Ok(minified.source_text.into_bytes())
+}
+
+fn minify_js_file(src: &Path, dest: &Path) -> Result<()> {
+    let bytes = minify_js_bytes(src)?;
+    fs::write(dest, bytes)?;
     Ok(())
 }
 

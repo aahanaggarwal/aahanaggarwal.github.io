@@ -76,7 +76,7 @@ async function mountRouteModule(pageKey, mySeq) {
       mod = await import("/tron/main.js");
       break;
     case "mirror":
-      mod = await import("/mirror/main.js");
+      mod = await import("/mirror/main.js?v=2");
       break;
     default:
       return;
