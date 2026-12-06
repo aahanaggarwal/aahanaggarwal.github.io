@@ -15,6 +15,8 @@ export async function run() {
   const WIDTH = [36, 48, 72, 96].includes(requestedWidth) ? requestedWidth : 48;
   const HEIGHT = WIDTH * 2 / 3;
   el('materials').replaceChildren();
+  el('categories').replaceChildren();
+  el('hover').hidden = true;
   el('loading').hidden = false;
   el('loading').textContent = 'LOADING SIMULATION...';
   el('speed').textContent = 'Fast';
@@ -27,6 +29,10 @@ export async function run() {
   let api, animation, pointer = null, drawing = false, eraseStroke = false, lastPaint;
   let paused = false, speed = 1, brush = Number(el('brush').value), material, count = 0, view = Number(el('view').value);
   let MATERIALS = [];
+  let MATERIAL_COLORS = new Map();
+  let activeCategory = 'common';
+  let previewItem = null;
+  let lastInspectText = '';
   let activePointer = null;
   let lastTime = 0, accumulator = 0, frames = 0, statsTime = 0;
   let history = 0, seenFailures = 0n, accuracyLimit = false;
@@ -64,6 +70,24 @@ export async function run() {
       ctx.stroke();
     }
     el('empty-hint').hidden = count !== 0 || el('scene').value !== '0';
+    updateHover();
+  };
+  const updateHover = () => {
+    if (!api || accuracyLimit) { el('hover').hidden = true; return; }
+    if (!pointer) { el('hover').hidden = true; return; }
+    const cx = Math.min(WIDTH - 1, Math.max(0, Math.floor(pointer.x)));
+    const cy = Math.min(HEIGHT - 1, Math.max(0, Math.floor(pointer.y)));
+    const p = api.world_inspect(cx, cy);
+    const info = textResult(p, api.world_text_length());
+    if (!info) return;
+    if (info !== lastInspectText) {
+      lastInspectText = info;
+      el('inspect').textContent = info;
+      const name = info.split(' | ')[0];
+      el('hover-swatch').style.background = MATERIAL_COLORS.get(name) ?? '#0a0a0a';
+      el('hover-text').textContent = info;
+    }
+    el('hover').hidden = false;
   };
   const snapshot = () => {
     if (!api) return;
@@ -76,17 +100,53 @@ export async function run() {
     stopDrawing(); api?.world_free(); api = undefined;
     document.body.classList.remove('s2-active');
   };
-  const select = item => {
-    material = item;
-    root.querySelectorAll('[data-material]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.material) === item.id)));
-    el('eraser').setAttribute('aria-pressed', String(item.id === 0));
+  const showMaterialInfo = item => {
     el('selected-name').textContent = item.name;
     el('selected-type').textContent = item.type;
     el('selected-description').textContent = item.description;
     el('selected-swatch').style.background = item.color;
+  };
+  const select = item => {
+    material = item;
+    root.querySelectorAll('[data-material]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.material) === item.id)));
+    if (!previewItem) showMaterialInfo(item);
     root.style.setProperty('--selected-color', item.color);
   };
-  const eraser = {id: 0, name: 'Eraser', type: 'TOOL', color: '#dfa19a', description: 'Make room for your next idea. Right-click or hold Shift while drawing to erase, too.'};
+  const eraser = {id: 0, name: 'Eraser', type: 'TOOL', color: '#dfa19a', key: 'E', description: 'Make room for your next idea. Right-click or hold Shift while drawing to erase, too.'};
+  const COMMON_IDS = new Set([1, 2, 11, 6, 9, 5, 3, 4, 7, 8, 15, 20, 32, 16]);
+  const CATEGORIES = [
+    {id: 'common', label: 'Common', match: item => COMMON_IDS.has(item.id)},
+    {id: 'liquid', label: 'Liquids', match: item => item.type === 'LIQUID'},
+    {id: 'solid', label: 'Solids', match: item => item.type === 'SOLID' || item.type === 'BIOMASS'},
+    {id: 'powder', label: 'Powders', match: item => item.type === 'POWDER'},
+    {id: 'gas', label: 'Gases', match: item => item.type === 'GAS'},
+    {id: 'all', label: 'All', match: () => true},
+  ];
+  const makeMaterialButton = item => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 's2-material'; button.dataset.material = item.id;
+    button.setAttribute('aria-pressed', String(material && item.id === material.id));
+    button.setAttribute('aria-label', `${item.name}${item.key ? ` (${item.key})` : ''}`);
+    button.title = `${item.name} (${item.type}) — ${item.description}`;
+    const swatch = document.createElement('span');
+    swatch.className = 's2-swatch'; swatch.style.background = item.color; swatch.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span'); label.textContent = item.name;
+    button.append(swatch, label);
+    if (item.key) { const key = document.createElement('kbd'); key.textContent = item.key; button.append(key); }
+    on(button, 'click', () => select(item.id === 0 && material.id === 0 ? MATERIALS[0] : item));
+    on(button, 'pointerenter', () => { previewItem = item; showMaterialInfo(item); });
+    on(button, 'pointerleave', () => { previewItem = null; showMaterialInfo(material); });
+    on(button, 'focus', () => { previewItem = item; showMaterialInfo(item); });
+    on(button, 'blur', () => { previewItem = null; showMaterialInfo(material); });
+    return button;
+  };
+  const renderMaterials = () => {
+    const category = CATEGORIES.find(c => c.id === activeCategory) ?? CATEGORIES[0];
+    root.querySelectorAll('[data-category]').forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.category === category.id)));
+    el('materials').replaceChildren();
+    for (const item of MATERIALS.filter(category.match)) el('materials').append(makeMaterialButton(item));
+    el('materials').append(makeMaterialButton(eraser));
+  };
   const setPaused = value => {
     paused = value; accumulator = 0;
     if (!value) accuracyLimit = false;
@@ -144,20 +204,17 @@ export async function run() {
     api.world_new(WIDTH, HEIGHT);
     const cataloguePointer = api.world_catalogue();
     MATERIALS = JSON.parse(textResult(cataloguePointer, api.world_text_length())).map((item, index) => ({...item, color: `#${item.color.toString(16).padStart(6, '0')}`, key: index < 9 ? String(index + 1) : ''}));
+    MATERIAL_COLORS = new Map([['Air', '#0a0a0a'], ...MATERIALS.map(item => [item.name, item.color])]);
     material = MATERIALS[0];
-  for (const item of MATERIALS) {
-    const button = document.createElement('button');
-    button.type = 'button'; button.className = 's2-material'; button.dataset.material = item.id;
-    button.setAttribute('aria-pressed', String(item.id === material.id));
-    button.setAttribute('aria-label', `${item.name}${item.key ? ` (${item.key})` : ''}`);
-    const swatch = document.createElement('span');
-    swatch.className = 's2-swatch'; swatch.style.background = item.color; swatch.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span'); label.textContent = item.name;
-    const key = document.createElement('kbd'); key.textContent = item.key;
-    button.append(swatch, label, key);
-    on(button, 'click', () => select(item));
-    el('materials').append(button);
-  }
+    for (const category of CATEGORIES) {
+      const tab = document.createElement('button');
+      tab.type = 'button'; tab.className = 's2-category'; tab.role = 'tab'; tab.dataset.category = category.id;
+      tab.textContent = category.label;
+      tab.setAttribute('aria-selected', String(category.id === activeCategory));
+      on(tab, 'click', () => { activeCategory = category.id; renderMaterials(); });
+      el('categories').append(tab);
+    }
+    renderMaterials();
     select(material);
     el('loading').hidden = true;
     root.dataset.state = 'ready';
@@ -172,7 +229,6 @@ export async function run() {
       el('speed').setAttribute('aria-label', `Simulation playback: ${speed === 1 ? 'fast' : speed === .5 ? 'medium' : 'slow'} speed`);
     });
     on(el('brush'), 'input', event => setBrush(Number(event.target.value)));
-    on(el('eraser'), 'click', () => select(material.id === 0 ? MATERIALS[0] : eraser));
     on(el('undo'), 'click', undo);
     on(el('clear'), 'click', () => setScene('0'));
     on(el('scene'), 'change', event => setScene(event.target.value));
@@ -197,14 +253,13 @@ export async function run() {
       eraseStroke = event.button === 2 || event.shiftKey;
       lastPaint = undefined; paint();
     });
-    on(canvas, 'pointermove', event => { if (drawing && event.pointerId !== activePointer) return; pointer = location(event); if (drawing) paint(); });
+    on(canvas, 'pointermove', event => { if (drawing && event.pointerId !== activePointer) return; pointer = location(event); if (drawing) paint(); updateHover(); });
     on(canvas, 'pointerup', event => { if (event.pointerId !== activePointer) return; if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId); stopDrawing(); });
     on(canvas, 'pointercancel', event => { if (event.pointerId === activePointer) stopDrawing(); });
     on(canvas, 'lostpointercapture', event => { if (event.pointerId === activePointer) stopDrawing(); });
-    on(canvas, 'pointerleave', () => { if (!drawing) pointer = null; });
+    on(canvas, 'pointerleave', () => { if (!drawing) { pointer = null; el('hover').hidden = true; } });
     on(canvas, 'contextmenu', event => event.preventDefault());
-    on(canvas, 'wheel', event => { event.preventDefault(); setBrush(brush + (event.deltaY < 0 ? 1 : -1)); }, {passive: false});
-    on(window, 'blur', () => { stopDrawing(); pointer = null; });
+    on(window, 'blur', () => { stopDrawing(); pointer = null; el('hover').hidden = true; });
     on(document, 'visibilitychange', () => { stopDrawing(); lastTime = 0; accumulator = 0; });
     on(document, 'keydown', event => {
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable || event.metaKey || event.altKey) return;
@@ -239,7 +294,8 @@ export async function run() {
         if (accuracyLimit) {
           el('state').textContent = 'ACCURACY LIMIT';
           el('inspect').textContent = 'Physics paused because this scene exceeded the model’s accuracy limit. Undo, edit or clear the scene, then press Play to try again.';
-        } else if (pointer) { const p = api.world_inspect(Math.floor(pointer.x), Math.floor(pointer.y)); el('inspect').textContent = textResult(p, api.world_text_length()); }
+          el('hover').hidden = true;
+        }
         el('time').textContent = `${(Number(api.world_time_ms()) / 1000).toFixed(3)} s`;
         el('count').textContent = count.toLocaleString();
         el('fps').textContent = `${Math.min(240, Math.round(frames * 1000 / (time - statsTime)))} FPS · ${api.simulation_hz()} Hz`;

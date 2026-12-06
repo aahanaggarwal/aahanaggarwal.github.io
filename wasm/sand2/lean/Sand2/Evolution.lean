@@ -26,9 +26,9 @@ def normalize (i : Nat) : Physics width height Unit := do
     to mW/(m K). The capacity bound prevents a single face overshooting its
     pairwise sensible-heat equilibrium; phase plateaus absorb latent heat. -/
 def conductivitySI : Material → Int
-  | .metal => 80000 | .stone | .sand => 2000 | .glass | .obsidian => 1000
+  | .metal => 80000 | .moltenIron => 35000 | .stone | .sand => 2000 | .glass | .obsidian => 1000
   | .ice => 2200 | .water | .saltWater | .acid => 600 | .oil => 150
-  | .wood | .plant | .ember => 120 | .lava => 1500
+  | .wood | .plant => 120 | .ember => 1000 | .fire => 1500 | .lava => 1500 | .steam => 400
   | .salt => 6000 | .gunpowder | .ash => 100 | _ => 26
 
 /-- Volume-weighted parallel conductivity for a homogeneous water/air cell.
@@ -55,10 +55,15 @@ theorem other_condensed_species_retain_their_conductivity (p : Particle)
 
 def sensibleCapacity (p : Particle) : Int := max 1 (p.capacity+(p.matter.water : Int)*27686)
 
+/-- Interactive thermal transfer multiplier representing sub-grid convective
+    and radiative exchange so melting and boiling occur on a human-watchable
+    timescale while conserving energy identically. -/
+def thermalTransferScale : Nat := 300
+
 /-- The executed Fourier flux has the sign of the temperature difference and
     is bounded by one quarter of the smaller sensible capacity. -/
 def conductionFlux (ta tb ca cb k : Int) : Int :=
-  let amount := min (10000000*((ta-tb).natAbs*k.toNat)/ticksPerSecond)
+  let amount := min (10000000*thermalTransferScale*((ta-tb).natAbs*k.toNat)/ticksPerSecond)
     ((ta-tb).natAbs*(min ca cb).toNat/4)
   if ta >= tb then (amount : Int) else -(amount : Int)
 
@@ -70,7 +75,7 @@ theorem conduction_cannot_heat_the_hotter_cell (ta tb ca cb k : Int) (hot : ta >
 theorem conduction_cannot_cool_the_colder_cell (ta tb ca cb k : Int) (cold : ta < tb) :
     conductionFlux ta tb ca cb k <= 0 := by
   simp only [conductionFlux,show ¬ta >= tb by omega,↓reduceIte]
-  have nonneg := Int.natCast_nonneg (min (10000000*((ta-tb).natAbs*k.toNat)/ticksPerSecond) ((ta-tb).natAbs*(min ca cb).toNat/4))
+  have nonneg := Int.natCast_nonneg (min (10000000*thermalTransferScale*((ta-tb).natAbs*k.toNat)/ticksPerSecond) ((ta-tb).natAbs*(min ca cb).toNat/4))
   exact Int.neg_nonpos_of_nonneg nonneg
 
 theorem isothermal_cells_exchange_no_heat (t ca cb k : Int) : conductionFlux t t ca cb k = 0 := by
@@ -253,11 +258,14 @@ private def diffuseFreeVolume (height width i : Nat) (p : Particle) : Nat :=
     let h := thermalEnergy height width i p
     let liquid := liquidMatterFromInternalEnergy p h
     let lv := referenceLiquidVolume liquid
-    if lv >= cellVolume/2 then 0
+    let occ := if lv == 0 then 0 else lv*liquidBulkModulus/(liquidBulkModulus+p.mechanicalPressure-101325000)
+    if occ >= cellVolume then 0
     else
       let vapor := if p.matter.water == 0 then 0 else vaporWaterFromEnthalpy p h
-      if p.dryMass+18*(p.matter.water-vapor) > Chemistry.mass liquid+10000000 then 0
-      else cellVolume-(if lv == 0 then 0 else lv*liquidBulkModulus/(liquidBulkModulus+p.mechanicalPressure-101325000))
+      let cm := p.dryMass+18*(p.matter.water-vapor)
+      let lm := Chemistry.mass liquid
+      if cm > lm+100000000 && cm-lm > lm then 0
+      else cellVolume-occ
 
 @[noinline] def diffuse (i j : Nat) : Physics width height Unit :=
   Physics.pairOpt i j fun a b =>
@@ -382,6 +390,7 @@ def crossEdit (a b : Particle) (dx dy : Int) (stamp : Nat) : PairEdit a b :=
   thermochemicalStep
   let generation := (← Physics.getWorld).generation
   fluidStep
+  phaseSlipStep
   for y' in [:height] do
     let y := height-1-y'
     for x' in [:width] do

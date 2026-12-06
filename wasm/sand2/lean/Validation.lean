@@ -126,8 +126,8 @@ def main (args : List String) : IO Unit := do
   check "a tiny cool parcel with both liquid and vapor is still labeled water"
     (gasCell h w i wet && wetVapor > 0 && wetVapor < wet.matter.water &&
      labelAt h w i wet == .water && temperature h w i wet < 2000)
-  check "pure gaseous water has the same normal-view color as clear air"
-    (normalMaterialColor .steam == materialColor .empty)
+  check "water vapor is visible in the normal view"
+    (normalMaterialColor .steam == materialColor .steam)
   let fresh := paintSimulation (newSimulation 48 32) 20 7 4 2
   let freshBudget := auditSimulation fresh
   let mut evolved := fresh

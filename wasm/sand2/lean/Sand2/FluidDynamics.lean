@@ -74,6 +74,37 @@ def mixtureRequestFast (m : Mixture) (fraction : Nat) : Mixture :=
     (volume facePressure : Nat) : Particle :=
   fluidPacketFrom height width i j source (makeParticle matter 0) volume facePressure
 
+/-- Exact phase-separated internal energy for a transferred packet at temperature t.
+    Keeps vapor latent heat with vapor molecules, liquid fusion energy with liquid
+    water, and mineral fusion energy with the actual molten iron/silica counts so
+    phase-preferential transport never over-subtracts latent heat on a plateau. -/
+@[inline] def packetInternalEnergy (q : Particle) (vapWater liqWater moltenFe moltenSi : Nat) (t : Int) : Int :=
+  let mFe := min q.matter.iron moltenFe
+  let mSi := min q.matter.silica moltenSi
+  let dry := q.capacity*t +
+    (if mFe == 0 then 0 else ((mFe*56*24700000 : Nat) : Int)) +
+    (if mSi == 0 then 0 else ((mSi*60*15000000 : Nat) : Int))
+  if q.matter.water == 0 then dry
+  else
+    let lw := min q.matter.water liqWater
+    let vw := min (q.matter.water-lw) vapWater
+    let iw := q.matter.water-lw-vw
+    let waterE :=
+      (if lw == 0 then 0 else ((lw*18*33400000 : Nat) : Int) + (lw : Int)*75240*t) +
+      (if vw == 0 then 0 else ((vw*4829103090 : Nat) : Int) + (vw : Int)*27686*t) +
+      (if iw == 0 then 0 else (iw : Int)*37800*t)
+    dry+waterE
+
+@[inline] def phasePacketFrom (height width i j : Nat) (source q : Particle)
+    (vapWater liqWater moltenFe moltenSi : Nat) (t : Int) (volume facePressure : Nat) : Particle :=
+  let dm := q.mass
+  let px := if source.px == 0 then 0 else source.vx*(dm : Int)
+  let py := if source.py == 0 then 0 else source.vy*(dm : Int)
+  let q := {q with px,py}
+  let internal := packetInternalEnergy q vapWater liqWater moltenFe moltenSi t
+  let work : Int := if volume == 0 || facePressure == 0 then 0 else facePressure*volume/100000
+  {q with energy := q.chemical+internal+kineticEnergy q+facePotential height width i j q+work}
+
 /-- Scale pressure-volume work to the actually transferred mass when donor
     clamping reduces the packet below the requested mixture. An empty packet
     cannot transfer phantom P*dV energy out of a depleted cell. -/
@@ -96,6 +127,29 @@ def requestedFluidFlowEditMass (height width i j : Nat) (a b source : Particle)
   let base := makeParticle portion.moved 0
   let volume := actualAdvectedVolumeMass base.mass reqMass (min cellVolume fraction)
   let packet := fluidPacketFrom height width i j source base volume facePressure
+  oneWayPortionEditCached a b packet portion rfl
+
+def phaseFluidFlowEditMass (height width i j : Nat) (a b source : Particle)
+    (request : Mixture) (reqMass reqVapWater reqLiqWater reqMoltenFe reqMoltenSi : Nat) (t : Int)
+    (fraction facePressure : Nat) : PairEdit a b :=
+  let portion := requestedPortion a.matter request
+  let base := makeParticle portion.moved 0
+  let volume := actualAdvectedVolumeMass base.mass reqMass (min cellVolume fraction)
+  let (vw, lw) :=
+    if base.matter.water == request.water then (reqVapWater, reqLiqWater)
+    else if request.water == 0 then (0, 0)
+    else
+      let v := min base.matter.water (reqVapWater*base.matter.water/request.water)
+      (v, min (base.matter.water-v) (reqLiqWater*base.matter.water/request.water))
+  let mFe :=
+    if base.matter.iron == request.iron then reqMoltenFe
+    else if request.iron == 0 then 0
+    else min base.matter.iron (reqMoltenFe*base.matter.iron/request.iron)
+  let mSi :=
+    if base.matter.silica == request.silica then reqMoltenSi
+    else if request.silica == 0 then 0
+    else min base.matter.silica (reqMoltenSi*base.matter.silica/request.silica)
+  let packet := phasePacketFrom height width i j source base vw lw mFe mSi t volume facePressure
   oneWayPortionEditCached a b packet portion rfl
 
 def requestedFluidFlowEdit (height width i j : Nat) (a b source : Particle)
@@ -144,17 +198,68 @@ def fluidCellVelocity (g : FluidGeometry) (velocity : FluidVelocity) (i : Nat) :
   (floatAt velocity.cellU i+(dul+dur)/2,floatAt velocity.cellV i+(dvu+dvd)/2)
 
 @[noinline] def advectFluidFace (snapshot : World width height) (velocity : FluidVelocity)
-    (i j : Nat) (amount : Float) : Physics width height Unit := do
+    (i j : Nat) (amount : Float) (vertical : Bool := false) : Physics width height Unit := do
   if floatAbs amount < 0.0000000001 then return
   let source := if amount >= 0 then i else j
   let target := if amount >= 0 then j else i
   let original := read snapshot source
   if original.mass == 0 then return
   let fraction := (floatAbs amount*floatNat cellVolume).toUInt64.toNat
+  let facePressure := (floatMax 0 ((floatAt velocity.pressure i+floatAt velocity.pressure j)/2)*1000).toUInt64.toNat
+  -- Phase-preferential vertical VOF advection: in a stratified mixed cell,
+  -- gas/steam exits the top face first and liquid exits the bottom face first.
+  if vertical && (original.matter.water > 0 || original.dryMass > 0) then
+    let h := thermalEnergy height width source original
+    let liq := liquidMatterFromInternalEnergy original h
+    let lv := referenceLiquidVolume liq
+    if lv > 0 && lv < cellVolume then
+      let gv := cellVolume-lv
+      let f := min cellVolume fraction
+      let upward := target < source
+      let (gasVol, liqVol) := if upward then (min f gv, f-min f gv) else (f-min f lv, min f lv)
+      let gasScale := if gasVol == 0 then 0 else min cellVolume (gasVol*cellVolume/gv)
+      let liqScale := if liqVol == 0 then 0 else min cellVolume (liqVol*cellVolume/lv)
+      let vap := if original.matter.water == 0 then 0 else vaporWaterFromEnthalpy original h
+      let condW := original.matter.water-vap
+      let reqVapW := scaleAmount vap gasScale
+      let reqCondW := scaleAmount condW liqScale
+      let m := original.matter
+      let request : Mixture := {
+        water := reqVapW+reqCondW,
+        oxygen := scaleAmount m.oxygen gasScale,
+        nitrogen := scaleAmount m.nitrogen gasScale,
+        carbonDioxide := scaleAmount m.carbonDioxide gasScale,
+        hydrogen := scaleAmount m.hydrogen gasScale,
+        methane := scaleAmount m.methane gasScale,
+        carbonMonoxide := scaleAmount m.carbonMonoxide gasScale,
+        biomass := scaleAmount m.biomass liqScale,
+        oil := scaleAmount m.oil liqScale,
+        carbon := scaleAmount m.carbon liqScale,
+        silica := scaleAmount m.silica liqScale,
+        salt := scaleAmount m.salt liqScale,
+        acid := scaleAmount m.acid liqScale,
+        carbonate := scaleAmount m.carbonate liqScale,
+        calciumChloride := scaleAmount m.calciumChloride liqScale,
+        iron := scaleAmount m.iron liqScale,
+        rust := scaleAmount m.rust liqScale,
+        ironChloride := scaleAmount m.ironChloride liqScale,
+        nitrate := scaleAmount m.nitrate liqScale,
+        sulfur := scaleAmount m.sulfur liqScale,
+        sulfide := scaleAmount m.sulfide liqScale }
+      let reqMass := Chemistry.mass request
+      if reqMass == 0 then return
+      let t := temperatureFromEnthalpy original h
+      let liqW := if condW == 0 then 0 else
+        let totalLiqW := liquidWaterFromInternalEnergy original h
+        min reqCondW (reqCondW*totalLiqW/condW)
+      let reqMoltenFe := if m.iron == 0 then 0 else min request.iron (request.iron*liq.iron/m.iron)
+      let reqMoltenSi := if m.silica == 0 then 0 else min request.silica (request.silica*liq.silica/m.silica)
+      Physics.pair source target fun a b =>
+        phaseFluidFlowEditMass height width source target a b original request reqMass reqVapW liqW reqMoltenFe reqMoltenSi t fraction facePressure
+      return
   let request := mixtureRequest original.matter fraction
   let reqMass := Chemistry.mass request
   if reqMass == 0 then return
-  let facePressure := (floatMax 0 ((floatAt velocity.pressure i+floatAt velocity.pressure j)/2)*1000).toUInt64.toNat
   Physics.pair source target fun a b => requestedFluidFlowEditMass height width source target a b original request reqMass fraction facePressure
 
 @[noinline] def fluidCandidate (dt : Float) : Physics width height Unit := do
@@ -187,8 +292,8 @@ def fluidCellVelocity (g : FluidGeometry) (velocity : FluidVelocity) (i : Nat) :
   let reverse := snapshot.generation%2 == 1
   for k in [:width*height] do
     let i := if reverse then width*height-1-k else k
-    if i%width+1 < width then advectFluidFace snapshot velocity i (i+1) (floatAt velocity.u i*dt/0.01)
-    if i/width+1 < height then advectFluidFace snapshot velocity i (i+width) (floatAt velocity.v i*dt/0.01)
+    if i%width+1 < width then advectFluidFace snapshot velocity i (i+1) (floatAt velocity.u i*dt/0.01) false
+    if i/width+1 < height then advectFluidFace snapshot velocity i (i+width) (floatAt velocity.v i*dt/0.01) true
   for i in [:width*height] do
     Physics.singleOpt i fun p =>
       if p.anchored then none
@@ -337,5 +442,146 @@ def adaptiveFluid : Nat → Float → Physics width height Unit
 
 theorem fluid_solver_preserves_every_element_and_energy (w : World width height) :
     Conserves w (fluidStep.run w).2 := fluidStep.preserves w
+
+/-- Conservative vertical phase-slip (drift-flux): liquid droplets settle cleanly
+    into gas space below, boiling steam bubbles rise out of liquid, and immiscible
+    liquids separate by density. Uses proved Portion edits so every element and
+    total energy remain exactly conserved. -/
+private def equilibriumUpdate (height width i : Nat) (p : Particle) : Particle :=
+  if p.anchored then p else equilibriumParticleFromInternalEnergy p (thermalEnergy height width i p)
+
+private def phaseSlipEdit (height width upper lower : Nat) (a b : Particle) : Option (PairEdit a b) :=
+  if a.anchored || b.anchored then none
+  else if a.matter.water == 0 && a.dryMass == 0 && b.matter.water == 0 && b.dryMass == 0 then none
+  else if fluidObstacle height width upper a || fluidObstacle height width lower b then none
+  else
+    let hA := thermalEnergy height width upper a
+    let hB := thermalEnergy height width lower b
+    let liqA := liquidMatterFromInternalEnergy a hA
+    let liqB := liquidMatterFromInternalEnergy b hB
+    let lvA := referenceLiquidVolume liqA
+    let lvB := referenceLiquidVolume liqB
+    let gvB := cellVolume-min cellVolume lvB
+    let vapB := if b.matter.water == 0 then 0 else vaporWaterFromEnthalpy b hB
+    -- Case 1: Liquid in upper cell settles into gas space in lower cell while gas/steam rises
+    -- (including buoyant steam bubbles rising through a boiling liquid column).
+    if lvA > 0 && (gvB > cellVolume/200 || (vapB > 2000 && gvB > 0)) then
+      let dv := min (cellVolume/5) (min lvA gvB)
+      let downMix := liquidRequest liqA dv
+      let upGasFrac := min cellVolume (dv*cellVolume/max 1 gvB)
+      let upVap := if vapB > 2000 then max (scaleAmount vapB upGasFrac) (vapB/4) else scaleAmount vapB upGasFrac
+      let upMix : Mixture := {
+        water := upVap,
+        oxygen := scaleAmount b.matter.oxygen upGasFrac,
+        nitrogen := scaleAmount b.matter.nitrogen upGasFrac,
+        carbonDioxide := scaleAmount b.matter.carbonDioxide upGasFrac,
+        hydrogen := scaleAmount b.matter.hydrogen upGasFrac,
+        methane := scaleAmount b.matter.methane upGasFrac,
+        carbonMonoxide := scaleAmount b.matter.carbonMonoxide upGasFrac }
+      let pa := requestedPortion a.matter downMix
+      let pb := requestedPortion b.matter upMix
+      let baseA := makeParticle pa.moved 0
+      let baseB := makeParticle pb.moved 0
+      if baseA.mass == 0 && baseB.mass == 0 then none
+      else
+        let tA := temperatureFromEnthalpy a hA
+        let tB := temperatureFromEnthalpy b hB
+        let qa := phasePacketFrom height width upper lower a baseA 0 baseA.matter.water baseA.matter.iron baseA.matter.silica tA 0 0
+        let qb := phasePacketFrom height width lower upper b baseB baseB.matter.water 0 0 0 tB 0 0
+        let raw := portionEditCached a b qa qb pa pb rfl rfl
+        let safe := safePair height width upper lower a b raw
+        let f := equilibriumUpdate height width upper safe.first
+        let s := equilibriumUpdate height width lower safe.second
+        some ⟨f, s, by
+            have hf : atoms f.matter = atoms safe.first.matter := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            have hs : atoms s.matter = atoms safe.second.matter := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            rw [hf,hs]; exact safe.atoms_eq,
+          by
+            have hf : f.energy = safe.first.energy := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            have hs : s.energy = safe.second.energy := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            rw [hf,hs]; exact safe.energy_eq⟩
+    -- Case 2: Boiling vapor in lower liquid cell escapes upward into pure gas cell above.
+    else if lvA == 0 && lvB > 0 && vapB > 2000 then
+      let upW := max 1 (vapB/4)
+      let upMix : Mixture := {water := upW}
+      let pb := requestedPortion b.matter upMix
+      let baseB := makeParticle pb.moved 0
+      if baseB.mass == 0 then none
+      else
+        let tB := temperatureFromEnthalpy b hB
+        let qb := phasePacketFrom height width lower upper b baseB baseB.matter.water 0 0 0 tB 0 0
+        let emptyP := makeParticle {} 0
+        let raw := portionEditCached a b emptyP qb (emptyPortion a.matter) pb rfl rfl
+        let safe := safePair height width upper lower a b raw
+        let f := equilibriumUpdate height width upper safe.first
+        let s := equilibriumUpdate height width lower safe.second
+        some ⟨f, s, by
+            have hf : atoms f.matter = atoms safe.first.matter := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            have hs : atoms s.matter = atoms safe.second.matter := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            rw [hf,hs]; exact safe.atoms_eq,
+          by
+            have hf : f.energy = safe.first.energy := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            have hs : s.energy = safe.second.energy := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            rw [hf,hs]; exact safe.energy_eq⟩
+    -- Case 3: Immiscible liquid buoyancy separation (heavy liquid down, light liquid up).
+    else if lvA > cellVolume/20 && lvB > cellVolume/20 then
+      let (downMix, upMix) : Mixture × Mixture :=
+        -- Molten iron or lava sinks below water or oil
+        if (liqA.iron > 0 || liqA.silica > 0) && (liqB.water > 0 || liqB.oil > 0) then
+          let heavyA : Mixture := {iron := liqA.iron, silica := liqA.silica}
+          let lightB : Mixture := {water := liqB.water, oil := liqB.oil}
+          let dv := min (cellVolume/10) (min (referenceLiquidVolume heavyA) (referenceLiquidVolume lightB))
+          (liquidRequest heavyA dv, liquidRequest lightB dv)
+        -- Water sinks below oil
+        else if liqA.water > 0 && liqB.oil > 0 then
+          let waterA : Mixture := {water := liqA.water, acid := liqA.acid, salt := liqA.salt}
+          let oilB : Mixture := {oil := liqB.oil}
+          let dv := min (cellVolume/10) (min (referenceLiquidVolume waterA) (referenceLiquidVolume oilB))
+          (liquidRequest waterA dv, liquidRequest oilB dv)
+        else ({}, {})
+      let pa := requestedPortion a.matter downMix
+      let pb := requestedPortion b.matter upMix
+      let baseA := makeParticle pa.moved 0
+      let baseB := makeParticle pb.moved 0
+      if baseA.mass == 0 || baseB.mass == 0 then none
+      else
+        let tA := temperatureFromEnthalpy a hA
+        let tB := temperatureFromEnthalpy b hB
+        let qa := phasePacketFrom height width upper lower a baseA 0 baseA.matter.water baseA.matter.iron baseA.matter.silica tA 0 0
+        let qb := phasePacketFrom height width lower upper b baseB 0 baseB.matter.water baseB.matter.iron baseB.matter.silica tB 0 0
+        let raw := portionEditCached a b qa qb pa pb rfl rfl
+        let safe := safePair height width upper lower a b raw
+        let f := equilibriumUpdate height width upper safe.first
+        let s := equilibriumUpdate height width lower safe.second
+        some ⟨f, s, by
+            have hf : atoms f.matter = atoms safe.first.matter := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            have hs : atoms s.matter = atoms safe.second.matter := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact congrArg atoms (flash_equilibrium_preserves_every_molecule _ _)
+            rw [hf,hs]; exact safe.atoms_eq,
+          by
+            have hf : f.energy = safe.first.energy := by
+              dsimp [f,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            have hs : s.energy = safe.second.energy := by
+              dsimp [s,equilibriumUpdate]; split; rfl; exact flash_equilibrium_preserves_total_energy _ _
+            rw [hf,hs]; exact safe.energy_eq⟩
+    else none
+
+@[noinline] def phaseSlipStep : Physics width height Unit := do
+  for y' in [:height-1] do
+    let y := height-2-y'
+    let row := y*width
+    for x in [:width] do
+      let upper := row+x
+      let lower := upper+width
+      Physics.pairOpt upper lower (phaseSlipEdit height width upper lower)
 
 end Sand2

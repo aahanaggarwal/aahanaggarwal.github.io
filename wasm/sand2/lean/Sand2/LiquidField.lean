@@ -17,7 +17,10 @@ def occupiedLiquidVolume (height width i : Nat) (p : Particle) : Nat :=
     dust can be carried by the fluid; macroscopic grains have their own mechanics. -/
 def fluidObstacle (height width i : Nat) (p : Particle) : Bool :=
   if p.anchored then true else if p.matter.water == 0 && p.dryMass == 0 then false
-  else condensedMass height width i p > Chemistry.mass (liquidMatter height width i p)+10000000
+  else
+    let lm := Chemistry.mass (liquidMatter height width i p)
+    let cm := condensedMass height width i p
+    cm > lm+100000000 && cm-lm > lm
 
 def gasFreeVolume (height width i : Nat) (p : Particle) : Nat :=
   if p.anchored then 0 else if p.matter.water == 0 && p.dryMass == 0 then cellVolume
@@ -37,7 +40,7 @@ theorem gas_free_volume_bounded (p : Particle) : gasFreeVolume height width i p 
 
 /-- Dynamic viscosity in Pa s, with rounded fixed-temperature values. -/
 def liquidViscosity (m : Mixture) : Float :=
-  if m.silica > 0 then 1000000 else if m.iron > 0 then 0.006
+  if m.silica > 0 then 200 else if m.iron > 0 then 0.006
   else if m.oil > m.water then 0.05 else 0.001
 
 def gasGamma (height width i : Nat) (p : Particle) : Float :=
@@ -141,7 +144,9 @@ structure FluidGeometry where
       continue
     let liquid := liquidMatterFromInternalEnergy p h
     let vapor := vaporWaterFromEnthalpy p h
-    if p.dryMass+18*(p.matter.water-vapor) > Chemistry.mass liquid+10000000 then continue
+    let cm := p.dryMass+18*(p.matter.water-vapor)
+    let lm := Chemistry.mass liquid
+    if cm > lm+100000000 && cm-lm > lm then continue
     active := active.set! i true
     let reference := referenceLiquidVolume liquid
     let referenceFraction := floatNat reference/floatNat cellVolume
@@ -243,17 +248,20 @@ termination_by i _ => n-i
   let mut v := floats n
   let invDx := dt/0.01
   let gdt := 9.81*dt
+  let viscScale := 2*dt/0.0001
   for y in [:h] do
     let row := y*w
     for x in [:w] do
       let i := row+x
       let actI := fieldBool g.active i
+      let effRhoI := if actI then floatAt g.density i+viscScale*floatAt g.viscosity i else 0
       if actI then cellV := cellV.set! i (floatAt vy i+gdt)
       if x+1 < w then
         let j := i+1
         let actJ := fieldBool g.active j
         if actI || actJ then
-          let coeff := if actI && actJ then 2/floatMax 0.001 (floatAt g.density i+floatAt g.density j) else 0
+          let effRhoJ := if actJ then floatAt g.density j+viscScale*floatAt g.viscosity j else 0
+          let coeff := if actI && actJ then 2/floatMax 0.001 (effRhoI+effRhoJ) else 0
           right := right.set! i coeff
           let speed := if actI && actJ then (floatAt ux i+floatAt ux j)/2
             else if actI then floatAt ux i else floatAt ux j
@@ -263,7 +271,8 @@ termination_by i _ => n-i
         let j := i+w
         let actJ := fieldBool g.active j
         if actI || actJ then
-          let coeff := if actI && actJ then 2/floatMax 0.001 (floatAt g.density i+floatAt g.density j) else 0
+          let effRhoJ := if actJ then floatAt g.density j+viscScale*floatAt g.viscosity j else 0
+          let coeff := if actI && actJ then 2/floatMax 0.001 (effRhoI+effRhoJ) else 0
           down := down.set! i coeff
           let speed := (if actI && actJ then (floatAt vy i+floatAt vy j)/2
             else if actI then floatAt vy i else floatAt vy j)+gdt

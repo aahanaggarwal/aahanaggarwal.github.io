@@ -49,10 +49,10 @@ open Chemistry
     s := fillRect s 2 (h/3) (w/3) (h-2) .water
     s := fillRect s (w/2) (h*3/4) (w/2+3) (h-1) .stone
     s := fillRect s (w*3/4) (h/3) (w*3/4+8) (h/3+6) .sand
-  | 2 => -- Latent heat: water and finite hot/cold reservoirs.
-    s := fillRect s (w/4) (h/2) (w*3/4) (h-3) .water
-    s := fillRect s (w/4) (h-3) (w*3/4) (h-1) .lava
-    s := fillRect s (w/3) (h/3) (w/2) (h/2) .ice
+  | 2 => -- Latent heat: water over lava with ice resting in the heated pool.
+    s := fillRect s 1 (h*5/8) (w-1) (h-4) .water
+    s := fillRect s 1 (h-4) (w-1) (h-1) .lava
+    s := fillRect s (w/3) (h*5/8-2) (w*2/3) (h*5/8+2) .ice
   | 3 => -- Oxygen-limited combustion chamber.
     s := fillRect s (w/4) (h*2/3) (w*3/4) (h*2/3+4) .wood
     s := fillRect s (w/2-2) (h*2/3-3) (w/2+3) (h*2/3) .fire
@@ -90,7 +90,7 @@ def description : Material → String
   | .stone => "Fixed quartz fixture. Transfers heat; hydrochloric acid does not dissolve silica."
   | .wood | .plant => "Fixed CH2O biomass surrogate. Burning requires heat and consumes oxygen. Biology is outside this model."
   | .fire => "A small hot hydrocarbon and oxygen parcel. A finite ignition source."
-  | .steam => "Gaseous H2O, invisible in the normal view. Temperature and pressure views reveal it; white mist requires condensed droplets."
+  | .steam => "Gaseous H2O rendered as pale mist. Rises buoyantly when hot and condenses back to liquid water on cooling."
   | .oil => "CH2 hydrocarbon surrogate, less dense than water. Oxygen-limited combustion."
   | .acid => "Aqueous HCl. Reacts stoichiometrically with iron and carbonate, not arbitrary solids."
   | .lava => "Hot molten silica reservoir. Finite stored energy heats surrounding matter."
@@ -124,13 +124,12 @@ def description : Material → String
     "\",\"color\":" ++ toString (materialColor m) ++ ",\"type\":\"" ++ materialKind m ++
     "\",\"description\":\"" ++ description m ++ "\"}") ++ "]"
 
-/-- Gaseous water is optically clear. A steam label is a compositional phase,
-    not a certificate that a cell contains light-scattering liquid droplets. -/
-def normalMaterialColor (m : Material) : UInt32 :=
-  if m == .steam then materialColor .empty else materialColor m
+/-- Normal-view base color uses the declared palette, including pale mist for
+    water vapor so boiling and steam plumes are directly visible. -/
+def normalMaterialColor (m : Material) : UInt32 := materialColor m
 
-theorem gaseous_water_is_optically_clear :
-    normalMaterialColor .steam = materialColor .empty := by decide
+theorem steam_is_visible_in_normal_view :
+    normalMaterialColor .steam = materialColor .steam := by decide
 
 /-- Read-only projection. Rendering never changes the random seed or world. -/
 @[noinline] def renderSimulation (s : Simulation) (view : UInt32) : ByteArray := Id.run do
@@ -155,15 +154,35 @@ theorem gaseous_water_is_optically_clear :
         let r0 := ((color >>> 16) &&& 255).toNat
         let g0 := ((color >>> 8) &&& 255).toNat
         let b0 := (color &&& 255).toNat
-        if m == .empty || m == .steam then
+        if m == .empty then
           result := (((result.push r0.toUInt8).push g0.toUInt8).push b0.toUInt8).push 255
+        else if m == .steam then
+          let vap := vaporWaterMoles s.height s.width i p
+          let density := min 224 (44+vap*180/41575)
+          let grain : Int := (((i.toUInt32*747796405+s.world.generation.toUInt32*2891336453) >>> 24)%19).toNat-9
+          let r : Int := (r0*density+10*(256-density))/256+grain
+          let g : Int := (g0*density+10*(256-density))/256+grain
+          let b : Int := (b0*density+10*(256-density))/256+grain
+          result := (((result.push (max 0 (min 255 r)).toNat.toUInt8).push (max 0 (min 255 g)).toNat.toUInt8).push (max 0 (min 255 b)).toNat.toUInt8).push 255
+        else if m == .ice && p.matter.water > 0 then
+          let melt := min 256 (liquidWaterMoles s.height s.width i p*256/p.matter.water)
+          let grain : Int := (((i.toUInt32*747796405+s.world.generation.toUInt32*2891336453) >>> 24)%13).toNat-6
+          let r : Int := (r0*(256-melt)+0x18*melt)/256+grain
+          let g : Int := (g0*(256-melt)+0x60*melt)/256+grain
+          let b : Int := (b0*(256-melt)+0xaf*melt)/256+grain
+          result := (((result.push (max 0 (min 255 r)).toNat.toUInt8).push (max 0 (min 255 g)).toNat.toUInt8).push (max 0 (min 255 b)).toNat.toUInt8).push 255
         else
           let fill := if isLiquid m && !fluidObstacle s.height s.width i p then
             min 256 (occupiedLiquidVolume s.height s.width i p*256/cellVolume) else 256
+          let froth := if (m == .water || m == .saltWater) && p.matter.water > 0 then
+            min 180 (vaporWaterMoles s.height s.width i p*512/p.matter.water) else 0
           let grain : Int := (((i.toUInt32*747796405+s.world.generation.toUInt32*2891336453) >>> 24)%13).toNat-6
-          let r : Int := (r0*fill+10*(256-fill))/256+grain
-          let g : Int := (g0*fill+10*(256-fill))/256+grain
-          let b : Int := (b0*fill+10*(256-fill))/256+grain
+          let rBase := (r0*(256-froth)+220*froth)/256
+          let gBase := (g0*(256-froth)+235*froth)/256
+          let bBase := (b0*(256-froth)+245*froth)/256
+          let r : Int := (rBase*fill+10*(256-fill))/256+grain
+          let g : Int := (gBase*fill+10*(256-fill))/256+grain
+          let b : Int := (bBase*fill+10*(256-fill))/256+grain
           result := (((result.push (max 0 (min 255 r)).toNat.toUInt8).push (max 0 (min 255 g)).toNat.toUInt8).push (max 0 (min 255 b)).toNat.toUInt8).push 255
   return result
 
@@ -186,14 +205,21 @@ def massText (mass : Nat) : String :=
 @[noinline] def inspectSimulation (s : Simulation) (x y : UInt32) : String :=
   let i := (min (s.height-1) y.toNat)*s.width+min (s.width-1) x.toNat
   let p := read s.world i
+  let m := labelAt s.height s.width i p
   let t := temperature s.height s.width i p
   let pressureText := if fluidObstacle s.height s.width i p then "solid"
     else fixedTwo (p.mechanicalPressure/10000) ++ " kPa"
-  let liquidText := if !fluidObstacle s.height s.width i p && liquidVolume s.height s.width i p > 0 then
-    " | " ++ fixedTwo (min 10000 ((occupiedLiquidVolume s.height s.width i p*10000+cellVolume/2)/cellVolume)) ++ "% liquid"
+  let phaseText :=
+    if m == .ice && p.matter.water > 0 && liquidWaterMoles s.height s.width i p > 0 then
+      " | " ++ fixedTwo (min 10000 (liquidWaterMoles s.height s.width i p*10000/p.matter.water)) ++ "% melted"
+    else if !fluidObstacle s.height s.width i p && liquidVolume s.height s.width i p > 0 then
+      let liqPct := fixedTwo (min 10000 ((occupiedLiquidVolume s.height s.width i p*10000+cellVolume/2)/cellVolume)) ++ "% liquid"
+      if p.matter.water > 0 && vaporWaterMoles s.height s.width i p > 0 && regime s.height s.width i p == .boiling then
+        " | " ++ liqPct ++ " | boiling"
+      else " | " ++ liqPct
     else ""
-  materialName (labelAt s.height s.width i p) ++ " | " ++ temperatureText t ++ " C | " ++
-    pressureText ++ " | " ++ massText p.mass ++ liquidText
+  materialName m ++ " | " ++ temperatureText t ++ " C | " ++
+    pressureText ++ " | " ++ massText p.mass ++ phaseText
 
 def quantities : List Quantity := [.hydrogen,.oxygen,.carbon,.silicon,.sodium,.chlorine,
   .calcium,.iron,.potassium,.nitrogen,.sulfur,.energy]

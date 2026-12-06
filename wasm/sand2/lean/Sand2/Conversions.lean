@@ -64,9 +64,9 @@ def labelAt (height width i : Nat) (p : Particle) : Material :=
   if p.luminous > 0 then .fire
   else if p.matter.water*18 > p.mass/2 then
     aqueousMaterial p (conversionPhase height width i p).water
-  else if p.matter.iron*56 > p.mass/2 then
+  else if p.matter.iron*56 > max (p.mass/2) 50000000 then
     if fusionPhase (ironDiagram p) (thermalEnergy height width i p) == .liquid then .moltenIron else .metal
-  else if p.matter.silica*60 > p.mass/2 then
+  else if p.matter.silica*60 > max (p.mass/2) 50000000 then
     if fusionPhase (silicaDiagram p) (thermalEnergy height width i p) == .liquid then .lava
     else if p.label == .lava then .glass else if p.fractured || p.label == .sand then .sand
     else if p.label == .ash then .ash else if p.label == .glass then .glass
@@ -147,9 +147,9 @@ def labelAtFast (height width i : Nat) (p : Particle) : Material :=
     if p.matter.water > 0 && p.matter.water*18 > half then
       aqueousMaterial p (conversionPhase height width i p).water
     else if p.dryMass == 0 then labelAtGas height width i p
-    else if p.matter.iron > 0 && p.matter.iron*56 > half then
+    else if p.matter.iron > 0 && p.matter.iron*56 > max half 50000000 then
       if fusionPhase (ironDiagram p) (thermalEnergy height width i p) == .liquid then .moltenIron else .metal
-    else if p.matter.silica > 0 && p.matter.silica*60 > half then
+    else if p.matter.silica > 0 && p.matter.silica*60 > max half 50000000 then
       if fusionPhase (silicaDiagram p) (thermalEnergy height width i p) == .liquid then .lava
       else if p.label == .lava then .glass else if p.fractured || p.label == .sand then .sand
       else if p.label == .ash then .ash else if p.label == .glass then .glass
@@ -200,7 +200,7 @@ theorem label_at_fast_matches_reference (height width i : Nat) (p : Particle) :
         simp only [dryB,↓reduceIte,hZero.1,hZero.2.1,hZero.2.2.1,hZero.2.2.2.1,hZero.2.2.2.2.1,
           hZero.2.2.2.2.2.2.1,hZero.2.2.2.2.2.2.2.1,hZero.2.2.2.2.2.2.2.2.1,
           hZero.2.2.2.2.2.2.2.2.2.1,hZero.2.2.2.2.2.2.2.2.2.2.1,hZero.2.2.2.2.2.2.2.2.2.2.2.1,
-          hZero.2.2.2.2.2.2.2.2.2.2.2.2.1,Nat.zero_mul,Nat.not_lt_zero]
+          hZero.2.2.2.2.2.2.2.2.2.2.2.2.1,Nat.zero_mul,Nat.not_lt.mpr (Nat.zero_le _)]
       · have dryB : (p.dryMass == 0) = false := by simp [dry]
         simp only [dryB,Bool.false_eq_true,↓reduceIte]
 

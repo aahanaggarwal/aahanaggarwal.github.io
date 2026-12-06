@@ -2375,9 +2375,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                 let x_58: u8 = l_Int_ddecEq(x_55, x_57);
                 match x_58 {
                     0 => {
-                        x_42 = x_57;
-                        x_43 = x_56;
-                        x_44 = x_55;
+                        x_42 = x_55;
+                        x_43 = x_57;
+                        x_44 = x_56;
                         x_45 = x_4;
                         break 'b41;
                     }
@@ -2385,9 +2385,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                         let x_59: u8 = l_Int_ddecEq(x_56, x_57);
                         match x_59 {
                             0 => {
-                                x_42 = x_57;
-                                x_43 = x_56;
-                                x_44 = x_55;
+                                x_42 = x_55;
+                                x_43 = x_57;
+                                x_44 = x_56;
                                 x_45 = x_59;
                                 break 'b41;
                             }
@@ -2418,7 +2418,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
             let x_46: Obj = l_Nat_dmod(x_3, x_1);
             let x_47: Obj = l_Nat_ddiv(x_3, x_1);
             let x_48: Obj = rt::lean_box(x_5 as usize);
-            rt::lean_inc_n(x_42, 2);
+            rt::lean_inc_n(x_43, 2);
             rt::lean_inc_n(x_47, 2);
             rt::lean_inc_n(x_46, 2);
             rt::lean_inc_n(x_2, 2);
@@ -2430,7 +2430,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
             rt::lean_closure_set(x_49, 3, x_47);
             rt::lean_closure_set(x_49, 4, x_40);
             rt::lean_closure_set(x_49, 5, x_48);
-            rt::lean_closure_set(x_49, 6, x_42);
+            rt::lean_closure_set(x_49, 6, x_43);
             rt::lean_closure_set(x_49, 7, x_7);
             rt::lean_closure_set(x_49, 8, x_8);
             rt::lean_closure_set(x_49, 9, x_6);
@@ -2440,30 +2440,30 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
             let x_52: Obj = rt::lean_alloc_closure(l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveCell_dspec__1_d__lam__1_d__boxed as *const (), 13, 9);
             rt::lean_closure_set(x_52, 0, x_49);
             rt::lean_closure_set(x_52, 1, x_46);
-            rt::lean_closure_set(x_52, 2, x_43);
+            rt::lean_closure_set(x_52, 2, x_44);
             rt::lean_closure_set(x_52, 3, x_47);
             rt::lean_closure_set(x_52, 4, x_1);
             rt::lean_closure_set(x_52, 5, x_2);
-            rt::lean_closure_set(x_52, 6, x_42);
+            rt::lean_closure_set(x_52, 6, x_43);
             rt::lean_closure_set(x_52, 7, x_50);
             rt::lean_closure_set(x_52, 8, x_51);
-            let x_53: u8 = l_Int_ddecEq(x_44, x_42);
+            let x_53: u8 = l_Int_ddecEq(x_42, x_43);
             match x_53 {
                 0 => {
-                    x_17 = x_44;
-                    x_18 = x_46;
+                    x_17 = x_46;
+                    x_18 = x_43;
                     x_19 = x_47;
-                    x_20 = x_52;
-                    x_21 = x_42;
+                    x_20 = x_42;
+                    x_21 = x_52;
                     x_22 = x_5;
                     break 'b16;
                 }
                 _ => {
-                    x_17 = x_44;
-                    x_18 = x_46;
+                    x_17 = x_46;
+                    x_18 = x_43;
                     x_19 = x_47;
-                    x_20 = x_52;
-                    x_21 = x_42;
+                    x_20 = x_42;
+                    x_21 = x_52;
                     x_22 = x_45;
                     break 'b16;
                 }
@@ -2471,19 +2471,19 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
         }
         match x_22 {
             0 => {
-                rt::lean_dec(x_21);
+                rt::lean_dec(x_20);
                 rt::lean_dec(x_19);
                 rt::lean_dec(x_18);
                 rt::lean_dec(x_17);
                 rt::lean_dec(x_2);
                 rt::lean_dec(x_1);
-                x_12 = x_20;
+                x_12 = x_21;
                 break 'b11;
             }
             _ => {
-                let x_23: Obj = l_Int_dofNat(x_18);
+                let x_23: Obj = l_Int_dofNat(x_17);
                 let x_24: Obj = l_Int_dofNat(x_19);
-                let x_25: Obj = l_Int_dadd(x_24, x_17);
+                let x_25: Obj = l_Int_dadd(x_24, x_20);
                 rt::lean_dec(x_24);
                 rt::lean_inc(x_2);
                 rt::lean_inc(x_1);
@@ -2492,11 +2492,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                     0 => {
                         rt::lean_dec(x_25);
                         rt::lean_dec(x_23);
-                        rt::lean_dec(x_21);
-                        rt::lean_dec(x_17);
+                        rt::lean_dec(x_20);
+                        rt::lean_dec(x_18);
                         rt::lean_dec(x_2);
                         rt::lean_dec(x_1);
-                        x_12 = x_20;
+                        x_12 = x_21;
                         break 'b11;
                     }
                     _ => {
@@ -2505,7 +2505,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                         rt::lean_dec(x_23);
                         rt::lean_inc(x_27);
                         rt::lean_inc(x_3);
-                        let x_28: Obj = l_Sand2_dcross(x_1, x_2, x_3, x_27, x_21, x_17);
+                        let x_28: Obj = l_Sand2_dcross(x_1, x_2, x_3, x_27, x_18, x_20);
                         let x_29: Obj = rt::lean_apply_1(x_28, x_10);
                         let x_30: Obj = rt::lean_ctor_get(x_29, 0);
                         rt::lean_inc(x_30);
@@ -2519,7 +2519,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                                 rt::lean_dec_ref(x_29);
                                 let x_33: Obj = rt::lean_box(0);
                                 let x_34: Obj = rt::lean_box(x_4 as usize);
-                                let x_35: Obj = rt::lean_apply_4(x_20, x_33, x_3, x_34, x_32);
+                                let x_35: Obj = rt::lean_apply_4(x_21, x_33, x_3, x_34, x_32);
                                 return x_35;
                             }
                             _ => {
@@ -2529,7 +2529,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dPhysi
                                 rt::lean_dec_ref(x_29);
                                 let x_37: Obj = rt::lean_box(0);
                                 let x_38: Obj = rt::lean_box(x_5 as usize);
-                                let x_39: Obj = rt::lean_apply_4(x_20, x_37, x_27, x_38, x_36);
+                                let x_39: Obj = rt::lean_apply_4(x_21, x_37, x_27, x_38, x_36);
                                 return x_39;
                             }
                         }
@@ -3252,9 +3252,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
                 let x_58: u8 = l_Int_ddecEq(x_55, x_57);
                 match x_58 {
                     0 => {
-                        x_42 = x_55;
-                        x_43 = x_57;
-                        x_44 = x_56;
+                        x_42 = x_57;
+                        x_43 = x_56;
+                        x_44 = x_55;
                         x_45 = x_4;
                         break 'b41;
                     }
@@ -3262,9 +3262,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
                         let x_59: u8 = l_Int_ddecEq(x_56, x_57);
                         match x_59 {
                             0 => {
-                                x_42 = x_55;
-                                x_43 = x_57;
-                                x_44 = x_56;
+                                x_42 = x_57;
+                                x_43 = x_56;
+                                x_44 = x_55;
                                 x_45 = x_59;
                                 break 'b41;
                             }
@@ -3295,7 +3295,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
             let x_46: Obj = l_Nat_dmod(x_3, x_1);
             let x_47: Obj = l_Nat_ddiv(x_3, x_1);
             let x_48: Obj = rt::lean_box(x_5 as usize);
-            rt::lean_inc_n(x_43, 2);
+            rt::lean_inc_n(x_42, 2);
             rt::lean_inc_n(x_47, 2);
             rt::lean_inc_n(x_46, 2);
             rt::lean_inc_n(x_2, 2);
@@ -3307,7 +3307,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
             rt::lean_closure_set(x_49, 3, x_47);
             rt::lean_closure_set(x_49, 4, x_40);
             rt::lean_closure_set(x_49, 5, x_48);
-            rt::lean_closure_set(x_49, 6, x_43);
+            rt::lean_closure_set(x_49, 6, x_42);
             rt::lean_closure_set(x_49, 7, x_7);
             rt::lean_closure_set(x_49, 8, x_8);
             rt::lean_closure_set(x_49, 9, x_6);
@@ -3317,30 +3317,30 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
             let x_52: Obj = rt::lean_alloc_closure(l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveCell_dspec__1_d__lam__1_d__boxed as *const (), 13, 9);
             rt::lean_closure_set(x_52, 0, x_49);
             rt::lean_closure_set(x_52, 1, x_46);
-            rt::lean_closure_set(x_52, 2, x_44);
+            rt::lean_closure_set(x_52, 2, x_43);
             rt::lean_closure_set(x_52, 3, x_47);
             rt::lean_closure_set(x_52, 4, x_1);
             rt::lean_closure_set(x_52, 5, x_2);
-            rt::lean_closure_set(x_52, 6, x_43);
+            rt::lean_closure_set(x_52, 6, x_42);
             rt::lean_closure_set(x_52, 7, x_50);
             rt::lean_closure_set(x_52, 8, x_51);
-            let x_53: u8 = l_Int_ddecEq(x_42, x_43);
+            let x_53: u8 = l_Int_ddecEq(x_44, x_42);
             match x_53 {
                 0 => {
-                    x_17 = x_52;
+                    x_17 = x_46;
                     x_18 = x_47;
-                    x_19 = x_43;
-                    x_20 = x_42;
-                    x_21 = x_46;
+                    x_19 = x_42;
+                    x_20 = x_44;
+                    x_21 = x_52;
                     x_22 = x_5;
                     break 'b16;
                 }
                 _ => {
-                    x_17 = x_52;
+                    x_17 = x_46;
                     x_18 = x_47;
-                    x_19 = x_43;
-                    x_20 = x_42;
-                    x_21 = x_46;
+                    x_19 = x_42;
+                    x_20 = x_44;
+                    x_21 = x_52;
                     x_22 = x_45;
                     break 'b16;
                 }
@@ -3348,17 +3348,17 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
         }
         match x_22 {
             0 => {
-                rt::lean_dec(x_21);
                 rt::lean_dec(x_20);
                 rt::lean_dec(x_19);
                 rt::lean_dec(x_18);
+                rt::lean_dec(x_17);
                 rt::lean_dec(x_2);
                 rt::lean_dec(x_1);
-                x_12 = x_17;
+                x_12 = x_21;
                 break 'b11;
             }
             _ => {
-                let x_23: Obj = l_Int_dofNat(x_21);
+                let x_23: Obj = l_Int_dofNat(x_17);
                 let x_24: Obj = l_Int_dofNat(x_18);
                 let x_25: Obj = l_Int_dadd(x_24, x_20);
                 rt::lean_dec(x_24);
@@ -3373,7 +3373,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
                         rt::lean_dec(x_19);
                         rt::lean_dec(x_2);
                         rt::lean_dec(x_1);
-                        x_12 = x_17;
+                        x_12 = x_21;
                         break 'b11;
                     }
                     _ => {
@@ -3396,7 +3396,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
                                 rt::lean_dec_ref(x_29);
                                 let x_33: Obj = rt::lean_box(0);
                                 let x_34: Obj = rt::lean_box(x_4 as usize);
-                                let x_35: Obj = rt::lean_apply_4(x_17, x_33, x_3, x_34, x_32);
+                                let x_35: Obj = rt::lean_apply_4(x_21, x_33, x_3, x_34, x_32);
                                 return x_35;
                             }
                             _ => {
@@ -3406,7 +3406,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dmoveC
                                 rt::lean_dec_ref(x_29);
                                 let x_37: Obj = rt::lean_box(0);
                                 let x_38: Obj = rt::lean_box(x_5 as usize);
-                                let x_39: Obj = rt::lean_apply_4(x_17, x_37, x_27, x_38, x_36);
+                                let x_39: Obj = rt::lean_apply_4(x_21, x_37, x_27, x_38, x_36);
                                 return x_39;
                             }
                         }
@@ -3845,9 +3845,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
                             0 => {
                                 let x_60: Obj = l_Sand2_dinstInhabitedThermalSample_ddefault();
                                 rt::lean_inc(x_53);
-                                x_37 = x_53;
+                                x_37 = x_56;
                                 x_38 = x_57;
-                                x_39 = x_56;
+                                x_39 = x_53;
                                 x_40 = x_53;
                                 x_41 = x_60;
                                 break 'b36;
@@ -3856,9 +3856,9 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
                                 let x_61: Obj = l_Array_dgetInternalBorrowed(rt::lean_box(0), x_3, x_53, rt::lean_box(0));
                                 rt::lean_inc(x_61);
                                 rt::lean_inc(x_53);
-                                x_37 = x_53;
+                                x_37 = x_56;
                                 x_38 = x_57;
-                                x_39 = x_56;
+                                x_39 = x_53;
                                 x_40 = x_53;
                                 x_41 = x_61;
                                 break 'b36;
@@ -3872,7 +3872,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
                     rt::lean_inc(x_2);
                     rt::lean_inc(x_1);
                     let x_43: Obj = l_Sand2_dreactInside(x_1, x_2, x_40, x_42);
-                    let x_44: Obj = rt::lean_apply_1(x_43, x_39);
+                    let x_44: Obj = rt::lean_apply_1(x_43, x_37);
                     let x_45: Obj = rt::lean_ctor_get(x_44, 1);
                     rt::lean_inc(x_45);
                     rt::lean_dec_ref(x_44);
@@ -3884,7 +3884,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
                     match x_48 {
                         0 => {
                             rt::lean_dec(x_40);
-                            rt::lean_dec(x_37);
+                            rt::lean_dec(x_39);
                             let x_49: Obj = rt::lean_apply_1(x_38, x_15);
                             x_18 = x_45;
                             x_19 = x_49;
@@ -3900,7 +3900,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
                             rt::lean_closure_set(x_51, 0, x_1);
                             rt::lean_closure_set(x_51, 1, x_2);
                             rt::lean_closure_set(x_51, 2, x_3);
-                            rt::lean_closure_set(x_51, 3, x_37);
+                            rt::lean_closure_set(x_51, 3, x_39);
                             rt::lean_closure_set(x_51, 4, x_50);
                             rt::lean_closure_set(x_51, 5, x_38);
                             x_18 = x_45;
@@ -4117,7 +4117,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dPhysics_drunRange_d__at___dSand2_dtherm
 }
 
 // Lean: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 pub(crate) unsafe extern "C" fn l_Sand2_dactivation(x_1: u8) -> Obj {
     'b2: {
         match x_1 {
@@ -4163,7 +4163,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dactivation(x_1: u8) -> Obj {
 
 // Lean: Sand2.activation._boxed
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 pub(crate) unsafe extern "C" fn l_Sand2_dactivation_d__boxed(x_1: Obj) -> Obj {
     let x_2: u8 = rt::lean_unbox(x_1) as u8;
     let x_3: Obj = l_Sand2_dactivation(x_2);
@@ -4172,7 +4172,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dactivation_d__boxed(x_1: Obj) -> Obj {
 
 // Lean: Sand2.activation._closed_0
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(55000u64);
@@ -4186,7 +4186,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__0() -> Obj {
 
 // Lean: Sand2.activation._closed_1
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__1__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(28000u64);
@@ -4200,7 +4200,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__1() -> Obj {
 
 // Lean: Sand2.activation._closed_2
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(23000u64);
@@ -4214,7 +4214,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__2() -> Obj {
 
 // Lean: Sand2.activation._closed_3
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__3__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(50000u64);
@@ -4228,7 +4228,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__3() -> Obj {
 
 // Lean: Sand2.activation._closed_4
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__4__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(56000u64);
@@ -4242,7 +4242,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__4() -> Obj {
 
 // Lean: Sand2.activation._closed_5
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__5__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(17000u64);
@@ -4256,7 +4256,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__5() -> Obj {
 
 // Lean: Sand2.activation._closed_6
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__6__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(60000u64);
@@ -4270,7 +4270,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__6() -> Obj {
 
 // Lean: Sand2.activation._closed_7
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__7__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(10000u64);
@@ -4284,7 +4284,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__7() -> Obj {
 
 // Lean: Sand2.activation._closed_8
 // Compiled from: Sand2.activation
-// Source: lean/Sand2/Evolution.lean:93:1
+// Source: lean/Sand2/Evolution.lean:98:1
 static C_l_Sand2_dactivation_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dactivation_d__closed__8__init() -> Obj {
     let x_1: Obj = l_Sand2_dactivation_d__closed__7();
@@ -4297,7 +4297,7 @@ pub(crate) unsafe fn l_Sand2_dactivation_d__closed__8() -> Obj {
 }
 
 // Lean: Sand2.baseRateDivisor
-// Source: lean/Sand2/Evolution.lean:102:1
+// Source: lean/Sand2/Evolution.lean:107:1
 pub(crate) unsafe extern "C" fn l_Sand2_dbaseRateDivisor(x_1: u8) -> Obj {
     match x_1 {
         4 => {
@@ -4325,7 +4325,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dbaseRateDivisor(x_1: u8) -> Obj {
 
 // Lean: Sand2.baseRateDivisor._boxed
 // Compiled from: Sand2.baseRateDivisor
-// Source: lean/Sand2/Evolution.lean:102:1
+// Source: lean/Sand2/Evolution.lean:107:1
 pub(crate) unsafe extern "C" fn l_Sand2_dbaseRateDivisor_d__boxed(x_1: Obj) -> Obj {
     let x_2: u8 = rt::lean_unbox(x_1) as u8;
     let x_3: Obj = l_Sand2_dbaseRateDivisor(x_2);
@@ -4333,7 +4333,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dbaseRateDivisor_d__boxed(x_1: Obj) -> O
 }
 
 // Lean: Sand2.canDisplace
-// Source: lean/Sand2/Evolution.lean:291:1
+// Source: lean/Sand2/Evolution.lean:299:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: u8) -> u8 {
     let x_8: u8 = l_Sand2_dcanDisplace_d__redArg(x_1, x_2, x_4, x_5, x_6, x_7);
     return x_8;
@@ -4341,7 +4341,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace(x_1: Obj, x_2: Obj, x_3: Ob
 
 // Lean: Sand2.canDisplace._boxed
 // Compiled from: Sand2.canDisplace
-// Source: lean/Sand2/Evolution.lean:291:1
+// Source: lean/Sand2/Evolution.lean:299:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: u8 = rt::lean_unbox(x_7) as u8;
     let x_9: u8 = l_Sand2_dcanDisplace(x_1, x_2, x_3, x_4, x_5, x_6, x_8);
@@ -4356,7 +4356,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__boxed(x_1: Obj, x_2: Obj
 
 // Lean: Sand2.canDisplace._redArg
 // Compiled from: Sand2.canDisplace
-// Source: lean/Sand2/Evolution.lean:291:1
+// Source: lean/Sand2/Evolution.lean:299:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: u8) -> u8 {
     let mut x_8: u8;
     'b7: {
@@ -4434,7 +4434,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__redArg(x_1: Obj, x_2: Ob
 
 // Lean: Sand2.canDisplace._redArg._boxed
 // Compiled from: Sand2.canDisplace
-// Source: lean/Sand2/Evolution.lean:291:1
+// Source: lean/Sand2/Evolution.lean:299:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__redArg_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
     let x_7: u8 = rt::lean_unbox(x_6) as u8;
     let x_8: u8 = l_Sand2_dcanDisplace_d__redArg(x_1, x_2, x_3, x_4, x_5, x_7);
@@ -4447,7 +4447,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcanDisplace_d__redArg_d__boxed(x_1: Obj
 }
 
 // Lean: Sand2.coldReactions
-// Source: lean/Sand2/Evolution.lean:173:1
+// Source: lean/Sand2/Evolution.lean:178:1
 static C_l_Sand2_dcoldReactions: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dcoldReactions__init() -> Obj {
     let x_1: Obj = l_Sand2_dcoldReactions_d__closed__2();
@@ -4460,7 +4460,7 @@ pub(crate) unsafe fn l_Sand2_dcoldReactions() -> Obj {
 
 // Lean: Sand2.coldReactions._closed_0
 // Compiled from: Sand2.coldReactions
-// Source: lean/Sand2/Evolution.lean:173:1
+// Source: lean/Sand2/Evolution.lean:178:1
 static C_l_Sand2_dcoldReactions_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dcoldReactions_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box(0);
@@ -4478,7 +4478,7 @@ pub(crate) unsafe fn l_Sand2_dcoldReactions_d__closed__0() -> Obj {
 
 // Lean: Sand2.coldReactions._closed_1
 // Compiled from: Sand2.coldReactions
-// Source: lean/Sand2/Evolution.lean:173:1
+// Source: lean/Sand2/Evolution.lean:178:1
 static C_l_Sand2_dcoldReactions_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dcoldReactions_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dcoldReactions_d__closed__0();
@@ -4496,7 +4496,7 @@ pub(crate) unsafe fn l_Sand2_dcoldReactions_d__closed__1() -> Obj {
 
 // Lean: Sand2.coldReactions._closed_2
 // Compiled from: Sand2.coldReactions
-// Source: lean/Sand2/Evolution.lean:173:1
+// Source: lean/Sand2/Evolution.lean:178:1
 static C_l_Sand2_dcoldReactions_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dcoldReactions_d__closed__2__init() -> Obj {
     let x_1: Obj = l_Sand2_dcoldReactions_d__closed__1();
@@ -4513,7 +4513,7 @@ pub(crate) unsafe fn l_Sand2_dcoldReactions_d__closed__2() -> Obj {
 }
 
 // Lean: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconduct(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
     let x_7: u8 = l_Int_ddecEq(x_5, x_6);
     match x_7 {
@@ -4542,7 +4542,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconduct(x_1: Obj, x_2: Obj, x_3: Obj, x
 
 // Lean: Sand2.conduct._closed_0
 // Compiled from: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 static C_l_Sand2_dconduct_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconduct_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box(0);
@@ -4557,7 +4557,7 @@ pub(crate) unsafe fn l_Sand2_dconduct_d__closed__0() -> Obj {
 
 // Lean: Sand2.conduct._lam_0
 // Compiled from: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: Obj = rt::lean_ctor_get(x_7, 0);
     let x_9: Obj = l_Array_dsize(rt::lean_box(0), x_8);
@@ -4692,7 +4692,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__0(x_1: Obj, x_2: Obj, x
 
 // Lean: Sand2.conduct._lam_0._boxed
 // Compiled from: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: Obj = l_Sand2_dconduct_d__lam__0(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
     rt::lean_dec(x_6);
@@ -4706,7 +4706,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__0_d__boxed(x_1: Obj, x_
 
 // Lean: Sand2.conduct._lam_0._closed_0
 // Compiled from: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 static C_l_Sand2_dconduct_d__lam__0_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconduct_d__lam__0_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(0u64);
@@ -4720,7 +4720,7 @@ pub(crate) unsafe fn l_Sand2_dconduct_d__lam__0_d__closed__0() -> Obj {
 
 // Lean: Sand2.conduct._lam_1
 // Compiled from: Sand2.conduct
-// Source: lean/Sand2/Evolution.lean:84:1
+// Source: lean/Sand2/Evolution.lean:89:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__1(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_ctor(0, 2, 0);
     rt::lean_ctor_set(x_3, 0, x_1);
@@ -4729,11 +4729,11 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconduct_d__lam__1(x_1: Obj, x_2: Obj) -
 }
 
 // Lean: Sand2.conductionFlux
-// Source: lean/Sand2/Evolution.lean:58:1
+// Source: lean/Sand2/Evolution.lean:63:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconductionFlux(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let mut x_7: Obj;
     'b6: {
-        let x_12: Obj = rt::lean_box_u64(10000000u64);
+        let x_12: Obj = rt::lean_box_u64(3000000000u64);
         let x_13: Obj = l_Int_dsub(x_1, x_2);
         let x_14: Obj = l_Int_dnatAbs(x_13);
         rt::lean_dec(x_13);
@@ -4797,7 +4797,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconductionFlux(x_1: Obj, x_2: Obj, x_3:
 
 // Lean: Sand2.conductionFlux._boxed
 // Compiled from: Sand2.conductionFlux
-// Source: lean/Sand2/Evolution.lean:58:1
+// Source: lean/Sand2/Evolution.lean:63:1
 pub(crate) unsafe extern "C" fn l_Sand2_dconductionFlux_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dconductionFlux(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec(x_5);
@@ -4816,68 +4816,82 @@ pub(crate) unsafe extern "C" fn l_Sand2_dconductivitySI(x_1: u8) -> Obj {
             'b6: {
                 'b8: {
                     'b10: {
-                        match x_1 {
-                            20 => {
-                                let x_12: Obj = l_Sand2_dconductivitySI_d__closed__5();
-                                return x_12;
-                            }
-                            3 => {
-                                break 'b2;
-                            }
-                            1 => {
-                                break 'b2;
-                            }
-                            13 => {
-                                break 'b4;
-                            }
-                            14 => {
-                                break 'b4;
-                            }
-                            11 => {
-                                let x_13: Obj = l_Sand2_dconductivitySI_d__closed__6();
-                                return x_13;
-                            }
-                            2 => {
-                                break 'b6;
-                            }
-                            17 => {
-                                break 'b6;
-                            }
-                            8 => {
-                                break 'b6;
-                            }
-                            7 => {
-                                let x_14: Obj = l_Sand2_dconductivitySI_d__closed__7();
-                                return x_14;
-                            }
-                            4 => {
-                                break 'b8;
-                            }
-                            10 => {
-                                break 'b8;
-                            }
-                            18 => {
-                                break 'b8;
-                            }
-                            9 => {
-                                let x_15: Obj = l_Sand2_dconductivitySI_d__closed__8();
-                                return x_15;
-                            }
-                            16 => {
-                                let x_16: Obj = l_Sand2_dconductivitySI_d__closed__9();
-                                return x_16;
-                            }
-                            15 => {
-                                break 'b10;
-                            }
-                            19 => {
-                                break 'b10;
-                            }
-                            _ => {
-                                let x_17: Obj = l_Sand2_dconductivitySI_d__closed__10();
-                                return x_17;
+                        'b12: {
+                            match x_1 {
+                                20 => {
+                                    let x_14: Obj = l_Sand2_dconductivitySI_d__closed__6();
+                                    return x_14;
+                                }
+                                32 => {
+                                    let x_15: Obj = l_Sand2_dconductivitySI_d__closed__7();
+                                    return x_15;
+                                }
+                                3 => {
+                                    break 'b2;
+                                }
+                                1 => {
+                                    break 'b2;
+                                }
+                                13 => {
+                                    break 'b4;
+                                }
+                                14 => {
+                                    break 'b4;
+                                }
+                                11 => {
+                                    let x_16: Obj = l_Sand2_dconductivitySI_d__closed__8();
+                                    return x_16;
+                                }
+                                2 => {
+                                    break 'b6;
+                                }
+                                17 => {
+                                    break 'b6;
+                                }
+                                8 => {
+                                    break 'b6;
+                                }
+                                7 => {
+                                    let x_17: Obj = l_Sand2_dconductivitySI_d__closed__9();
+                                    return x_17;
+                                }
+                                4 => {
+                                    break 'b8;
+                                }
+                                10 => {
+                                    break 'b8;
+                                }
+                                18 => {
+                                    break 'b4;
+                                }
+                                5 => {
+                                    break 'b10;
+                                }
+                                9 => {
+                                    break 'b10;
+                                }
+                                6 => {
+                                    let x_18: Obj = l_Sand2_dconductivitySI_d__closed__10();
+                                    return x_18;
+                                }
+                                16 => {
+                                    let x_19: Obj = l_Sand2_dconductivitySI_d__closed__11();
+                                    return x_19;
+                                }
+                                15 => {
+                                    break 'b12;
+                                }
+                                19 => {
+                                    break 'b12;
+                                }
+                                _ => {
+                                    let x_20: Obj = l_Sand2_dconductivitySI_d__closed__12();
+                                    return x_20;
+                                }
                             }
                         }
+                        let x_13: Obj = l_Sand2_dconductivitySI_d__closed__5();
+                        return x_13;
                     }
                     let x_11: Obj = l_Sand2_dconductivitySI_d__closed__4();
                     return x_11;
@@ -4937,13 +4951,41 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__1() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__10__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(26u64);
+    let x_1: Obj = rt::lean_box_u64(400u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
 #[inline]
 pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__10() -> Obj {
     C_l_Sand2_dconductivitySI_d__closed__10.get(l_Sand2_dconductivitySI_d__closed__10__init)
+}
+
+// Lean: Sand2.conductivitySI._closed_11
+// Compiled from: Sand2.conductivitySI
+// Source: lean/Sand2/Evolution.lean:25:1
+static C_l_Sand2_dconductivitySI_d__closed__11: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l_Sand2_dconductivitySI_d__closed__11__init() -> Obj {
+    let x_1: Obj = rt::lean_box_u64(6000u64);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__11() -> Obj {
+    C_l_Sand2_dconductivitySI_d__closed__11.get(l_Sand2_dconductivitySI_d__closed__11__init)
+}
+
+// Lean: Sand2.conductivitySI._closed_12
+// Compiled from: Sand2.conductivitySI
+// Source: lean/Sand2/Evolution.lean:25:1
+static C_l_Sand2_dconductivitySI_d__closed__12: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l_Sand2_dconductivitySI_d__closed__12__init() -> Obj {
+    let x_1: Obj = rt::lean_box_u64(26u64);
+    let x_2: Obj = l_Int_dofNat(x_1);
+    return x_2;
+}
+#[inline]
+pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__12() -> Obj {
+    C_l_Sand2_dconductivitySI_d__closed__12.get(l_Sand2_dconductivitySI_d__closed__12__init)
 }
 
 // Lean: Sand2.conductivitySI._closed_2
@@ -4979,7 +5021,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__3() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__4__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(100u64);
+    let x_1: Obj = rt::lean_box_u64(1500u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -4993,7 +5035,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__4() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__5__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(80000u64);
+    let x_1: Obj = rt::lean_box_u64(100u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5007,7 +5049,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__5() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__6__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(2200u64);
+    let x_1: Obj = rt::lean_box_u64(80000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5021,7 +5063,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__6() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__7__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(150u64);
+    let x_1: Obj = rt::lean_box_u64(35000u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5035,7 +5077,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__7() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__8__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(1500u64);
+    let x_1: Obj = rt::lean_box_u64(2200u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5049,7 +5091,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__8() -> Obj {
 // Source: lean/Sand2/Evolution.lean:25:1
 static C_l_Sand2_dconductivitySI_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dconductivitySI_d__closed__9__init() -> Obj {
-    let x_1: Obj = rt::lean_box_u64(6000u64);
+    let x_1: Obj = rt::lean_box_u64(150u64);
     let x_2: Obj = l_Int_dofNat(x_1);
     return x_2;
 }
@@ -5059,7 +5101,7 @@ pub(crate) unsafe fn l_Sand2_dconductivitySI_d__closed__9() -> Obj {
 }
 
 // Lean: Sand2.cross
-// Source: lean/Sand2/Evolution.lean:301:1
+// Source: lean/Sand2/Evolution.lean:309:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcross(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
     let x_7: Obj = rt::lean_alloc_closure(l_Sand2_dcross_d__lam__0_d__boxed as *const (), 7, 6);
     rt::lean_closure_set(x_7, 0, x_1);
@@ -5073,7 +5115,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcross(x_1: Obj, x_2: Obj, x_3: Obj, x_4
 
 // Lean: Sand2.cross._lam_0
 // Compiled from: Sand2.cross
-// Source: lean/Sand2/Evolution.lean:301:1
+// Source: lean/Sand2/Evolution.lean:309:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcross_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: Obj = l_Sand2_dread(x_1, x_2, x_7, x_3);
     let x_9: Obj = l_Sand2_dread(x_1, x_2, x_7, x_4);
@@ -5349,7 +5391,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcross_d__lam__0(x_1: Obj, x_2: Obj, x_3
 
 // Lean: Sand2.cross._lam_0._boxed
 // Compiled from: Sand2.cross
-// Source: lean/Sand2/Evolution.lean:301:1
+// Source: lean/Sand2/Evolution.lean:309:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcross_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     let x_8: Obj = l_Sand2_dcross_d__lam__0(x_1, x_2, x_3, x_4, x_5, x_6, x_7);
     rt::lean_dec(x_6);
@@ -5362,7 +5404,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcross_d__lam__0_d__boxed(x_1: Obj, x_2:
 }
 
 // Lean: Sand2.crossEdit
-// Source: lean/Sand2/Evolution.lean:295:1
+// Source: lean/Sand2/Evolution.lean:303:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcrossEdit(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = rt::lean_ctor_get(x_2, 0);
     let x_7: Obj = rt::lean_ctor_get(x_2, 1);
@@ -5586,7 +5628,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcrossEdit(x_1: Obj, x_2: Obj, x_3: Obj,
 
 // Lean: Sand2.crossEdit._boxed
 // Compiled from: Sand2.crossEdit
-// Source: lean/Sand2/Evolution.lean:295:1
+// Source: lean/Sand2/Evolution.lean:303:1
 pub(crate) unsafe extern "C" fn l_Sand2_dcrossEdit_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dcrossEdit(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec(x_4);
@@ -5596,7 +5638,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dcrossEdit_d__boxed(x_1: Obj, x_2: Obj, 
 
 // Lean: Sand2.crossEdit._closed_0
 // Compiled from: Sand2.crossEdit
-// Source: lean/Sand2/Evolution.lean:295:1
+// Source: lean/Sand2/Evolution.lean:303:1
 static C_l_Sand2_dcrossEdit_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dcrossEdit_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(1000000u64);
@@ -5609,7 +5651,7 @@ pub(crate) unsafe fn l_Sand2_dcrossEdit_d__closed__0() -> Obj {
 }
 
 // Lean: Sand2.damp
-// Source: lean/Sand2/Evolution.lean:286:1
+// Source: lean/Sand2/Evolution.lean:294:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddamp(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = rt::lean_alloc_closure(l_Sand2_ddamp_d__redArg_d__lam__0_d__boxed as *const (), 4, 3);
     rt::lean_closure_set(x_6, 0, x_3);
@@ -5620,7 +5662,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddamp(x_1: Obj, x_2: Obj, x_3: Obj, x_4:
 
 // Lean: Sand2.damp._boxed
 // Compiled from: Sand2.damp
-// Source: lean/Sand2/Evolution.lean:286:1
+// Source: lean/Sand2/Evolution.lean:294:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_ddamp(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec(x_2);
@@ -5630,7 +5672,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__boxed(x_1: Obj, x_2: Obj, x_3: 
 
 // Lean: Sand2.damp._redArg
 // Compiled from: Sand2.damp
-// Source: lean/Sand2/Evolution.lean:286:1
+// Source: lean/Sand2/Evolution.lean:294:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = rt::lean_alloc_closure(l_Sand2_ddamp_d__redArg_d__lam__0_d__boxed as *const (), 4, 3);
     rt::lean_closure_set(x_4, 0, x_1);
@@ -5641,7 +5683,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg(x_1: Obj, x_2: Obj, x_3:
 
 // Lean: Sand2.damp._redArg._lam_0
 // Compiled from: Sand2.damp
-// Source: lean/Sand2/Evolution.lean:286:1
+// Source: lean/Sand2/Evolution.lean:294:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_ctor_get(x_4, 0);
     let x_6: Obj = l_Array_dsize(rt::lean_box(0), x_5);
@@ -5768,7 +5810,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg_d__lam__0(x_1: Obj, x_2:
 
 // Lean: Sand2.damp._redArg._lam_0._boxed
 // Compiled from: Sand2.damp
-// Source: lean/Sand2/Evolution.lean:286:1
+// Source: lean/Sand2/Evolution.lean:294:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l_Sand2_ddamp_d__redArg_d__lam__0(x_1, x_2, x_3, x_4);
     rt::lean_dec(x_3);
@@ -5778,7 +5820,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddamp_d__redArg_d__lam__0_d__boxed(x_1: 
 }
 
 // Lean: Sand2.diffuse
-// Source: lean/Sand2/Evolution.lean:262:1
+// Source: lean/Sand2/Evolution.lean:270:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_alloc_closure(l_Sand2_ddiffuse_d__lam__0_d__boxed as *const (), 5, 4);
     rt::lean_closure_set(x_5, 0, x_3);
@@ -5790,7 +5832,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse(x_1: Obj, x_2: Obj, x_3: Obj, x
 
 // Lean: Sand2.diffuse._lam_0
 // Compiled from: Sand2.diffuse
-// Source: lean/Sand2/Evolution.lean:262:1
+// Source: lean/Sand2/Evolution.lean:270:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let mut x_7: Obj;
     'b6: {
@@ -6027,7 +6069,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse_d__lam__0(x_1: Obj, x_2: Obj, x
 
 // Lean: Sand2.diffuse._lam_0._boxed
 // Compiled from: Sand2.diffuse
-// Source: lean/Sand2/Evolution.lean:262:1
+// Source: lean/Sand2/Evolution.lean:270:1
 pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_ddiffuse_d__lam__0(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec(x_4);
@@ -6038,7 +6080,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_ddiffuse_d__lam__0_d__boxed(x_1: Obj, x_
 }
 
 // Lean: Sand2.face
-// Source: lean/Sand2/Evolution.lean:279:1
+// Source: lean/Sand2/Evolution.lean:287:1
 pub(crate) unsafe extern "C" fn l_Sand2_dface(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let mut x_7: Obj;
     let mut x_8: Obj;
@@ -6097,7 +6139,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dface(x_1: Obj, x_2: Obj, x_3: Obj, x_4:
 
 // Lean: Sand2.face._boxed
 // Compiled from: Sand2.face
-// Source: lean/Sand2/Evolution.lean:279:1
+// Source: lean/Sand2/Evolution.lean:287:1
 pub(crate) unsafe extern "C" fn l_Sand2_dface_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dface(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec_ref(x_3);
@@ -6106,7 +6148,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dface_d__boxed(x_1: Obj, x_2: Obj, x_3: 
 
 // Lean: Sand2.face._lam_0
 // Compiled from: Sand2.face
-// Source: lean/Sand2/Evolution.lean:279:1
+// Source: lean/Sand2/Evolution.lean:287:1
 pub(crate) unsafe extern "C" fn l_Sand2_dface_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj, x_7: Obj) -> Obj {
     rt::lean_inc(x_6);
     rt::lean_inc(x_5);
@@ -6150,7 +6192,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dface_d__lam__0(x_1: Obj, x_2: Obj, x_3:
 }
 
 // Lean: Sand2.instInhabitedThermalSample
-// Source: lean/Sand2/Evolution.lean:215:12
+// Source: lean/Sand2/Evolution.lean:220:12
 static C_l_Sand2_dinstInhabitedThermalSample: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dinstInhabitedThermalSample__init() -> Obj {
     let x_1: Obj = l_Sand2_dinstInhabitedThermalSample_ddefault();
@@ -6277,7 +6319,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmobile_d__boxed(x_1: Obj, x_2: Obj, x_3
 }
 
 // Lean: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmoveCell(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = rt::lean_alloc_closure(l_Sand2_dmoveCell_d__lam__0 as *const (), 4, 3);
     rt::lean_closure_set(x_4, 0, x_1);
@@ -6288,7 +6330,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmoveCell(x_1: Obj, x_2: Obj, x_3: Obj) 
 
 // Lean: Sand2.moveCell._lam_0
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 pub(crate) unsafe extern "C" fn l_Sand2_dmoveCell_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     'b5: {
         let x_8: Obj = l_Sand2_dread(x_1, x_2, x_4, x_3);
@@ -6554,7 +6596,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dmoveCell_d__lam__0(x_1: Obj, x_2: Obj, 
 
 // Lean: Sand2.moveCell._lam_0._closed_0
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(1u64);
@@ -6573,7 +6615,7 @@ pub(crate) unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__0() -> Obj {
 
 // Lean: Sand2.moveCell._lam_0._closed_1
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dmoveCell_d__lam__0_d__closed__0();
@@ -6587,7 +6629,7 @@ pub(crate) unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__1() -> Obj {
 
 // Lean: Sand2.moveCell._lam_0._closed_2
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__2__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(10u64);
@@ -6601,7 +6643,7 @@ pub(crate) unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__2() -> Obj {
 
 // Lean: Sand2.moveCell._lam_0._closed_3
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__3__init() -> Obj {
     let x_1: Obj = l_Sand2_dconductivitySI_d__closed__2();
@@ -6616,7 +6658,7 @@ pub(crate) unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__3() -> Obj {
 
 // Lean: Sand2.moveCell._lam_0._closed_4
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__4__init() -> Obj {
     let x_1: Obj = rt::lean_box_u64(3u64);
@@ -6630,7 +6672,7 @@ pub(crate) unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__4() -> Obj {
 
 // Lean: Sand2.moveCell._lam_0._closed_5
 // Compiled from: Sand2.moveCell
-// Source: lean/Sand2/Evolution.lean:313:1
+// Source: lean/Sand2/Evolution.lean:321:1
 static C_l_Sand2_dmoveCell_d__lam__0_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dmoveCell_d__lam__0_d__closed__5__init() -> Obj {
     let x_1: Obj = l_Sand2_dmoveCell_d__lam__0_d__closed__4();
@@ -6811,7 +6853,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dparticleConductivity_d__boxed(x_1: Obj,
 }
 
 // Lean: Sand2.possible
-// Source: lean/Sand2/Evolution.lean:132:1
+// Source: lean/Sand2/Evolution.lean:137:1
 pub(crate) unsafe extern "C" fn l_Sand2_dpossible(x_1: u8, x_2: Obj, x_3: Obj) -> u8 {
     match x_1 {
         0 => {
@@ -7094,7 +7136,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpossible(x_1: u8, x_2: Obj, x_3: Obj) -
 
 // Lean: Sand2.possible._boxed
 // Compiled from: Sand2.possible
-// Source: lean/Sand2/Evolution.lean:132:1
+// Source: lean/Sand2/Evolution.lean:137:1
 pub(crate) unsafe extern "C" fn l_Sand2_dpossible_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: u8 = rt::lean_unbox(x_1) as u8;
     let x_5: u8 = l_Sand2_dpossible(x_4, x_2, x_3);
@@ -7105,7 +7147,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dpossible_d__boxed(x_1: Obj, x_2: Obj, x
 }
 
 // Lean: Sand2.rateDivisor
-// Source: lean/Sand2/Evolution.lean:106:1
+// Source: lean/Sand2/Evolution.lean:111:1
 pub(crate) unsafe extern "C" fn l_Sand2_drateDivisor(x_1: u8) -> Obj {
     let x_2: Obj = l_Sand2_dbaseRateDivisor(x_1);
     let x_3: Obj = rt::lean_box_u64(600u64);
@@ -7119,7 +7161,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drateDivisor(x_1: u8) -> Obj {
 
 // Lean: Sand2.rateDivisor._boxed
 // Compiled from: Sand2.rateDivisor
-// Source: lean/Sand2/Evolution.lean:106:1
+// Source: lean/Sand2/Evolution.lean:111:1
 pub(crate) unsafe extern "C" fn l_Sand2_drateDivisor_d__boxed(x_1: Obj) -> Obj {
     let x_2: u8 = rt::lean_unbox(x_1) as u8;
     let x_3: Obj = l_Sand2_drateDivisor(x_2);
@@ -7127,7 +7169,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drateDivisor_d__boxed(x_1: Obj) -> Obj {
 }
 
 // Lean: Sand2.reactContact
-// Source: lean/Sand2/Evolution.lean:193:1
+// Source: lean/Sand2/Evolution.lean:198:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactContact(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = rt::lean_alloc_closure(l_Sand2_dreactContact_d__lam__0_d__boxed as *const (), 6, 5);
     rt::lean_closure_set(x_6, 0, x_1);
@@ -7140,7 +7182,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactContact(x_1: Obj, x_2: Obj, x_3: O
 
 // Lean: Sand2.reactContact._lam_0
 // Compiled from: Sand2.reactContact
-// Source: lean/Sand2/Evolution.lean:193:1
+// Source: lean/Sand2/Evolution.lean:198:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactContact_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
     'b7: {
         let mut x_11: Obj;
@@ -7285,7 +7327,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactContact_d__lam__0(x_1: Obj, x_2: O
 
 // Lean: Sand2.reactContact._lam_0._boxed
 // Compiled from: Sand2.reactContact
-// Source: lean/Sand2/Evolution.lean:193:1
+// Source: lean/Sand2/Evolution.lean:198:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactContact_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj, x_6: Obj) -> Obj {
     let x_7: Obj = l_Sand2_dreactContact_d__lam__0(x_1, x_2, x_3, x_4, x_5, x_6);
     rt::lean_dec(x_5);
@@ -7293,7 +7335,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactContact_d__lam__0_d__boxed(x_1: Ob
 }
 
 // Lean: Sand2.reactInside
-// Source: lean/Sand2/Evolution.lean:179:1
+// Source: lean/Sand2/Evolution.lean:184:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactInside(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_alloc_closure(l_Sand2_dreactInside_d__lam__0_d__boxed as *const (), 5, 4);
     rt::lean_closure_set(x_5, 0, x_1);
@@ -7305,7 +7347,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactInside(x_1: Obj, x_2: Obj, x_3: Ob
 
 // Lean: Sand2.reactInside._lam_0
 // Compiled from: Sand2.reactInside
-// Source: lean/Sand2/Evolution.lean:179:1
+// Source: lean/Sand2/Evolution.lean:184:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactInside_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     'b6: {
         let mut x_10: Obj;
@@ -7410,7 +7452,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactInside_d__lam__0(x_1: Obj, x_2: Ob
 
 // Lean: Sand2.reactInside._lam_0._boxed
 // Compiled from: Sand2.reactInside
-// Source: lean/Sand2/Evolution.lean:179:1
+// Source: lean/Sand2/Evolution.lean:184:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactInside_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dreactInside_d__lam__0(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec(x_4);
@@ -7418,7 +7460,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactInside_d__lam__0_d__boxed(x_1: Obj
 }
 
 // Lean: Sand2.reactionExtent
-// Source: lean/Sand2/Evolution.lean:108:1
+// Source: lean/Sand2/Evolution.lean:113:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactionExtent(x_1: u8, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = l_Sand2_dactivation(x_1);
     let x_5: u8 = l_Int_ddecLt(x_3, x_4);
@@ -7462,7 +7504,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactionExtent(x_1: u8, x_2: Obj, x_3: 
 
 // Lean: Sand2.reactionExtent._boxed
 // Compiled from: Sand2.reactionExtent
-// Source: lean/Sand2/Evolution.lean:108:1
+// Source: lean/Sand2/Evolution.lean:113:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactionExtent_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: u8 = rt::lean_unbox(x_1) as u8;
     let x_5: Obj = l_Sand2_dreactionExtent(x_4, x_2, x_3);
@@ -7471,7 +7513,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactionExtent_d__boxed(x_1: Obj, x_2: 
 }
 
 // Lean: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__10();
@@ -7484,7 +7526,7 @@ pub(crate) unsafe fn l_Sand2_dreactions() -> Obj {
 
 // Lean: Sand2.reactions._closed_0
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__0: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__0__init() -> Obj {
     let x_1: Obj = rt::lean_box(0);
@@ -7502,7 +7544,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__0() -> Obj {
 
 // Lean: Sand2.reactions._closed_1
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__1: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__1__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__0();
@@ -7520,7 +7562,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__1() -> Obj {
 
 // Lean: Sand2.reactions._closed_10
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__10: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__10__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__9();
@@ -7538,7 +7580,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__10() -> Obj {
 
 // Lean: Sand2.reactions._closed_2
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__2: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__2__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__1();
@@ -7556,7 +7598,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__2() -> Obj {
 
 // Lean: Sand2.reactions._closed_3
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__3: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__3__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__2();
@@ -7574,7 +7616,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__3() -> Obj {
 
 // Lean: Sand2.reactions._closed_4
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__4: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__4__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__3();
@@ -7592,7 +7634,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__4() -> Obj {
 
 // Lean: Sand2.reactions._closed_5
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__5: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__5__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__4();
@@ -7610,7 +7652,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__5() -> Obj {
 
 // Lean: Sand2.reactions._closed_6
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__6: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__6__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__5();
@@ -7628,7 +7670,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__6() -> Obj {
 
 // Lean: Sand2.reactions._closed_7
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__7: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__7__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__6();
@@ -7646,7 +7688,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__7() -> Obj {
 
 // Lean: Sand2.reactions._closed_8
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__8: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__8__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__7();
@@ -7664,7 +7706,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__8() -> Obj {
 
 // Lean: Sand2.reactions._closed_9
 // Compiled from: Sand2.reactions
-// Source: lean/Sand2/Evolution.lean:124:1
+// Source: lean/Sand2/Evolution.lean:129:1
 static C_l_Sand2_dreactions_d__closed__9: rt::LazyObj = rt::LazyObj::new();
 unsafe fn l_Sand2_dreactions_d__closed__9__init() -> Obj {
     let x_1: Obj = l_Sand2_dreactions_d__closed__8();
@@ -7681,7 +7723,7 @@ pub(crate) unsafe fn l_Sand2_dreactions_d__closed__9() -> Obj {
 }
 
 // Lean: Sand2.reactive
-// Source: lean/Sand2/Evolution.lean:163:1
+// Source: lean/Sand2/Evolution.lean:168:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactive(x_1: Obj) -> u8 {
     let x_2: Obj = rt::lean_ctor_get(x_1, 4);
     let x_3: Obj = rt::lean_ctor_get(x_1, 5);
@@ -7770,7 +7812,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactive(x_1: Obj) -> u8 {
 
 // Lean: Sand2.reactive._boxed
 // Compiled from: Sand2.reactive
-// Source: lean/Sand2/Evolution.lean:163:1
+// Source: lean/Sand2/Evolution.lean:168:1
 pub(crate) unsafe extern "C" fn l_Sand2_dreactive_d__boxed(x_1: Obj) -> Obj {
     let x_2: u8 = l_Sand2_dreactive(x_1);
     rt::lean_dec_ref(x_1);
@@ -7779,7 +7821,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dreactive_d__boxed(x_1: Obj) -> Obj {
 }
 
 // Lean: Sand2.refreshPhaseField
-// Source: lean/Sand2/Evolution.lean:235:1
+// Source: lean/Sand2/Evolution.lean:240:1
 pub(crate) unsafe extern "C" fn l_Sand2_drefreshPhaseField(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_box_u64(0u64);
     let x_6: Obj = l_Nat_dmul(x_1, x_2);
@@ -7797,7 +7839,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drefreshPhaseField(x_1: Obj, x_2: Obj, x
 
 // Lean: Sand2.refreshPhaseField._boxed
 // Compiled from: Sand2.refreshPhaseField
-// Source: lean/Sand2/Evolution.lean:235:1
+// Source: lean/Sand2/Evolution.lean:240:1
 pub(crate) unsafe extern "C" fn l_Sand2_drefreshPhaseField_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l_Sand2_drefreshPhaseField(x_1, x_2, x_3, x_4);
     rt::lean_dec_ref(x_4);
@@ -7807,7 +7849,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_drefreshPhaseField_d__boxed(x_1: Obj, x_
 }
 
 // Lean: Sand2.repeatWorld
-// Source: lean/Sand2/Evolution.lean:435:1
+// Source: lean/Sand2/Evolution.lean:444:1
 pub(crate) unsafe extern "C" fn l_Sand2_drepeatWorld(mut x_1: Obj, mut x_2: Obj, mut x_3: Obj, mut x_4: Obj) -> Obj {
     'tail: loop {
         let x_5: Obj = rt::lean_box_u64(0u64);
@@ -7900,7 +7942,7 @@ pub(crate) unsafe fn l_Sand2_dsensibleCapacity_d__closed__1() -> Obj {
 }
 
 // Lean: Sand2.stepProgram
-// Source: lean/Sand2/Evolution.lean:381:1
+// Source: lean/Sand2/Evolution.lean:389:1
 pub(crate) unsafe extern "C" fn l_Sand2_dstepProgram(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_closure(l_Sand2_dstepProgram_d__lam__0 as *const (), 3, 2);
     rt::lean_closure_set(x_3, 0, x_1);
@@ -7910,10 +7952,10 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepProgram(x_1: Obj, x_2: Obj) -> Obj 
 
 // Lean: Sand2.stepProgram._lam_0
 // Compiled from: Sand2.stepProgram
-// Source: lean/Sand2/Evolution.lean:381:1
+// Source: lean/Sand2/Evolution.lean:389:1
 pub(crate) unsafe extern "C" fn l_Sand2_dstepProgram_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
-    rt::lean_inc_n(x_2, 3);
-    rt::lean_inc_n(x_1, 2);
+    rt::lean_inc_n(x_2, 4);
+    rt::lean_inc_n(x_1, 3);
     let x_4: Obj = l_Sand2_dthermochemicalStep(x_1, x_2);
     let x_5: Obj = rt::lean_apply_1(x_4, x_3);
     let x_6: Obj = rt::lean_ctor_get(x_5, 1);
@@ -7926,61 +7968,66 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepProgram_d__lam__0(x_1: Obj, x_2: Ob
     let x_10: Obj = rt::lean_ctor_get(x_9, 1);
     rt::lean_inc(x_10);
     rt::lean_dec_ref(x_9);
-    let x_11: Obj = rt::lean_box_u64(0u64);
-    let x_12: Obj = rt::lean_box_u64(1u64);
-    let x_13: Obj = rt::lean_alloc_ctor(0, 3, 0);
-    rt::lean_ctor_set(x_13, 0, x_11);
-    rt::lean_ctor_set(x_13, 1, x_2);
-    rt::lean_ctor_set(x_13, 2, x_12);
-    let x_14: Obj = rt::lean_box(0);
-    let x_15: Obj = l_Std_dLegacy_dRange_dsize(x_13);
-    rt::lean_dec_ref(x_13);
-    let x_16: Obj = l_Sand2_dPhysics_drunRange_d__at___dSand2_dstepProgram_dspec__1_d__redArg(x_2, x_1, x_7, x_15, x_11, x_12, x_14, x_10);
+    let x_11: Obj = l_Sand2_dphaseSlipStep(x_1, x_2);
+    let x_12: Obj = rt::lean_apply_1(x_11, x_10);
+    let x_13: Obj = rt::lean_ctor_get(x_12, 1);
+    rt::lean_inc(x_13);
+    rt::lean_dec_ref(x_12);
+    let x_14: Obj = rt::lean_box_u64(0u64);
+    let x_15: Obj = rt::lean_box_u64(1u64);
+    let x_16: Obj = rt::lean_alloc_ctor(0, 3, 0);
+    rt::lean_ctor_set(x_16, 0, x_14);
+    rt::lean_ctor_set(x_16, 1, x_2);
+    rt::lean_ctor_set(x_16, 2, x_15);
+    let x_17: Obj = rt::lean_box(0);
+    let x_18: Obj = l_Std_dLegacy_dRange_dsize(x_16);
+    rt::lean_dec_ref(x_16);
+    let x_19: Obj = l_Sand2_dPhysics_drunRange_d__at___dSand2_dstepProgram_dspec__1_d__redArg(x_2, x_1, x_7, x_18, x_14, x_15, x_17, x_13);
     rt::lean_dec(x_7);
-    let x_17: Obj = rt::lean_ctor_get(x_16, 1);
-    let mut x_19: Obj;
-    let mut x_20: u8;
-    'b18: {
-        let x_24: u8 = (!rt::lean_is_exclusive(x_16)) as u8;
-        match x_24 {
-            0 => {
-                let x_25: Obj = rt::lean_ctor_get(x_16, 0);
-                rt::lean_dec(x_25);
-                x_19 = x_16;
-                x_20 = x_24;
-                break 'b18;
-            }
-            _ => {
-                rt::lean_inc(x_17);
-                rt::lean_dec(x_16);
-                x_19 = rt::lean_box(0);
-                x_20 = x_24;
-                break 'b18;
-            }
-        }
-    }
+    let x_20: Obj = rt::lean_ctor_get(x_19, 1);
     let mut x_22: Obj;
+    let mut x_23: u8;
     'b21: {
-        match x_20 {
+        let x_27: u8 = (!rt::lean_is_exclusive(x_19)) as u8;
+        match x_27 {
             0 => {
-                rt::lean_ctor_set(x_19, 0, x_14);
+                let x_28: Obj = rt::lean_ctor_get(x_19, 0);
+                rt::lean_dec(x_28);
                 x_22 = x_19;
+                x_23 = x_27;
                 break 'b21;
             }
             _ => {
-                let x_23: Obj = rt::lean_alloc_ctor(0, 2, 0);
-                rt::lean_ctor_set(x_23, 0, x_14);
-                rt::lean_ctor_set(x_23, 1, x_17);
-                x_22 = x_23;
+                rt::lean_inc(x_20);
+                rt::lean_dec(x_19);
+                x_22 = rt::lean_box(0);
+                x_23 = x_27;
                 break 'b21;
             }
         }
     }
-    return x_22;
+    let mut x_25: Obj;
+    'b24: {
+        match x_23 {
+            0 => {
+                rt::lean_ctor_set(x_22, 0, x_17);
+                x_25 = x_22;
+                break 'b24;
+            }
+            _ => {
+                let x_26: Obj = rt::lean_alloc_ctor(0, 2, 0);
+                rt::lean_ctor_set(x_26, 0, x_17);
+                rt::lean_ctor_set(x_26, 1, x_20);
+                x_25 = x_26;
+                break 'b24;
+            }
+        }
+    }
+    return x_25;
 }
 
 // Lean: Sand2.stepWorld
-// Source: lean/Sand2/Evolution.lean:397:1
+// Source: lean/Sand2/Evolution.lean:406:1
 pub(crate) unsafe extern "C" fn l_Sand2_dstepWorld(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     rt::lean_inc(x_2);
     rt::lean_inc(x_1);
@@ -8056,7 +8103,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dstepWorld(x_1: Obj, x_2: Obj, x_3: Obj)
 }
 
 // Lean: Sand2.thermalField
-// Source: lean/Sand2/Evolution.lean:217:1
+// Source: lean/Sand2/Evolution.lean:222:1
 pub(crate) unsafe extern "C" fn l_Sand2_dthermalField(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     rt::lean_inc(x_2);
     rt::lean_inc(x_1);
@@ -8073,7 +8120,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalField(x_1: Obj, x_2: Obj, x_3: O
 
 // Lean: Sand2.thermalField._lam_0
 // Compiled from: Sand2.thermalField
-// Source: lean/Sand2/Evolution.lean:217:1
+// Source: lean/Sand2/Evolution.lean:222:1
 pub(crate) unsafe extern "C" fn l_Sand2_dthermalField_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l_Sand2_dread(x_1, x_2, x_3, x_4);
     let x_6: Obj = rt::lean_ctor_get(x_5, 13);
@@ -8090,7 +8137,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalField_d__lam__0(x_1: Obj, x_2: O
 
 // Lean: Sand2.thermalField._lam_0._boxed
 // Compiled from: Sand2.thermalField
-// Source: lean/Sand2/Evolution.lean:217:1
+// Source: lean/Sand2/Evolution.lean:222:1
 pub(crate) unsafe extern "C" fn l_Sand2_dthermalField_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l_Sand2_dthermalField_d__lam__0(x_1, x_2, x_3, x_4);
     rt::lean_dec(x_4);
@@ -8100,8 +8147,20 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermalField_d__lam__0_d__boxed(x_1: Ob
     return x_5;
 }
 
+// Lean: Sand2.thermalTransferScale
+// Source: lean/Sand2/Evolution.lean:58:1
+static C_l_Sand2_dthermalTransferScale: rt::LazyObj = rt::LazyObj::new();
+unsafe fn l_Sand2_dthermalTransferScale__init() -> Obj {
+    let x_1: Obj = rt::lean_box_u64(300u64);
+    return x_1;
+}
+#[inline]
+pub(crate) unsafe fn l_Sand2_dthermalTransferScale() -> Obj {
+    C_l_Sand2_dthermalTransferScale.get(l_Sand2_dthermalTransferScale__init)
+}
+
 // Lean: Sand2.thermochemicalStep
-// Source: lean/Sand2/Evolution.lean:366:1
+// Source: lean/Sand2/Evolution.lean:374:1
 pub(crate) unsafe extern "C" fn l_Sand2_dthermochemicalStep(x_1: Obj, x_2: Obj) -> Obj {
     let x_3: Obj = rt::lean_alloc_closure(l_Sand2_dthermochemicalStep_d__lam__0 as *const (), 3, 2);
     rt::lean_closure_set(x_3, 0, x_1);
@@ -8111,7 +8170,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermochemicalStep(x_1: Obj, x_2: Obj) 
 
 // Lean: Sand2.thermochemicalStep._lam_0
 // Compiled from: Sand2.thermochemicalStep
-// Source: lean/Sand2/Evolution.lean:366:1
+// Source: lean/Sand2/Evolution.lean:374:1
 pub(crate) unsafe extern "C" fn l_Sand2_dthermochemicalStep_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = rt::lean_ctor_get(x_3, 0);
     let x_5: Obj = rt::lean_ctor_get(x_3, 1);
@@ -8230,7 +8289,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dthermochemicalStep_d__lam__0(x_1: Obj, 
 }
 
 // Lean: Sand2.tickAccept
-// Source: lean/Sand2/Evolution.lean:391:1
+// Source: lean/Sand2/Evolution.lean:400:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtickAccept(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> u8 {
     let mut x_6: u8;
     'b5: {
@@ -8268,7 +8327,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtickAccept(x_1: Obj, x_2: Obj, x_3: Obj
 
 // Lean: Sand2.tickAccept._boxed
 // Compiled from: Sand2.tickAccept
-// Source: lean/Sand2/Evolution.lean:391:1
+// Source: lean/Sand2/Evolution.lean:400:1
 pub(crate) unsafe extern "C" fn l_Sand2_dtickAccept_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: u8 = l_Sand2_dtickAccept(x_1, x_2, x_3, x_4);
     rt::lean_dec_ref(x_4);
@@ -8280,7 +8339,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dtickAccept_d__boxed(x_1: Obj, x_2: Obj,
 }
 
 // Lean: Sand2.updatePhasePressure
-// Source: lean/Sand2/Evolution.lean:225:1
+// Source: lean/Sand2/Evolution.lean:230:1
 pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_alloc_closure(l_Sand2_dupdatePhasePressure_d__lam__1_d__boxed as *const (), 5, 4);
     rt::lean_closure_set(x_5, 0, x_1);
@@ -8292,7 +8351,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure(x_1: Obj, x_2: Obj,
 
 // Lean: Sand2.updatePhasePressure._lam_0
 // Compiled from: Sand2.updatePhasePressure
-// Source: lean/Sand2/Evolution.lean:225:1
+// Source: lean/Sand2/Evolution.lean:230:1
 pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__0(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = rt::lean_ctor_get(x_3, 0);
     let x_5: Obj = l_Array_dsize(rt::lean_box(0), x_4);
@@ -8322,7 +8381,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__0(x_1: Obj,
 
 // Lean: Sand2.updatePhasePressure._lam_0._boxed
 // Compiled from: Sand2.updatePhasePressure
-// Source: lean/Sand2/Evolution.lean:225:1
+// Source: lean/Sand2/Evolution.lean:230:1
 pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__0_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj) -> Obj {
     let x_4: Obj = l_Sand2_dupdatePhasePressure_d__lam__0(x_1, x_2, x_3);
     rt::lean_dec(x_1);
@@ -8331,7 +8390,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__0_d__boxed(
 
 // Lean: Sand2.updatePhasePressure._lam_1
 // Compiled from: Sand2.updatePhasePressure
-// Source: lean/Sand2/Evolution.lean:225:1
+// Source: lean/Sand2/Evolution.lean:230:1
 pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__1(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dread(x_1, x_2, x_5, x_3);
     let x_7: Obj = rt::lean_ctor_get(x_6, 0);
@@ -8407,7 +8466,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__1(x_1: Obj,
 
 // Lean: Sand2.updatePhasePressure._lam_1._boxed
 // Compiled from: Sand2.updatePhasePressure
-// Source: lean/Sand2/Evolution.lean:225:1
+// Source: lean/Sand2/Evolution.lean:230:1
 pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__1_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj, x_5: Obj) -> Obj {
     let x_6: Obj = l_Sand2_dupdatePhasePressure_d__lam__1(x_1, x_2, x_3, x_4, x_5);
     rt::lean_dec_ref(x_4);
@@ -8420,7 +8479,7 @@ pub(crate) unsafe extern "C" fn l_Sand2_dupdatePhasePressure_d__lam__1_d__boxed(
 // Lean: Sand2.waterAirConductivity
 // Source: lean/Sand2/Evolution.lean:34:1
 pub(crate) unsafe extern "C" fn l_Sand2_dwaterAirConductivity(x_1: Obj) -> Obj {
-    let x_2: Obj = l_Sand2_dconductivitySI_d__closed__10();
+    let x_2: Obj = l_Sand2_dconductivitySI_d__closed__12();
     let x_3: Obj = rt::lean_box_u64(574u64);
     let x_4: Obj = rt::lean_box_u64(10000000000u64);
     let mut x_6: Obj;
@@ -8647,1948 +8706,1975 @@ pub(crate) unsafe extern "C" fn l___private_dInit_dData_dRange_dBasic_d0_dStd_dL
 }
 
 // Lean: _private.Sand2.Evolution.0.Sand2.diffuseFreeVolume
-// Source: lean/Sand2/Evolution.lean:248:1
+// Source: lean/Sand2/Evolution.lean:253:1
 pub(crate) unsafe extern "C" fn l___private_dSand2_dEvolution_d0_dSand2_ddiffuseFreeVolume(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = rt::lean_ctor_get(x_4, 0);
     let x_6: Obj = rt::lean_ctor_get(x_4, 4);
     rt::lean_inc(x_6);
     let x_7: Obj = rt::lean_ctor_get(x_4, 10);
-    rt::lean_inc(x_7);
     let x_8: Obj = rt::lean_ctor_get(x_5, 0);
     rt::lean_inc(x_8);
     let x_9: Obj = rt::lean_box_u64(0u64);
     let mut x_11: Obj;
     let mut x_12: Obj;
-    let mut x_13: Obj;
-    let mut x_14: Obj;
+    let mut x_13: u8;
     'b10: {
-        let mut x_31: Obj;
-        let mut x_32: Obj;
-        let mut x_33: Obj;
-        let mut x_34: Obj;
-        let mut x_35: Obj;
-        let mut x_36: Obj;
-        'b30: {
-            let mut x_41: Obj;
-            let mut x_42: Obj;
-            let mut x_43: Obj;
-            let mut x_44: Obj;
-            let mut x_45: Obj;
-            let mut x_46: Obj;
-            let mut x_47: Obj;
-            'b40: {
-                let mut x_53: Obj;
-                let mut x_54: Obj;
-                let mut x_55: Obj;
-                let mut x_56: Obj;
-                let mut x_57: Obj;
-                let mut x_58: Obj;
-                let mut x_59: Obj;
-                let mut x_60: Obj;
-                let mut x_61: Obj;
-                'b52: {
-                    let mut x_66: Obj;
-                    let mut x_67: Obj;
-                    let mut x_68: Obj;
-                    let mut x_69: Obj;
-                    let mut x_70: Obj;
-                    let mut x_71: Obj;
-                    let mut x_72: Obj;
-                    let mut x_73: Obj;
-                    let mut x_74: Obj;
-                    let mut x_75: Obj;
-                    let mut x_76: Obj;
-                    'b65: {
-                        let mut x_81: Obj;
-                        let mut x_82: Obj;
-                        let mut x_83: Obj;
-                        let mut x_84: Obj;
-                        let mut x_85: Obj;
-                        let mut x_86: Obj;
-                        let mut x_87: Obj;
-                        let mut x_88: Obj;
-                        let mut x_89: Obj;
-                        let mut x_90: Obj;
-                        let mut x_91: Obj;
-                        let mut x_92: Obj;
-                        'b80: {
-                            let mut x_98: Obj;
-                            let mut x_99: Obj;
-                            let mut x_100: Obj;
-                            let mut x_101: Obj;
-                            let mut x_102: Obj;
-                            let mut x_103: Obj;
-                            let mut x_104: Obj;
-                            let mut x_105: Obj;
-                            let mut x_106: Obj;
-                            let mut x_107: Obj;
-                            let mut x_108: Obj;
-                            let mut x_109: Obj;
-                            let mut x_110: Obj;
-                            'b97: {
-                                let mut x_116: Obj;
-                                let mut x_117: Obj;
-                                let mut x_118: Obj;
-                                let mut x_119: Obj;
-                                let mut x_120: Obj;
-                                let mut x_121: Obj;
-                                let mut x_122: Obj;
-                                let mut x_123: Obj;
-                                let mut x_124: Obj;
-                                let mut x_125: Obj;
-                                let mut x_126: Obj;
-                                let mut x_127: Obj;
-                                let mut x_128: Obj;
-                                let mut x_129: Obj;
-                                'b115: {
-                                    let mut x_135: Obj;
-                                    let mut x_136: Obj;
-                                    let mut x_137: Obj;
-                                    let mut x_138: Obj;
-                                    let mut x_139: Obj;
-                                    let mut x_140: Obj;
-                                    let mut x_141: Obj;
-                                    let mut x_142: Obj;
-                                    let mut x_143: Obj;
-                                    let mut x_144: Obj;
-                                    let mut x_145: Obj;
-                                    let mut x_146: Obj;
-                                    let mut x_147: Obj;
-                                    let mut x_148: Obj;
-                                    let mut x_149: Obj;
-                                    'b134: {
-                                        let mut x_155: Obj;
-                                        let mut x_156: Obj;
-                                        let mut x_157: Obj;
-                                        let mut x_158: Obj;
-                                        let mut x_159: Obj;
-                                        let mut x_160: Obj;
-                                        let mut x_161: Obj;
-                                        let mut x_162: Obj;
-                                        let mut x_163: Obj;
-                                        let mut x_164: Obj;
-                                        let mut x_165: Obj;
-                                        let mut x_166: Obj;
-                                        let mut x_167: Obj;
-                                        let mut x_168: Obj;
-                                        let mut x_169: Obj;
-                                        let mut x_170: Obj;
-                                        'b154: {
-                                            let mut x_176: Obj;
-                                            let mut x_177: Obj;
-                                            let mut x_178: Obj;
-                                            let mut x_179: Obj;
-                                            let mut x_180: Obj;
-                                            let mut x_181: Obj;
-                                            let mut x_182: Obj;
-                                            let mut x_183: Obj;
-                                            let mut x_184: Obj;
-                                            let mut x_185: Obj;
-                                            let mut x_186: Obj;
-                                            let mut x_187: Obj;
-                                            let mut x_188: Obj;
-                                            let mut x_189: Obj;
-                                            let mut x_190: Obj;
-                                            let mut x_191: Obj;
-                                            'b175: {
-                                                let mut x_197: Obj;
-                                                let mut x_198: Obj;
-                                                let mut x_199: Obj;
-                                                let mut x_200: Obj;
-                                                let mut x_201: Obj;
-                                                let mut x_202: Obj;
-                                                let mut x_203: Obj;
-                                                let mut x_204: Obj;
-                                                let mut x_205: Obj;
-                                                let mut x_206: Obj;
-                                                let mut x_207: Obj;
-                                                let mut x_208: Obj;
-                                                let mut x_209: Obj;
-                                                let mut x_210: Obj;
-                                                let mut x_211: Obj;
-                                                let mut x_212: Obj;
-                                                let mut x_213: Obj;
-                                                'b196: {
-                                                    let mut x_219: Obj;
-                                                    let mut x_220: Obj;
-                                                    let mut x_221: Obj;
-                                                    let mut x_222: Obj;
-                                                    let mut x_223: Obj;
-                                                    let mut x_224: Obj;
-                                                    let mut x_225: Obj;
-                                                    let mut x_226: Obj;
-                                                    let mut x_227: Obj;
-                                                    let mut x_228: Obj;
-                                                    let mut x_229: Obj;
-                                                    let mut x_230: Obj;
-                                                    let mut x_231: Obj;
-                                                    let mut x_232: Obj;
-                                                    let mut x_233: Obj;
-                                                    let mut x_234: Obj;
-                                                    let mut x_235: Obj;
-                                                    let mut x_236: Obj;
-                                                    'b218: {
-                                                        let mut x_242: Obj;
-                                                        let mut x_243: Obj;
-                                                        let mut x_244: Obj;
-                                                        let mut x_245: Obj;
-                                                        let mut x_246: Obj;
-                                                        let mut x_247: Obj;
-                                                        let mut x_248: Obj;
-                                                        let mut x_249: Obj;
-                                                        let mut x_250: Obj;
-                                                        let mut x_251: Obj;
-                                                        let mut x_252: Obj;
-                                                        let mut x_253: Obj;
-                                                        let mut x_254: Obj;
-                                                        let mut x_255: Obj;
-                                                        let mut x_256: Obj;
-                                                        let mut x_257: Obj;
-                                                        let mut x_258: Obj;
-                                                        let mut x_259: Obj;
-                                                        let mut x_260: Obj;
-                                                        'b241: {
-                                                            let mut x_266: Obj;
-                                                            let mut x_267: Obj;
-                                                            let mut x_268: Obj;
-                                                            let mut x_269: Obj;
-                                                            let mut x_270: Obj;
-                                                            let mut x_271: Obj;
-                                                            let mut x_272: Obj;
-                                                            let mut x_273: Obj;
-                                                            let mut x_274: Obj;
-                                                            let mut x_275: Obj;
-                                                            let mut x_276: Obj;
-                                                            let mut x_277: Obj;
-                                                            let mut x_278: Obj;
-                                                            let mut x_279: Obj;
-                                                            let mut x_280: Obj;
-                                                            let mut x_281: Obj;
-                                                            let mut x_282: Obj;
-                                                            let mut x_283: Obj;
-                                                            let mut x_284: Obj;
-                                                            let mut x_285: Obj;
-                                                            'b265: {
-                                                                let mut x_291: Obj;
-                                                                let mut x_292: Obj;
-                                                                let mut x_293: Obj;
-                                                                let mut x_294: Obj;
-                                                                let mut x_295: Obj;
-                                                                let mut x_296: Obj;
-                                                                let mut x_297: Obj;
-                                                                let mut x_298: Obj;
-                                                                let mut x_299: Obj;
-                                                                let mut x_300: Obj;
-                                                                let mut x_301: Obj;
-                                                                let mut x_302: Obj;
-                                                                let mut x_303: Obj;
-                                                                let mut x_304: Obj;
-                                                                let mut x_305: Obj;
-                                                                let mut x_306: Obj;
-                                                                let mut x_307: Obj;
-                                                                let mut x_308: Obj;
-                                                                let mut x_309: Obj;
-                                                                let mut x_310: Obj;
-                                                                let mut x_311: Obj;
-                                                                'b290: {
-                                                                    let mut x_317: Obj;
-                                                                    let mut x_318: Obj;
-                                                                    let mut x_319: Obj;
-                                                                    let mut x_320: Obj;
-                                                                    let mut x_321: Obj;
-                                                                    let mut x_322: Obj;
-                                                                    let mut x_323: Obj;
-                                                                    let mut x_324: Obj;
-                                                                    let mut x_325: Obj;
-                                                                    let mut x_326: Obj;
-                                                                    let mut x_327: Obj;
-                                                                    let mut x_328: Obj;
-                                                                    let mut x_329: Obj;
-                                                                    let mut x_330: Obj;
-                                                                    let mut x_331: Obj;
-                                                                    let mut x_332: Obj;
-                                                                    let mut x_333: Obj;
-                                                                    let mut x_334: Obj;
-                                                                    let mut x_335: Obj;
-                                                                    let mut x_336: Obj;
-                                                                    let mut x_337: Obj;
-                                                                    let mut x_338: Obj;
-                                                                    'b316: {
-                                                                        let mut x_344: Obj;
-                                                                        let mut x_345: Obj;
-                                                                        let mut x_346: Obj;
-                                                                        let mut x_347: Obj;
-                                                                        let mut x_348: Obj;
-                                                                        let mut x_349: Obj;
-                                                                        let mut x_350: Obj;
-                                                                        let mut x_351: Obj;
-                                                                        let mut x_352: Obj;
-                                                                        let mut x_353: Obj;
-                                                                        let mut x_354: Obj;
-                                                                        let mut x_355: Obj;
-                                                                        let mut x_356: Obj;
-                                                                        let mut x_357: Obj;
-                                                                        let mut x_358: Obj;
-                                                                        let mut x_359: Obj;
-                                                                        let mut x_360: Obj;
-                                                                        let mut x_361: Obj;
-                                                                        let mut x_362: Obj;
-                                                                        let mut x_363: Obj;
-                                                                        let mut x_364: Obj;
-                                                                        let mut x_365: Obj;
-                                                                        let mut x_366: Obj;
-                                                                        'b343: {
-                                                                            let mut x_372: Obj;
-                                                                            let mut x_373: Obj;
-                                                                            let mut x_374: Obj;
-                                                                            let mut x_375: Obj;
-                                                                            let mut x_376: Obj;
-                                                                            let mut x_377: Obj;
-                                                                            let mut x_378: Obj;
-                                                                            let mut x_379: Obj;
-                                                                            let mut x_380: Obj;
-                                                                            let mut x_381: Obj;
-                                                                            let mut x_382: Obj;
-                                                                            let mut x_383: Obj;
-                                                                            let mut x_384: Obj;
-                                                                            let mut x_385: Obj;
-                                                                            let mut x_386: Obj;
-                                                                            let mut x_387: Obj;
-                                                                            let mut x_388: Obj;
-                                                                            let mut x_389: Obj;
-                                                                            let mut x_390: Obj;
-                                                                            let mut x_391: Obj;
-                                                                            let mut x_392: Obj;
-                                                                            let mut x_393: Obj;
-                                                                            let mut x_394: Obj;
-                                                                            let mut x_395: Obj;
-                                                                            'b371: {
-                                                                                let mut x_401: Obj;
-                                                                                let mut x_402: Obj;
-                                                                                let mut x_403: Obj;
-                                                                                let mut x_404: Obj;
-                                                                                let mut x_405: Obj;
-                                                                                let mut x_406: Obj;
-                                                                                let mut x_407: Obj;
-                                                                                let mut x_408: Obj;
-                                                                                let mut x_409: Obj;
-                                                                                let mut x_410: Obj;
-                                                                                let mut x_411: Obj;
-                                                                                let mut x_412: Obj;
-                                                                                let mut x_413: Obj;
-                                                                                let mut x_414: Obj;
-                                                                                let mut x_415: Obj;
-                                                                                let mut x_416: Obj;
-                                                                                let mut x_417: Obj;
-                                                                                let mut x_418: Obj;
-                                                                                let mut x_419: Obj;
-                                                                                let mut x_420: Obj;
-                                                                                let mut x_421: Obj;
-                                                                                let mut x_422: Obj;
-                                                                                let mut x_423: Obj;
-                                                                                let mut x_424: Obj;
-                                                                                'b400: {
-                                                                                    let mut x_430: Obj;
-                                                                                    let mut x_431: Obj;
-                                                                                    let mut x_432: Obj;
-                                                                                    let mut x_433: Obj;
-                                                                                    let mut x_434: Obj;
-                                                                                    let mut x_435: Obj;
-                                                                                    let mut x_436: Obj;
-                                                                                    let mut x_437: Obj;
-                                                                                    let mut x_438: Obj;
-                                                                                    let mut x_439: Obj;
-                                                                                    let mut x_440: Obj;
-                                                                                    let mut x_441: Obj;
-                                                                                    let mut x_442: Obj;
-                                                                                    let mut x_443: Obj;
-                                                                                    let mut x_444: Obj;
-                                                                                    let mut x_445: Obj;
-                                                                                    let mut x_446: Obj;
-                                                                                    let mut x_447: Obj;
-                                                                                    let mut x_448: Obj;
-                                                                                    let mut x_449: Obj;
-                                                                                    let mut x_450: Obj;
-                                                                                    let mut x_451: Obj;
-                                                                                    let mut x_452: Obj;
-                                                                                    let mut x_453: Obj;
-                                                                                    'b429: {
-                                                                                        let mut x_459: Obj;
-                                                                                        let mut x_460: Obj;
-                                                                                        let mut x_461: Obj;
-                                                                                        let mut x_462: Obj;
-                                                                                        'b458: {
-                                                                                            let x_487: u8 = l_Nat_ddecEq(x_8, x_9);
-                                                                                            let mut x_489: Obj;
-                                                                                            let mut x_490: Obj;
-                                                                                            let mut x_491: Obj;
-                                                                                            'b488: {
-                                                                                                let mut x_497: Obj;
-                                                                                                let mut x_498: Obj;
-                                                                                                let mut x_499: Obj;
-                                                                                                let mut x_500: Obj;
-                                                                                                'b496: {
-                                                                                                    let mut x_506: Obj;
-                                                                                                    let mut x_507: Obj;
-                                                                                                    let mut x_508: Obj;
-                                                                                                    let mut x_509: Obj;
-                                                                                                    let mut x_510: Obj;
-                                                                                                    'b505: {
-                                                                                                        let mut x_516: Obj;
-                                                                                                        let mut x_517: Obj;
-                                                                                                        let mut x_518: Obj;
-                                                                                                        let mut x_519: Obj;
-                                                                                                        let mut x_520: Obj;
-                                                                                                        let mut x_521: Obj;
-                                                                                                        'b515: {
-                                                                                                            let mut x_527: Obj;
-                                                                                                            let mut x_528: Obj;
-                                                                                                            let mut x_529: Obj;
-                                                                                                            let mut x_530: Obj;
-                                                                                                            let mut x_531: Obj;
-                                                                                                            let mut x_532: Obj;
-                                                                                                            let mut x_533: Obj;
-                                                                                                            'b526: {
-                                                                                                                let mut x_539: Obj;
-                                                                                                                let mut x_540: Obj;
-                                                                                                                let mut x_541: Obj;
-                                                                                                                let mut x_542: Obj;
-                                                                                                                let mut x_543: Obj;
-                                                                                                                let mut x_544: Obj;
-                                                                                                                let mut x_545: Obj;
-                                                                                                                let mut x_546: Obj;
-                                                                                                                'b538: {
-                                                                                                                    let mut x_552: Obj;
-                                                                                                                    let mut x_553: Obj;
-                                                                                                                    let mut x_554: Obj;
-                                                                                                                    let mut x_555: Obj;
-                                                                                                                    let mut x_556: Obj;
-                                                                                                                    let mut x_557: Obj;
-                                                                                                                    let mut x_558: Obj;
-                                                                                                                    let mut x_559: Obj;
-                                                                                                                    let mut x_560: Obj;
-                                                                                                                    'b551: {
-                                                                                                                        let mut x_566: Obj;
-                                                                                                                        let mut x_567: Obj;
-                                                                                                                        let mut x_568: Obj;
-                                                                                                                        let mut x_569: Obj;
-                                                                                                                        let mut x_570: Obj;
-                                                                                                                        let mut x_571: Obj;
-                                                                                                                        let mut x_572: Obj;
-                                                                                                                        let mut x_573: Obj;
-                                                                                                                        let mut x_574: Obj;
-                                                                                                                        let mut x_575: Obj;
-                                                                                                                        'b565: {
-                                                                                                                            let mut x_581: Obj;
-                                                                                                                            let mut x_582: Obj;
-                                                                                                                            let mut x_583: Obj;
-                                                                                                                            let mut x_584: Obj;
-                                                                                                                            let mut x_585: Obj;
-                                                                                                                            let mut x_586: Obj;
-                                                                                                                            let mut x_587: Obj;
-                                                                                                                            let mut x_588: Obj;
-                                                                                                                            let mut x_589: Obj;
-                                                                                                                            let mut x_590: Obj;
-                                                                                                                            let mut x_591: Obj;
-                                                                                                                            'b580: {
-                                                                                                                                let mut x_597: Obj;
-                                                                                                                                let mut x_598: Obj;
-                                                                                                                                let mut x_599: Obj;
-                                                                                                                                'b596: {
-                                                                                                                                    let mut x_614: u8;
-                                                                                                                                    'b613: {
-                                                                                                                                        match x_487 {
+        let mut x_16: Obj;
+        let mut x_17: Obj;
+        let mut x_18: Obj;
+        let mut x_19: Obj;
+        'b15: {
+            let mut x_26: Obj;
+            let mut x_27: Obj;
+            let mut x_28: Obj;
+            let mut x_29: Obj;
+            let mut x_30: Obj;
+            let mut x_31: Obj;
+            'b25: {
+                let mut x_36: Obj;
+                let mut x_37: Obj;
+                let mut x_38: Obj;
+                let mut x_39: Obj;
+                let mut x_40: Obj;
+                let mut x_41: Obj;
+                let mut x_42: Obj;
+                'b35: {
+                    let mut x_48: Obj;
+                    let mut x_49: Obj;
+                    let mut x_50: Obj;
+                    let mut x_51: Obj;
+                    let mut x_52: Obj;
+                    let mut x_53: Obj;
+                    let mut x_54: Obj;
+                    let mut x_55: Obj;
+                    let mut x_56: Obj;
+                    'b47: {
+                        let mut x_61: Obj;
+                        let mut x_62: Obj;
+                        let mut x_63: Obj;
+                        let mut x_64: Obj;
+                        let mut x_65: Obj;
+                        let mut x_66: Obj;
+                        let mut x_67: Obj;
+                        let mut x_68: Obj;
+                        let mut x_69: Obj;
+                        let mut x_70: Obj;
+                        let mut x_71: Obj;
+                        'b60: {
+                            let mut x_76: Obj;
+                            let mut x_77: Obj;
+                            let mut x_78: Obj;
+                            let mut x_79: Obj;
+                            let mut x_80: Obj;
+                            let mut x_81: Obj;
+                            let mut x_82: Obj;
+                            let mut x_83: Obj;
+                            let mut x_84: Obj;
+                            let mut x_85: Obj;
+                            let mut x_86: Obj;
+                            let mut x_87: Obj;
+                            'b75: {
+                                let mut x_93: Obj;
+                                let mut x_94: Obj;
+                                let mut x_95: Obj;
+                                let mut x_96: Obj;
+                                let mut x_97: Obj;
+                                let mut x_98: Obj;
+                                let mut x_99: Obj;
+                                let mut x_100: Obj;
+                                let mut x_101: Obj;
+                                let mut x_102: Obj;
+                                let mut x_103: Obj;
+                                let mut x_104: Obj;
+                                let mut x_105: Obj;
+                                'b92: {
+                                    let mut x_111: Obj;
+                                    let mut x_112: Obj;
+                                    let mut x_113: Obj;
+                                    let mut x_114: Obj;
+                                    let mut x_115: Obj;
+                                    let mut x_116: Obj;
+                                    let mut x_117: Obj;
+                                    let mut x_118: Obj;
+                                    let mut x_119: Obj;
+                                    let mut x_120: Obj;
+                                    let mut x_121: Obj;
+                                    let mut x_122: Obj;
+                                    let mut x_123: Obj;
+                                    let mut x_124: Obj;
+                                    'b110: {
+                                        let mut x_130: Obj;
+                                        let mut x_131: Obj;
+                                        let mut x_132: Obj;
+                                        let mut x_133: Obj;
+                                        let mut x_134: Obj;
+                                        let mut x_135: Obj;
+                                        let mut x_136: Obj;
+                                        let mut x_137: Obj;
+                                        let mut x_138: Obj;
+                                        let mut x_139: Obj;
+                                        let mut x_140: Obj;
+                                        let mut x_141: Obj;
+                                        let mut x_142: Obj;
+                                        let mut x_143: Obj;
+                                        let mut x_144: Obj;
+                                        'b129: {
+                                            let mut x_150: Obj;
+                                            let mut x_151: Obj;
+                                            let mut x_152: Obj;
+                                            let mut x_153: Obj;
+                                            let mut x_154: Obj;
+                                            let mut x_155: Obj;
+                                            let mut x_156: Obj;
+                                            let mut x_157: Obj;
+                                            let mut x_158: Obj;
+                                            let mut x_159: Obj;
+                                            let mut x_160: Obj;
+                                            let mut x_161: Obj;
+                                            let mut x_162: Obj;
+                                            let mut x_163: Obj;
+                                            let mut x_164: Obj;
+                                            let mut x_165: Obj;
+                                            'b149: {
+                                                let mut x_171: Obj;
+                                                let mut x_172: Obj;
+                                                let mut x_173: Obj;
+                                                let mut x_174: Obj;
+                                                let mut x_175: Obj;
+                                                let mut x_176: Obj;
+                                                let mut x_177: Obj;
+                                                let mut x_178: Obj;
+                                                let mut x_179: Obj;
+                                                let mut x_180: Obj;
+                                                let mut x_181: Obj;
+                                                let mut x_182: Obj;
+                                                let mut x_183: Obj;
+                                                let mut x_184: Obj;
+                                                let mut x_185: Obj;
+                                                let mut x_186: Obj;
+                                                'b170: {
+                                                    let mut x_192: Obj;
+                                                    let mut x_193: Obj;
+                                                    let mut x_194: Obj;
+                                                    let mut x_195: Obj;
+                                                    let mut x_196: Obj;
+                                                    let mut x_197: Obj;
+                                                    let mut x_198: Obj;
+                                                    let mut x_199: Obj;
+                                                    let mut x_200: Obj;
+                                                    let mut x_201: Obj;
+                                                    let mut x_202: Obj;
+                                                    let mut x_203: Obj;
+                                                    let mut x_204: Obj;
+                                                    let mut x_205: Obj;
+                                                    let mut x_206: Obj;
+                                                    let mut x_207: Obj;
+                                                    let mut x_208: Obj;
+                                                    'b191: {
+                                                        let mut x_214: Obj;
+                                                        let mut x_215: Obj;
+                                                        let mut x_216: Obj;
+                                                        let mut x_217: Obj;
+                                                        let mut x_218: Obj;
+                                                        let mut x_219: Obj;
+                                                        let mut x_220: Obj;
+                                                        let mut x_221: Obj;
+                                                        let mut x_222: Obj;
+                                                        let mut x_223: Obj;
+                                                        let mut x_224: Obj;
+                                                        let mut x_225: Obj;
+                                                        let mut x_226: Obj;
+                                                        let mut x_227: Obj;
+                                                        let mut x_228: Obj;
+                                                        let mut x_229: Obj;
+                                                        let mut x_230: Obj;
+                                                        let mut x_231: Obj;
+                                                        'b213: {
+                                                            let mut x_237: Obj;
+                                                            let mut x_238: Obj;
+                                                            let mut x_239: Obj;
+                                                            let mut x_240: Obj;
+                                                            let mut x_241: Obj;
+                                                            let mut x_242: Obj;
+                                                            let mut x_243: Obj;
+                                                            let mut x_244: Obj;
+                                                            let mut x_245: Obj;
+                                                            let mut x_246: Obj;
+                                                            let mut x_247: Obj;
+                                                            let mut x_248: Obj;
+                                                            let mut x_249: Obj;
+                                                            let mut x_250: Obj;
+                                                            let mut x_251: Obj;
+                                                            let mut x_252: Obj;
+                                                            let mut x_253: Obj;
+                                                            let mut x_254: Obj;
+                                                            let mut x_255: Obj;
+                                                            'b236: {
+                                                                let mut x_261: Obj;
+                                                                let mut x_262: Obj;
+                                                                let mut x_263: Obj;
+                                                                let mut x_264: Obj;
+                                                                let mut x_265: Obj;
+                                                                let mut x_266: Obj;
+                                                                let mut x_267: Obj;
+                                                                let mut x_268: Obj;
+                                                                let mut x_269: Obj;
+                                                                let mut x_270: Obj;
+                                                                let mut x_271: Obj;
+                                                                let mut x_272: Obj;
+                                                                let mut x_273: Obj;
+                                                                let mut x_274: Obj;
+                                                                let mut x_275: Obj;
+                                                                let mut x_276: Obj;
+                                                                let mut x_277: Obj;
+                                                                let mut x_278: Obj;
+                                                                let mut x_279: Obj;
+                                                                let mut x_280: Obj;
+                                                                'b260: {
+                                                                    let mut x_286: Obj;
+                                                                    let mut x_287: Obj;
+                                                                    let mut x_288: Obj;
+                                                                    let mut x_289: Obj;
+                                                                    let mut x_290: Obj;
+                                                                    let mut x_291: Obj;
+                                                                    let mut x_292: Obj;
+                                                                    let mut x_293: Obj;
+                                                                    let mut x_294: Obj;
+                                                                    let mut x_295: Obj;
+                                                                    let mut x_296: Obj;
+                                                                    let mut x_297: Obj;
+                                                                    let mut x_298: Obj;
+                                                                    let mut x_299: Obj;
+                                                                    let mut x_300: Obj;
+                                                                    let mut x_301: Obj;
+                                                                    let mut x_302: Obj;
+                                                                    let mut x_303: Obj;
+                                                                    let mut x_304: Obj;
+                                                                    let mut x_305: Obj;
+                                                                    let mut x_306: Obj;
+                                                                    'b285: {
+                                                                        let mut x_312: Obj;
+                                                                        let mut x_313: Obj;
+                                                                        let mut x_314: Obj;
+                                                                        let mut x_315: Obj;
+                                                                        let mut x_316: Obj;
+                                                                        let mut x_317: Obj;
+                                                                        let mut x_318: Obj;
+                                                                        let mut x_319: Obj;
+                                                                        let mut x_320: Obj;
+                                                                        let mut x_321: Obj;
+                                                                        let mut x_322: Obj;
+                                                                        let mut x_323: Obj;
+                                                                        let mut x_324: Obj;
+                                                                        let mut x_325: Obj;
+                                                                        let mut x_326: Obj;
+                                                                        let mut x_327: Obj;
+                                                                        let mut x_328: Obj;
+                                                                        let mut x_329: Obj;
+                                                                        let mut x_330: Obj;
+                                                                        let mut x_331: Obj;
+                                                                        let mut x_332: Obj;
+                                                                        let mut x_333: Obj;
+                                                                        'b311: {
+                                                                            let mut x_339: Obj;
+                                                                            let mut x_340: Obj;
+                                                                            let mut x_341: Obj;
+                                                                            let mut x_342: Obj;
+                                                                            let mut x_343: Obj;
+                                                                            let mut x_344: Obj;
+                                                                            let mut x_345: Obj;
+                                                                            let mut x_346: Obj;
+                                                                            let mut x_347: Obj;
+                                                                            let mut x_348: Obj;
+                                                                            let mut x_349: Obj;
+                                                                            let mut x_350: Obj;
+                                                                            let mut x_351: Obj;
+                                                                            let mut x_352: Obj;
+                                                                            let mut x_353: Obj;
+                                                                            let mut x_354: Obj;
+                                                                            let mut x_355: Obj;
+                                                                            let mut x_356: Obj;
+                                                                            let mut x_357: Obj;
+                                                                            let mut x_358: Obj;
+                                                                            let mut x_359: Obj;
+                                                                            let mut x_360: Obj;
+                                                                            let mut x_361: Obj;
+                                                                            'b338: {
+                                                                                let mut x_367: Obj;
+                                                                                let mut x_368: Obj;
+                                                                                let mut x_369: Obj;
+                                                                                let mut x_370: Obj;
+                                                                                let mut x_371: Obj;
+                                                                                let mut x_372: Obj;
+                                                                                let mut x_373: Obj;
+                                                                                let mut x_374: Obj;
+                                                                                let mut x_375: Obj;
+                                                                                let mut x_376: Obj;
+                                                                                let mut x_377: Obj;
+                                                                                let mut x_378: Obj;
+                                                                                let mut x_379: Obj;
+                                                                                let mut x_380: Obj;
+                                                                                let mut x_381: Obj;
+                                                                                let mut x_382: Obj;
+                                                                                let mut x_383: Obj;
+                                                                                let mut x_384: Obj;
+                                                                                let mut x_385: Obj;
+                                                                                let mut x_386: Obj;
+                                                                                let mut x_387: Obj;
+                                                                                let mut x_388: Obj;
+                                                                                let mut x_389: Obj;
+                                                                                let mut x_390: Obj;
+                                                                                'b366: {
+                                                                                    let mut x_396: Obj;
+                                                                                    let mut x_397: Obj;
+                                                                                    let mut x_398: Obj;
+                                                                                    let mut x_399: Obj;
+                                                                                    let mut x_400: Obj;
+                                                                                    let mut x_401: Obj;
+                                                                                    let mut x_402: Obj;
+                                                                                    let mut x_403: Obj;
+                                                                                    let mut x_404: Obj;
+                                                                                    let mut x_405: Obj;
+                                                                                    let mut x_406: Obj;
+                                                                                    let mut x_407: Obj;
+                                                                                    let mut x_408: Obj;
+                                                                                    let mut x_409: Obj;
+                                                                                    let mut x_410: Obj;
+                                                                                    let mut x_411: Obj;
+                                                                                    let mut x_412: Obj;
+                                                                                    let mut x_413: Obj;
+                                                                                    let mut x_414: Obj;
+                                                                                    let mut x_415: Obj;
+                                                                                    let mut x_416: Obj;
+                                                                                    let mut x_417: Obj;
+                                                                                    let mut x_418: Obj;
+                                                                                    let mut x_419: Obj;
+                                                                                    'b395: {
+                                                                                        let mut x_425: Obj;
+                                                                                        let mut x_426: Obj;
+                                                                                        let mut x_427: Obj;
+                                                                                        let mut x_428: Obj;
+                                                                                        let mut x_429: Obj;
+                                                                                        let mut x_430: Obj;
+                                                                                        let mut x_431: Obj;
+                                                                                        let mut x_432: Obj;
+                                                                                        let mut x_433: Obj;
+                                                                                        let mut x_434: Obj;
+                                                                                        let mut x_435: Obj;
+                                                                                        let mut x_436: Obj;
+                                                                                        let mut x_437: Obj;
+                                                                                        let mut x_438: Obj;
+                                                                                        let mut x_439: Obj;
+                                                                                        let mut x_440: Obj;
+                                                                                        let mut x_441: Obj;
+                                                                                        let mut x_442: Obj;
+                                                                                        let mut x_443: Obj;
+                                                                                        let mut x_444: Obj;
+                                                                                        let mut x_445: Obj;
+                                                                                        let mut x_446: Obj;
+                                                                                        let mut x_447: Obj;
+                                                                                        let mut x_448: Obj;
+                                                                                        'b424: {
+                                                                                            let mut x_454: Obj;
+                                                                                            let mut x_455: Obj;
+                                                                                            let mut x_456: Obj;
+                                                                                            let mut x_457: Obj;
+                                                                                            'b453: {
+                                                                                                let x_485: u8 = l_Nat_ddecEq(x_8, x_9);
+                                                                                                let mut x_487: Obj;
+                                                                                                let mut x_488: Obj;
+                                                                                                let mut x_489: Obj;
+                                                                                                'b486: {
+                                                                                                    let mut x_494: Obj;
+                                                                                                    let mut x_495: Obj;
+                                                                                                    let mut x_496: Obj;
+                                                                                                    'b493: {
+                                                                                                        let mut x_505: Obj;
+                                                                                                        let mut x_506: Obj;
+                                                                                                        let mut x_507: Obj;
+                                                                                                        let mut x_508: Obj;
+                                                                                                        'b504: {
+                                                                                                            let mut x_514: Obj;
+                                                                                                            let mut x_515: Obj;
+                                                                                                            let mut x_516: Obj;
+                                                                                                            let mut x_517: Obj;
+                                                                                                            let mut x_518: Obj;
+                                                                                                            'b513: {
+                                                                                                                let mut x_524: Obj;
+                                                                                                                let mut x_525: Obj;
+                                                                                                                let mut x_526: Obj;
+                                                                                                                let mut x_527: Obj;
+                                                                                                                let mut x_528: Obj;
+                                                                                                                let mut x_529: Obj;
+                                                                                                                'b523: {
+                                                                                                                    let mut x_535: Obj;
+                                                                                                                    let mut x_536: Obj;
+                                                                                                                    let mut x_537: Obj;
+                                                                                                                    let mut x_538: Obj;
+                                                                                                                    let mut x_539: Obj;
+                                                                                                                    let mut x_540: Obj;
+                                                                                                                    let mut x_541: Obj;
+                                                                                                                    'b534: {
+                                                                                                                        let mut x_547: Obj;
+                                                                                                                        let mut x_548: Obj;
+                                                                                                                        let mut x_549: Obj;
+                                                                                                                        let mut x_550: Obj;
+                                                                                                                        let mut x_551: Obj;
+                                                                                                                        let mut x_552: Obj;
+                                                                                                                        let mut x_553: Obj;
+                                                                                                                        let mut x_554: Obj;
+                                                                                                                        'b546: {
+                                                                                                                            let mut x_560: Obj;
+                                                                                                                            let mut x_561: Obj;
+                                                                                                                            let mut x_562: Obj;
+                                                                                                                            let mut x_563: Obj;
+                                                                                                                            let mut x_564: Obj;
+                                                                                                                            let mut x_565: Obj;
+                                                                                                                            let mut x_566: Obj;
+                                                                                                                            let mut x_567: Obj;
+                                                                                                                            let mut x_568: Obj;
+                                                                                                                            'b559: {
+                                                                                                                                let mut x_574: Obj;
+                                                                                                                                let mut x_575: Obj;
+                                                                                                                                let mut x_576: Obj;
+                                                                                                                                let mut x_577: Obj;
+                                                                                                                                let mut x_578: Obj;
+                                                                                                                                let mut x_579: Obj;
+                                                                                                                                let mut x_580: Obj;
+                                                                                                                                let mut x_581: Obj;
+                                                                                                                                let mut x_582: Obj;
+                                                                                                                                let mut x_583: Obj;
+                                                                                                                                'b573: {
+                                                                                                                                    let mut x_589: Obj;
+                                                                                                                                    let mut x_590: Obj;
+                                                                                                                                    let mut x_591: Obj;
+                                                                                                                                    let mut x_592: Obj;
+                                                                                                                                    let mut x_593: Obj;
+                                                                                                                                    let mut x_594: Obj;
+                                                                                                                                    let mut x_595: Obj;
+                                                                                                                                    let mut x_596: Obj;
+                                                                                                                                    let mut x_597: Obj;
+                                                                                                                                    let mut x_598: Obj;
+                                                                                                                                    let mut x_599: Obj;
+                                                                                                                                    'b588: {
+                                                                                                                                        let mut x_605: Obj;
+                                                                                                                                        let mut x_606: Obj;
+                                                                                                                                        let mut x_607: Obj;
+                                                                                                                                        'b604: {
+                                                                                                                                            let mut x_622: u8;
+                                                                                                                                            'b621: {
+                                                                                                                                                match x_485 {
+                                                                                                                                                    0 => {
+                                                                                                                                                        x_622 = x_485;
+                                                                                                                                                        break 'b621;
+                                                                                                                                                    }
+                                                                                                                                                    _ => {
+                                                                                                                                                        let x_630: u8 = l_Nat_ddecEq(x_6, x_9);
+                                                                                                                                                        x_622 = x_630;
+                                                                                                                                                        break 'b621;
+                                                                                                                                                    }
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                            match x_622 {
+                                                                                                                                                0 => {
+                                                                                                                                                    rt::lean_inc_ref_n(x_4, 2);
+                                                                                                                                                    let x_623: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
+                                                                                                                                                    let x_624: Obj = l_Sand2_dliquidMatterFromInternalEnergy(x_4, x_623);
+                                                                                                                                                    let x_625: Obj = rt::lean_ctor_get(x_624, 0);
+                                                                                                                                                    rt::lean_inc(x_625);
+                                                                                                                                                    let x_626: u8 = l_Nat_ddecEq(x_625, x_9);
+                                                                                                                                                    match x_626 {
+                                                                                                                                                        0 => {
+                                                                                                                                                            let x_627: Obj = rt::lean_box_u64(180u64);
+                                                                                                                                                            let x_628: Obj = l_Nat_dmul(x_627, x_625);
+                                                                                                                                                            rt::lean_dec(x_625);
+                                                                                                                                                            x_605 = x_623;
+                                                                                                                                                            x_606 = x_624;
+                                                                                                                                                            x_607 = x_628;
+                                                                                                                                                            break 'b604;
+                                                                                                                                                        }
+                                                                                                                                                        _ => {
+                                                                                                                                                            rt::lean_dec(x_625);
+                                                                                                                                                            x_605 = x_623;
+                                                                                                                                                            x_606 = x_624;
+                                                                                                                                                            x_607 = x_9;
+                                                                                                                                                            break 'b604;
+                                                                                                                                                        }
+                                                                                                                                                    }
+                                                                                                                                                }
+                                                                                                                                                _ => {
+                                                                                                                                                    rt::lean_dec(x_8);
+                                                                                                                                                    rt::lean_dec(x_6);
+                                                                                                                                                    rt::lean_dec_ref(x_4);
+                                                                                                                                                    let x_629: Obj = rt::lean_box_u64(10000000000u64);
+                                                                                                                                                    return x_629;
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                        let x_608: Obj = rt::lean_ctor_get(x_606, 5);
+                                                                                                                                        let x_609: Obj = rt::lean_ctor_get(x_606, 7);
+                                                                                                                                        rt::lean_inc(x_609);
+                                                                                                                                        let x_610: Obj = rt::lean_ctor_get(x_606, 8);
+                                                                                                                                        rt::lean_inc(x_610);
+                                                                                                                                        let x_611: Obj = rt::lean_ctor_get(x_606, 9);
+                                                                                                                                        rt::lean_inc(x_611);
+                                                                                                                                        let x_612: Obj = rt::lean_ctor_get(x_606, 11);
+                                                                                                                                        rt::lean_inc(x_612);
+                                                                                                                                        let x_613: Obj = rt::lean_ctor_get(x_606, 12);
+                                                                                                                                        rt::lean_inc(x_613);
+                                                                                                                                        let x_614: Obj = rt::lean_ctor_get(x_606, 14);
+                                                                                                                                        rt::lean_inc(x_614);
+                                                                                                                                        let x_615: Obj = rt::lean_ctor_get(x_606, 16);
+                                                                                                                                        rt::lean_inc(x_615);
+                                                                                                                                        let x_616: Obj = rt::lean_ctor_get(x_606, 18);
+                                                                                                                                        rt::lean_inc(x_616);
+                                                                                                                                        let x_617: u8 = l_Nat_ddecEq(x_608, x_9);
+                                                                                                                                        match x_617 {
                                                                                                                                             0 => {
-                                                                                                                                                x_614 = x_487;
-                                                                                                                                                break 'b613;
+                                                                                                                                                let x_618: Obj = rt::lean_box_u64(175u64);
+                                                                                                                                                let x_619: Obj = l_Nat_dmul(x_618, x_608);
+                                                                                                                                                let x_620: Obj = l_Nat_dadd(x_607, x_619);
+                                                                                                                                                rt::lean_dec(x_619);
+                                                                                                                                                rt::lean_dec(x_607);
+                                                                                                                                                x_589 = x_605;
+                                                                                                                                                x_590 = x_606;
+                                                                                                                                                x_591 = x_609;
+                                                                                                                                                x_592 = x_610;
+                                                                                                                                                x_593 = x_611;
+                                                                                                                                                x_594 = x_612;
+                                                                                                                                                x_595 = x_613;
+                                                                                                                                                x_596 = x_614;
+                                                                                                                                                x_597 = x_615;
+                                                                                                                                                x_598 = x_616;
+                                                                                                                                                x_599 = x_620;
+                                                                                                                                                break 'b588;
                                                                                                                                             }
                                                                                                                                             _ => {
-                                                                                                                                                let x_622: u8 = l_Nat_ddecEq(x_6, x_9);
-                                                                                                                                                x_614 = x_622;
-                                                                                                                                                break 'b613;
+                                                                                                                                                x_589 = x_605;
+                                                                                                                                                x_590 = x_606;
+                                                                                                                                                x_591 = x_609;
+                                                                                                                                                x_592 = x_610;
+                                                                                                                                                x_593 = x_611;
+                                                                                                                                                x_594 = x_612;
+                                                                                                                                                x_595 = x_613;
+                                                                                                                                                x_596 = x_614;
+                                                                                                                                                x_597 = x_615;
+                                                                                                                                                x_598 = x_616;
+                                                                                                                                                x_599 = x_607;
+                                                                                                                                                break 'b588;
                                                                                                                                             }
                                                                                                                                         }
                                                                                                                                     }
-                                                                                                                                    match x_614 {
+                                                                                                                                    let x_600: u8 = l_Nat_ddecEq(x_591, x_9);
+                                                                                                                                    match x_600 {
                                                                                                                                         0 => {
-                                                                                                                                            rt::lean_inc_ref_n(x_4, 2);
-                                                                                                                                            let x_615: Obj = l_Sand2_dthermalEnergy(x_1, x_2, x_3, x_4);
-                                                                                                                                            let x_616: Obj = l_Sand2_dliquidMatterFromInternalEnergy(x_4, x_615);
-                                                                                                                                            let x_617: Obj = rt::lean_ctor_get(x_616, 0);
-                                                                                                                                            rt::lean_inc(x_617);
-                                                                                                                                            let x_618: u8 = l_Nat_ddecEq(x_617, x_9);
-                                                                                                                                            match x_618 {
-                                                                                                                                                0 => {
-                                                                                                                                                    let x_619: Obj = rt::lean_box_u64(180u64);
-                                                                                                                                                    let x_620: Obj = l_Nat_dmul(x_619, x_617);
-                                                                                                                                                    rt::lean_dec(x_617);
-                                                                                                                                                    x_597 = x_615;
-                                                                                                                                                    x_598 = x_616;
-                                                                                                                                                    x_599 = x_620;
-                                                                                                                                                    break 'b596;
-                                                                                                                                                }
-                                                                                                                                                _ => {
-                                                                                                                                                    rt::lean_dec(x_617);
-                                                                                                                                                    x_597 = x_615;
-                                                                                                                                                    x_598 = x_616;
-                                                                                                                                                    x_599 = x_9;
-                                                                                                                                                    break 'b596;
-                                                                                                                                                }
-                                                                                                                                            }
+                                                                                                                                            let x_601: Obj = rt::lean_box_u64(273u64);
+                                                                                                                                            let x_602: Obj = l_Nat_dmul(x_601, x_591);
+                                                                                                                                            rt::lean_dec(x_591);
+                                                                                                                                            let x_603: Obj = l_Nat_dadd(x_599, x_602);
+                                                                                                                                            rt::lean_dec(x_602);
+                                                                                                                                            rt::lean_dec(x_599);
+                                                                                                                                            x_574 = x_589;
+                                                                                                                                            x_575 = x_590;
+                                                                                                                                            x_576 = x_592;
+                                                                                                                                            x_577 = x_593;
+                                                                                                                                            x_578 = x_594;
+                                                                                                                                            x_579 = x_595;
+                                                                                                                                            x_580 = x_596;
+                                                                                                                                            x_581 = x_597;
+                                                                                                                                            x_582 = x_598;
+                                                                                                                                            x_583 = x_603;
+                                                                                                                                            break 'b573;
                                                                                                                                         }
                                                                                                                                         _ => {
-                                                                                                                                            rt::lean_dec(x_8);
-                                                                                                                                            rt::lean_dec(x_7);
-                                                                                                                                            rt::lean_dec(x_6);
-                                                                                                                                            rt::lean_dec_ref(x_4);
-                                                                                                                                            let x_621: Obj = rt::lean_box_u64(10000000000u64);
-                                                                                                                                            return x_621;
+                                                                                                                                            rt::lean_dec(x_591);
+                                                                                                                                            x_574 = x_589;
+                                                                                                                                            x_575 = x_590;
+                                                                                                                                            x_576 = x_592;
+                                                                                                                                            x_577 = x_593;
+                                                                                                                                            x_578 = x_594;
+                                                                                                                                            x_579 = x_595;
+                                                                                                                                            x_580 = x_596;
+                                                                                                                                            x_581 = x_597;
+                                                                                                                                            x_582 = x_598;
+                                                                                                                                            x_583 = x_599;
+                                                                                                                                            break 'b573;
                                                                                                                                         }
                                                                                                                                     }
                                                                                                                                 }
-                                                                                                                                let x_600: Obj = rt::lean_ctor_get(x_598, 5);
-                                                                                                                                let x_601: Obj = rt::lean_ctor_get(x_598, 7);
-                                                                                                                                rt::lean_inc(x_601);
-                                                                                                                                let x_602: Obj = rt::lean_ctor_get(x_598, 8);
-                                                                                                                                rt::lean_inc(x_602);
-                                                                                                                                let x_603: Obj = rt::lean_ctor_get(x_598, 9);
-                                                                                                                                rt::lean_inc(x_603);
-                                                                                                                                let x_604: Obj = rt::lean_ctor_get(x_598, 11);
-                                                                                                                                rt::lean_inc(x_604);
-                                                                                                                                let x_605: Obj = rt::lean_ctor_get(x_598, 12);
-                                                                                                                                rt::lean_inc(x_605);
-                                                                                                                                let x_606: Obj = rt::lean_ctor_get(x_598, 14);
-                                                                                                                                rt::lean_inc(x_606);
-                                                                                                                                let x_607: Obj = rt::lean_ctor_get(x_598, 16);
-                                                                                                                                rt::lean_inc(x_607);
-                                                                                                                                let x_608: Obj = rt::lean_ctor_get(x_598, 18);
-                                                                                                                                rt::lean_inc(x_608);
-                                                                                                                                let x_609: u8 = l_Nat_ddecEq(x_600, x_9);
-                                                                                                                                match x_609 {
+                                                                                                                                let x_584: u8 = l_Nat_ddecEq(x_579, x_9);
+                                                                                                                                match x_584 {
                                                                                                                                     0 => {
-                                                                                                                                        let x_610: Obj = rt::lean_box_u64(175u64);
-                                                                                                                                        let x_611: Obj = l_Nat_dmul(x_610, x_600);
-                                                                                                                                        let x_612: Obj = l_Nat_dadd(x_599, x_611);
-                                                                                                                                        rt::lean_dec(x_611);
-                                                                                                                                        rt::lean_dec(x_599);
-                                                                                                                                        x_581 = x_597;
-                                                                                                                                        x_582 = x_598;
-                                                                                                                                        x_583 = x_601;
-                                                                                                                                        x_584 = x_602;
-                                                                                                                                        x_585 = x_603;
-                                                                                                                                        x_586 = x_604;
-                                                                                                                                        x_587 = x_605;
-                                                                                                                                        x_588 = x_606;
-                                                                                                                                        x_589 = x_607;
-                                                                                                                                        x_590 = x_608;
-                                                                                                                                        x_591 = x_612;
-                                                                                                                                        break 'b580;
+                                                                                                                                        let x_585: Obj = rt::lean_box_u64(80u64);
+                                                                                                                                        let x_586: Obj = l_Nat_dmul(x_585, x_579);
+                                                                                                                                        rt::lean_dec(x_579);
+                                                                                                                                        let x_587: Obj = l_Nat_dadd(x_583, x_586);
+                                                                                                                                        rt::lean_dec(x_586);
+                                                                                                                                        rt::lean_dec(x_583);
+                                                                                                                                        x_560 = x_574;
+                                                                                                                                        x_561 = x_575;
+                                                                                                                                        x_562 = x_576;
+                                                                                                                                        x_563 = x_577;
+                                                                                                                                        x_564 = x_578;
+                                                                                                                                        x_565 = x_580;
+                                                                                                                                        x_566 = x_581;
+                                                                                                                                        x_567 = x_582;
+                                                                                                                                        x_568 = x_587;
+                                                                                                                                        break 'b559;
                                                                                                                                     }
                                                                                                                                     _ => {
-                                                                                                                                        x_581 = x_597;
-                                                                                                                                        x_582 = x_598;
-                                                                                                                                        x_583 = x_601;
-                                                                                                                                        x_584 = x_602;
-                                                                                                                                        x_585 = x_603;
-                                                                                                                                        x_586 = x_604;
-                                                                                                                                        x_587 = x_605;
-                                                                                                                                        x_588 = x_606;
-                                                                                                                                        x_589 = x_607;
-                                                                                                                                        x_590 = x_608;
-                                                                                                                                        x_591 = x_599;
-                                                                                                                                        break 'b580;
+                                                                                                                                        rt::lean_dec(x_579);
+                                                                                                                                        x_560 = x_574;
+                                                                                                                                        x_561 = x_575;
+                                                                                                                                        x_562 = x_576;
+                                                                                                                                        x_563 = x_577;
+                                                                                                                                        x_564 = x_578;
+                                                                                                                                        x_565 = x_580;
+                                                                                                                                        x_566 = x_581;
+                                                                                                                                        x_567 = x_582;
+                                                                                                                                        x_568 = x_583;
+                                                                                                                                        break 'b559;
                                                                                                                                     }
                                                                                                                                 }
                                                                                                                             }
-                                                                                                                            let x_592: u8 = l_Nat_ddecEq(x_583, x_9);
-                                                                                                                            match x_592 {
+                                                                                                                            let x_569: u8 = l_Nat_ddecEq(x_563, x_9);
+                                                                                                                            match x_569 {
                                                                                                                                 0 => {
-                                                                                                                                    let x_593: Obj = rt::lean_box_u64(273u64);
-                                                                                                                                    let x_594: Obj = l_Nat_dmul(x_593, x_583);
-                                                                                                                                    rt::lean_dec(x_583);
-                                                                                                                                    let x_595: Obj = l_Nat_dadd(x_591, x_594);
-                                                                                                                                    rt::lean_dec(x_594);
-                                                                                                                                    rt::lean_dec(x_591);
-                                                                                                                                    x_566 = x_581;
-                                                                                                                                    x_567 = x_582;
-                                                                                                                                    x_568 = x_584;
-                                                                                                                                    x_569 = x_585;
-                                                                                                                                    x_570 = x_586;
-                                                                                                                                    x_571 = x_587;
-                                                                                                                                    x_572 = x_588;
-                                                                                                                                    x_573 = x_589;
-                                                                                                                                    x_574 = x_590;
-                                                                                                                                    x_575 = x_595;
-                                                                                                                                    break 'b565;
+                                                                                                                                    let x_570: Obj = rt::lean_box_u64(178u64);
+                                                                                                                                    let x_571: Obj = l_Nat_dmul(x_570, x_563);
+                                                                                                                                    rt::lean_dec(x_563);
+                                                                                                                                    let x_572: Obj = l_Nat_dadd(x_568, x_571);
+                                                                                                                                    rt::lean_dec(x_571);
+                                                                                                                                    rt::lean_dec(x_568);
+                                                                                                                                    x_547 = x_560;
+                                                                                                                                    x_548 = x_561;
+                                                                                                                                    x_549 = x_562;
+                                                                                                                                    x_550 = x_564;
+                                                                                                                                    x_551 = x_565;
+                                                                                                                                    x_552 = x_566;
+                                                                                                                                    x_553 = x_567;
+                                                                                                                                    x_554 = x_572;
+                                                                                                                                    break 'b546;
                                                                                                                                 }
                                                                                                                                 _ => {
-                                                                                                                                    rt::lean_dec(x_583);
-                                                                                                                                    x_566 = x_581;
-                                                                                                                                    x_567 = x_582;
-                                                                                                                                    x_568 = x_584;
-                                                                                                                                    x_569 = x_585;
-                                                                                                                                    x_570 = x_586;
-                                                                                                                                    x_571 = x_587;
-                                                                                                                                    x_572 = x_588;
-                                                                                                                                    x_573 = x_589;
-                                                                                                                                    x_574 = x_590;
-                                                                                                                                    x_575 = x_591;
-                                                                                                                                    break 'b565;
+                                                                                                                                    rt::lean_dec(x_563);
+                                                                                                                                    x_547 = x_560;
+                                                                                                                                    x_548 = x_561;
+                                                                                                                                    x_549 = x_562;
+                                                                                                                                    x_550 = x_564;
+                                                                                                                                    x_551 = x_565;
+                                                                                                                                    x_552 = x_566;
+                                                                                                                                    x_553 = x_567;
+                                                                                                                                    x_554 = x_568;
+                                                                                                                                    break 'b546;
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         }
-                                                                                                                        let x_576: u8 = l_Nat_ddecEq(x_571, x_9);
-                                                                                                                        match x_576 {
+                                                                                                                        let x_555: u8 = l_Nat_ddecEq(x_549, x_9);
+                                                                                                                        match x_555 {
                                                                                                                             0 => {
-                                                                                                                                let x_577: Obj = rt::lean_box_u64(80u64);
-                                                                                                                                let x_578: Obj = l_Nat_dmul(x_577, x_571);
-                                                                                                                                rt::lean_dec(x_571);
-                                                                                                                                let x_579: Obj = l_Nat_dadd(x_575, x_578);
-                                                                                                                                rt::lean_dec(x_578);
-                                                                                                                                rt::lean_dec(x_575);
-                                                                                                                                x_552 = x_566;
-                                                                                                                                x_553 = x_567;
-                                                                                                                                x_554 = x_568;
-                                                                                                                                x_555 = x_569;
-                                                                                                                                x_556 = x_570;
-                                                                                                                                x_557 = x_572;
-                                                                                                                                x_558 = x_573;
-                                                                                                                                x_559 = x_574;
-                                                                                                                                x_560 = x_579;
-                                                                                                                                break 'b551;
+                                                                                                                                let x_556: Obj = rt::lean_box_u64(166u64);
+                                                                                                                                let x_557: Obj = l_Nat_dmul(x_556, x_549);
+                                                                                                                                rt::lean_dec(x_549);
+                                                                                                                                let x_558: Obj = l_Nat_dadd(x_554, x_557);
+                                                                                                                                rt::lean_dec(x_557);
+                                                                                                                                rt::lean_dec(x_554);
+                                                                                                                                x_535 = x_547;
+                                                                                                                                x_536 = x_548;
+                                                                                                                                x_537 = x_550;
+                                                                                                                                x_538 = x_551;
+                                                                                                                                x_539 = x_552;
+                                                                                                                                x_540 = x_553;
+                                                                                                                                x_541 = x_558;
+                                                                                                                                break 'b534;
                                                                                                                             }
                                                                                                                             _ => {
-                                                                                                                                rt::lean_dec(x_571);
-                                                                                                                                x_552 = x_566;
-                                                                                                                                x_553 = x_567;
-                                                                                                                                x_554 = x_568;
-                                                                                                                                x_555 = x_569;
-                                                                                                                                x_556 = x_570;
-                                                                                                                                x_557 = x_572;
-                                                                                                                                x_558 = x_573;
-                                                                                                                                x_559 = x_574;
-                                                                                                                                x_560 = x_575;
-                                                                                                                                break 'b551;
+                                                                                                                                rt::lean_dec(x_549);
+                                                                                                                                x_535 = x_547;
+                                                                                                                                x_536 = x_548;
+                                                                                                                                x_537 = x_550;
+                                                                                                                                x_538 = x_551;
+                                                                                                                                x_539 = x_552;
+                                                                                                                                x_540 = x_553;
+                                                                                                                                x_541 = x_554;
+                                                                                                                                break 'b534;
                                                                                                                             }
                                                                                                                         }
                                                                                                                     }
-                                                                                                                    let x_561: u8 = l_Nat_ddecEq(x_555, x_9);
-                                                                                                                    match x_561 {
+                                                                                                                    let x_542: u8 = l_Nat_ddecEq(x_537, x_9);
+                                                                                                                    match x_542 {
                                                                                                                         0 => {
-                                                                                                                            let x_562: Obj = rt::lean_box_u64(178u64);
-                                                                                                                            let x_563: Obj = l_Nat_dmul(x_562, x_555);
-                                                                                                                            rt::lean_dec(x_555);
-                                                                                                                            let x_564: Obj = l_Nat_dadd(x_560, x_563);
-                                                                                                                            rt::lean_dec(x_563);
-                                                                                                                            rt::lean_dec(x_560);
-                                                                                                                            x_539 = x_552;
-                                                                                                                            x_540 = x_553;
-                                                                                                                            x_541 = x_554;
-                                                                                                                            x_542 = x_556;
-                                                                                                                            x_543 = x_557;
-                                                                                                                            x_544 = x_558;
-                                                                                                                            x_545 = x_559;
-                                                                                                                            x_546 = x_564;
-                                                                                                                            break 'b538;
+                                                                                                                            let x_543: Obj = rt::lean_box_u64(510u64);
+                                                                                                                            let x_544: Obj = l_Nat_dmul(x_543, x_537);
+                                                                                                                            rt::lean_dec(x_537);
+                                                                                                                            let x_545: Obj = l_Nat_dadd(x_541, x_544);
+                                                                                                                            rt::lean_dec(x_544);
+                                                                                                                            rt::lean_dec(x_541);
+                                                                                                                            x_524 = x_535;
+                                                                                                                            x_525 = x_536;
+                                                                                                                            x_526 = x_538;
+                                                                                                                            x_527 = x_539;
+                                                                                                                            x_528 = x_540;
+                                                                                                                            x_529 = x_545;
+                                                                                                                            break 'b523;
                                                                                                                         }
                                                                                                                         _ => {
-                                                                                                                            rt::lean_dec(x_555);
-                                                                                                                            x_539 = x_552;
-                                                                                                                            x_540 = x_553;
-                                                                                                                            x_541 = x_554;
-                                                                                                                            x_542 = x_556;
-                                                                                                                            x_543 = x_557;
-                                                                                                                            x_544 = x_558;
-                                                                                                                            x_545 = x_559;
-                                                                                                                            x_546 = x_560;
-                                                                                                                            break 'b538;
+                                                                                                                            rt::lean_dec(x_537);
+                                                                                                                            x_524 = x_535;
+                                                                                                                            x_525 = x_536;
+                                                                                                                            x_526 = x_538;
+                                                                                                                            x_527 = x_539;
+                                                                                                                            x_528 = x_540;
+                                                                                                                            x_529 = x_541;
+                                                                                                                            break 'b523;
                                                                                                                         }
                                                                                                                     }
                                                                                                                 }
-                                                                                                                let x_547: u8 = l_Nat_ddecEq(x_541, x_9);
-                                                                                                                match x_547 {
+                                                                                                                let x_530: u8 = l_Nat_ddecEq(x_526, x_9);
+                                                                                                                match x_530 {
                                                                                                                     0 => {
-                                                                                                                        let x_548: Obj = rt::lean_box_u64(166u64);
-                                                                                                                        let x_549: Obj = l_Nat_dmul(x_548, x_541);
-                                                                                                                        rt::lean_dec(x_541);
-                                                                                                                        let x_550: Obj = l_Nat_dadd(x_546, x_549);
-                                                                                                                        rt::lean_dec(x_549);
-                                                                                                                        rt::lean_dec(x_546);
-                                                                                                                        x_527 = x_539;
-                                                                                                                        x_528 = x_540;
-                                                                                                                        x_529 = x_542;
-                                                                                                                        x_530 = x_543;
-                                                                                                                        x_531 = x_544;
-                                                                                                                        x_532 = x_545;
-                                                                                                                        x_533 = x_550;
-                                                                                                                        break 'b526;
+                                                                                                                        let x_531: Obj = rt::lean_box_u64(400u64);
+                                                                                                                        let x_532: Obj = l_Nat_dmul(x_531, x_526);
+                                                                                                                        rt::lean_dec(x_526);
+                                                                                                                        let x_533: Obj = l_Nat_dadd(x_529, x_532);
+                                                                                                                        rt::lean_dec(x_532);
+                                                                                                                        rt::lean_dec(x_529);
+                                                                                                                        x_514 = x_524;
+                                                                                                                        x_515 = x_525;
+                                                                                                                        x_516 = x_527;
+                                                                                                                        x_517 = x_528;
+                                                                                                                        x_518 = x_533;
+                                                                                                                        break 'b513;
                                                                                                                     }
                                                                                                                     _ => {
-                                                                                                                        rt::lean_dec(x_541);
-                                                                                                                        x_527 = x_539;
-                                                                                                                        x_528 = x_540;
-                                                                                                                        x_529 = x_542;
-                                                                                                                        x_530 = x_543;
-                                                                                                                        x_531 = x_544;
-                                                                                                                        x_532 = x_545;
-                                                                                                                        x_533 = x_546;
-                                                                                                                        break 'b526;
+                                                                                                                        rt::lean_dec(x_526);
+                                                                                                                        x_514 = x_524;
+                                                                                                                        x_515 = x_525;
+                                                                                                                        x_516 = x_527;
+                                                                                                                        x_517 = x_528;
+                                                                                                                        x_518 = x_529;
+                                                                                                                        break 'b513;
                                                                                                                     }
                                                                                                                 }
                                                                                                             }
-                                                                                                            let x_534: u8 = l_Nat_ddecEq(x_529, x_9);
-                                                                                                            match x_534 {
+                                                                                                            let x_519: u8 = l_Nat_ddecEq(x_516, x_9);
+                                                                                                            match x_519 {
                                                                                                                 0 => {
-                                                                                                                    let x_535: Obj = rt::lean_box_u64(510u64);
-                                                                                                                    let x_536: Obj = l_Nat_dmul(x_535, x_529);
-                                                                                                                    rt::lean_dec(x_529);
-                                                                                                                    let x_537: Obj = l_Nat_dadd(x_533, x_536);
-                                                                                                                    rt::lean_dec(x_536);
-                                                                                                                    rt::lean_dec(x_533);
-                                                                                                                    x_516 = x_527;
-                                                                                                                    x_517 = x_528;
-                                                                                                                    x_518 = x_530;
-                                                                                                                    x_519 = x_531;
-                                                                                                                    x_520 = x_532;
-                                                                                                                    x_521 = x_537;
-                                                                                                                    break 'b515;
+                                                                                                                    let x_520: Obj = rt::lean_box_u64(480u64);
+                                                                                                                    let x_521: Obj = l_Nat_dmul(x_520, x_516);
+                                                                                                                    rt::lean_dec(x_516);
+                                                                                                                    let x_522: Obj = l_Nat_dadd(x_518, x_521);
+                                                                                                                    rt::lean_dec(x_521);
+                                                                                                                    rt::lean_dec(x_518);
+                                                                                                                    x_505 = x_514;
+                                                                                                                    x_506 = x_515;
+                                                                                                                    x_507 = x_517;
+                                                                                                                    x_508 = x_522;
+                                                                                                                    break 'b504;
                                                                                                                 }
                                                                                                                 _ => {
-                                                                                                                    rt::lean_dec(x_529);
-                                                                                                                    x_516 = x_527;
-                                                                                                                    x_517 = x_528;
-                                                                                                                    x_518 = x_530;
-                                                                                                                    x_519 = x_531;
-                                                                                                                    x_520 = x_532;
-                                                                                                                    x_521 = x_533;
-                                                                                                                    break 'b515;
+                                                                                                                    rt::lean_dec(x_516);
+                                                                                                                    x_505 = x_514;
+                                                                                                                    x_506 = x_515;
+                                                                                                                    x_507 = x_517;
+                                                                                                                    x_508 = x_518;
+                                                                                                                    break 'b504;
                                                                                                                 }
                                                                                                             }
                                                                                                         }
-                                                                                                        let x_522: u8 = l_Nat_ddecEq(x_518, x_9);
-                                                                                                        match x_522 {
+                                                                                                        let x_509: u8 = l_Nat_ddecEq(x_507, x_9);
+                                                                                                        match x_509 {
                                                                                                             0 => {
-                                                                                                                let x_523: Obj = rt::lean_box_u64(400u64);
-                                                                                                                let x_524: Obj = l_Nat_dmul(x_523, x_518);
-                                                                                                                rt::lean_dec(x_518);
-                                                                                                                let x_525: Obj = l_Nat_dadd(x_521, x_524);
-                                                                                                                rt::lean_dec(x_524);
-                                                                                                                rt::lean_dec(x_521);
-                                                                                                                x_506 = x_516;
-                                                                                                                x_507 = x_517;
-                                                                                                                x_508 = x_519;
-                                                                                                                x_509 = x_520;
-                                                                                                                x_510 = x_525;
-                                                                                                                break 'b505;
+                                                                                                                let x_510: Obj = rt::lean_box_u64(550u64);
+                                                                                                                let x_511: Obj = l_Nat_dmul(x_510, x_507);
+                                                                                                                rt::lean_dec(x_507);
+                                                                                                                let x_512: Obj = l_Nat_dadd(x_508, x_511);
+                                                                                                                rt::lean_dec(x_511);
+                                                                                                                rt::lean_dec(x_508);
+                                                                                                                x_494 = x_506;
+                                                                                                                x_495 = x_505;
+                                                                                                                x_496 = x_512;
+                                                                                                                break 'b493;
                                                                                                             }
                                                                                                             _ => {
-                                                                                                                rt::lean_dec(x_518);
-                                                                                                                x_506 = x_516;
-                                                                                                                x_507 = x_517;
-                                                                                                                x_508 = x_519;
-                                                                                                                x_509 = x_520;
-                                                                                                                x_510 = x_521;
-                                                                                                                break 'b505;
+                                                                                                                rt::lean_dec(x_507);
+                                                                                                                x_494 = x_506;
+                                                                                                                x_495 = x_505;
+                                                                                                                x_496 = x_508;
+                                                                                                                break 'b493;
                                                                                                             }
                                                                                                         }
                                                                                                     }
-                                                                                                    let x_511: u8 = l_Nat_ddecEq(x_508, x_9);
-                                                                                                    match x_511 {
+                                                                                                    let x_497: u8 = l_Nat_ddecEq(x_496, x_9);
+                                                                                                    match x_497 {
                                                                                                         0 => {
-                                                                                                            let x_512: Obj = rt::lean_box_u64(480u64);
-                                                                                                            let x_513: Obj = l_Nat_dmul(x_512, x_508);
-                                                                                                            rt::lean_dec(x_508);
-                                                                                                            let x_514: Obj = l_Nat_dadd(x_510, x_513);
-                                                                                                            rt::lean_dec(x_513);
-                                                                                                            rt::lean_dec(x_510);
-                                                                                                            x_497 = x_506;
-                                                                                                            x_498 = x_507;
-                                                                                                            x_499 = x_509;
-                                                                                                            x_500 = x_514;
-                                                                                                            break 'b496;
+                                                                                                            let x_498: Obj = rt::lean_box_u64(2200000000000u64);
+                                                                                                            let x_499: Obj = l_Nat_dmul(x_496, x_498);
+                                                                                                            rt::lean_dec(x_496);
+                                                                                                            let x_500: Obj = l_Nat_dadd(x_498, x_7);
+                                                                                                            let x_501: Obj = rt::lean_box_u64(101325000u64);
+                                                                                                            let x_502: Obj = l_Nat_dsub(x_500, x_501);
+                                                                                                            rt::lean_dec(x_500);
+                                                                                                            let x_503: Obj = l_Nat_ddiv(x_499, x_502);
+                                                                                                            rt::lean_dec(x_502);
+                                                                                                            rt::lean_dec(x_499);
+                                                                                                            x_487 = x_495;
+                                                                                                            x_488 = x_494;
+                                                                                                            x_489 = x_503;
+                                                                                                            break 'b486;
                                                                                                         }
                                                                                                         _ => {
-                                                                                                            rt::lean_dec(x_508);
-                                                                                                            x_497 = x_506;
-                                                                                                            x_498 = x_507;
-                                                                                                            x_499 = x_509;
-                                                                                                            x_500 = x_510;
-                                                                                                            break 'b496;
+                                                                                                            rt::lean_dec(x_496);
+                                                                                                            x_487 = x_495;
+                                                                                                            x_488 = x_494;
+                                                                                                            x_489 = x_9;
+                                                                                                            break 'b486;
                                                                                                         }
                                                                                                     }
                                                                                                 }
-                                                                                                let x_501: u8 = l_Nat_ddecEq(x_499, x_9);
-                                                                                                match x_501 {
+                                                                                                let x_490: Obj = rt::lean_box_u64(10000000000u64);
+                                                                                                let x_491: u8 = l_Nat_ddecLe(x_490, x_489);
+                                                                                                match x_491 {
                                                                                                     0 => {
-                                                                                                        let x_502: Obj = rt::lean_box_u64(550u64);
-                                                                                                        let x_503: Obj = l_Nat_dmul(x_502, x_499);
-                                                                                                        rt::lean_dec(x_499);
-                                                                                                        let x_504: Obj = l_Nat_dadd(x_500, x_503);
-                                                                                                        rt::lean_dec(x_503);
-                                                                                                        rt::lean_dec(x_500);
-                                                                                                        x_489 = x_497;
-                                                                                                        x_490 = x_498;
-                                                                                                        x_491 = x_504;
-                                                                                                        break 'b488;
+                                                                                                        match x_485 {
+                                                                                                            0 => {
+                                                                                                                let x_492: Obj = l_Sand2_dvaporWaterFast(x_4, x_487);
+                                                                                                                rt::lean_dec(x_487);
+                                                                                                                rt::lean_dec_ref(x_4);
+                                                                                                                x_454 = x_488;
+                                                                                                                x_455 = x_490;
+                                                                                                                x_456 = x_489;
+                                                                                                                x_457 = x_492;
+                                                                                                                break 'b453;
+                                                                                                            }
+                                                                                                            _ => {
+                                                                                                                rt::lean_dec(x_487);
+                                                                                                                rt::lean_dec_ref(x_4);
+                                                                                                                x_454 = x_488;
+                                                                                                                x_455 = x_490;
+                                                                                                                x_456 = x_489;
+                                                                                                                x_457 = x_9;
+                                                                                                                break 'b453;
+                                                                                                            }
+                                                                                                        }
                                                                                                     }
                                                                                                     _ => {
-                                                                                                        rt::lean_dec(x_499);
-                                                                                                        x_489 = x_497;
-                                                                                                        x_490 = x_498;
-                                                                                                        x_491 = x_500;
-                                                                                                        break 'b488;
+                                                                                                        rt::lean_dec(x_489);
+                                                                                                        rt::lean_dec_ref(x_488);
+                                                                                                        rt::lean_dec(x_487);
+                                                                                                        rt::lean_dec(x_8);
+                                                                                                        rt::lean_dec(x_6);
+                                                                                                        rt::lean_dec_ref(x_4);
+                                                                                                        return x_9;
                                                                                                     }
                                                                                                 }
                                                                                             }
-                                                                                            let x_492: Obj = rt::lean_box_u64(5000000000u64);
-                                                                                            let x_493: u8 = l_Nat_ddecLe(x_492, x_491);
-                                                                                            match x_493 {
+                                                                                            let x_458: Obj = rt::lean_ctor_get(x_454, 0);
+                                                                                            rt::lean_inc(x_458);
+                                                                                            let x_459: Obj = rt::lean_ctor_get(x_454, 1);
+                                                                                            rt::lean_inc(x_459);
+                                                                                            let x_460: Obj = rt::lean_ctor_get(x_454, 2);
+                                                                                            rt::lean_inc(x_460);
+                                                                                            let x_461: Obj = rt::lean_ctor_get(x_454, 3);
+                                                                                            rt::lean_inc(x_461);
+                                                                                            let x_462: Obj = rt::lean_ctor_get(x_454, 4);
+                                                                                            rt::lean_inc(x_462);
+                                                                                            let x_463: Obj = rt::lean_ctor_get(x_454, 5);
+                                                                                            rt::lean_inc(x_463);
+                                                                                            let x_464: Obj = rt::lean_ctor_get(x_454, 6);
+                                                                                            rt::lean_inc(x_464);
+                                                                                            let x_465: Obj = rt::lean_ctor_get(x_454, 7);
+                                                                                            rt::lean_inc(x_465);
+                                                                                            let x_466: Obj = rt::lean_ctor_get(x_454, 8);
+                                                                                            rt::lean_inc(x_466);
+                                                                                            let x_467: Obj = rt::lean_ctor_get(x_454, 9);
+                                                                                            rt::lean_inc(x_467);
+                                                                                            let x_468: Obj = rt::lean_ctor_get(x_454, 10);
+                                                                                            rt::lean_inc(x_468);
+                                                                                            let x_469: Obj = rt::lean_ctor_get(x_454, 11);
+                                                                                            rt::lean_inc(x_469);
+                                                                                            let x_470: Obj = rt::lean_ctor_get(x_454, 12);
+                                                                                            rt::lean_inc(x_470);
+                                                                                            let x_471: Obj = rt::lean_ctor_get(x_454, 13);
+                                                                                            rt::lean_inc(x_471);
+                                                                                            let x_472: Obj = rt::lean_ctor_get(x_454, 14);
+                                                                                            rt::lean_inc(x_472);
+                                                                                            let x_473: Obj = rt::lean_ctor_get(x_454, 15);
+                                                                                            rt::lean_inc(x_473);
+                                                                                            let x_474: Obj = rt::lean_ctor_get(x_454, 16);
+                                                                                            rt::lean_inc(x_474);
+                                                                                            let x_475: Obj = rt::lean_ctor_get(x_454, 17);
+                                                                                            rt::lean_inc(x_475);
+                                                                                            let x_476: Obj = rt::lean_ctor_get(x_454, 18);
+                                                                                            rt::lean_inc(x_476);
+                                                                                            let x_477: Obj = rt::lean_ctor_get(x_454, 19);
+                                                                                            rt::lean_inc(x_477);
+                                                                                            let x_478: Obj = rt::lean_ctor_get(x_454, 20);
+                                                                                            rt::lean_inc(x_478);
+                                                                                            rt::lean_dec_ref(x_454);
+                                                                                            let x_479: Obj = rt::lean_box_u64(18u64);
+                                                                                            let x_480: Obj = l_Nat_dsub(x_8, x_457);
+                                                                                            rt::lean_dec(x_457);
+                                                                                            rt::lean_dec(x_8);
+                                                                                            let x_481: Obj = l_Nat_dmul(x_479, x_480);
+                                                                                            rt::lean_dec(x_480);
+                                                                                            let x_482: Obj = l_Nat_dadd(x_6, x_481);
+                                                                                            rt::lean_dec(x_481);
+                                                                                            rt::lean_dec(x_6);
+                                                                                            let x_483: u8 = l_Nat_ddecEq(x_458, x_9);
+                                                                                            match x_483 {
                                                                                                 0 => {
-                                                                                                    let x_494: Obj = rt::lean_box_u64(10000000000u64);
-                                                                                                    match x_487 {
-                                                                                                        0 => {
-                                                                                                            let x_495: Obj = l_Sand2_dvaporWaterFast(x_4, x_489);
-                                                                                                            rt::lean_dec(x_489);
-                                                                                                            rt::lean_dec_ref(x_4);
-                                                                                                            x_459 = x_491;
-                                                                                                            x_460 = x_494;
-                                                                                                            x_461 = x_490;
-                                                                                                            x_462 = x_495;
-                                                                                                            break 'b458;
-                                                                                                        }
-                                                                                                        _ => {
-                                                                                                            rt::lean_dec(x_489);
-                                                                                                            rt::lean_dec_ref(x_4);
-                                                                                                            x_459 = x_491;
-                                                                                                            x_460 = x_494;
-                                                                                                            x_461 = x_490;
-                                                                                                            x_462 = x_9;
-                                                                                                            break 'b458;
-                                                                                                        }
-                                                                                                    }
+                                                                                                    let x_484: Obj = l_Nat_dmul(x_479, x_458);
+                                                                                                    rt::lean_dec(x_458);
+                                                                                                    x_425 = x_482;
+                                                                                                    x_426 = x_459;
+                                                                                                    x_427 = x_460;
+                                                                                                    x_428 = x_461;
+                                                                                                    x_429 = x_462;
+                                                                                                    x_430 = x_463;
+                                                                                                    x_431 = x_464;
+                                                                                                    x_432 = x_465;
+                                                                                                    x_433 = x_466;
+                                                                                                    x_434 = x_467;
+                                                                                                    x_435 = x_468;
+                                                                                                    x_436 = x_469;
+                                                                                                    x_437 = x_470;
+                                                                                                    x_438 = x_471;
+                                                                                                    x_439 = x_472;
+                                                                                                    x_440 = x_473;
+                                                                                                    x_441 = x_474;
+                                                                                                    x_442 = x_475;
+                                                                                                    x_443 = x_476;
+                                                                                                    x_444 = x_477;
+                                                                                                    x_445 = x_478;
+                                                                                                    x_446 = x_455;
+                                                                                                    x_447 = x_456;
+                                                                                                    x_448 = x_484;
+                                                                                                    break 'b424;
                                                                                                 }
                                                                                                 _ => {
-                                                                                                    rt::lean_dec(x_491);
-                                                                                                    rt::lean_dec_ref(x_490);
-                                                                                                    rt::lean_dec(x_489);
-                                                                                                    rt::lean_dec(x_8);
-                                                                                                    rt::lean_dec(x_7);
-                                                                                                    rt::lean_dec(x_6);
-                                                                                                    rt::lean_dec_ref(x_4);
-                                                                                                    return x_9;
+                                                                                                    rt::lean_dec(x_458);
+                                                                                                    x_425 = x_482;
+                                                                                                    x_426 = x_459;
+                                                                                                    x_427 = x_460;
+                                                                                                    x_428 = x_461;
+                                                                                                    x_429 = x_462;
+                                                                                                    x_430 = x_463;
+                                                                                                    x_431 = x_464;
+                                                                                                    x_432 = x_465;
+                                                                                                    x_433 = x_466;
+                                                                                                    x_434 = x_467;
+                                                                                                    x_435 = x_468;
+                                                                                                    x_436 = x_469;
+                                                                                                    x_437 = x_470;
+                                                                                                    x_438 = x_471;
+                                                                                                    x_439 = x_472;
+                                                                                                    x_440 = x_473;
+                                                                                                    x_441 = x_474;
+                                                                                                    x_442 = x_475;
+                                                                                                    x_443 = x_476;
+                                                                                                    x_444 = x_477;
+                                                                                                    x_445 = x_478;
+                                                                                                    x_446 = x_455;
+                                                                                                    x_447 = x_456;
+                                                                                                    x_448 = x_9;
+                                                                                                    break 'b424;
                                                                                                 }
                                                                                             }
                                                                                         }
-                                                                                        let x_463: Obj = rt::lean_ctor_get(x_461, 0);
-                                                                                        rt::lean_inc(x_463);
-                                                                                        let x_464: Obj = rt::lean_ctor_get(x_461, 1);
-                                                                                        rt::lean_inc(x_464);
-                                                                                        let x_465: Obj = rt::lean_ctor_get(x_461, 2);
-                                                                                        rt::lean_inc(x_465);
-                                                                                        let x_466: Obj = rt::lean_ctor_get(x_461, 3);
-                                                                                        rt::lean_inc(x_466);
-                                                                                        let x_467: Obj = rt::lean_ctor_get(x_461, 4);
-                                                                                        rt::lean_inc(x_467);
-                                                                                        let x_468: Obj = rt::lean_ctor_get(x_461, 5);
-                                                                                        rt::lean_inc(x_468);
-                                                                                        let x_469: Obj = rt::lean_ctor_get(x_461, 6);
-                                                                                        rt::lean_inc(x_469);
-                                                                                        let x_470: Obj = rt::lean_ctor_get(x_461, 7);
-                                                                                        rt::lean_inc(x_470);
-                                                                                        let x_471: Obj = rt::lean_ctor_get(x_461, 8);
-                                                                                        rt::lean_inc(x_471);
-                                                                                        let x_472: Obj = rt::lean_ctor_get(x_461, 9);
-                                                                                        rt::lean_inc(x_472);
-                                                                                        let x_473: Obj = rt::lean_ctor_get(x_461, 10);
-                                                                                        rt::lean_inc(x_473);
-                                                                                        let x_474: Obj = rt::lean_ctor_get(x_461, 11);
-                                                                                        rt::lean_inc(x_474);
-                                                                                        let x_475: Obj = rt::lean_ctor_get(x_461, 12);
-                                                                                        rt::lean_inc(x_475);
-                                                                                        let x_476: Obj = rt::lean_ctor_get(x_461, 13);
-                                                                                        rt::lean_inc(x_476);
-                                                                                        let x_477: Obj = rt::lean_ctor_get(x_461, 14);
-                                                                                        rt::lean_inc(x_477);
-                                                                                        let x_478: Obj = rt::lean_ctor_get(x_461, 15);
-                                                                                        rt::lean_inc(x_478);
-                                                                                        let x_479: Obj = rt::lean_ctor_get(x_461, 16);
-                                                                                        rt::lean_inc(x_479);
-                                                                                        let x_480: Obj = rt::lean_ctor_get(x_461, 17);
-                                                                                        rt::lean_inc(x_480);
-                                                                                        let x_481: Obj = rt::lean_ctor_get(x_461, 18);
-                                                                                        rt::lean_inc(x_481);
-                                                                                        let x_482: Obj = rt::lean_ctor_get(x_461, 19);
-                                                                                        rt::lean_inc(x_482);
-                                                                                        let x_483: Obj = rt::lean_ctor_get(x_461, 20);
-                                                                                        rt::lean_inc(x_483);
-                                                                                        rt::lean_dec_ref(x_461);
-                                                                                        let x_484: u8 = l_Nat_ddecEq(x_463, x_9);
-                                                                                        match x_484 {
+                                                                                        let x_449: Obj = rt::lean_box_u64(32u64);
+                                                                                        let x_450: u8 = l_Nat_ddecEq(x_426, x_9);
+                                                                                        match x_450 {
                                                                                             0 => {
-                                                                                                let x_485: Obj = rt::lean_box_u64(18u64);
-                                                                                                let x_486: Obj = l_Nat_dmul(x_485, x_463);
-                                                                                                rt::lean_dec(x_463);
-                                                                                                x_430 = x_459;
-                                                                                                x_431 = x_460;
-                                                                                                x_432 = x_464;
-                                                                                                x_433 = x_465;
-                                                                                                x_434 = x_466;
-                                                                                                x_435 = x_467;
-                                                                                                x_436 = x_468;
-                                                                                                x_437 = x_469;
-                                                                                                x_438 = x_470;
-                                                                                                x_439 = x_471;
-                                                                                                x_440 = x_472;
-                                                                                                x_441 = x_473;
-                                                                                                x_442 = x_474;
-                                                                                                x_443 = x_475;
-                                                                                                x_444 = x_476;
-                                                                                                x_445 = x_477;
-                                                                                                x_446 = x_478;
-                                                                                                x_447 = x_479;
-                                                                                                x_448 = x_480;
-                                                                                                x_449 = x_481;
-                                                                                                x_450 = x_482;
-                                                                                                x_451 = x_483;
-                                                                                                x_452 = x_462;
-                                                                                                x_453 = x_486;
-                                                                                                break 'b429;
+                                                                                                let x_451: Obj = l_Nat_dmul(x_449, x_426);
+                                                                                                rt::lean_dec(x_426);
+                                                                                                let x_452: Obj = l_Nat_dadd(x_448, x_451);
+                                                                                                rt::lean_dec(x_451);
+                                                                                                rt::lean_dec(x_448);
+                                                                                                x_396 = x_425;
+                                                                                                x_397 = x_427;
+                                                                                                x_398 = x_428;
+                                                                                                x_399 = x_429;
+                                                                                                x_400 = x_430;
+                                                                                                x_401 = x_431;
+                                                                                                x_402 = x_432;
+                                                                                                x_403 = x_433;
+                                                                                                x_404 = x_434;
+                                                                                                x_405 = x_435;
+                                                                                                x_406 = x_436;
+                                                                                                x_407 = x_437;
+                                                                                                x_408 = x_438;
+                                                                                                x_409 = x_439;
+                                                                                                x_410 = x_440;
+                                                                                                x_411 = x_441;
+                                                                                                x_412 = x_442;
+                                                                                                x_413 = x_443;
+                                                                                                x_414 = x_444;
+                                                                                                x_415 = x_445;
+                                                                                                x_416 = x_449;
+                                                                                                x_417 = x_446;
+                                                                                                x_418 = x_447;
+                                                                                                x_419 = x_452;
+                                                                                                break 'b395;
                                                                                             }
                                                                                             _ => {
-                                                                                                rt::lean_dec(x_463);
-                                                                                                x_430 = x_459;
-                                                                                                x_431 = x_460;
-                                                                                                x_432 = x_464;
-                                                                                                x_433 = x_465;
-                                                                                                x_434 = x_466;
-                                                                                                x_435 = x_467;
-                                                                                                x_436 = x_468;
-                                                                                                x_437 = x_469;
-                                                                                                x_438 = x_470;
-                                                                                                x_439 = x_471;
-                                                                                                x_440 = x_472;
-                                                                                                x_441 = x_473;
-                                                                                                x_442 = x_474;
-                                                                                                x_443 = x_475;
-                                                                                                x_444 = x_476;
-                                                                                                x_445 = x_477;
-                                                                                                x_446 = x_478;
-                                                                                                x_447 = x_479;
-                                                                                                x_448 = x_480;
-                                                                                                x_449 = x_481;
-                                                                                                x_450 = x_482;
-                                                                                                x_451 = x_483;
-                                                                                                x_452 = x_462;
-                                                                                                x_453 = x_9;
-                                                                                                break 'b429;
+                                                                                                rt::lean_dec(x_426);
+                                                                                                x_396 = x_425;
+                                                                                                x_397 = x_427;
+                                                                                                x_398 = x_428;
+                                                                                                x_399 = x_429;
+                                                                                                x_400 = x_430;
+                                                                                                x_401 = x_431;
+                                                                                                x_402 = x_432;
+                                                                                                x_403 = x_433;
+                                                                                                x_404 = x_434;
+                                                                                                x_405 = x_435;
+                                                                                                x_406 = x_436;
+                                                                                                x_407 = x_437;
+                                                                                                x_408 = x_438;
+                                                                                                x_409 = x_439;
+                                                                                                x_410 = x_440;
+                                                                                                x_411 = x_441;
+                                                                                                x_412 = x_442;
+                                                                                                x_413 = x_443;
+                                                                                                x_414 = x_444;
+                                                                                                x_415 = x_445;
+                                                                                                x_416 = x_449;
+                                                                                                x_417 = x_446;
+                                                                                                x_418 = x_447;
+                                                                                                x_419 = x_448;
+                                                                                                break 'b395;
                                                                                             }
                                                                                         }
                                                                                     }
-                                                                                    let x_454: Obj = rt::lean_box_u64(32u64);
-                                                                                    let x_455: u8 = l_Nat_ddecEq(x_432, x_9);
-                                                                                    match x_455 {
+                                                                                    let x_420: Obj = rt::lean_box_u64(28u64);
+                                                                                    let x_421: u8 = l_Nat_ddecEq(x_397, x_9);
+                                                                                    match x_421 {
                                                                                         0 => {
-                                                                                            let x_456: Obj = l_Nat_dmul(x_454, x_432);
-                                                                                            rt::lean_dec(x_432);
-                                                                                            let x_457: Obj = l_Nat_dadd(x_453, x_456);
-                                                                                            rt::lean_dec(x_456);
-                                                                                            rt::lean_dec(x_453);
-                                                                                            x_401 = x_430;
-                                                                                            x_402 = x_431;
-                                                                                            x_403 = x_433;
-                                                                                            x_404 = x_434;
-                                                                                            x_405 = x_435;
-                                                                                            x_406 = x_436;
-                                                                                            x_407 = x_437;
-                                                                                            x_408 = x_438;
-                                                                                            x_409 = x_439;
-                                                                                            x_410 = x_440;
-                                                                                            x_411 = x_441;
-                                                                                            x_412 = x_442;
-                                                                                            x_413 = x_443;
-                                                                                            x_414 = x_444;
-                                                                                            x_415 = x_445;
-                                                                                            x_416 = x_446;
-                                                                                            x_417 = x_447;
-                                                                                            x_418 = x_448;
-                                                                                            x_419 = x_449;
-                                                                                            x_420 = x_450;
-                                                                                            x_421 = x_451;
-                                                                                            x_422 = x_454;
-                                                                                            x_423 = x_452;
-                                                                                            x_424 = x_457;
-                                                                                            break 'b400;
+                                                                                            let x_422: Obj = l_Nat_dmul(x_420, x_397);
+                                                                                            rt::lean_dec(x_397);
+                                                                                            let x_423: Obj = l_Nat_dadd(x_419, x_422);
+                                                                                            rt::lean_dec(x_422);
+                                                                                            rt::lean_dec(x_419);
+                                                                                            x_367 = x_396;
+                                                                                            x_368 = x_398;
+                                                                                            x_369 = x_399;
+                                                                                            x_370 = x_400;
+                                                                                            x_371 = x_401;
+                                                                                            x_372 = x_402;
+                                                                                            x_373 = x_403;
+                                                                                            x_374 = x_404;
+                                                                                            x_375 = x_405;
+                                                                                            x_376 = x_406;
+                                                                                            x_377 = x_407;
+                                                                                            x_378 = x_408;
+                                                                                            x_379 = x_409;
+                                                                                            x_380 = x_410;
+                                                                                            x_381 = x_411;
+                                                                                            x_382 = x_412;
+                                                                                            x_383 = x_413;
+                                                                                            x_384 = x_414;
+                                                                                            x_385 = x_415;
+                                                                                            x_386 = x_416;
+                                                                                            x_387 = x_417;
+                                                                                            x_388 = x_420;
+                                                                                            x_389 = x_418;
+                                                                                            x_390 = x_423;
+                                                                                            break 'b366;
                                                                                         }
                                                                                         _ => {
-                                                                                            rt::lean_dec(x_432);
-                                                                                            x_401 = x_430;
-                                                                                            x_402 = x_431;
-                                                                                            x_403 = x_433;
-                                                                                            x_404 = x_434;
-                                                                                            x_405 = x_435;
-                                                                                            x_406 = x_436;
-                                                                                            x_407 = x_437;
-                                                                                            x_408 = x_438;
-                                                                                            x_409 = x_439;
-                                                                                            x_410 = x_440;
-                                                                                            x_411 = x_441;
-                                                                                            x_412 = x_442;
-                                                                                            x_413 = x_443;
-                                                                                            x_414 = x_444;
-                                                                                            x_415 = x_445;
-                                                                                            x_416 = x_446;
-                                                                                            x_417 = x_447;
-                                                                                            x_418 = x_448;
-                                                                                            x_419 = x_449;
-                                                                                            x_420 = x_450;
-                                                                                            x_421 = x_451;
-                                                                                            x_422 = x_454;
-                                                                                            x_423 = x_452;
-                                                                                            x_424 = x_453;
-                                                                                            break 'b400;
+                                                                                            rt::lean_dec(x_397);
+                                                                                            x_367 = x_396;
+                                                                                            x_368 = x_398;
+                                                                                            x_369 = x_399;
+                                                                                            x_370 = x_400;
+                                                                                            x_371 = x_401;
+                                                                                            x_372 = x_402;
+                                                                                            x_373 = x_403;
+                                                                                            x_374 = x_404;
+                                                                                            x_375 = x_405;
+                                                                                            x_376 = x_406;
+                                                                                            x_377 = x_407;
+                                                                                            x_378 = x_408;
+                                                                                            x_379 = x_409;
+                                                                                            x_380 = x_410;
+                                                                                            x_381 = x_411;
+                                                                                            x_382 = x_412;
+                                                                                            x_383 = x_413;
+                                                                                            x_384 = x_414;
+                                                                                            x_385 = x_415;
+                                                                                            x_386 = x_416;
+                                                                                            x_387 = x_417;
+                                                                                            x_388 = x_420;
+                                                                                            x_389 = x_418;
+                                                                                            x_390 = x_419;
+                                                                                            break 'b366;
                                                                                         }
                                                                                     }
                                                                                 }
-                                                                                let x_425: Obj = rt::lean_box_u64(28u64);
-                                                                                let x_426: u8 = l_Nat_ddecEq(x_403, x_9);
-                                                                                match x_426 {
+                                                                                let x_391: u8 = l_Nat_ddecEq(x_368, x_9);
+                                                                                match x_391 {
                                                                                     0 => {
-                                                                                        let x_427: Obj = l_Nat_dmul(x_425, x_403);
-                                                                                        rt::lean_dec(x_403);
-                                                                                        let x_428: Obj = l_Nat_dadd(x_424, x_427);
-                                                                                        rt::lean_dec(x_427);
-                                                                                        rt::lean_dec(x_424);
-                                                                                        x_372 = x_401;
-                                                                                        x_373 = x_425;
-                                                                                        x_374 = x_402;
-                                                                                        x_375 = x_404;
-                                                                                        x_376 = x_405;
-                                                                                        x_377 = x_406;
-                                                                                        x_378 = x_407;
-                                                                                        x_379 = x_408;
-                                                                                        x_380 = x_409;
-                                                                                        x_381 = x_410;
-                                                                                        x_382 = x_411;
-                                                                                        x_383 = x_412;
-                                                                                        x_384 = x_413;
-                                                                                        x_385 = x_414;
-                                                                                        x_386 = x_415;
-                                                                                        x_387 = x_416;
-                                                                                        x_388 = x_417;
-                                                                                        x_389 = x_418;
-                                                                                        x_390 = x_419;
-                                                                                        x_391 = x_420;
-                                                                                        x_392 = x_421;
-                                                                                        x_393 = x_422;
-                                                                                        x_394 = x_423;
-                                                                                        x_395 = x_428;
-                                                                                        break 'b371;
+                                                                                        let x_392: Obj = rt::lean_box_u64(44u64);
+                                                                                        let x_393: Obj = l_Nat_dmul(x_392, x_368);
+                                                                                        rt::lean_dec(x_368);
+                                                                                        let x_394: Obj = l_Nat_dadd(x_390, x_393);
+                                                                                        rt::lean_dec(x_393);
+                                                                                        rt::lean_dec(x_390);
+                                                                                        x_339 = x_367;
+                                                                                        x_340 = x_369;
+                                                                                        x_341 = x_370;
+                                                                                        x_342 = x_371;
+                                                                                        x_343 = x_372;
+                                                                                        x_344 = x_373;
+                                                                                        x_345 = x_374;
+                                                                                        x_346 = x_375;
+                                                                                        x_347 = x_376;
+                                                                                        x_348 = x_377;
+                                                                                        x_349 = x_378;
+                                                                                        x_350 = x_379;
+                                                                                        x_351 = x_380;
+                                                                                        x_352 = x_381;
+                                                                                        x_353 = x_382;
+                                                                                        x_354 = x_383;
+                                                                                        x_355 = x_384;
+                                                                                        x_356 = x_385;
+                                                                                        x_357 = x_386;
+                                                                                        x_358 = x_387;
+                                                                                        x_359 = x_389;
+                                                                                        x_360 = x_388;
+                                                                                        x_361 = x_394;
+                                                                                        break 'b338;
                                                                                     }
                                                                                     _ => {
-                                                                                        rt::lean_dec(x_403);
-                                                                                        x_372 = x_401;
-                                                                                        x_373 = x_425;
-                                                                                        x_374 = x_402;
-                                                                                        x_375 = x_404;
-                                                                                        x_376 = x_405;
-                                                                                        x_377 = x_406;
-                                                                                        x_378 = x_407;
-                                                                                        x_379 = x_408;
-                                                                                        x_380 = x_409;
-                                                                                        x_381 = x_410;
-                                                                                        x_382 = x_411;
-                                                                                        x_383 = x_412;
-                                                                                        x_384 = x_413;
-                                                                                        x_385 = x_414;
-                                                                                        x_386 = x_415;
-                                                                                        x_387 = x_416;
-                                                                                        x_388 = x_417;
-                                                                                        x_389 = x_418;
-                                                                                        x_390 = x_419;
-                                                                                        x_391 = x_420;
-                                                                                        x_392 = x_421;
-                                                                                        x_393 = x_422;
-                                                                                        x_394 = x_423;
-                                                                                        x_395 = x_424;
-                                                                                        break 'b371;
+                                                                                        rt::lean_dec(x_368);
+                                                                                        x_339 = x_367;
+                                                                                        x_340 = x_369;
+                                                                                        x_341 = x_370;
+                                                                                        x_342 = x_371;
+                                                                                        x_343 = x_372;
+                                                                                        x_344 = x_373;
+                                                                                        x_345 = x_374;
+                                                                                        x_346 = x_375;
+                                                                                        x_347 = x_376;
+                                                                                        x_348 = x_377;
+                                                                                        x_349 = x_378;
+                                                                                        x_350 = x_379;
+                                                                                        x_351 = x_380;
+                                                                                        x_352 = x_381;
+                                                                                        x_353 = x_382;
+                                                                                        x_354 = x_383;
+                                                                                        x_355 = x_384;
+                                                                                        x_356 = x_385;
+                                                                                        x_357 = x_386;
+                                                                                        x_358 = x_387;
+                                                                                        x_359 = x_389;
+                                                                                        x_360 = x_388;
+                                                                                        x_361 = x_390;
+                                                                                        break 'b338;
                                                                                     }
                                                                                 }
                                                                             }
-                                                                            let x_396: u8 = l_Nat_ddecEq(x_375, x_9);
-                                                                            match x_396 {
+                                                                            let x_362: u8 = l_Nat_ddecEq(x_340, x_9);
+                                                                            match x_362 {
                                                                                 0 => {
-                                                                                    let x_397: Obj = rt::lean_box_u64(44u64);
-                                                                                    let x_398: Obj = l_Nat_dmul(x_397, x_375);
-                                                                                    rt::lean_dec(x_375);
-                                                                                    let x_399: Obj = l_Nat_dadd(x_395, x_398);
-                                                                                    rt::lean_dec(x_398);
-                                                                                    rt::lean_dec(x_395);
-                                                                                    x_344 = x_372;
-                                                                                    x_345 = x_373;
-                                                                                    x_346 = x_374;
-                                                                                    x_347 = x_376;
-                                                                                    x_348 = x_377;
-                                                                                    x_349 = x_378;
-                                                                                    x_350 = x_379;
-                                                                                    x_351 = x_380;
-                                                                                    x_352 = x_381;
-                                                                                    x_353 = x_382;
-                                                                                    x_354 = x_383;
-                                                                                    x_355 = x_384;
-                                                                                    x_356 = x_385;
-                                                                                    x_357 = x_386;
-                                                                                    x_358 = x_387;
-                                                                                    x_359 = x_388;
-                                                                                    x_360 = x_389;
-                                                                                    x_361 = x_390;
-                                                                                    x_362 = x_391;
-                                                                                    x_363 = x_392;
-                                                                                    x_364 = x_394;
-                                                                                    x_365 = x_393;
-                                                                                    x_366 = x_399;
-                                                                                    break 'b343;
+                                                                                    let x_363: Obj = rt::lean_box_u64(30u64);
+                                                                                    let x_364: Obj = l_Nat_dmul(x_363, x_340);
+                                                                                    rt::lean_dec(x_340);
+                                                                                    let x_365: Obj = l_Nat_dadd(x_361, x_364);
+                                                                                    rt::lean_dec(x_364);
+                                                                                    rt::lean_dec(x_361);
+                                                                                    x_312 = x_339;
+                                                                                    x_313 = x_341;
+                                                                                    x_314 = x_342;
+                                                                                    x_315 = x_343;
+                                                                                    x_316 = x_344;
+                                                                                    x_317 = x_345;
+                                                                                    x_318 = x_346;
+                                                                                    x_319 = x_347;
+                                                                                    x_320 = x_348;
+                                                                                    x_321 = x_349;
+                                                                                    x_322 = x_350;
+                                                                                    x_323 = x_351;
+                                                                                    x_324 = x_352;
+                                                                                    x_325 = x_353;
+                                                                                    x_326 = x_354;
+                                                                                    x_327 = x_355;
+                                                                                    x_328 = x_356;
+                                                                                    x_329 = x_357;
+                                                                                    x_330 = x_358;
+                                                                                    x_331 = x_360;
+                                                                                    x_332 = x_359;
+                                                                                    x_333 = x_365;
+                                                                                    break 'b311;
                                                                                 }
                                                                                 _ => {
-                                                                                    rt::lean_dec(x_375);
-                                                                                    x_344 = x_372;
-                                                                                    x_345 = x_373;
-                                                                                    x_346 = x_374;
-                                                                                    x_347 = x_376;
-                                                                                    x_348 = x_377;
-                                                                                    x_349 = x_378;
-                                                                                    x_350 = x_379;
-                                                                                    x_351 = x_380;
-                                                                                    x_352 = x_381;
-                                                                                    x_353 = x_382;
-                                                                                    x_354 = x_383;
-                                                                                    x_355 = x_384;
-                                                                                    x_356 = x_385;
-                                                                                    x_357 = x_386;
-                                                                                    x_358 = x_387;
-                                                                                    x_359 = x_388;
-                                                                                    x_360 = x_389;
-                                                                                    x_361 = x_390;
-                                                                                    x_362 = x_391;
-                                                                                    x_363 = x_392;
-                                                                                    x_364 = x_394;
-                                                                                    x_365 = x_393;
-                                                                                    x_366 = x_395;
-                                                                                    break 'b343;
+                                                                                    rt::lean_dec(x_340);
+                                                                                    x_312 = x_339;
+                                                                                    x_313 = x_341;
+                                                                                    x_314 = x_342;
+                                                                                    x_315 = x_343;
+                                                                                    x_316 = x_344;
+                                                                                    x_317 = x_345;
+                                                                                    x_318 = x_346;
+                                                                                    x_319 = x_347;
+                                                                                    x_320 = x_348;
+                                                                                    x_321 = x_349;
+                                                                                    x_322 = x_350;
+                                                                                    x_323 = x_351;
+                                                                                    x_324 = x_352;
+                                                                                    x_325 = x_353;
+                                                                                    x_326 = x_354;
+                                                                                    x_327 = x_355;
+                                                                                    x_328 = x_356;
+                                                                                    x_329 = x_357;
+                                                                                    x_330 = x_358;
+                                                                                    x_331 = x_360;
+                                                                                    x_332 = x_359;
+                                                                                    x_333 = x_361;
+                                                                                    break 'b311;
                                                                                 }
                                                                             }
                                                                         }
-                                                                        let x_367: u8 = l_Nat_ddecEq(x_347, x_9);
-                                                                        match x_367 {
+                                                                        let x_334: u8 = l_Nat_ddecEq(x_313, x_9);
+                                                                        match x_334 {
                                                                             0 => {
-                                                                                let x_368: Obj = rt::lean_box_u64(30u64);
-                                                                                let x_369: Obj = l_Nat_dmul(x_368, x_347);
-                                                                                rt::lean_dec(x_347);
-                                                                                let x_370: Obj = l_Nat_dadd(x_366, x_369);
-                                                                                rt::lean_dec(x_369);
-                                                                                rt::lean_dec(x_366);
-                                                                                x_317 = x_344;
-                                                                                x_318 = x_345;
-                                                                                x_319 = x_346;
-                                                                                x_320 = x_348;
-                                                                                x_321 = x_349;
-                                                                                x_322 = x_350;
-                                                                                x_323 = x_351;
-                                                                                x_324 = x_352;
-                                                                                x_325 = x_353;
-                                                                                x_326 = x_354;
-                                                                                x_327 = x_355;
-                                                                                x_328 = x_356;
-                                                                                x_329 = x_357;
-                                                                                x_330 = x_358;
-                                                                                x_331 = x_359;
-                                                                                x_332 = x_360;
-                                                                                x_333 = x_361;
-                                                                                x_334 = x_362;
-                                                                                x_335 = x_363;
-                                                                                x_336 = x_365;
-                                                                                x_337 = x_364;
-                                                                                x_338 = x_370;
-                                                                                break 'b316;
+                                                                                let x_335: Obj = rt::lean_box_u64(14u64);
+                                                                                let x_336: Obj = l_Nat_dmul(x_335, x_313);
+                                                                                rt::lean_dec(x_313);
+                                                                                let x_337: Obj = l_Nat_dadd(x_333, x_336);
+                                                                                rt::lean_dec(x_336);
+                                                                                rt::lean_dec(x_333);
+                                                                                x_286 = x_312;
+                                                                                x_287 = x_314;
+                                                                                x_288 = x_315;
+                                                                                x_289 = x_316;
+                                                                                x_290 = x_317;
+                                                                                x_291 = x_318;
+                                                                                x_292 = x_319;
+                                                                                x_293 = x_320;
+                                                                                x_294 = x_321;
+                                                                                x_295 = x_322;
+                                                                                x_296 = x_323;
+                                                                                x_297 = x_324;
+                                                                                x_298 = x_325;
+                                                                                x_299 = x_326;
+                                                                                x_300 = x_327;
+                                                                                x_301 = x_328;
+                                                                                x_302 = x_329;
+                                                                                x_303 = x_330;
+                                                                                x_304 = x_332;
+                                                                                x_305 = x_331;
+                                                                                x_306 = x_337;
+                                                                                break 'b285;
                                                                             }
                                                                             _ => {
-                                                                                rt::lean_dec(x_347);
-                                                                                x_317 = x_344;
-                                                                                x_318 = x_345;
-                                                                                x_319 = x_346;
-                                                                                x_320 = x_348;
-                                                                                x_321 = x_349;
-                                                                                x_322 = x_350;
-                                                                                x_323 = x_351;
-                                                                                x_324 = x_352;
-                                                                                x_325 = x_353;
-                                                                                x_326 = x_354;
-                                                                                x_327 = x_355;
-                                                                                x_328 = x_356;
-                                                                                x_329 = x_357;
-                                                                                x_330 = x_358;
-                                                                                x_331 = x_359;
-                                                                                x_332 = x_360;
-                                                                                x_333 = x_361;
-                                                                                x_334 = x_362;
-                                                                                x_335 = x_363;
-                                                                                x_336 = x_365;
-                                                                                x_337 = x_364;
-                                                                                x_338 = x_366;
-                                                                                break 'b316;
+                                                                                rt::lean_dec(x_313);
+                                                                                x_286 = x_312;
+                                                                                x_287 = x_314;
+                                                                                x_288 = x_315;
+                                                                                x_289 = x_316;
+                                                                                x_290 = x_317;
+                                                                                x_291 = x_318;
+                                                                                x_292 = x_319;
+                                                                                x_293 = x_320;
+                                                                                x_294 = x_321;
+                                                                                x_295 = x_322;
+                                                                                x_296 = x_323;
+                                                                                x_297 = x_324;
+                                                                                x_298 = x_325;
+                                                                                x_299 = x_326;
+                                                                                x_300 = x_327;
+                                                                                x_301 = x_328;
+                                                                                x_302 = x_329;
+                                                                                x_303 = x_330;
+                                                                                x_304 = x_332;
+                                                                                x_305 = x_331;
+                                                                                x_306 = x_333;
+                                                                                break 'b285;
                                                                             }
                                                                         }
                                                                     }
-                                                                    let x_339: u8 = l_Nat_ddecEq(x_320, x_9);
-                                                                    match x_339 {
+                                                                    let x_307: u8 = l_Nat_ddecEq(x_287, x_9);
+                                                                    match x_307 {
                                                                         0 => {
-                                                                            let x_340: Obj = rt::lean_box_u64(14u64);
-                                                                            let x_341: Obj = l_Nat_dmul(x_340, x_320);
-                                                                            rt::lean_dec(x_320);
-                                                                            let x_342: Obj = l_Nat_dadd(x_338, x_341);
-                                                                            rt::lean_dec(x_341);
-                                                                            rt::lean_dec(x_338);
-                                                                            x_291 = x_317;
-                                                                            x_292 = x_318;
-                                                                            x_293 = x_319;
-                                                                            x_294 = x_321;
-                                                                            x_295 = x_322;
-                                                                            x_296 = x_323;
-                                                                            x_297 = x_324;
-                                                                            x_298 = x_325;
-                                                                            x_299 = x_326;
-                                                                            x_300 = x_327;
-                                                                            x_301 = x_328;
-                                                                            x_302 = x_329;
-                                                                            x_303 = x_330;
-                                                                            x_304 = x_331;
-                                                                            x_305 = x_332;
-                                                                            x_306 = x_333;
-                                                                            x_307 = x_334;
-                                                                            x_308 = x_335;
-                                                                            x_309 = x_337;
-                                                                            x_310 = x_336;
-                                                                            x_311 = x_342;
-                                                                            break 'b290;
+                                                                            let x_308: Obj = rt::lean_box_u64(12u64);
+                                                                            let x_309: Obj = l_Nat_dmul(x_308, x_287);
+                                                                            rt::lean_dec(x_287);
+                                                                            let x_310: Obj = l_Nat_dadd(x_306, x_309);
+                                                                            rt::lean_dec(x_309);
+                                                                            rt::lean_dec(x_306);
+                                                                            x_261 = x_286;
+                                                                            x_262 = x_288;
+                                                                            x_263 = x_289;
+                                                                            x_264 = x_290;
+                                                                            x_265 = x_291;
+                                                                            x_266 = x_292;
+                                                                            x_267 = x_293;
+                                                                            x_268 = x_294;
+                                                                            x_269 = x_295;
+                                                                            x_270 = x_296;
+                                                                            x_271 = x_297;
+                                                                            x_272 = x_298;
+                                                                            x_273 = x_299;
+                                                                            x_274 = x_300;
+                                                                            x_275 = x_301;
+                                                                            x_276 = x_302;
+                                                                            x_277 = x_303;
+                                                                            x_278 = x_305;
+                                                                            x_279 = x_304;
+                                                                            x_280 = x_310;
+                                                                            break 'b260;
                                                                         }
                                                                         _ => {
-                                                                            rt::lean_dec(x_320);
-                                                                            x_291 = x_317;
-                                                                            x_292 = x_318;
-                                                                            x_293 = x_319;
-                                                                            x_294 = x_321;
-                                                                            x_295 = x_322;
-                                                                            x_296 = x_323;
-                                                                            x_297 = x_324;
-                                                                            x_298 = x_325;
-                                                                            x_299 = x_326;
-                                                                            x_300 = x_327;
-                                                                            x_301 = x_328;
-                                                                            x_302 = x_329;
-                                                                            x_303 = x_330;
-                                                                            x_304 = x_331;
-                                                                            x_305 = x_332;
-                                                                            x_306 = x_333;
-                                                                            x_307 = x_334;
-                                                                            x_308 = x_335;
-                                                                            x_309 = x_337;
-                                                                            x_310 = x_336;
-                                                                            x_311 = x_338;
-                                                                            break 'b290;
+                                                                            rt::lean_dec(x_287);
+                                                                            x_261 = x_286;
+                                                                            x_262 = x_288;
+                                                                            x_263 = x_289;
+                                                                            x_264 = x_290;
+                                                                            x_265 = x_291;
+                                                                            x_266 = x_292;
+                                                                            x_267 = x_293;
+                                                                            x_268 = x_294;
+                                                                            x_269 = x_295;
+                                                                            x_270 = x_296;
+                                                                            x_271 = x_297;
+                                                                            x_272 = x_298;
+                                                                            x_273 = x_299;
+                                                                            x_274 = x_300;
+                                                                            x_275 = x_301;
+                                                                            x_276 = x_302;
+                                                                            x_277 = x_303;
+                                                                            x_278 = x_305;
+                                                                            x_279 = x_304;
+                                                                            x_280 = x_306;
+                                                                            break 'b260;
                                                                         }
                                                                     }
                                                                 }
-                                                                let x_312: u8 = l_Nat_ddecEq(x_294, x_9);
-                                                                match x_312 {
+                                                                let x_281: u8 = l_Nat_ddecEq(x_262, x_9);
+                                                                match x_281 {
                                                                     0 => {
-                                                                        let x_313: Obj = rt::lean_box_u64(12u64);
-                                                                        let x_314: Obj = l_Nat_dmul(x_313, x_294);
-                                                                        rt::lean_dec(x_294);
-                                                                        let x_315: Obj = l_Nat_dadd(x_311, x_314);
-                                                                        rt::lean_dec(x_314);
-                                                                        rt::lean_dec(x_311);
-                                                                        x_266 = x_291;
-                                                                        x_267 = x_292;
-                                                                        x_268 = x_293;
-                                                                        x_269 = x_295;
-                                                                        x_270 = x_296;
-                                                                        x_271 = x_297;
-                                                                        x_272 = x_298;
-                                                                        x_273 = x_299;
-                                                                        x_274 = x_300;
-                                                                        x_275 = x_301;
-                                                                        x_276 = x_302;
-                                                                        x_277 = x_303;
-                                                                        x_278 = x_304;
-                                                                        x_279 = x_305;
-                                                                        x_280 = x_306;
-                                                                        x_281 = x_307;
-                                                                        x_282 = x_308;
-                                                                        x_283 = x_310;
-                                                                        x_284 = x_309;
-                                                                        x_285 = x_315;
-                                                                        break 'b265;
+                                                                        let x_282: Obj = rt::lean_box_u64(60u64);
+                                                                        let x_283: Obj = l_Nat_dmul(x_282, x_262);
+                                                                        rt::lean_dec(x_262);
+                                                                        let x_284: Obj = l_Nat_dadd(x_280, x_283);
+                                                                        rt::lean_dec(x_283);
+                                                                        rt::lean_dec(x_280);
+                                                                        x_237 = x_261;
+                                                                        x_238 = x_263;
+                                                                        x_239 = x_264;
+                                                                        x_240 = x_265;
+                                                                        x_241 = x_266;
+                                                                        x_242 = x_267;
+                                                                        x_243 = x_268;
+                                                                        x_244 = x_269;
+                                                                        x_245 = x_270;
+                                                                        x_246 = x_271;
+                                                                        x_247 = x_272;
+                                                                        x_248 = x_273;
+                                                                        x_249 = x_274;
+                                                                        x_250 = x_275;
+                                                                        x_251 = x_276;
+                                                                        x_252 = x_277;
+                                                                        x_253 = x_279;
+                                                                        x_254 = x_278;
+                                                                        x_255 = x_284;
+                                                                        break 'b236;
                                                                     }
                                                                     _ => {
-                                                                        rt::lean_dec(x_294);
-                                                                        x_266 = x_291;
-                                                                        x_267 = x_292;
-                                                                        x_268 = x_293;
-                                                                        x_269 = x_295;
-                                                                        x_270 = x_296;
-                                                                        x_271 = x_297;
-                                                                        x_272 = x_298;
-                                                                        x_273 = x_299;
-                                                                        x_274 = x_300;
-                                                                        x_275 = x_301;
-                                                                        x_276 = x_302;
-                                                                        x_277 = x_303;
-                                                                        x_278 = x_304;
-                                                                        x_279 = x_305;
-                                                                        x_280 = x_306;
-                                                                        x_281 = x_307;
-                                                                        x_282 = x_308;
-                                                                        x_283 = x_310;
-                                                                        x_284 = x_309;
-                                                                        x_285 = x_311;
-                                                                        break 'b265;
+                                                                        rt::lean_dec(x_262);
+                                                                        x_237 = x_261;
+                                                                        x_238 = x_263;
+                                                                        x_239 = x_264;
+                                                                        x_240 = x_265;
+                                                                        x_241 = x_266;
+                                                                        x_242 = x_267;
+                                                                        x_243 = x_268;
+                                                                        x_244 = x_269;
+                                                                        x_245 = x_270;
+                                                                        x_246 = x_271;
+                                                                        x_247 = x_272;
+                                                                        x_248 = x_273;
+                                                                        x_249 = x_274;
+                                                                        x_250 = x_275;
+                                                                        x_251 = x_276;
+                                                                        x_252 = x_277;
+                                                                        x_253 = x_279;
+                                                                        x_254 = x_278;
+                                                                        x_255 = x_280;
+                                                                        break 'b236;
                                                                     }
                                                                 }
                                                             }
-                                                            let x_286: u8 = l_Nat_ddecEq(x_269, x_9);
-                                                            match x_286 {
+                                                            let x_256: u8 = l_Nat_ddecEq(x_238, x_9);
+                                                            match x_256 {
                                                                 0 => {
-                                                                    let x_287: Obj = rt::lean_box_u64(60u64);
-                                                                    let x_288: Obj = l_Nat_dmul(x_287, x_269);
-                                                                    rt::lean_dec(x_269);
-                                                                    let x_289: Obj = l_Nat_dadd(x_285, x_288);
-                                                                    rt::lean_dec(x_288);
-                                                                    rt::lean_dec(x_285);
-                                                                    x_242 = x_266;
-                                                                    x_243 = x_267;
-                                                                    x_244 = x_268;
-                                                                    x_245 = x_270;
-                                                                    x_246 = x_271;
-                                                                    x_247 = x_272;
-                                                                    x_248 = x_273;
-                                                                    x_249 = x_274;
-                                                                    x_250 = x_275;
-                                                                    x_251 = x_276;
-                                                                    x_252 = x_277;
-                                                                    x_253 = x_278;
-                                                                    x_254 = x_279;
-                                                                    x_255 = x_280;
-                                                                    x_256 = x_281;
-                                                                    x_257 = x_282;
-                                                                    x_258 = x_284;
-                                                                    x_259 = x_283;
-                                                                    x_260 = x_289;
-                                                                    break 'b241;
+                                                                    let x_257: Obj = rt::lean_box_u64(58u64);
+                                                                    let x_258: Obj = l_Nat_dmul(x_257, x_238);
+                                                                    rt::lean_dec(x_238);
+                                                                    let x_259: Obj = l_Nat_dadd(x_255, x_258);
+                                                                    rt::lean_dec(x_258);
+                                                                    rt::lean_dec(x_255);
+                                                                    x_214 = x_237;
+                                                                    x_215 = x_239;
+                                                                    x_216 = x_240;
+                                                                    x_217 = x_241;
+                                                                    x_218 = x_242;
+                                                                    x_219 = x_243;
+                                                                    x_220 = x_244;
+                                                                    x_221 = x_245;
+                                                                    x_222 = x_246;
+                                                                    x_223 = x_247;
+                                                                    x_224 = x_248;
+                                                                    x_225 = x_249;
+                                                                    x_226 = x_250;
+                                                                    x_227 = x_251;
+                                                                    x_228 = x_252;
+                                                                    x_229 = x_254;
+                                                                    x_230 = x_253;
+                                                                    x_231 = x_259;
+                                                                    break 'b213;
                                                                 }
                                                                 _ => {
-                                                                    rt::lean_dec(x_269);
-                                                                    x_242 = x_266;
-                                                                    x_243 = x_267;
-                                                                    x_244 = x_268;
-                                                                    x_245 = x_270;
-                                                                    x_246 = x_271;
-                                                                    x_247 = x_272;
-                                                                    x_248 = x_273;
-                                                                    x_249 = x_274;
-                                                                    x_250 = x_275;
-                                                                    x_251 = x_276;
-                                                                    x_252 = x_277;
-                                                                    x_253 = x_278;
-                                                                    x_254 = x_279;
-                                                                    x_255 = x_280;
-                                                                    x_256 = x_281;
-                                                                    x_257 = x_282;
-                                                                    x_258 = x_284;
-                                                                    x_259 = x_283;
-                                                                    x_260 = x_285;
-                                                                    break 'b241;
+                                                                    rt::lean_dec(x_238);
+                                                                    x_214 = x_237;
+                                                                    x_215 = x_239;
+                                                                    x_216 = x_240;
+                                                                    x_217 = x_241;
+                                                                    x_218 = x_242;
+                                                                    x_219 = x_243;
+                                                                    x_220 = x_244;
+                                                                    x_221 = x_245;
+                                                                    x_222 = x_246;
+                                                                    x_223 = x_247;
+                                                                    x_224 = x_248;
+                                                                    x_225 = x_249;
+                                                                    x_226 = x_250;
+                                                                    x_227 = x_251;
+                                                                    x_228 = x_252;
+                                                                    x_229 = x_254;
+                                                                    x_230 = x_253;
+                                                                    x_231 = x_255;
+                                                                    break 'b213;
                                                                 }
                                                             }
                                                         }
-                                                        let x_261: u8 = l_Nat_ddecEq(x_245, x_9);
-                                                        match x_261 {
+                                                        let x_232: u8 = l_Nat_ddecEq(x_215, x_9);
+                                                        match x_232 {
                                                             0 => {
-                                                                let x_262: Obj = rt::lean_box_u64(58u64);
-                                                                let x_263: Obj = l_Nat_dmul(x_262, x_245);
-                                                                rt::lean_dec(x_245);
-                                                                let x_264: Obj = l_Nat_dadd(x_260, x_263);
-                                                                rt::lean_dec(x_263);
-                                                                rt::lean_dec(x_260);
-                                                                x_219 = x_242;
-                                                                x_220 = x_243;
-                                                                x_221 = x_244;
-                                                                x_222 = x_246;
-                                                                x_223 = x_247;
-                                                                x_224 = x_248;
-                                                                x_225 = x_249;
-                                                                x_226 = x_250;
-                                                                x_227 = x_251;
-                                                                x_228 = x_252;
-                                                                x_229 = x_253;
-                                                                x_230 = x_254;
-                                                                x_231 = x_255;
-                                                                x_232 = x_256;
-                                                                x_233 = x_257;
-                                                                x_234 = x_259;
-                                                                x_235 = x_258;
-                                                                x_236 = x_264;
-                                                                break 'b218;
+                                                                let x_233: Obj = rt::lean_box_u64(36u64);
+                                                                let x_234: Obj = l_Nat_dmul(x_233, x_215);
+                                                                rt::lean_dec(x_215);
+                                                                let x_235: Obj = l_Nat_dadd(x_231, x_234);
+                                                                rt::lean_dec(x_234);
+                                                                rt::lean_dec(x_231);
+                                                                x_192 = x_214;
+                                                                x_193 = x_216;
+                                                                x_194 = x_217;
+                                                                x_195 = x_218;
+                                                                x_196 = x_219;
+                                                                x_197 = x_220;
+                                                                x_198 = x_221;
+                                                                x_199 = x_222;
+                                                                x_200 = x_223;
+                                                                x_201 = x_224;
+                                                                x_202 = x_225;
+                                                                x_203 = x_226;
+                                                                x_204 = x_227;
+                                                                x_205 = x_228;
+                                                                x_206 = x_230;
+                                                                x_207 = x_229;
+                                                                x_208 = x_235;
+                                                                break 'b191;
                                                             }
                                                             _ => {
-                                                                rt::lean_dec(x_245);
-                                                                x_219 = x_242;
-                                                                x_220 = x_243;
-                                                                x_221 = x_244;
-                                                                x_222 = x_246;
-                                                                x_223 = x_247;
-                                                                x_224 = x_248;
-                                                                x_225 = x_249;
-                                                                x_226 = x_250;
-                                                                x_227 = x_251;
-                                                                x_228 = x_252;
-                                                                x_229 = x_253;
-                                                                x_230 = x_254;
-                                                                x_231 = x_255;
-                                                                x_232 = x_256;
-                                                                x_233 = x_257;
-                                                                x_234 = x_259;
-                                                                x_235 = x_258;
-                                                                x_236 = x_260;
-                                                                break 'b218;
+                                                                rt::lean_dec(x_215);
+                                                                x_192 = x_214;
+                                                                x_193 = x_216;
+                                                                x_194 = x_217;
+                                                                x_195 = x_218;
+                                                                x_196 = x_219;
+                                                                x_197 = x_220;
+                                                                x_198 = x_221;
+                                                                x_199 = x_222;
+                                                                x_200 = x_223;
+                                                                x_201 = x_224;
+                                                                x_202 = x_225;
+                                                                x_203 = x_226;
+                                                                x_204 = x_227;
+                                                                x_205 = x_228;
+                                                                x_206 = x_230;
+                                                                x_207 = x_229;
+                                                                x_208 = x_231;
+                                                                break 'b191;
                                                             }
                                                         }
                                                     }
-                                                    let x_237: u8 = l_Nat_ddecEq(x_222, x_9);
-                                                    match x_237 {
+                                                    let x_209: u8 = l_Nat_ddecEq(x_193, x_9);
+                                                    match x_209 {
                                                         0 => {
-                                                            let x_238: Obj = rt::lean_box_u64(36u64);
-                                                            let x_239: Obj = l_Nat_dmul(x_238, x_222);
-                                                            rt::lean_dec(x_222);
-                                                            let x_240: Obj = l_Nat_dadd(x_236, x_239);
-                                                            rt::lean_dec(x_239);
-                                                            rt::lean_dec(x_236);
-                                                            x_197 = x_219;
-                                                            x_198 = x_220;
-                                                            x_199 = x_221;
-                                                            x_200 = x_223;
-                                                            x_201 = x_224;
-                                                            x_202 = x_225;
-                                                            x_203 = x_226;
-                                                            x_204 = x_227;
-                                                            x_205 = x_228;
-                                                            x_206 = x_229;
-                                                            x_207 = x_230;
-                                                            x_208 = x_231;
-                                                            x_209 = x_232;
-                                                            x_210 = x_233;
-                                                            x_211 = x_235;
-                                                            x_212 = x_234;
-                                                            x_213 = x_240;
-                                                            break 'b196;
+                                                            let x_210: Obj = rt::lean_box_u64(100u64);
+                                                            let x_211: Obj = l_Nat_dmul(x_210, x_193);
+                                                            rt::lean_dec(x_193);
+                                                            let x_212: Obj = l_Nat_dadd(x_208, x_211);
+                                                            rt::lean_dec(x_211);
+                                                            rt::lean_dec(x_208);
+                                                            x_171 = x_192;
+                                                            x_172 = x_194;
+                                                            x_173 = x_195;
+                                                            x_174 = x_196;
+                                                            x_175 = x_197;
+                                                            x_176 = x_198;
+                                                            x_177 = x_199;
+                                                            x_178 = x_200;
+                                                            x_179 = x_201;
+                                                            x_180 = x_202;
+                                                            x_181 = x_203;
+                                                            x_182 = x_204;
+                                                            x_183 = x_205;
+                                                            x_184 = x_207;
+                                                            x_185 = x_206;
+                                                            x_186 = x_212;
+                                                            break 'b170;
                                                         }
                                                         _ => {
-                                                            rt::lean_dec(x_222);
-                                                            x_197 = x_219;
-                                                            x_198 = x_220;
-                                                            x_199 = x_221;
-                                                            x_200 = x_223;
-                                                            x_201 = x_224;
-                                                            x_202 = x_225;
-                                                            x_203 = x_226;
-                                                            x_204 = x_227;
-                                                            x_205 = x_228;
-                                                            x_206 = x_229;
-                                                            x_207 = x_230;
-                                                            x_208 = x_231;
-                                                            x_209 = x_232;
-                                                            x_210 = x_233;
-                                                            x_211 = x_235;
-                                                            x_212 = x_234;
-                                                            x_213 = x_236;
-                                                            break 'b196;
+                                                            rt::lean_dec(x_193);
+                                                            x_171 = x_192;
+                                                            x_172 = x_194;
+                                                            x_173 = x_195;
+                                                            x_174 = x_196;
+                                                            x_175 = x_197;
+                                                            x_176 = x_198;
+                                                            x_177 = x_199;
+                                                            x_178 = x_200;
+                                                            x_179 = x_201;
+                                                            x_180 = x_202;
+                                                            x_181 = x_203;
+                                                            x_182 = x_204;
+                                                            x_183 = x_205;
+                                                            x_184 = x_207;
+                                                            x_185 = x_206;
+                                                            x_186 = x_208;
+                                                            break 'b170;
                                                         }
                                                     }
                                                 }
-                                                let x_214: u8 = l_Nat_ddecEq(x_200, x_9);
-                                                match x_214 {
+                                                let x_187: Obj = rt::lean_box_u64(110u64);
+                                                let x_188: u8 = l_Nat_ddecEq(x_172, x_9);
+                                                match x_188 {
                                                     0 => {
-                                                        let x_215: Obj = rt::lean_box_u64(100u64);
-                                                        let x_216: Obj = l_Nat_dmul(x_215, x_200);
-                                                        rt::lean_dec(x_200);
-                                                        let x_217: Obj = l_Nat_dadd(x_213, x_216);
-                                                        rt::lean_dec(x_216);
-                                                        rt::lean_dec(x_213);
-                                                        x_176 = x_197;
-                                                        x_177 = x_198;
-                                                        x_178 = x_199;
-                                                        x_179 = x_201;
-                                                        x_180 = x_202;
-                                                        x_181 = x_203;
-                                                        x_182 = x_204;
-                                                        x_183 = x_205;
-                                                        x_184 = x_206;
-                                                        x_185 = x_207;
-                                                        x_186 = x_208;
-                                                        x_187 = x_209;
-                                                        x_188 = x_210;
-                                                        x_189 = x_212;
-                                                        x_190 = x_211;
-                                                        x_191 = x_217;
-                                                        break 'b175;
+                                                        let x_189: Obj = l_Nat_dmul(x_187, x_172);
+                                                        rt::lean_dec(x_172);
+                                                        let x_190: Obj = l_Nat_dadd(x_186, x_189);
+                                                        rt::lean_dec(x_189);
+                                                        rt::lean_dec(x_186);
+                                                        x_150 = x_171;
+                                                        x_151 = x_187;
+                                                        x_152 = x_173;
+                                                        x_153 = x_174;
+                                                        x_154 = x_175;
+                                                        x_155 = x_176;
+                                                        x_156 = x_177;
+                                                        x_157 = x_178;
+                                                        x_158 = x_179;
+                                                        x_159 = x_180;
+                                                        x_160 = x_181;
+                                                        x_161 = x_182;
+                                                        x_162 = x_183;
+                                                        x_163 = x_185;
+                                                        x_164 = x_184;
+                                                        x_165 = x_190;
+                                                        break 'b149;
                                                     }
                                                     _ => {
-                                                        rt::lean_dec(x_200);
-                                                        x_176 = x_197;
-                                                        x_177 = x_198;
-                                                        x_178 = x_199;
-                                                        x_179 = x_201;
-                                                        x_180 = x_202;
-                                                        x_181 = x_203;
-                                                        x_182 = x_204;
-                                                        x_183 = x_205;
-                                                        x_184 = x_206;
-                                                        x_185 = x_207;
-                                                        x_186 = x_208;
-                                                        x_187 = x_209;
-                                                        x_188 = x_210;
-                                                        x_189 = x_212;
-                                                        x_190 = x_211;
-                                                        x_191 = x_213;
-                                                        break 'b175;
+                                                        rt::lean_dec(x_172);
+                                                        x_150 = x_171;
+                                                        x_151 = x_187;
+                                                        x_152 = x_173;
+                                                        x_153 = x_174;
+                                                        x_154 = x_175;
+                                                        x_155 = x_176;
+                                                        x_156 = x_177;
+                                                        x_157 = x_178;
+                                                        x_158 = x_179;
+                                                        x_159 = x_180;
+                                                        x_160 = x_181;
+                                                        x_161 = x_182;
+                                                        x_162 = x_183;
+                                                        x_163 = x_185;
+                                                        x_164 = x_184;
+                                                        x_165 = x_186;
+                                                        break 'b149;
                                                     }
                                                 }
                                             }
-                                            let x_192: Obj = rt::lean_box_u64(110u64);
-                                            let x_193: u8 = l_Nat_ddecEq(x_179, x_9);
-                                            match x_193 {
+                                            let x_166: u8 = l_Nat_ddecEq(x_152, x_9);
+                                            match x_166 {
                                                 0 => {
-                                                    let x_194: Obj = l_Nat_dmul(x_192, x_179);
-                                                    rt::lean_dec(x_179);
-                                                    let x_195: Obj = l_Nat_dadd(x_191, x_194);
-                                                    rt::lean_dec(x_194);
-                                                    rt::lean_dec(x_191);
-                                                    x_155 = x_176;
-                                                    x_156 = x_177;
-                                                    x_157 = x_178;
-                                                    x_158 = x_192;
-                                                    x_159 = x_180;
-                                                    x_160 = x_181;
-                                                    x_161 = x_182;
-                                                    x_162 = x_183;
-                                                    x_163 = x_184;
-                                                    x_164 = x_185;
-                                                    x_165 = x_186;
-                                                    x_166 = x_187;
-                                                    x_167 = x_188;
-                                                    x_168 = x_189;
-                                                    x_169 = x_190;
-                                                    x_170 = x_195;
-                                                    break 'b154;
+                                                    let x_167: Obj = rt::lean_box_u64(56u64);
+                                                    let x_168: Obj = l_Nat_dmul(x_167, x_152);
+                                                    rt::lean_dec(x_152);
+                                                    let x_169: Obj = l_Nat_dadd(x_165, x_168);
+                                                    rt::lean_dec(x_168);
+                                                    rt::lean_dec(x_165);
+                                                    x_130 = x_151;
+                                                    x_131 = x_150;
+                                                    x_132 = x_153;
+                                                    x_133 = x_154;
+                                                    x_134 = x_155;
+                                                    x_135 = x_156;
+                                                    x_136 = x_157;
+                                                    x_137 = x_158;
+                                                    x_138 = x_159;
+                                                    x_139 = x_160;
+                                                    x_140 = x_161;
+                                                    x_141 = x_162;
+                                                    x_142 = x_164;
+                                                    x_143 = x_163;
+                                                    x_144 = x_169;
+                                                    break 'b129;
                                                 }
                                                 _ => {
-                                                    rt::lean_dec(x_179);
-                                                    x_155 = x_176;
-                                                    x_156 = x_177;
-                                                    x_157 = x_178;
-                                                    x_158 = x_192;
-                                                    x_159 = x_180;
-                                                    x_160 = x_181;
-                                                    x_161 = x_182;
-                                                    x_162 = x_183;
-                                                    x_163 = x_184;
-                                                    x_164 = x_185;
-                                                    x_165 = x_186;
-                                                    x_166 = x_187;
-                                                    x_167 = x_188;
-                                                    x_168 = x_189;
-                                                    x_169 = x_190;
-                                                    x_170 = x_191;
-                                                    break 'b154;
+                                                    rt::lean_dec(x_152);
+                                                    x_130 = x_151;
+                                                    x_131 = x_150;
+                                                    x_132 = x_153;
+                                                    x_133 = x_154;
+                                                    x_134 = x_155;
+                                                    x_135 = x_156;
+                                                    x_136 = x_157;
+                                                    x_137 = x_158;
+                                                    x_138 = x_159;
+                                                    x_139 = x_160;
+                                                    x_140 = x_161;
+                                                    x_141 = x_162;
+                                                    x_142 = x_164;
+                                                    x_143 = x_163;
+                                                    x_144 = x_165;
+                                                    break 'b129;
                                                 }
                                             }
                                         }
-                                        let x_171: u8 = l_Nat_ddecEq(x_159, x_9);
-                                        match x_171 {
+                                        let x_145: u8 = l_Nat_ddecEq(x_132, x_9);
+                                        match x_145 {
                                             0 => {
-                                                let x_172: Obj = rt::lean_box_u64(56u64);
-                                                let x_173: Obj = l_Nat_dmul(x_172, x_159);
-                                                rt::lean_dec(x_159);
-                                                let x_174: Obj = l_Nat_dadd(x_170, x_173);
-                                                rt::lean_dec(x_173);
-                                                rt::lean_dec(x_170);
-                                                x_135 = x_155;
-                                                x_136 = x_156;
-                                                x_137 = x_157;
-                                                x_138 = x_158;
-                                                x_139 = x_160;
-                                                x_140 = x_161;
-                                                x_141 = x_162;
-                                                x_142 = x_163;
-                                                x_143 = x_164;
-                                                x_144 = x_165;
-                                                x_145 = x_166;
-                                                x_146 = x_167;
-                                                x_147 = x_169;
-                                                x_148 = x_168;
-                                                x_149 = x_174;
-                                                break 'b134;
+                                                let x_146: Obj = rt::lean_box_u64(160u64);
+                                                let x_147: Obj = l_Nat_dmul(x_146, x_132);
+                                                rt::lean_dec(x_132);
+                                                let x_148: Obj = l_Nat_dadd(x_144, x_147);
+                                                rt::lean_dec(x_147);
+                                                rt::lean_dec(x_144);
+                                                x_111 = x_131;
+                                                x_112 = x_130;
+                                                x_113 = x_133;
+                                                x_114 = x_134;
+                                                x_115 = x_135;
+                                                x_116 = x_136;
+                                                x_117 = x_137;
+                                                x_118 = x_138;
+                                                x_119 = x_139;
+                                                x_120 = x_140;
+                                                x_121 = x_141;
+                                                x_122 = x_143;
+                                                x_123 = x_142;
+                                                x_124 = x_148;
+                                                break 'b110;
                                             }
                                             _ => {
-                                                rt::lean_dec(x_159);
-                                                x_135 = x_155;
-                                                x_136 = x_156;
-                                                x_137 = x_157;
-                                                x_138 = x_158;
-                                                x_139 = x_160;
-                                                x_140 = x_161;
-                                                x_141 = x_162;
-                                                x_142 = x_163;
-                                                x_143 = x_164;
-                                                x_144 = x_165;
-                                                x_145 = x_166;
-                                                x_146 = x_167;
-                                                x_147 = x_169;
-                                                x_148 = x_168;
-                                                x_149 = x_170;
-                                                break 'b134;
+                                                rt::lean_dec(x_132);
+                                                x_111 = x_131;
+                                                x_112 = x_130;
+                                                x_113 = x_133;
+                                                x_114 = x_134;
+                                                x_115 = x_135;
+                                                x_116 = x_136;
+                                                x_117 = x_137;
+                                                x_118 = x_138;
+                                                x_119 = x_139;
+                                                x_120 = x_140;
+                                                x_121 = x_141;
+                                                x_122 = x_143;
+                                                x_123 = x_142;
+                                                x_124 = x_144;
+                                                break 'b110;
                                             }
                                         }
                                     }
-                                    let x_150: u8 = l_Nat_ddecEq(x_139, x_9);
-                                    match x_150 {
+                                    let x_125: u8 = l_Nat_ddecEq(x_113, x_9);
+                                    match x_125 {
                                         0 => {
-                                            let x_151: Obj = rt::lean_box_u64(160u64);
-                                            let x_152: Obj = l_Nat_dmul(x_151, x_139);
-                                            rt::lean_dec(x_139);
-                                            let x_153: Obj = l_Nat_dadd(x_149, x_152);
-                                            rt::lean_dec(x_152);
-                                            rt::lean_dec(x_149);
-                                            x_116 = x_135;
-                                            x_117 = x_136;
-                                            x_118 = x_137;
-                                            x_119 = x_138;
-                                            x_120 = x_140;
-                                            x_121 = x_141;
-                                            x_122 = x_142;
-                                            x_123 = x_143;
-                                            x_124 = x_144;
-                                            x_125 = x_145;
-                                            x_126 = x_146;
-                                            x_127 = x_148;
-                                            x_128 = x_147;
-                                            x_129 = x_153;
-                                            break 'b115;
+                                            let x_126: Obj = rt::lean_box_u64(126u64);
+                                            let x_127: Obj = l_Nat_dmul(x_126, x_113);
+                                            rt::lean_dec(x_113);
+                                            let x_128: Obj = l_Nat_dadd(x_124, x_127);
+                                            rt::lean_dec(x_127);
+                                            rt::lean_dec(x_124);
+                                            x_93 = x_112;
+                                            x_94 = x_111;
+                                            x_95 = x_114;
+                                            x_96 = x_115;
+                                            x_97 = x_116;
+                                            x_98 = x_117;
+                                            x_99 = x_118;
+                                            x_100 = x_119;
+                                            x_101 = x_120;
+                                            x_102 = x_121;
+                                            x_103 = x_123;
+                                            x_104 = x_122;
+                                            x_105 = x_128;
+                                            break 'b92;
                                         }
                                         _ => {
-                                            rt::lean_dec(x_139);
-                                            x_116 = x_135;
-                                            x_117 = x_136;
-                                            x_118 = x_137;
-                                            x_119 = x_138;
-                                            x_120 = x_140;
-                                            x_121 = x_141;
-                                            x_122 = x_142;
-                                            x_123 = x_143;
-                                            x_124 = x_144;
-                                            x_125 = x_145;
-                                            x_126 = x_146;
-                                            x_127 = x_148;
-                                            x_128 = x_147;
-                                            x_129 = x_149;
-                                            break 'b115;
+                                            rt::lean_dec(x_113);
+                                            x_93 = x_112;
+                                            x_94 = x_111;
+                                            x_95 = x_114;
+                                            x_96 = x_115;
+                                            x_97 = x_116;
+                                            x_98 = x_117;
+                                            x_99 = x_118;
+                                            x_100 = x_119;
+                                            x_101 = x_120;
+                                            x_102 = x_121;
+                                            x_103 = x_123;
+                                            x_104 = x_122;
+                                            x_105 = x_124;
+                                            break 'b92;
                                         }
                                     }
                                 }
-                                let x_130: u8 = l_Nat_ddecEq(x_120, x_9);
-                                match x_130 {
+                                let x_106: u8 = l_Nat_ddecEq(x_95, x_9);
+                                match x_106 {
                                     0 => {
-                                        let x_131: Obj = rt::lean_box_u64(126u64);
-                                        let x_132: Obj = l_Nat_dmul(x_131, x_120);
-                                        rt::lean_dec(x_120);
-                                        let x_133: Obj = l_Nat_dadd(x_129, x_132);
-                                        rt::lean_dec(x_132);
-                                        rt::lean_dec(x_129);
-                                        x_98 = x_116;
-                                        x_99 = x_117;
-                                        x_100 = x_118;
-                                        x_101 = x_119;
-                                        x_102 = x_121;
-                                        x_103 = x_122;
-                                        x_104 = x_123;
-                                        x_105 = x_124;
-                                        x_106 = x_125;
-                                        x_107 = x_126;
-                                        x_108 = x_128;
-                                        x_109 = x_127;
-                                        x_110 = x_133;
-                                        break 'b97;
+                                        let x_107: Obj = rt::lean_box_u64(2u64);
+                                        let x_108: Obj = l_Nat_dmul(x_107, x_95);
+                                        rt::lean_dec(x_95);
+                                        let x_109: Obj = l_Nat_dadd(x_105, x_108);
+                                        rt::lean_dec(x_108);
+                                        rt::lean_dec(x_105);
+                                        x_76 = x_94;
+                                        x_77 = x_93;
+                                        x_78 = x_96;
+                                        x_79 = x_97;
+                                        x_80 = x_98;
+                                        x_81 = x_99;
+                                        x_82 = x_100;
+                                        x_83 = x_101;
+                                        x_84 = x_102;
+                                        x_85 = x_104;
+                                        x_86 = x_103;
+                                        x_87 = x_109;
+                                        break 'b75;
                                     }
                                     _ => {
-                                        rt::lean_dec(x_120);
-                                        x_98 = x_116;
-                                        x_99 = x_117;
-                                        x_100 = x_118;
-                                        x_101 = x_119;
-                                        x_102 = x_121;
-                                        x_103 = x_122;
-                                        x_104 = x_123;
-                                        x_105 = x_124;
-                                        x_106 = x_125;
-                                        x_107 = x_126;
-                                        x_108 = x_128;
-                                        x_109 = x_127;
-                                        x_110 = x_129;
-                                        break 'b97;
+                                        rt::lean_dec(x_95);
+                                        x_76 = x_94;
+                                        x_77 = x_93;
+                                        x_78 = x_96;
+                                        x_79 = x_97;
+                                        x_80 = x_98;
+                                        x_81 = x_99;
+                                        x_82 = x_100;
+                                        x_83 = x_101;
+                                        x_84 = x_102;
+                                        x_85 = x_104;
+                                        x_86 = x_103;
+                                        x_87 = x_105;
+                                        break 'b75;
                                     }
                                 }
                             }
-                            let x_111: u8 = l_Nat_ddecEq(x_102, x_9);
-                            match x_111 {
+                            let x_88: u8 = l_Nat_ddecEq(x_78, x_9);
+                            match x_88 {
                                 0 => {
-                                    let x_112: Obj = rt::lean_box_u64(2u64);
-                                    let x_113: Obj = l_Nat_dmul(x_112, x_102);
-                                    rt::lean_dec(x_102);
-                                    let x_114: Obj = l_Nat_dadd(x_110, x_113);
-                                    rt::lean_dec(x_113);
-                                    rt::lean_dec(x_110);
-                                    x_81 = x_98;
-                                    x_82 = x_99;
-                                    x_83 = x_100;
-                                    x_84 = x_101;
-                                    x_85 = x_103;
-                                    x_86 = x_104;
-                                    x_87 = x_105;
-                                    x_88 = x_106;
-                                    x_89 = x_107;
-                                    x_90 = x_109;
-                                    x_91 = x_108;
-                                    x_92 = x_114;
-                                    break 'b80;
+                                    let x_89: Obj = rt::lean_box_u64(101u64);
+                                    let x_90: Obj = l_Nat_dmul(x_89, x_78);
+                                    rt::lean_dec(x_78);
+                                    let x_91: Obj = l_Nat_dadd(x_87, x_90);
+                                    rt::lean_dec(x_90);
+                                    rt::lean_dec(x_87);
+                                    x_61 = x_77;
+                                    x_62 = x_76;
+                                    x_63 = x_79;
+                                    x_64 = x_80;
+                                    x_65 = x_81;
+                                    x_66 = x_82;
+                                    x_67 = x_83;
+                                    x_68 = x_84;
+                                    x_69 = x_86;
+                                    x_70 = x_85;
+                                    x_71 = x_91;
+                                    break 'b60;
                                 }
                                 _ => {
-                                    rt::lean_dec(x_102);
-                                    x_81 = x_98;
-                                    x_82 = x_99;
-                                    x_83 = x_100;
-                                    x_84 = x_101;
-                                    x_85 = x_103;
-                                    x_86 = x_104;
-                                    x_87 = x_105;
-                                    x_88 = x_106;
-                                    x_89 = x_107;
-                                    x_90 = x_109;
-                                    x_91 = x_108;
-                                    x_92 = x_110;
-                                    break 'b80;
+                                    rt::lean_dec(x_78);
+                                    x_61 = x_77;
+                                    x_62 = x_76;
+                                    x_63 = x_79;
+                                    x_64 = x_80;
+                                    x_65 = x_81;
+                                    x_66 = x_82;
+                                    x_67 = x_83;
+                                    x_68 = x_84;
+                                    x_69 = x_86;
+                                    x_70 = x_85;
+                                    x_71 = x_87;
+                                    break 'b60;
                                 }
                             }
                         }
-                        let x_93: u8 = l_Nat_ddecEq(x_85, x_9);
-                        match x_93 {
+                        let x_72: u8 = l_Nat_ddecEq(x_63, x_9);
+                        match x_72 {
                             0 => {
-                                let x_94: Obj = rt::lean_box_u64(101u64);
-                                let x_95: Obj = l_Nat_dmul(x_94, x_85);
-                                rt::lean_dec(x_85);
-                                let x_96: Obj = l_Nat_dadd(x_92, x_95);
-                                rt::lean_dec(x_95);
-                                rt::lean_dec(x_92);
-                                x_66 = x_81;
-                                x_67 = x_82;
-                                x_68 = x_83;
-                                x_69 = x_84;
-                                x_70 = x_86;
-                                x_71 = x_87;
-                                x_72 = x_88;
-                                x_73 = x_89;
-                                x_74 = x_91;
-                                x_75 = x_90;
-                                x_76 = x_96;
-                                break 'b65;
+                                let x_73: Obj = l_Nat_dmul(x_67, x_63);
+                                rt::lean_dec(x_63);
+                                let x_74: Obj = l_Nat_dadd(x_71, x_73);
+                                rt::lean_dec(x_73);
+                                rt::lean_dec(x_71);
+                                x_48 = x_62;
+                                x_49 = x_61;
+                                x_50 = x_64;
+                                x_51 = x_65;
+                                x_52 = x_66;
+                                x_53 = x_68;
+                                x_54 = x_70;
+                                x_55 = x_69;
+                                x_56 = x_74;
+                                break 'b47;
                             }
                             _ => {
-                                rt::lean_dec(x_85);
-                                x_66 = x_81;
-                                x_67 = x_82;
-                                x_68 = x_83;
-                                x_69 = x_84;
-                                x_70 = x_86;
-                                x_71 = x_87;
-                                x_72 = x_88;
-                                x_73 = x_89;
-                                x_74 = x_91;
-                                x_75 = x_90;
-                                x_76 = x_92;
-                                break 'b65;
+                                rt::lean_dec(x_63);
+                                x_48 = x_62;
+                                x_49 = x_61;
+                                x_50 = x_64;
+                                x_51 = x_65;
+                                x_52 = x_66;
+                                x_53 = x_68;
+                                x_54 = x_70;
+                                x_55 = x_69;
+                                x_56 = x_71;
+                                break 'b47;
                             }
                         }
                     }
-                    let x_77: u8 = l_Nat_ddecEq(x_70, x_9);
-                    match x_77 {
+                    let x_57: u8 = l_Nat_ddecEq(x_50, x_9);
+                    match x_57 {
                         0 => {
-                            let x_78: Obj = l_Nat_dmul(x_75, x_70);
-                            rt::lean_dec(x_70);
-                            let x_79: Obj = l_Nat_dadd(x_76, x_78);
-                            rt::lean_dec(x_78);
-                            rt::lean_dec(x_76);
-                            x_53 = x_66;
-                            x_54 = x_67;
-                            x_55 = x_68;
-                            x_56 = x_69;
-                            x_57 = x_71;
-                            x_58 = x_72;
-                            x_59 = x_73;
-                            x_60 = x_74;
-                            x_61 = x_79;
-                            break 'b52;
+                            let x_58: Obj = l_Nat_dmul(x_49, x_50);
+                            rt::lean_dec(x_50);
+                            let x_59: Obj = l_Nat_dadd(x_56, x_58);
+                            rt::lean_dec(x_58);
+                            rt::lean_dec(x_56);
+                            x_36 = x_48;
+                            x_37 = x_51;
+                            x_38 = x_52;
+                            x_39 = x_53;
+                            x_40 = x_55;
+                            x_41 = x_54;
+                            x_42 = x_59;
+                            break 'b35;
                         }
                         _ => {
-                            rt::lean_dec(x_70);
-                            x_53 = x_66;
-                            x_54 = x_67;
-                            x_55 = x_68;
-                            x_56 = x_69;
-                            x_57 = x_71;
-                            x_58 = x_72;
-                            x_59 = x_73;
-                            x_60 = x_74;
-                            x_61 = x_76;
-                            break 'b52;
+                            rt::lean_dec(x_50);
+                            x_36 = x_48;
+                            x_37 = x_51;
+                            x_38 = x_52;
+                            x_39 = x_53;
+                            x_40 = x_55;
+                            x_41 = x_54;
+                            x_42 = x_56;
+                            break 'b35;
                         }
                     }
                 }
-                let x_62: u8 = l_Nat_ddecEq(x_57, x_9);
-                match x_62 {
+                let x_43: u8 = l_Nat_ddecEq(x_37, x_9);
+                match x_43 {
                     0 => {
-                        let x_63: Obj = l_Nat_dmul(x_56, x_57);
-                        rt::lean_dec(x_57);
-                        let x_64: Obj = l_Nat_dadd(x_61, x_63);
-                        rt::lean_dec(x_63);
-                        rt::lean_dec(x_61);
-                        x_41 = x_53;
-                        x_42 = x_54;
-                        x_43 = x_55;
-                        x_44 = x_58;
-                        x_45 = x_59;
-                        x_46 = x_60;
-                        x_47 = x_64;
-                        break 'b40;
+                        let x_44: Obj = rt::lean_box_u64(16u64);
+                        let x_45: Obj = l_Nat_dmul(x_44, x_37);
+                        rt::lean_dec(x_37);
+                        let x_46: Obj = l_Nat_dadd(x_42, x_45);
+                        rt::lean_dec(x_45);
+                        rt::lean_dec(x_42);
+                        x_26 = x_36;
+                        x_27 = x_38;
+                        x_28 = x_39;
+                        x_29 = x_41;
+                        x_30 = x_40;
+                        x_31 = x_46;
+                        break 'b25;
                     }
                     _ => {
-                        rt::lean_dec(x_57);
-                        x_41 = x_53;
-                        x_42 = x_54;
-                        x_43 = x_55;
-                        x_44 = x_58;
-                        x_45 = x_59;
-                        x_46 = x_60;
-                        x_47 = x_61;
-                        break 'b40;
+                        rt::lean_dec(x_37);
+                        x_26 = x_36;
+                        x_27 = x_38;
+                        x_28 = x_39;
+                        x_29 = x_41;
+                        x_30 = x_40;
+                        x_31 = x_42;
+                        break 'b25;
                     }
                 }
             }
-            let x_48: u8 = l_Nat_ddecEq(x_44, x_9);
-            match x_48 {
+            let x_32: u8 = l_Nat_ddecEq(x_27, x_9);
+            match x_32 {
                 0 => {
-                    let x_49: Obj = rt::lean_box_u64(16u64);
-                    let x_50: Obj = l_Nat_dmul(x_49, x_44);
-                    rt::lean_dec(x_44);
-                    let x_51: Obj = l_Nat_dadd(x_47, x_50);
-                    rt::lean_dec(x_50);
-                    rt::lean_dec(x_47);
-                    x_31 = x_41;
-                    x_32 = x_42;
-                    x_33 = x_43;
-                    x_34 = x_45;
-                    x_35 = x_46;
-                    x_36 = x_51;
-                    break 'b30;
+                    let x_33: Obj = l_Nat_dmul(x_30, x_27);
+                    rt::lean_dec(x_27);
+                    let x_34: Obj = l_Nat_dadd(x_31, x_33);
+                    rt::lean_dec(x_33);
+                    rt::lean_dec(x_31);
+                    x_16 = x_26;
+                    x_17 = x_28;
+                    x_18 = x_29;
+                    x_19 = x_34;
+                    break 'b15;
                 }
                 _ => {
-                    rt::lean_dec(x_44);
-                    x_31 = x_41;
-                    x_32 = x_42;
-                    x_33 = x_43;
-                    x_34 = x_45;
-                    x_35 = x_46;
-                    x_36 = x_47;
-                    break 'b30;
+                    rt::lean_dec(x_27);
+                    x_16 = x_26;
+                    x_17 = x_28;
+                    x_18 = x_29;
+                    x_19 = x_31;
+                    break 'b15;
                 }
             }
         }
-        let x_37: u8 = l_Nat_ddecEq(x_34, x_9);
-        match x_37 {
+        let x_20: Obj = rt::lean_box_u64(100000000u64);
+        let x_21: Obj = l_Nat_dadd(x_19, x_20);
+        let x_22: u8 = l_Nat_ddecLt(x_21, x_16);
+        rt::lean_dec(x_21);
+        match x_22 {
             0 => {
-                let x_38: Obj = l_Nat_dmul(x_32, x_34);
-                rt::lean_dec(x_34);
-                let x_39: Obj = l_Nat_dadd(x_36, x_38);
-                rt::lean_dec(x_38);
-                rt::lean_dec(x_36);
-                x_11 = x_31;
-                x_12 = x_33;
-                x_13 = x_35;
-                x_14 = x_39;
+                rt::lean_dec(x_19);
+                rt::lean_dec(x_16);
+                x_11 = x_17;
+                x_12 = x_18;
+                x_13 = x_22;
                 break 'b10;
             }
             _ => {
-                rt::lean_dec(x_34);
-                x_11 = x_31;
-                x_12 = x_33;
-                x_13 = x_35;
-                x_14 = x_36;
+                let x_23: Obj = l_Nat_dsub(x_16, x_19);
+                rt::lean_dec(x_16);
+                let x_24: u8 = l_Nat_ddecLt(x_19, x_23);
+                rt::lean_dec(x_23);
+                rt::lean_dec(x_19);
+                x_11 = x_17;
+                x_12 = x_18;
+                x_13 = x_24;
                 break 'b10;
             }
         }
     }
-    let x_15: Obj = rt::lean_box_u64(10000000u64);
-    let x_16: Obj = l_Nat_dadd(x_14, x_15);
-    rt::lean_dec(x_14);
-    let x_17: Obj = rt::lean_box_u64(18u64);
-    let x_18: Obj = l_Nat_dsub(x_8, x_13);
-    rt::lean_dec(x_13);
-    rt::lean_dec(x_8);
-    let x_19: Obj = l_Nat_dmul(x_17, x_18);
-    rt::lean_dec(x_18);
-    let x_20: Obj = l_Nat_dadd(x_6, x_19);
-    rt::lean_dec(x_19);
-    rt::lean_dec(x_6);
-    let x_21: u8 = l_Nat_ddecLt(x_16, x_20);
-    rt::lean_dec(x_20);
-    rt::lean_dec(x_16);
-    match x_21 {
+    match x_13 {
         0 => {
-            let x_22: u8 = l_Nat_ddecEq(x_11, x_9);
-            match x_22 {
-                0 => {
-                    let x_23: Obj = rt::lean_box_u64(2200000000000u64);
-                    let x_24: Obj = l_Nat_dmul(x_11, x_23);
-                    rt::lean_dec(x_11);
-                    let x_25: Obj = l_Nat_dadd(x_23, x_7);
-                    rt::lean_dec(x_7);
-                    let x_26: Obj = rt::lean_box_u64(101325000u64);
-                    let x_27: Obj = l_Nat_dsub(x_25, x_26);
-                    rt::lean_dec(x_25);
-                    let x_28: Obj = l_Nat_ddiv(x_24, x_27);
-                    rt::lean_dec(x_27);
-                    rt::lean_dec(x_24);
-                    let x_29: Obj = l_Nat_dsub(x_12, x_28);
-                    rt::lean_dec(x_28);
-                    return x_29;
-                }
-                _ => {
-                    rt::lean_dec(x_11);
-                    rt::lean_dec(x_7);
-                    rt::lean_inc(x_12);
-                    return x_12;
-                }
-            }
+            let x_14: Obj = l_Nat_dsub(x_11, x_12);
+            rt::lean_dec(x_12);
+            return x_14;
         }
         _ => {
-            rt::lean_dec(x_11);
-            rt::lean_dec(x_7);
+            rt::lean_dec(x_12);
             return x_9;
         }
     }
@@ -10596,7 +10682,7 @@ pub(crate) unsafe extern "C" fn l___private_dSand2_dEvolution_d0_dSand2_ddiffuse
 
 // Lean: _private.Sand2.Evolution.0.Sand2.diffuseFreeVolume._boxed
 // Compiled from: _private.Sand2.Evolution.0.Sand2.diffuseFreeVolume
-// Source: lean/Sand2/Evolution.lean:248:1
+// Source: lean/Sand2/Evolution.lean:253:1
 pub(crate) unsafe extern "C" fn l___private_dSand2_dEvolution_d0_dSand2_ddiffuseFreeVolume_d__boxed(x_1: Obj, x_2: Obj, x_3: Obj, x_4: Obj) -> Obj {
     let x_5: Obj = l___private_dSand2_dEvolution_d0_dSand2_ddiffuseFreeVolume(x_1, x_2, x_3, x_4);
     rt::lean_dec(x_3);
