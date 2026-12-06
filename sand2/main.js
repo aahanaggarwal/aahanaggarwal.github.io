@@ -208,7 +208,7 @@ export async function run() {
     material = MATERIALS[0];
     for (const category of CATEGORIES) {
       const tab = document.createElement('button');
-      tab.type = 'button'; tab.className = 's2-category'; tab.role = 'tab'; tab.dataset.category = category.id;
+      tab.type = 'button'; tab.className = 's2-category'; tab.setAttribute('role', 'tab'); tab.dataset.category = category.id;
       tab.textContent = category.label;
       tab.setAttribute('aria-selected', String(category.id === activeCategory));
       on(tab, 'click', () => { activeCategory = category.id; renderMaterials(); });

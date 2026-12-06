@@ -80,9 +80,10 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     fs::create_dir_all(format!("{DIST_DIR}/assets"))?;
 
     // 1. Content-hash & minify stylesheets + core JS modules
+    let sand2_hash = sand2_bundle_hash()?;
     let main_css_href = build_hashed_css(Path::new("style.css"), "style")?;
     let sand2_css_href = build_hashed_css(Path::new("sand2/style.css"), "sand2")?;
-    let main_js_href = build_hashed_js_dir(Path::new("js"))?;
+    let main_js_href = build_hashed_js_dir(Path::new("js"), &sand2_hash)?;
 
     // 2. Render static fragment pages
     let pages = [
@@ -212,7 +213,7 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     let asset_files = collect_asset_files()?;
     asset_files
         .par_iter()
-        .try_for_each(|rel_path| process_asset(rel_path))?;
+        .try_for_each(|rel_path| process_asset(rel_path, &sand2_hash))?;
 
     // 5. Write Cloudflare Pages _headers
     write_cf_headers()?;
@@ -285,7 +286,30 @@ fn build_hashed_css(src: &Path, stem: &str) -> Result<String> {
     Ok(format!("/assets/{file_name}"))
 }
 
-fn build_hashed_js_dir(src_dir: &Path) -> Result<String> {
+fn sand2_bundle_hash() -> Result<String> {
+    let mut hasher = Sha256::new();
+    for path in [
+        "sand2/main.js",
+        "sand2/bridge.js",
+        "sand2/worker.js",
+        "sand2/engine.js",
+        "sand2/pkg/sand2.wasm",
+    ] {
+        let bytes = fs::read(path)
+            .with_context(|| format!("Failed to read {path} for Sand 2 cache busting"))?;
+        hasher.update(path.as_bytes());
+        hasher.update([0u8]);
+        hasher.update(&bytes);
+    }
+    let digest = hasher.finalize();
+    let mut hash = String::with_capacity(8);
+    for b in &digest[..4] {
+        hash.push_str(&format!("{b:02x}"));
+    }
+    Ok(hash)
+}
+
+fn build_hashed_js_dir(src_dir: &Path, sand2_hash: &str) -> Result<String> {
     let mut paths: Vec<PathBuf> = fs::read_dir(src_dir)
         .with_context(|| format!("Failed to read JS dir {}", src_dir.display()))?
         .filter_map(|e| e.ok().map(|e| e.path()))
@@ -301,7 +325,13 @@ fn build_hashed_js_dir(src_dir: &Path) -> Result<String> {
             .and_then(|s| s.to_str())
             .context("Invalid JS file name")?
             .to_string();
-        let out = minify_js_bytes(path)?;
+        let mut out = minify_js_bytes(path)?;
+        if name == "router.js" {
+            let text = String::from_utf8(out).context("Non-UTF8 minified router.js")?;
+            out = text
+                .replace("/sand2/main.js", &format!("/sand2/main.js?v={sand2_hash}"))
+                .into_bytes();
+        }
         hasher.update(name.as_bytes());
         hasher.update([0u8]);
         hasher.update(&out);
@@ -526,7 +556,7 @@ fn collect_asset_files() -> Result<Vec<PathBuf>> {
     Ok(files)
 }
 
-fn process_asset(rel_path: &Path) -> Result<()> {
+fn process_asset(rel_path: &Path, sand2_hash: &str) -> Result<()> {
     let dest = Path::new(DIST_DIR).join(rel_path);
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
@@ -536,14 +566,17 @@ fn process_asset(rel_path: &Path) -> Result<()> {
     let name = rel_path.file_name().and_then(|s| s.to_str()).unwrap_or("");
 
     if ext == "js" && !name.contains(".min.") {
-        if rel_path == Path::new("sand2/engine.js") {
-            let wasm_bytes = fs::read("sand2/pkg/sand2.wasm")
-                .context("Failed to read sand2/pkg/sand2.wasm for cache busting")?;
-            let hash = &sha256_hex(&wasm_bytes)[..8];
+        let rewrite = match rel_path.to_str() {
+            Some("sand2/main.js") => Some(("./bridge.js", format!("./bridge.js?v={sand2_hash}"))),
+            Some("sand2/bridge.js") => Some(("./worker.js", format!("./worker.js?v={sand2_hash}"))),
+            Some("sand2/worker.js") => Some(("./engine.js", format!("./engine.js?v={sand2_hash}"))),
+            Some("sand2/engine.js") => Some(("./pkg/sand2.wasm", format!("./pkg/sand2.wasm?v={sand2_hash}"))),
+            _ => None,
+        };
+        if let Some((from, to)) = rewrite {
             let minified = String::from_utf8(minify_js_bytes(rel_path)?)
-                .context("Non-UTF8 minified sand2/engine.js")?;
-            let busted = minified.replace("./pkg/sand2.wasm", &format!("./pkg/sand2.wasm?v={hash}"));
-            fs::write(&dest, busted)?;
+                .with_context(|| format!("Non-UTF8 minified {}", rel_path.display()))?;
+            fs::write(&dest, minified.replace(from, &to))?;
             Ok(())
         } else {
             minify_js_file(rel_path, &dest)
