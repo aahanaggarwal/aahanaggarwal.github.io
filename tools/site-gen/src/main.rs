@@ -536,7 +536,18 @@ fn process_asset(rel_path: &Path) -> Result<()> {
     let name = rel_path.file_name().and_then(|s| s.to_str()).unwrap_or("");
 
     if ext == "js" && !name.contains(".min.") {
-        minify_js_file(rel_path, &dest)
+        if rel_path == Path::new("sand2/engine.js") {
+            let wasm_bytes = fs::read("sand2/pkg/sand2.wasm")
+                .context("Failed to read sand2/pkg/sand2.wasm for cache busting")?;
+            let hash = &sha256_hex(&wasm_bytes)[..8];
+            let minified = String::from_utf8(minify_js_bytes(rel_path)?)
+                .context("Non-UTF8 minified sand2/engine.js")?;
+            let busted = minified.replace("./pkg/sand2.wasm", &format!("./pkg/sand2.wasm?v={hash}"));
+            fs::write(&dest, busted)?;
+            Ok(())
+        } else {
+            minify_js_file(rel_path, &dest)
+        }
     } else {
         fs::copy(rel_path, &dest)?;
         Ok(())
@@ -608,7 +619,7 @@ fn write_cf_headers() -> Result<()> {
   Cache-Control: public, max-age=31536000, immutable
 
 /*.wasm
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 ";
     fs::write(Path::new(DIST_DIR).join("_headers"), headers)?;
     Ok(())
