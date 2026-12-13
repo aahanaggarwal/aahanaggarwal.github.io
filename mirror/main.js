@@ -192,7 +192,7 @@ export async function run() {
       const lines = (textPre.textContent || "").split("\n");
       const fontSize = mode === "braille" ? 18 : 15;
       octx.font = `${fontSize}px "Fira Code", monospace`;
-      octx.fillStyle = "#00ff41";
+      octx.fillStyle = "#2ee86c";
       const lineH = out.height / Math.max(1, lines.length);
       lines.forEach((line, idx) => {
         octx.fillText(line, 18, (idx + 0.85) * lineH);

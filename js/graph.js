@@ -53,6 +53,9 @@ export async function run() {
 
   const requestDraw = () => {
     needsUpdate = true;
+    if (rafId === null) {
+      rafId = requestAnimationFrame(loop);
+    }
   };
 
   const startInteraction = () => {
@@ -177,11 +180,11 @@ export async function run() {
     const physicalScale = scale * dpr;
     const step = isInteracting ? 12 : 3;
 
-    ctx.fillStyle = "#0a0a0a";
+    ctx.fillStyle = "#050806";
     ctx.fillRect(0, 0, w, h);
 
     ctx.lineWidth = 1 * dpr;
-    ctx.strokeStyle = "rgba(0, 255, 65, 0.2)";
+    ctx.strokeStyle = "rgba(46, 232, 108, 0.14)";
     const startCol = Math.floor(-cx / physicalScale);
     const endCol = Math.floor((w - cx) / physicalScale) + 1;
     const startRow = Math.floor(-cy / physicalScale);
@@ -201,7 +204,7 @@ export async function run() {
     ctx.stroke();
 
     ctx.lineWidth = 2 * dpr;
-    ctx.strokeStyle = "rgba(0, 255, 65, 0.8)";
+    ctx.strokeStyle = "rgba(46, 232, 108, 0.55)";
     ctx.beginPath();
     ctx.moveTo(0, cy);
     ctx.lineTo(w, cy);
@@ -243,24 +246,25 @@ export async function run() {
 
     if (pendingIntersections.length > 0) {
       ctx.save();
-      ctx.shadowColor = "#fff";
-      ctx.shadowBlur = 15;
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#f4fdf6";
+      ctx.strokeStyle = "#2ee86c";
+      ctx.lineWidth = 1.5 * dpr;
       for (const p of pendingIntersections) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
       }
       ctx.restore();
     }
   };
 
   const loop = () => {
+    rafId = null;
     if (needsUpdate) {
-      render();
       needsUpdate = false;
+      render();
     }
-    rafId = requestAnimationFrame(loop);
   };
 
   const eqList = document.getElementById("equation-list");
@@ -374,7 +378,7 @@ export async function run() {
   canvas.addEventListener("mouseleave", onLeave);
 
   resize();
-  rafId = requestAnimationFrame(loop);
+  requestDraw();
 
   return () => {
     if (rafId !== null) cancelAnimationFrame(rafId);

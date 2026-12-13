@@ -160,11 +160,12 @@ function render(timestamp) {
         cells = new Uint8Array(memory.buffer, game.grid_ptr(), 80 * 60);
         players = [{ x: game.p1_x(), y: game.p1_y(), alive: game.p1_alive() }, { x: game.p2_x(), y: game.p2_y(), alive: game.p2_alive() }];
     } else return;
-    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, 800, 600);
-    ctx.strokeStyle = 'rgba(0, 255, 65, 0.04)'; ctx.lineWidth = 0.5;
-    for (let x = 0; x <= 800; x += 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 600); ctx.stroke(); }
-    for (let y = 0; y <= 600; y += 10) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(800, y); ctx.stroke(); }
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#050806'; ctx.fillRect(0, 0, 800, 600);
+    ctx.strokeStyle = 'rgba(46, 232, 108, 0.06)'; ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let x = 0; x <= 800; x += 10) { ctx.moveTo(x, 0); ctx.lineTo(x, 600); }
+    for (let y = 0; y <= 600; y += 10) { ctx.moveTo(0, y); ctx.lineTo(800, y); }
+    ctx.stroke();
     for (let i = 0; i < cells.length; i++) {
         if (!cells[i]) continue;
         ctx.fillStyle = COLORS[cells[i] - 1];
@@ -172,10 +173,12 @@ function render(timestamp) {
     }
     players.forEach((p, i) => {
         if (!p.alive) return;
-        ctx.shadowColor = COLORS[i]; ctx.shadowBlur = 15; ctx.fillStyle = '#fff';
+        ctx.fillStyle = '#f4fdf6';
         ctx.fillRect(p.x * 10, p.y * 10, 10, 10);
+        ctx.strokeStyle = COLORS[i];
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(p.x * 10 + 0.75, p.y * 10 + 0.75, 8.5, 8.5);
     });
-    ctx.shadowBlur = 0;
 }
 export function cleanup() {
     generation++;

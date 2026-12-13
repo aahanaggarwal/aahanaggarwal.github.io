@@ -397,22 +397,17 @@ export async function run() {
         ctx.clearRect(0, 0, width, height);
 
         ctx.fillStyle = textColor;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = textColor;
 
         ctx.fillRect(0, leftY, 10, playerH);
         ctx.fillRect(width - 10, rightY, 10, aiH);
 
-        // shield: glowing safety line behind the player
+        // shield: crisp safety line behind the player
         if (game.shield_charges() > 0) {
-            ctx.shadowColor = '#44ffff';
-            ctx.shadowBlur = 14;
-            ctx.fillStyle = '#44ffff';
-            ctx.globalAlpha = 0.5 + Math.sin(timestamp / 200) * 0.2;
+            ctx.fillStyle = '#4be8f2';
+            ctx.globalAlpha = 0.55 + Math.sin(timestamp / 200) * 0.2;
             ctx.fillRect(1, 0, 3, height);
             ctx.globalAlpha = 1;
             ctx.fillStyle = textColor;
-            ctx.shadowColor = textColor;
         }
 
         // trails
@@ -422,7 +417,6 @@ export async function run() {
         }
         while (trails.length < ballCount) trails.push([]);
 
-        ctx.shadowBlur = 0;
         for (let b = 0; b < ballCount; b++) {
             const bx = balls[b * 3];
             const by = balls[b * 3 + 1];
@@ -439,8 +433,6 @@ export async function run() {
         ctx.globalAlpha = 1;
 
         // balls
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = textColor;
         for (let b = 0; b < ballCount; b++) {
             const bx = balls[b * 3];
             const by = balls[b * 3 + 1];
@@ -452,7 +444,6 @@ export async function run() {
             ctx.fillRect(bx, by, 10, 10);
             ctx.globalAlpha = 1;
         }
-        ctx.shadowBlur = 0;
 
         // particles
         for (let i = particles.length - 1; i >= 0; i--) {
