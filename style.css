@@ -44,8 +44,8 @@
   --text: #e7f5eb;
   --text-2: #b8d0be;
   --text-strong: #f4fdf6;
-  --text-muted: #6c8874;
-  --faint: #3a4f40;
+  --text-muted: #789681;
+  --faint: #6c8a75;
 
   --line: #17251b;
   --line-hi: #273f2e;
@@ -458,6 +458,10 @@ body.no-scroll {
   align-items: center;
   gap: 0.45rem;
   transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+#hud-ping[hidden] {
+  display: none;
 }
 
 #hud-ping[data-state="online"]::before {
@@ -905,7 +909,7 @@ a:hover .td-arrow {
   text-align: center;
   font-size: 9.5px;
   letter-spacing: 0.08em;
-  color: var(--faint);
+  color: var(--text-muted);
 }
 
 .book:hover .spine-cap {

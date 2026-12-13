@@ -210,8 +210,15 @@ export function initHud() {
   const pingEl = document.getElementById("hud-ping");
   if (pingEl) {
     pingEl.addEventListener("click", toggleVitalsPanel);
-    pollCallyboxPing();
-    setInterval(pollCallyboxPing, 60000);
+    const startPing = () => {
+      pollCallyboxPing();
+      setInterval(pollCallyboxPing, 60000);
+    };
+    if (document.readyState === "complete") {
+      setTimeout(startPing, 50);
+    } else {
+      window.addEventListener("load", () => setTimeout(startPing, 50), { once: true });
+    }
   }
 
   document.addEventListener("click", (e) => {

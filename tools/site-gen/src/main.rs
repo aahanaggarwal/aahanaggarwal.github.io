@@ -79,9 +79,10 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     }
     fs::create_dir_all(format!("{DIST_DIR}/assets"))?;
 
-    // 1. Content-hash & minify stylesheets + core JS modules + copy self-hosted fonts
+    // 1. Content-hash & minify stylesheets + core JS modules + copy self-hosted fonts & shelf covers
     let sand2_hash = sand2_bundle_hash()?;
     copy_fonts()?;
+    copy_covers()?;
     let main_css_href = build_hashed_css(Path::new("style.css"), "style")?;
     let sand2_css_href = build_hashed_css(Path::new("sand2/style.css"), "sand2")?;
     let main_js_href = build_hashed_js_dir(Path::new("js"), &sand2_hash)?;
@@ -460,7 +461,7 @@ fn render_shell(
   </div>
   <div id="hud-vitals" hidden></div>
   <div id="hud-coords">X: 0000 Y: 0000</div>
-  <button id="hud-ping" type="button" hidden title="Toggle callybox telemetry"></button>
+  <button id="hud-ping" type="button" hidden aria-label="Toggle callybox telemetry" title="Toggle callybox telemetry"></button>
   <div id="hud-right">
     <span id="hud-timer">SESSION 00:00:00</span>
   </div>
@@ -493,6 +494,23 @@ fn copy_fonts() -> Result<()> {
         let path = entry?.path();
         if path.is_file() && path.extension().and_then(|s| s.to_str()) == Some("woff2") {
             let name = path.file_name().context("Invalid font filename")?;
+            fs::copy(&path, dest_dir.join(name))?;
+        }
+    }
+    Ok(())
+}
+
+fn copy_covers() -> Result<()> {
+    let src = Path::new("covers");
+    if !src.is_dir() {
+        return Ok(());
+    }
+    let dest_dir = Path::new(DIST_DIR).join("assets").join("covers");
+    fs::create_dir_all(&dest_dir)?;
+    for entry in fs::read_dir(src)? {
+        let path = entry?.path();
+        if path.is_file() && path.extension().and_then(|s| s.to_str()) == Some("webp") {
+            let name = path.file_name().context("Invalid cover filename")?;
             fs::copy(&path, dest_dir.join(name))?;
         }
     }
@@ -562,19 +580,52 @@ fn render_home_photo_shelf() -> Result<String> {
         let book_h = heights[i % heights.len()];
         let cloth = cloths[i % cloths.len()];
         let first_img = album.images.first().map(|s| s.as_str()).unwrap_or("");
-        let thumb_src = format!("/media/thumbs/{first_img}");
+        let swatch_local = format!("covers/{}-swatch.webp", album.name);
+        let cover_local = format!("covers/{}.webp", album.name);
+        let swatch_src = if Path::new(&swatch_local).is_file() {
+            format!("/assets/covers/{}-swatch.webp", album.name)
+        } else {
+            format!("/media/thumbs/{first_img}")
+        };
+        let cover_src = if Path::new(&cover_local).is_file() {
+            format!("/assets/covers/{}.webp", album.name)
+        } else {
+            format!("/media/thumbs/{first_img}")
+        };
         let r2_fallback = format!("https://aahan.dev/media/thumbs/{first_img}");
-        let open_cls = if i == default_open { " open" } else { "" };
-        let expanded = if i == default_open { "true" } else { "false" };
+        let is_open = i == default_open;
+        let open_cls = if is_open { " open" } else { "" };
+        let expanded = if is_open { "true" } else { "false" };
+        let blank_gif = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+        let (cov_img_attrs, loupe_attrs) = if is_open {
+            (
+                format!(
+                    r#"src="{c}" width="252" height="250" fetchpriority="high" decoding="async""#,
+                    c = escape_attr(&cover_src)
+                ),
+                format!(
+                    r#"style="background-image:url('{c}')""#,
+                    c = escape_attr(&cover_src)
+                ),
+            )
+        } else {
+            (
+                format!(
+                    r#"src="{blank_gif}" data-cover-src="{c}" width="252" height="250" decoding="async""#,
+                    c = escape_attr(&cover_src)
+                ),
+                format!(r#"data-loupe-src="{c}""#, c = escape_attr(&cover_src)),
+            )
+        };
 
         out.push_str(&format!(
-            r#"<article class="book{open_cls}" data-album="{slug}" data-interactive="1" aria-expanded="{expanded}" style="--spine-w:{spine_w}px;--book-h:{book_h}px;--cloth:{cloth}"><div class="book-body"><div class="book-spine"><span class="spine-cap">{idx:02}</span><div class="spine-swatch"><img src="{thumb}" data-r2-fallback="{fb}" alt="" loading="lazy" decoding="async" /></div><span class="spine-title">{place}</span><span class="spine-foot">{short_yr}</span></div><div class="book-cover"><div class="cov-head"><span class="cov-title">{place}</span><span class="cov-yr">{yr}</span></div><div class="cov-plate"><img class="cov-img" src="{thumb}" data-r2-fallback="{fb}" alt="{slug}" loading="lazy" decoding="async" /><div class="cov-screen"></div><div class="cov-loupe" data-r2-fallback="{fb}" style="background-image:url('{thumb}')"></div></div><div class="cov-foot"><span>{count} frames</span><a href="/pics/#{slug}">/pics/ →</a></div></div></div></article>"#,
+            r#"<article class="book{open_cls}" data-album="{slug}" data-interactive="1" aria-expanded="{expanded}" style="--spine-w:{spine_w}px;--book-h:{book_h}px;--cloth:{cloth}"><div class="book-body"><div class="book-spine"><span class="spine-cap">{idx:02}</span><div class="spine-swatch"><img src="{swatch}" data-r2-fallback="{fb}" alt="" width="58" height="22" loading="lazy" decoding="async" /></div><span class="spine-title">{place}</span><span class="spine-foot">{short_yr}</span></div><div class="book-cover"><div class="cov-head"><span class="cov-title">{place}</span><span class="cov-yr">{yr}</span></div><div class="cov-plate"><img class="cov-img" {cov_img_attrs} data-r2-fallback="{fb}" alt="{slug}" /><div class="cov-screen"></div><div class="cov-loupe" {loupe_attrs} data-r2-fallback="{fb}"></div></div><div class="cov-foot"><span>{count} frames</span><a href="/pics/#{slug}">/pics/ →</a></div></div></div></article>"#,
             idx = i + 1,
             slug = escape_attr(&album.name),
             place = escape_html(&place),
             yr = escape_html(&yr),
             short_yr = escape_html(&short_yr),
-            thumb = escape_attr(&thumb_src),
+            swatch = escape_attr(&swatch_src),
             fb = escape_attr(&r2_fallback),
         ));
     }
@@ -782,6 +833,9 @@ fn write_cf_headers() -> Result<()> {
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss://tron-rooms.aahan-aggarwal99.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

@@ -148,9 +148,23 @@ export function run() {
       });
     }
 
+    const hydrateBook = (book) => {
+      const img = book.querySelector(".cov-img[data-cover-src]");
+      if (img) {
+        img.src = img.dataset.coverSrc;
+        delete img.dataset.coverSrc;
+      }
+      const loupe = book.querySelector(".cov-loupe[data-loupe-src]");
+      if (loupe) {
+        loupe.style.backgroundImage = `url('${loupe.dataset.loupeSrc}')`;
+        delete loupe.dataset.loupeSrc;
+      }
+    };
+
     const openBook = (idx, scroll = true) => {
       if (idx < 0 || idx >= books.length || idx === currentBook) return;
       currentBook = idx;
+      hydrateBook(books[idx]);
       sfx.shutter();
       books.forEach((b, i) => {
         const isOpen = i === idx;
