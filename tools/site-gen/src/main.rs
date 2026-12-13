@@ -79,11 +79,13 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     }
     fs::create_dir_all(format!("{DIST_DIR}/assets"))?;
 
-    // 1. Content-hash & minify stylesheets + core JS modules
+    // 1. Content-hash & minify stylesheets + core JS modules + copy self-hosted fonts
     let sand2_hash = sand2_bundle_hash()?;
+    copy_fonts()?;
     let main_css_href = build_hashed_css(Path::new("style.css"), "style")?;
     let sand2_css_href = build_hashed_css(Path::new("sand2/style.css"), "sand2")?;
     let main_js_href = build_hashed_js_dir(Path::new("js"), &sand2_hash)?;
+    let photo_shelf_html = render_home_photo_shelf()?;
 
     // 2. Render static fragment pages
     let pages = [
@@ -190,8 +192,11 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     ];
 
     for page in &pages {
-        let fragment = fs::read_to_string(page.fragment_path)
+        let mut fragment = fs::read_to_string(page.fragment_path)
             .with_context(|| format!("Failed to read fragment {}", page.fragment_path))?;
+        if page.page_key == "home" {
+            fragment = fragment.replace("<!--PHOTO_SHELF-->", &photo_shelf_html);
+        }
         let html_doc = render_shell(
             page.title,
             page.description,
@@ -382,6 +387,21 @@ fn render_shell(
     let page_css_attr = extra_css.join(",");
     let pause_attr = if pause_circuit { "true" } else { "false" };
 
+    let js_dir = main_js_href.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+    let mut module_preloads = String::new();
+    if !js_dir.is_empty() {
+        for m in ["circuit.js", "effects.js", "hud.js", "nav.js", "router.js", "sfx.js"] {
+            module_preloads.push_str(&format!(
+                r#"<link rel="modulepreload" href="{js_dir}/{m}" />"#
+            ));
+        }
+        if page_key == "home" {
+            module_preloads.push_str(&format!(
+                r#"<link rel="modulepreload" href="{js_dir}/home.js" />"#
+            ));
+        }
+    }
+
     format!(
         r#"<!doctype html>
 <html lang="en">
@@ -390,13 +410,27 @@ fn render_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content="{description}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fira-code-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-regular-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
   <link rel="stylesheet" href="{main_css}" />
   {extra_links}
+  {module_preloads}
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 </head>
 <body class="{body_classes}">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="chemHalftone" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.09 0.16 0.03 0 0 0.34 0.68 0.14 0 0 0.12 0.24 0.06 0 0 0 0 0 1 0" result="mono" />
+        <feComponentTransfer in="mono">
+          <feFuncR type="discrete" tableValues="0.02 0.06 0.14 0.28" />
+          <feFuncG type="discrete" tableValues="0.04 0.24 0.56 0.92" />
+          <feFuncB type="discrete" tableValues="0.03 0.11 0.26 0.44" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <nav id="top-nav" aria-label="Primary">
     <div class="nav-logo"><a href="/"><span class="nav-logo-dot" aria-hidden="true"></span>AAHAN.DEV</a></div>
     <ul>
@@ -415,6 +449,7 @@ fn render_shell(
           <a href="/guestbook/"><span>Guestbook</span><span class="nav-tag">BOX</span></a>
         </div>
       </li>
+      <li><a href="/private/">Private</a></li>
     </ul>
   </nav>
   <canvas id="circuit"></canvas>
@@ -427,8 +462,7 @@ fn render_shell(
   <div id="hud-coords">X: 0000 Y: 0000</div>
   <button id="hud-ping" type="button" hidden title="Toggle callybox telemetry"></button>
   <div id="hud-right">
-    <button id="hud-crt" type="button" title="Toggle CRT scanlines">CRT: ON</button>
-    <span id="hud-timer">SESSION: 00:00:00</span>
+    <span id="hud-timer">SESSION 00:00:00</span>
   </div>
   <script type="module" src="{main_js}"></script>
 </body>
@@ -438,6 +472,7 @@ fn render_shell(
         main_css = escape_attr(main_css_href),
         main_js = escape_attr(main_js_href),
         extra_links = extra_links,
+        module_preloads = module_preloads,
         body_classes = escape_attr(&body_classes),
         page_key = escape_attr(page_key),
         pause_attr = pause_attr,
@@ -445,6 +480,106 @@ fn render_shell(
         page_css_attr = escape_attr(&page_css_attr),
         content_html = content_html,
     )
+}
+
+fn copy_fonts() -> Result<()> {
+    let src = Path::new("fonts");
+    if !src.is_dir() {
+        return Ok(());
+    }
+    let dest_dir = Path::new(DIST_DIR).join("assets").join("fonts");
+    fs::create_dir_all(&dest_dir)?;
+    for entry in fs::read_dir(src)? {
+        let path = entry?.path();
+        if path.is_file() && path.extension().and_then(|s| s.to_str()) == Some("woff2") {
+            let name = path.file_name().context("Invalid font filename")?;
+            fs::copy(&path, dest_dir.join(name))?;
+        }
+    }
+    Ok(())
+}
+
+fn format_album_title(slug: &str) -> (String, String) {
+    let parts: Vec<&str> = slug.split('-').collect();
+    let (place_parts, yr) = if let Some(last) = parts.last() {
+        if last.len() == 4 && last.chars().all(|c| c.is_ascii_digit()) {
+            (&parts[..parts.len() - 1], (*last).to_string())
+        } else {
+            (&parts[..], String::new())
+        }
+    } else {
+        (&parts[..], String::new())
+    };
+    let place = place_parts
+        .iter()
+        .map(|w| {
+            if *w == "dc" {
+                "D.C.".to_string()
+            } else if *w == "tromso" {
+                "Tromsø".to_string()
+            } else {
+                let mut ch = w.chars();
+                match ch.next() {
+                    Some(first) => format!("{}{}", first.to_uppercase(), ch.as_str()),
+                    None => String::new(),
+                }
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ");
+    (place, yr)
+}
+
+fn render_home_photo_shelf() -> Result<String> {
+    let raw = fs::read_to_string("pics/index.json").context("Missing pics/index.json")?;
+    let mut data: PicsIndex = serde_json::from_str(&raw).context("Invalid pics/index.json")?;
+    data.albums.sort_by(|a, b| {
+        let ya = extract_year(&a.name);
+        let yb = extract_year(&b.name);
+        match (ya, yb) {
+            (Some(a), Some(b)) => b.cmp(&a),
+            (Some(_), None) => std::cmp::Ordering::Less,
+            (None, Some(_)) => std::cmp::Ordering::Greater,
+            (None, None) => std::cmp::Ordering::Equal,
+        }
+    });
+
+    // Cohesive flat matte archival bookcloth palette (zero gradients) + natural height variation
+    let cloths = ["#090f0b", "#0d1610", "#080d0a", "#101a13", "#0a120d", "#0c150f"];
+    let heights = [322, 304, 330, 312, 298, 326, 316, 302, 328, 308, 318, 296, 324];
+    let default_open = data
+        .albums
+        .iter()
+        .position(|a| a.name == "india-2023")
+        .unwrap_or(0);
+
+    let mut out = String::from(r#"<div class="library-stage" id="photo-shelf">"#);
+    for (i, album) in data.albums.iter().enumerate() {
+        let (place, yr) = format_album_title(&album.name);
+        let short_yr = if yr.len() == 4 { format!("’{}", &yr[2..]) } else { yr.clone() };
+        let count = album.images.len();
+        let spine_w = (40 + count).clamp(44, 58);
+        let book_h = heights[i % heights.len()];
+        let cloth = cloths[i % cloths.len()];
+        let first_img = album.images.first().map(|s| s.as_str()).unwrap_or("");
+        let thumb_src = format!("/media/thumbs/{first_img}");
+        let r2_fallback = format!("https://aahan.dev/media/thumbs/{first_img}");
+        let open_cls = if i == default_open { " open" } else { "" };
+        let expanded = if i == default_open { "true" } else { "false" };
+
+        out.push_str(&format!(
+            r#"<article class="book{open_cls}" data-album="{slug}" data-interactive="1" aria-expanded="{expanded}" style="--spine-w:{spine_w}px;--book-h:{book_h}px;--cloth:{cloth}"><div class="book-body"><div class="book-spine"><span class="spine-cap">{idx:02}</span><div class="spine-swatch"><img src="{thumb}" data-r2-fallback="{fb}" alt="" loading="lazy" decoding="async" /></div><span class="spine-title">{place}</span><span class="spine-foot">{short_yr}</span></div><div class="book-cover"><div class="cov-head"><span class="cov-title">{place}</span><span class="cov-yr">{yr}</span></div><div class="cov-plate"><img class="cov-img" src="{thumb}" data-r2-fallback="{fb}" alt="{slug}" loading="lazy" decoding="async" /><div class="cov-screen"></div><div class="cov-loupe" data-r2-fallback="{fb}" style="background-image:url('{thumb}')"></div></div><div class="cov-foot"><span>{count} frames</span><a href="/pics/#{slug}">/pics/ →</a></div></div></div></article>"#,
+            idx = i + 1,
+            slug = escape_attr(&album.name),
+            place = escape_html(&place),
+            yr = escape_html(&yr),
+            short_yr = escape_html(&short_yr),
+            thumb = escape_attr(&thumb_src),
+            fb = escape_attr(&r2_fallback),
+        ));
+    }
+    out.push_str("</div>");
+    Ok(out)
 }
 
 fn build_pics(main_css_href: &str, main_js_href: &str) -> Result<()> {
@@ -497,7 +632,7 @@ fn build_pics(main_css_href: &str, main_js_href: &str) -> Result<()> {
     let fragment = format!(
         r#"<div class="page-shell">
   <header class="page-header">
-    <h1><span class="glitch decrypt-effect">Pictures</span></h1>
+    <h1>Pictures</h1>
     <span class="page-meta">{albums} ALBUMS · {total_photos} PHOTOS</span>
   </header>
   <main><div id="gallery">{gallery}</div></main>
@@ -690,7 +825,8 @@ fn escape_attr(input: &str) -> String {
 // --- Zero-dependency Rust static dev server ---
 
 fn serve_dist(port: u16) -> Result<()> {
-    let addr = format!("127.0.0.1:{port}");
+    let host = std::env::var("BIND_ADDR").unwrap_or_else(|_| "127.0.0.1".to_string());
+    let addr = format!("{host}:{port}");
     let listener = TcpListener::bind(&addr).with_context(|| format!("Failed to bind {addr}"))?;
     println!("Serving {DIST_DIR}/ at http://{addr}/ (no-cache)");
 
@@ -850,6 +986,7 @@ fn mime_for_path(path: &Path) -> &'static str {
         "png" => "image/png",
         "jpg" | "jpeg" => "image/jpeg",
         "webp" => "image/webp",
+        "woff2" => "font/woff2",
         "ico" => "image/x-icon",
         "pdf" => "application/pdf",
         _ => "application/octet-stream",

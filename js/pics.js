@@ -49,9 +49,9 @@ function renderAscii(img, canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  ctx.fillStyle = "rgba(6, 9, 7, 0.92)";
+  ctx.fillStyle = "rgba(5, 8, 6, 0.94)";
   ctx.fillRect(0, 0, displayW, displayH);
-  ctx.fillStyle = "#00ff41";
+  ctx.fillStyle = "#2ee86c";
 
   const colWidth = displayW / cols;
   const rowHeight = displayH / rows;
@@ -243,13 +243,25 @@ export function run() {
   modal?.addEventListener("click", onModalClick);
   document.addEventListener("keydown", onKeyDown);
 
+  const openFromHash = () => {
+    const slug = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!slug) return;
+    const target = gallery.querySelector(`details[data-album="${CSS.escape(slug)}"]`);
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   wireGalleryItems(gallery, openAt);
+  openFromHash();
 
   fetch("/media/index.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((manifest) => {
       if (!stopped && manifest && Array.isArray(manifest.albums) && manifest.albums.length > 0) {
         buildGalleryDom(gallery, manifest, openAt);
+        openFromHash();
       }
     })
     .catch(() => {});

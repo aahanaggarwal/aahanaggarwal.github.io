@@ -259,23 +259,34 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Authenticate - aahan.dev</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fira-code-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-regular-latin.woff2" crossorigin />
   <style>
+    @font-face {
+      font-family: "Fira Code";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("/assets/fonts/fira-code-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/instrument-serif-regular-latin.woff2") format("woff2");
+    }
     :root {
       --bg: #050806;
-      --accent: #00ff41;
-      --accent-bright: #5cff8d;
-      --cyan: #00f0ff;
-      --glow: rgba(0, 255, 65, 0.65);
-      --glow-subtle: rgba(0, 255, 65, 0.2);
-      --text: #dcffe6;
-      --text-strong: #f4fff7;
-      --muted: #76a885;
-      --border: rgba(0, 255, 65, 0.35);
-      --border-strong: rgba(0, 255, 65, 0.75);
-      --danger: #ff4d4d;
+      --surface: #070d09;
+      --accent: #2ee86c;
+      --accent-bright: #75f59f;
+      --text: #e7f5eb;
+      --text-strong: #f4fdf6;
+      --muted: #6c8874;
+      --line: #17251b;
+      --line-hi: #273f2e;
+      --danger: #ff5a5a;
     }
     * { box-sizing: border-box; }
     body {
@@ -283,118 +294,104 @@ pub async fn login_page(State(state): State<Arc<AppState>>, headers: HeaderMap) 
       color: var(--text);
       font-family: "Fira Code", ui-monospace, monospace;
       font-size: 18px;
-      line-height: 1.7;
+      line-height: 1.5;
       margin: 0;
       min-height: 100vh;
-      padding: 5.5rem clamp(1.5rem, 6vw, 5.5rem) 4rem;
+      padding: 4.5rem clamp(1.25rem, 4.5vw, 4.5rem) 4rem;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background:
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.24) 2px, rgba(0,0,0,0.24) 3px),
-        linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,255,65,0.015), rgba(0,200,255,0.03));
-      background-size: 100% 3px, 4px 100%;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,0.18) 2px 3px);
       pointer-events: none;
       opacity: 0.72;
       z-index: 9990;
     }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.62) 100%);
-      pointer-events: none;
-      z-index: 9991;
-    }
     .topnav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 58px;
-      background: rgba(5, 8, 6, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.55), 0 1px 12px var(--glow-subtle);
-      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      height: 52px;
+      background: rgba(5, 8, 6, 0.92);
+      border-bottom: 1px solid var(--line);
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 1001;
     }
     .topnav a {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-decoration: none;
-      text-shadow: 0 0 10px var(--glow-subtle);
+      transition: color 0.14s ease;
     }
-    .topnav a:hover { background: var(--accent); color: var(--bg); padding: 0.2rem 0.45rem; text-shadow: none; }
+    .topnav a:hover { color: var(--accent); }
     .card {
       max-width: 640px;
-      margin-top: 2rem;
+      margin-top: 1.75rem;
       position: relative;
       z-index: 1;
     }
     h1 {
-      margin: 0 0 0.5rem 0;
-      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      text-shadow: 0 0 18px var(--glow), 0 0 36px rgba(0, 255, 65, 0.25);
+      margin: 0 0 0.45rem 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
     }
-    .sub { color: var(--muted); font-size: 0.95rem; letter-spacing: 0.14em; margin: 0 0 2.25rem 0; border-bottom: 1px solid var(--border-strong); padding-bottom: 0.8rem; }
-    label { display: block; font-size: 0.9rem; color: var(--accent); margin-bottom: 0.5rem; letter-spacing: 0.12em; }
+    .sub { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; margin: 0 0 1.85rem 0; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.45rem; letter-spacing: 0.12em; }
     input {
       width: 100%;
-      background: rgba(0, 255, 65, 0.05);
-      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      border: 1px solid var(--line-hi);
       color: var(--text-strong);
       font-family: inherit;
-      font-size: 1.15rem;
-      padding: 0.75rem 0.95rem;
-      margin-bottom: 1.35rem;
+      font-size: 1rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1.2rem;
       outline: none;
     }
     input#code {
-      font-size: 1.8rem;
+      font-size: 1.65rem;
       letter-spacing: 0.5em;
       text-align: center;
       color: var(--accent);
     }
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 16px var(--glow-subtle);
-    }
+    input:focus { border-color: var(--accent); }
     button {
       background: transparent;
-      border: 2px solid var(--accent);
+      border: 1px solid var(--accent);
       color: var(--accent);
       font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      padding: 0.75rem 1.75rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      padding: 0.65rem 1.5rem;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
     button:hover:not(:disabled) {
       background: var(--accent);
       color: var(--bg);
-      box-shadow: 0 0 18px var(--glow);
     }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
     .link-btn {
       margin-left: 1rem;
       border: none;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       padding: 0.4rem;
       color: var(--muted);
     }
-    .link-btn:hover { background: transparent; color: var(--accent); box-shadow: none; text-decoration: underline; }
-    #login-status { margin-top: 1.25rem; font-size: 1rem; min-height: 1.4em; color: var(--accent-bright); }
+    .link-btn:hover { background: transparent; color: var(--accent); text-decoration: underline; }
+    #login-status { margin-top: 1.1rem; font-size: 0.9rem; min-height: 1.4em; color: var(--accent-bright); }
     .err { color: var(--danger) !important; }
     [hidden] { display: none !important; }
   </style>
@@ -743,20 +740,33 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Private Hub - aahan.dev</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fira-code-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-regular-latin.woff2" crossorigin />
   <style>
+    @font-face {{
+      font-family: "Fira Code";
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url("/assets/fonts/fira-code-latin.woff2") format("woff2");
+    }}
+    @font-face {{
+      font-family: "Instrument Serif";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("/assets/fonts/instrument-serif-regular-latin.woff2") format("woff2");
+    }}
     :root {{
       --bg: #050806;
-      --accent: #00ff41;
-      --glow: rgba(0, 255, 65, 0.65);
-      --glow-subtle: rgba(0, 255, 65, 0.2);
-      --text: #dcffe6;
-      --text-strong: #f4fff7;
-      --muted: #76a885;
-      --border: rgba(0, 255, 65, 0.35);
-      --border-strong: rgba(0, 255, 65, 0.75);
+      --surface: #070d09;
+      --accent: #2ee86c;
+      --text: #e7f5eb;
+      --text-2: #b8d0be;
+      --text-strong: #f4fdf6;
+      --muted: #6c8874;
+      --line: #17251b;
+      --line-hi: #273f2e;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -764,77 +774,66 @@ pub async fn hub_page(State(state): State<Arc<AppState>>, headers: HeaderMap) ->
       color: var(--text);
       font-family: "Fira Code", ui-monospace, monospace;
       font-size: 18px;
-      line-height: 1.75;
+      line-height: 1.5;
       margin: 0;
       min-height: 100vh;
-      padding: 5.5rem clamp(1.5rem, 6vw, 5.5rem) 4.5rem;
+      padding: 4.5rem clamp(1.25rem, 4.5vw, 4.5rem) 4rem;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }}
     body::before {{
       content: "";
       position: fixed;
       inset: 0;
-      background:
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.24) 2px, rgba(0,0,0,0.24) 3px),
-        linear-gradient(90deg, rgba(255,0,0,0.03), rgba(0,255,65,0.015), rgba(0,200,255,0.03));
-      background-size: 100% 3px, 4px 100%;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,0.18) 2px 3px);
       pointer-events: none;
       opacity: 0.72;
       z-index: 9990;
     }}
-    body::after {{
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.62) 100%);
-      pointer-events: none;
-      z-index: 9991;
-    }}
     .topnav {{
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 58px;
-      background: rgba(5, 8, 6, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-strong);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.55), 0 1px 12px var(--glow-subtle);
-      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      height: 52px;
+      background: rgba(5, 8, 6, 0.92);
+      border-bottom: 1px solid var(--line);
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 1001;
     }}
-    .topnav a {{ color: var(--accent); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.16em; text-decoration: none; }}
-    .topnav a:hover {{ background: var(--accent); color: var(--bg); padding: 0.2rem 0.45rem; }}
-    .wrap {{ max-width: 1020px; position: relative; z-index: 1; }}
-    a {{ color: var(--accent); text-decoration: none; text-shadow: 0 0 8px var(--glow-subtle); padding: 0.05rem 0.15rem; }}
-    a:hover {{ background: var(--accent); color: var(--bg); text-shadow: none; box-shadow: 0 0 14px var(--glow); }}
-    h1 {{ margin: 0 0 0.5rem; color: var(--accent); font-size: clamp(2.4rem, 5.5vw, 3.8rem); text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 0 18px var(--glow), 0 0 36px rgba(0,255,65,0.25); }}
-    h2 {{ margin: 0 0 1.1rem; color: var(--accent); font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: 0.05em; border-bottom: 1px solid var(--border-strong); padding-bottom: 0.5rem; text-shadow: 0 0 10px var(--glow-subtle); }}
-    .topbar {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.25rem; margin-bottom:2.75rem; }}
-    .panel {{ margin-bottom: 3rem; }}
-    .row {{ display:flex; gap:1rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap; max-width:720px; }}
-    .row label {{ min-width:95px; font-size:0.9rem; letter-spacing:0.1em; color:var(--accent); }}
-    input {{ flex:1; background:rgba(0,255,65,0.05); color:var(--text-strong); border:1.5px solid var(--border-strong); font-family:inherit; font-size:1rem; padding:0.6rem 0.85rem; outline:none; }}
-    input:focus {{ border-color:var(--accent); box-shadow: 0 0 14px var(--glow-subtle); }}
-    button {{ background:transparent; color:var(--accent); border:2px solid var(--accent); font-family:inherit; font-size:0.95rem; font-weight:700; letter-spacing:0.12em; padding:0.6rem 1.35rem; cursor:pointer; transition:all 0.15s ease; }}
-    button:hover:not(:disabled) {{ background:var(--accent); color:var(--bg); box-shadow:0 0 16px var(--glow); }}
+    .topnav a {{ color: var(--text); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.16em; text-decoration: none; border: none; }}
+    .topnav a:hover {{ color: var(--accent); }}
+    .wrap {{ max-width: 1020px; position: relative; z-index: 1; margin: 0 auto; }}
+    a {{ color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-hi); transition: color 0.14s ease, border-color 0.14s ease; }}
+    a:hover {{ color: var(--accent); border-color: var(--accent); }}
+    h1 {{ margin: 0 0 0.4rem; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--text-strong); font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 0.96; letter-spacing: -0.02em; }}
+    h2 {{ margin: 0 0 1rem; color: var(--accent); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.08em; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }}
+    .topbar {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:2.2rem; padding-bottom:1.25rem; border-bottom:1px solid var(--line); }}
+    .panel {{ margin-bottom: 2.5rem; }}
+    .row {{ display:flex; gap:0.9rem; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; max-width:720px; }}
+    .row label {{ min-width:95px; font-size:0.78rem; letter-spacing:0.1em; color:var(--muted); }}
+    input {{ flex:1; background:var(--surface); color:var(--text-strong); border:1px solid var(--line-hi); font-family:inherit; font-size:0.92rem; padding:0.55rem 0.8rem; outline:none; }}
+    input:focus {{ border-color:var(--accent); }}
+    button {{ background:transparent; color:var(--accent); border:1px solid var(--accent); font-family:inherit; font-size:0.82rem; font-weight:500; letter-spacing:0.12em; padding:0.55rem 1.25rem; cursor:pointer; transition:background-color 0.14s ease, color 0.14s ease; }}
+    button:hover:not(:disabled) {{ background:var(--accent); color:var(--bg); }}
     button:disabled {{ opacity:0.4; }}
-    .meta {{ color: var(--muted); font-size:0.98rem; margin:0 0 1rem 0; }}
-    ul {{ list-style-type: ">> "; padding-left:1.8rem; margin:0; }}
-    li {{ padding:0.35rem 0; display:flex; justify-content:space-between; align-items:center; gap:1rem; }}
-    .del-gb {{ padding: 0.25rem 0.65rem; font-size: 0.8rem; border-width: 1.5px; }}
-    .doodle-wrap {{ margin-top:1rem; display:flex; flex-direction:column; gap:1.1rem; }}
-    .doodle-bezel {{ background: linear-gradient(155deg, #17201a 0%, #090d0a 100%); border:1.5px solid var(--border-strong); border-radius:10px; padding:1.15rem; max-width:720px; box-shadow: 0 20px 55px rgba(0,0,0,0.8), 0 0 28px var(--glow-subtle); }}
-    #doodle-canvas {{ width:100%; height:auto; display:block; image-rendering:pixelated; touch-action:none; cursor:crosshair; border:2px solid #020402; }}
-    .doodle-tools {{ display:flex; flex-direction:column; gap:0.85rem; max-width:720px; }}
-    .doodle-palette {{ display:flex; flex-wrap:wrap; gap:0.55rem; }}
-    .swatch {{ width:34px; height:34px; padding:0; border:2px solid rgba(255,255,255,0.25); }}
-    .swatch.active {{ border-color:#fff; box-shadow:0 0 12px rgba(255,255,255,0.85); transform:scale(1.1); }}
-    .doodle-actions {{ display:flex; flex-wrap:wrap; align-items:center; gap:0.85rem; }}
-    .doodle-size-lbl {{ font-size:0.9rem; color:var(--accent); display:inline-flex; align-items:center; gap:0.5rem; }}
-    select {{ background:#050806; color:var(--accent); border:1.5px solid var(--border-strong); font-family:inherit; font-size:0.95rem; padding:0.45rem 0.65rem; }}
+    .meta {{ color: var(--muted); font-size:0.86rem; margin:0 0 0.85rem 0; }}
+    ul {{ list-style:none; padding:0; margin:0; }}
+    li {{ padding:0.45rem 0; border-bottom:1px solid #0f1a13; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.95rem; color:var(--text-2); }}
+    .del-gb {{ padding: 0.22rem 0.6rem; font-size: 0.74rem; }}
+    .doodle-wrap {{ margin-top:1rem; display:flex; flex-direction:column; gap:1rem; }}
+    .doodle-bezel {{ background: var(--surface); border:1px solid var(--line-hi); padding:1rem; max-width:720px; }}
+    #doodle-canvas {{ width:100%; height:auto; display:block; image-rendering:pixelated; touch-action:none; cursor:crosshair; border:1px solid var(--line); }}
+    .doodle-tools {{ display:flex; flex-direction:column; gap:0.8rem; max-width:720px; }}
+    .doodle-palette {{ display:flex; flex-wrap:wrap; gap:0.5rem; }}
+    .swatch {{ width:32px; height:32px; padding:0; border:1px solid var(--line-hi); }}
+    .swatch.active {{ border-color:#fff; transform:scale(1.08); }}
+    .doodle-actions {{ display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem; }}
+    .doodle-size-lbl {{ font-size:0.82rem; color:var(--muted); display:inline-flex; align-items:center; gap:0.5rem; }}
+    select {{ background:var(--surface); color:var(--accent); border:1px solid var(--line-hi); font-family:inherit; font-size:0.86rem; padding:0.42rem 0.65rem; }}
     @media (max-width: 768px) {{
-      body {{ font-size: 16px; padding: 4.5rem 1.1rem 3.5rem; }}
+      body {{ font-size: 16px; padding: 4rem 1.1rem 3.5rem; }}
     }}
   </style>
 </head>

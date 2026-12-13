@@ -1,20 +1,20 @@
-/* Use the site's typography, colors, CRT effect and outline controls. */
+/* Cohesive Darkroom Editorial styling for Sand Game 2 (inherits site CSS vars). */
 #s2 { width: min(960px, 100%); margin: 0 auto; padding: 12px 0 36px; text-align: center; }
-#s2 h1 { margin: 12px 0 20px; font-size: 1.5rem; letter-spacing: .2em; }
+#s2 h1 { margin: 8px 0 18px; font-family: var(--font-display, Georgia, serif); font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 400; letter-spacing: -0.02em; color: var(--text-strong, #f4fdf6); }
 .s2-stage { position: relative; width: min(100%, 93vh); margin: 0 auto 16px; }
-#s2-canvas { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 2; object-fit: fill; border: 1px solid var(--primary-color); box-shadow: 0 0 10px var(--glow-color); image-rendering: pixelated; touch-action: none; box-sizing: border-box; }
-#s2 button, #s2 select { font: inherit; font-size: 12px; padding: 7px 11px; background: var(--background-color, #0a0a0a); color: var(--primary-color); border: 1px solid var(--primary-color); border-radius: 0; cursor: pointer; }
-#s2 button:hover, #s2 button:focus-visible { background: var(--primary-color); color: var(--background-color, #0a0a0a); }
-#s2 button[aria-pressed="true"] { border-color: white; box-shadow: 0 0 6px var(--glow-color); }
+#s2-canvas { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 3 / 2; object-fit: fill; border: 1px solid var(--line-hi, #273f2e); image-rendering: pixelated; touch-action: none; box-sizing: border-box; }
+#s2 button, #s2 select { font: inherit; font-size: 12px; padding: 7px 11px; background: var(--surface, #070d09); color: var(--text-2, #b8d0be); border: 1px solid var(--line-hi, #273f2e); border-radius: 0; cursor: pointer; }
+#s2 button:hover, #s2 button:focus-visible { background: var(--accent, #2ee86c); color: var(--bg, #050806); border-color: var(--accent, #2ee86c); }
+#s2 button[aria-pressed="true"] { border-color: var(--accent, #2ee86c); color: var(--accent, #2ee86c); }
 #s2 button:disabled { opacity: .4; cursor: default; }
 .s2-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 10px 0; font-size: 11px; }
 .s2-controls label { display: inline-flex; align-items: center; gap: 8px; }
-#s2-brush { width: 90px; accent-color: var(--primary-color); }
+#s2-brush { width: 90px; accent-color: var(--accent, #2ee86c); }
 #s2-brush-value { min-width: 2ch; }
 .s2-picker { margin: 12px auto 8px; max-width: 820px; }
 .s2-categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 6px; }
-#s2 .s2-category { font-size: 10px; padding: 3px 8px; opacity: .7; letter-spacing: .04em; }
-#s2 .s2-category[aria-selected="true"] { opacity: 1; background: var(--primary-color); color: var(--background-color, #0a0a0a); }
+#s2 .s2-category { font-size: 10px; padding: 3px 8px; opacity: .75; letter-spacing: .04em; }
+#s2 .s2-category[aria-selected="true"] { opacity: 1; background: var(--accent, #2ee86c); color: var(--bg, #050806); border-color: var(--accent, #2ee86c); }
 #s2-materials { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; }
 #s2 .s2-material { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; padding: 3px 7px; }
 .s2-swatch, #s2-selected-swatch, #s2-hover-swatch { display: inline-block; width: 9px; height: 9px; border: 1px solid currentColor; flex-shrink: 0; }
@@ -22,17 +22,17 @@
 .s2-selected, #s2-inspect, .s2-hint { font-size: 11px; line-height: 1.6; margin: 8px 0; }
 #s2-selected-type { font-size: 9px; opacity: .8; }
 .s2-hint { opacity: .65; }
-#s2-hover { position: absolute; top: 8px; left: 8px; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10.5px; background: rgba(10, 10, 10, 0.84); border: 1px solid var(--primary-color); color: var(--primary-color); text-align: left; max-width: calc(100% - 96px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#s2-paused, #s2-loading, #s2-empty-hint { position: absolute; left: 0; right: 0; top: 45%; pointer-events: none; font-size: 12px; text-shadow: 0 0 8px var(--background-color, #000); }
+#s2-hover { position: absolute; top: 8px; left: 8px; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 10.5px; background: rgba(5, 8, 6, 0.9); border: 1px solid var(--line-hi, #273f2e); color: var(--accent, #2ee86c); text-align: left; max-width: calc(100% - 96px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#s2-paused, #s2-loading, #s2-empty-hint { position: absolute; left: 0; right: 0; top: 45%; pointer-events: none; font-size: 12px; }
 #s2-paused { top: 12px; right: 14px; left: auto; }
-#s2-loading { background: var(--background-color, #0a0a0a); padding: 12px; }
+#s2-loading { background: var(--bg, #050806); padding: 12px; }
 #s2-empty-hint { opacity: .6; }
 #s2 [hidden] { display: none; }
 .s2-model { font-size: 11px; line-height: 1.8; max-width: 760px; margin: 24px auto 0; text-align: left; }
 .s2-model summary { cursor: pointer; text-align: center; }
 @media (max-width: 600px) {
   #s2 { padding-top: 4px; }
-  #s2 h1 { font-size: 1.2rem; margin-bottom: 16px; }
+  #s2 h1 { font-size: 1.8rem; margin-bottom: 14px; }
   #s2-canvas { max-height: none; }
   #s2 button, #s2 select { font-size: 11px; padding: 8px; }
   .s2-controls { gap: 7px; }

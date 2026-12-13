@@ -149,7 +149,7 @@ export async function run() {
       try {
         const lines = result.get_lines();
         ctx.beginPath();
-        ctx.strokeStyle = "#00ff41";
+        ctx.strokeStyle = "#2ee86c";
         for (let i = 0; i < lines.length; i += 4) {
           ctx.moveTo(lines[i], lines[i + 1]);
           ctx.lineTo(lines[i + 2], lines[i + 3]);

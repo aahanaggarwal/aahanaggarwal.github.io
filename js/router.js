@@ -4,6 +4,7 @@ import { closeAllDropdowns, updateActiveNav } from "./nav.js";
 
 let currentCleanup = null;
 let navSeq = 0;
+const htmlCache = new Map();
 
 function syncPageStyles(cssListAttr) {
   const desired = (cssListAttr || "")
@@ -51,6 +52,9 @@ function syncBodyState(contentEl) {
 async function mountRouteModule(pageKey, mySeq) {
   let mod = null;
   switch (pageKey) {
+    case "home":
+      mod = await import("./home.js");
+      break;
     case "pics":
       mod = await import("./pics.js");
       break;
@@ -103,6 +107,45 @@ function resolveFetchUrl(pathname) {
   return `${pathname}/index.html`;
 }
 
+function isSpaUrl(url) {
+  if (url.origin !== window.location.origin) return false;
+  if (
+    url.pathname.startsWith("/api/") ||
+    url.pathname.startsWith("/private/") ||
+    url.pathname.endsWith(".pdf")
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function prefetchRoute(pathname) {
+  const fetchUrl = resolveFetchUrl(pathname);
+  if (htmlCache.has(fetchUrl)) return;
+  const pending = fetch(fetchUrl)
+    .then((res) => (res.ok ? res.text() : null))
+    .catch(() => null);
+  htmlCache.set(fetchUrl, pending);
+}
+
+async function fetchPageHtml(pathname) {
+  const fetchUrl = resolveFetchUrl(pathname);
+  if (htmlCache.has(fetchUrl)) {
+    const cached = await htmlCache.get(fetchUrl);
+    if (cached !== null) return cached;
+    htmlCache.delete(fetchUrl);
+  }
+  let res = await fetch(fetchUrl);
+  if (!res.ok) {
+    res = await fetch("/404.html");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.text();
+  }
+  const text = await res.text();
+  htmlCache.set(fetchUrl, Promise.resolve(text));
+  return text;
+}
+
 async function handleLocation(isInitial = false) {
   const mySeq = ++navSeq;
   const pathname = window.location.pathname;
@@ -127,14 +170,7 @@ async function handleLocation(isInitial = false) {
   }
 
   try {
-    let res = await fetch(resolveFetchUrl(pathname));
-    if (mySeq !== navSeq) return;
-    if (!res.ok) {
-      res = await fetch("/404.html");
-      if (mySeq !== navSeq) return;
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    }
-    const html = await res.text();
+    const html = await fetchPageHtml(pathname);
     if (mySeq !== navSeq) return;
 
     const doc = new DOMParser().parseFromString(html, "text/html");
@@ -155,7 +191,9 @@ async function handleLocation(isInitial = false) {
 
     syncBodyState(contentEl);
     initDecryptEffects(contentEl);
-    window.scrollTo(0, 0);
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
 
     await mountRouteModule(contentEl.dataset.page, mySeq);
   } catch (err) {
@@ -166,6 +204,23 @@ async function handleLocation(isInitial = false) {
 
 export function initRouter() {
   window.HAS_SPA_ROUTER = true;
+
+  // 0ms perceived navigation: warm HTML cache on pointer hover / focus (respects Save-Data)
+  const warmLink = (e) => {
+    if (navigator.connection?.saveData) return;
+    const link = e.target?.closest?.("a");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#")) return;
+    try {
+      const url = new URL(link.href);
+      if (isSpaUrl(url)) prefetchRoute(url.pathname);
+    } catch {
+      // Ignore malformed hrefs
+    }
+  };
+  document.addEventListener("pointerenter", warmLink, { capture: true, passive: true });
+  document.addEventListener("focusin", warmLink, { passive: true });
 
   document.addEventListener("click", (e) => {
     const link = e.target.closest("a");
@@ -181,11 +236,7 @@ export function initRouter() {
     } catch {
       return;
     }
-    if (url.origin !== window.location.origin) return;
-    // Never intercept backend/private/asset routes — let browser navigate natively
-    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/private/") || url.pathname.endsWith(".pdf")) {
-      return;
-    }
+    if (!isSpaUrl(url)) return;
 
     e.preventDefault();
     let cleanPath = url.pathname;

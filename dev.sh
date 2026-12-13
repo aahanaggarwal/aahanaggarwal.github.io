@@ -36,12 +36,15 @@ if [ "${1:-}" != "--no-wasm" ]; then
         curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
     fi
 
-    echo "Building Wasm modules..."
-    wasm-pack build "$ROOT/wasm/graph" --target web --out-dir "$ROOT/graph/pkg"
-    wasm-pack build "$ROOT/wasm/sand" --target web --out-dir "$ROOT/sand/pkg"
-    wasm-pack build "$ROOT/wasm/pong" --target web --out-dir "$ROOT/pong/pkg"
-    wasm-pack build "$ROOT/wasm/tron" --target web --out-dir "$ROOT/tron/pkg"
-    wasm-pack build "$ROOT/wasm/mirror" --target web --out-dir "$ROOT/mirror/pkg"
+    echo "Building Wasm modules in parallel..."
+    pids=()
+    for mod in graph sand pong tron mirror; do
+        wasm-pack build "$ROOT/wasm/$mod" --target web --out-dir "$ROOT/$mod/pkg" &
+        pids+=($!)
+    done
+    for pid in "${pids[@]}"; do
+        wait "$pid"
+    done
 fi
 
 echo "Building site with Rust site-gen..."

@@ -1,17 +1,18 @@
 import { emitCircuitPulse, setCircuitCursor } from "./circuit.js";
+import { sfx } from "./sfx.js";
 
 const startTime = Date.now();
 const isFinePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-const CRT_STORAGE_KEY = "aahan.crt";
 
 function updateSessionTimer() {
+  if (document.hidden) return;
   const el = document.getElementById("hud-timer");
   if (!el) return;
   const elapsed = Math.floor((Date.now() - startTime) / 1000);
   const h = Math.floor(elapsed / 3600).toString().padStart(2, "0");
   const m = Math.floor((elapsed % 3600) / 60).toString().padStart(2, "0");
   const s = (elapsed % 60).toString().padStart(2, "0");
-  el.textContent = `SESSION: ${h}:${m}:${s}`;
+  el.textContent = `SESSION ${h}:${m}:${s}`;
 }
 
 function formatUptime(seconds) {
@@ -49,6 +50,7 @@ async function pollCallyboxPing() {
 async function toggleVitalsPanel() {
   const panel = document.getElementById("hud-vitals");
   if (!panel) return;
+  sfx.click(1.06);
   const willShow = panel.hidden;
   panel.hidden = !willShow;
   if (!willShow) return;
@@ -82,40 +84,19 @@ async function toggleVitalsPanel() {
       box.append(l, d);
       grid.appendChild(box);
     }
+
+    // Compact live Tidbyt peek inside the drawer
+    const tidRow = document.createElement("div");
+    tidRow.className = "vitals-tidbyt";
+    tidRow.innerHTML = `<div class="vitals-tidbyt-head"><span>TIDBYT 64×32</span><a href="/tidbyt/">OPEN →</a></div><img src="/api/tidbyt/display.webp?t=${Date.now()}" alt="Live Tidbyt display" width="256" height="128" loading="lazy" />`;
+    const tidImg = tidRow.querySelector("img");
+    tidImg.addEventListener("error", () => { tidRow.remove(); }, { once: true });
+
     panel.innerHTML = "";
-    panel.appendChild(grid);
+    panel.append(grid, tidRow);
   } catch {
     panel.textContent = "VITALS UNAVAILABLE";
   }
-}
-
-function initCrtToggle() {
-  const btn = document.getElementById("hud-crt");
-  if (!btn) return;
-
-  const apply = (enabled) => {
-    document.body.classList.toggle("crt-off", !enabled);
-    btn.textContent = enabled ? "CRT: ON" : "CRT: OFF";
-    btn.setAttribute("aria-pressed", String(enabled));
-  };
-
-  let saved = true;
-  try {
-    if (localStorage.getItem(CRT_STORAGE_KEY) === "off") saved = false;
-  } catch {
-    // Ignore storage errors
-  }
-  apply(saved);
-
-  btn.addEventListener("click", () => {
-    const next = document.body.classList.contains("crt-off");
-    apply(next);
-    try {
-      localStorage.setItem(CRT_STORAGE_KEY, next ? "on" : "off");
-    } catch {
-      // Ignore storage errors
-    }
-  });
 }
 
 function initInstantReticleCursor() {
@@ -130,62 +111,83 @@ function initInstantReticleCursor() {
     return;
   }
 
+  let px = 0;
+  let py = 0;
+  let dirty = false;
+  let shown = false;
+  let lastTarget = null;
   let lastHoverState = false;
   let lastCanvasHide = false;
 
-  // Instant 1:1 hardware-composited pointer tracking — zero spring lag!
+  // Instant 1:1 cursor transform on pointermove (zero rAF lag on the reticle itself);
+  // coalesce only HUD text + background cursor updates into rAF so nothing blocks pointer tracking.
+  function flushHud() {
+    dirty = false;
+    setCircuitCursor(px, py);
+    if (coords) {
+      coords.textContent = `X: ${Math.round(px).toString().padStart(4, "0")} Y: ${Math.round(py).toString().padStart(4, "0")}`;
+    }
+  }
+
   document.addEventListener(
     "pointermove",
     (e) => {
-      const x = e.clientX;
-      const y = e.clientY;
-      const transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-
+      px = e.clientX;
+      py = e.clientY;
       const target = e.target;
-      // Hide custom cursor ring over sand/game canvases that draw their own brush reticle
-      const onGameCanvas =
-        target &&
-        (target.id === "sand-canvas" ||
-          target.id === "s2-canvas" ||
-          target.id === "pong-canvas" ||
-          target.id === "tron-canvas");
 
-      if (onGameCanvas !== lastCanvasHide) {
-        lastCanvasHide = onGameCanvas;
-        if (dot) dot.style.opacity = onGameCanvas ? "0" : "1";
-        if (ring) ring.style.opacity = onGameCanvas ? "0" : "1";
-      } else if (!onGameCanvas) {
-        if (dot && dot.style.opacity !== "1") dot.style.opacity = "1";
-        if (ring && ring.style.opacity !== "1") ring.style.opacity = "1";
-      }
-
-      if (!onGameCanvas) {
-        if (dot) dot.style.transform = transform;
-        if (ring) ring.style.transform = transform;
-
-        const interactive = Boolean(
+      if (target !== lastTarget) {
+        lastTarget = target;
+        const onGameCanvas = Boolean(
           target &&
-            target.closest &&
-            target.closest("a, button, summary, input, select, .ascii-container")
+            (target.id === "sand-canvas" ||
+              target.id === "s2-canvas" ||
+              target.id === "pong-canvas" ||
+              target.id === "tron-canvas")
         );
-        if (interactive !== lastHoverState) {
-          lastHoverState = interactive;
-          ring?.classList.toggle("hovering", interactive);
-          dot?.classList.toggle("hovering", interactive);
+
+        if (onGameCanvas !== lastCanvasHide) {
+          lastCanvasHide = onGameCanvas;
+          shown = !onGameCanvas;
+          if (dot) dot.style.opacity = onGameCanvas ? "0" : "1";
+          if (ring) ring.style.opacity = onGameCanvas ? "0" : "1";
+        }
+
+        if (!onGameCanvas) {
+          const interactive = Boolean(
+            target?.closest?.(
+              "a, button, summary, input, select, .ascii-container, .book, [data-interactive]"
+            )
+          );
+          if (interactive !== lastHoverState) {
+            lastHoverState = interactive;
+            ring?.classList.toggle("hovering", interactive);
+            dot?.classList.toggle("hovering", interactive);
+          }
         }
       }
 
-      setCircuitCursor(x, y);
-      if (coords) {
-        const px = Math.round(x).toString().padStart(4, "0");
-        const py = Math.round(y).toString().padStart(4, "0");
-        coords.textContent = `X: ${px} Y: ${py}`;
+      if (!lastCanvasHide) {
+        if (!shown) {
+          shown = true;
+          if (dot) dot.style.opacity = "1";
+          if (ring) ring.style.opacity = "1";
+        }
+        const tr = `translate3d(${px}px, ${py}px, 0)`;
+        if (dot) dot.style.transform = tr;
+        if (ring) ring.style.transform = tr;
+      }
+
+      if (!dirty) {
+        dirty = true;
+        requestAnimationFrame(flushHud);
       }
     },
     { passive: true }
   );
 
   document.addEventListener("pointerleave", () => {
+    shown = false;
     if (dot) dot.style.opacity = "0";
     if (ring) ring.style.opacity = "0";
     setCircuitCursor(null, null);
@@ -195,14 +197,13 @@ function initInstantReticleCursor() {
     emitCircuitPulse(e.clientX, e.clientY);
     if (ring && !lastCanvasHide) {
       ring.classList.add("pulse");
-      setTimeout(() => ring.classList.remove("pulse"), 180);
+      setTimeout(() => ring.classList.remove("pulse"), 160);
     }
   });
 }
 
 export function initHud() {
   initInstantReticleCursor();
-  initCrtToggle();
   updateSessionTimer();
   setInterval(updateSessionTimer, 1000);
 
@@ -210,7 +211,7 @@ export function initHud() {
   if (pingEl) {
     pingEl.addEventListener("click", toggleVitalsPanel);
     pollCallyboxPing();
-    setInterval(pollCallyboxPing, 15000);
+    setInterval(pollCallyboxPing, 60000);
   }
 
   document.addEventListener("click", (e) => {
