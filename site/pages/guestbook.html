@@ -6,14 +6,35 @@
 
   <section class="panel-card">
     <h2>// Transmit</h2>
-    <form id="guestbook-form" class="guestbook-form">
+    <form
+      id="guestbook-form"
+      class="guestbook-form"
+      toolname="sign_guestbook_form"
+      tooldescription="Prepare a public guestbook entry on aahan.dev with an optional callsign (max 40 chars) and required message (max 280 chars) for the user to review and submit."
+    >
       <div class="guestbook-row">
         <label for="gb-name">CALLSIGN</label>
-        <input id="gb-name" name="name" type="text" maxlength="40" placeholder="anonymous" autocomplete="nickname" />
+        <input
+          id="gb-name"
+          name="name"
+          type="text"
+          maxlength="40"
+          placeholder="anonymous"
+          autocomplete="nickname"
+          toolparamdescription="Optional callsign or author nickname (max 40 characters; defaults to anonymous)."
+        />
       </div>
       <div class="guestbook-row">
         <label for="gb-message">SIGNAL</label>
-        <input id="gb-message" name="message" type="text" maxlength="280" placeholder="leave a transmission..." required />
+        <input
+          id="gb-message"
+          name="message"
+          type="text"
+          maxlength="280"
+          placeholder="leave a transmission..."
+          required
+          toolparamdescription="Required public guestbook message to transmit (max 280 characters)."
+        />
       </div>
       <button type="submit" class="btn-terminal guestbook-submit">[ SEND ]</button>
       <div id="gb-status" role="status" aria-live="polite"></div>

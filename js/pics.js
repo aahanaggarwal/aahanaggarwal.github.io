@@ -255,6 +255,7 @@ export function run() {
 
   wireGalleryItems(gallery, openAt);
   openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 
   fetch("/media/index.json")
     .then((res) => (res.ok ? res.json() : null))
@@ -274,5 +275,6 @@ export function run() {
     nextBtn?.removeEventListener("click", onNextClick);
     modal?.removeEventListener("click", onModalClick);
     document.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("hashchange", openFromHash);
   };
 }

@@ -81,12 +81,13 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
 
     // 1. Content-hash & minify stylesheets + core JS modules + copy self-hosted fonts & shelf covers
     let sand2_hash = sand2_bundle_hash()?;
+    let pics_index = load_sorted_pics_index()?;
     copy_fonts()?;
     copy_covers()?;
     let main_css_href = build_hashed_css(Path::new("style.css"), "style")?;
     let sand2_css_href = build_hashed_css(Path::new("sand2/style.css"), "sand2")?;
     let main_js_href = build_hashed_js_dir(Path::new("js"), &sand2_hash)?;
-    let photo_shelf_html = render_home_photo_shelf()?;
+    let photo_shelf_html = render_home_photo_shelf(&pics_index);
 
     // 2. Render static fragment pages
     let pages = [
@@ -213,7 +214,7 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
     }
 
     // 3. Pre-render Pics gallery from pics/index.json
-    build_pics(&main_css_href, &main_js_href)?;
+    build_pics(&main_css_href, &main_js_href, &pics_index)?;
 
     // 4. Minify JS modules & copy static / WASM assets in parallel
     let asset_files = collect_asset_files()?;
@@ -221,7 +222,10 @@ fn build_site(skip_sand2_check: bool) -> Result<()> {
         .par_iter()
         .try_for_each(|rel_path| process_asset(rel_path, &sand2_hash))?;
 
-    // 5. Write Cloudflare Pages _headers
+    // 5. Generate agent discovery artifacts (llms.txt, /.well-known/ard.json, robots.txt) & Cloudflare _headers
+    write_llms_txt(&pages, &pics_index)?;
+    write_ard_manifest()?;
+    write_robots_txt()?;
     write_cf_headers()?;
 
     println!(
@@ -391,7 +395,15 @@ fn render_shell(
     let js_dir = main_js_href.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
     let mut module_preloads = String::new();
     if !js_dir.is_empty() {
-        for m in ["circuit.js", "effects.js", "hud.js", "nav.js", "router.js", "sfx.js"] {
+        for m in [
+            "circuit.js",
+            "effects.js",
+            "hud.js",
+            "nav.js",
+            "router.js",
+            "sfx.js",
+            "webmcp.js",
+        ] {
             module_preloads.push_str(&format!(
                 r#"<link rel="modulepreload" href="{js_dir}/{m}" />"#
             ));
@@ -411,6 +423,8 @@ fn render_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content="{description}" />
+  <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+  <link rel="alternate" type="text/markdown" title="LLM site guide" href="/llms.txt" />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fira-code-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-regular-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
@@ -548,7 +562,7 @@ fn format_album_title(slug: &str) -> (String, String) {
     (place, yr)
 }
 
-fn render_home_photo_shelf() -> Result<String> {
+fn load_sorted_pics_index() -> Result<PicsIndex> {
     let raw = fs::read_to_string("pics/index.json").context("Missing pics/index.json")?;
     let mut data: PicsIndex = serde_json::from_str(&raw).context("Invalid pics/index.json")?;
     data.albums.sort_by(|a, b| {
@@ -561,7 +575,10 @@ fn render_home_photo_shelf() -> Result<String> {
             (None, None) => std::cmp::Ordering::Equal,
         }
     });
+    Ok(data)
+}
 
+fn render_home_photo_shelf(data: &PicsIndex) -> String {
     // Cohesive flat matte archival bookcloth palette (zero gradients) + natural height variation
     let cloths = ["#090f0b", "#0d1610", "#080d0a", "#101a13", "#0a120d", "#0c150f"];
     let heights = [322, 304, 330, 312, 298, 326, 316, 302, 328, 308, 318, 296, 324];
@@ -630,23 +647,10 @@ fn render_home_photo_shelf() -> Result<String> {
         ));
     }
     out.push_str("</div>");
-    Ok(out)
+    out
 }
 
-fn build_pics(main_css_href: &str, main_js_href: &str) -> Result<()> {
-    let raw = fs::read_to_string("pics/index.json").context("Missing pics/index.json")?;
-    let mut data: PicsIndex = serde_json::from_str(&raw).context("Invalid pics/index.json")?;
-
-    data.albums.sort_by(|a, b| {
-        let ya = extract_year(&a.name);
-        let yb = extract_year(&b.name);
-        match (ya, yb) {
-            (Some(a), Some(b)) => b.cmp(&a),
-            (Some(_), None) => std::cmp::Ordering::Less,
-            (None, Some(_)) => std::cmp::Ordering::Greater,
-            (None, None) => std::cmp::Ordering::Equal,
-        }
-    });
+fn build_pics(main_css_href: &str, main_js_href: &str, data: &PicsIndex) -> Result<()> {
 
     let total_photos: usize = data.albums.iter().map(|a| a.images.len()).sum();
     let mut gallery = String::new();
@@ -827,6 +831,217 @@ fn minify_js_file(src: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 
+fn build_llms_txt(pages: &[PageSpec<'_>], pics: &PicsIndex) -> String {
+    let total_photos: usize = pics.albums.iter().map(|a| a.images.len()).sum();
+    let mut out = String::new();
+    out.push_str("# Aahan Aggarwal (aahan.dev)\n\n");
+    out.push_str(
+        "> Personal website of Aahan Aggarwal, Frontier Engineer at Augur (previously Meta and Purdue CS). Features travel photography, Rust/WebAssembly/Lean interactive experiments, and live hardware and guestbook widgets backed by callybox.\n\n",
+    );
+    out.push_str(
+        "Contact: me@aahan.dev. Resume: https://aahan.dev/resume.pdf. Machine-readable agent capabilities are published in the ARD manifest at https://aahan.dev/.well-known/ard.json, and browser-based AI agents can invoke structured WebMCP tools directly via `document.modelContext` / `navigator.modelContext` on any page.\n\n",
+    );
+
+    out.push_str("## Profile & Gallery\n");
+    out.push_str("- [Home](https://aahan.dev/): Bio, current role at Augur, past roles at Meta (Glean code search/indexing, Mobile GraphQL Runtime, AR/VR Release Infrastructure), Purdue CS degrees, and interactive photo shelf.\n");
+    out.push_str(&format!(
+        "- [Pictures](https://aahan.dev/pics/): {} travel photography albums ({} photos) with lightbox viewer and ASCII hover mode.\n",
+        pics.albums.len(),
+        total_photos
+    ));
+    out.push_str("- [Resume](https://aahan.dev/resume.pdf): PDF resume for Aahan Aggarwal.\n\n");
+
+    out.push_str("## Interactive Experiments\n");
+    for page in pages {
+        if matches!(
+            page.page_key,
+            "graph" | "sand" | "sand2" | "pong" | "tron" | "mirror"
+        ) {
+            let route = format!("/{}/", page.page_key);
+            let label = page
+                .title
+                .split(" - ")
+                .next()
+                .unwrap_or(page.title);
+            out.push_str(&format!(
+                "- [{label}](https://aahan.dev{route}): {}\n",
+                page.description
+            ));
+        }
+    }
+    out.push('\n');
+
+    out.push_str("## Live Widgets & Public APIs\n");
+    out.push_str("- [Tidbyt](https://aahan.dev/tidbyt/): Live 64x32 LED Tidbyt display streamed from callybox.\n");
+    out.push_str("- [Guestbook](https://aahan.dev/guestbook/): Public terminal signal log backed by callybox; also exposes declarative WebMCP form attributes.\n");
+    out.push_str("- [Callybox Ping API](https://aahan.dev/api/ping): `GET` JSON health check and server uptime.\n");
+    out.push_str("- [Callybox Vitals API](https://aahan.dev/api/vitals): `GET` JSON live CPU, load average, memory, temperature, and uptime telemetry.\n");
+    out.push_str("- [Tidbyt State API](https://aahan.dev/api/tidbyt/state.json): `GET` JSON display state, frame version, and device freshness timestamps.\n");
+    out.push_str("- [Tidbyt Frame Image](https://aahan.dev/api/tidbyt/display.webp): `GET` live 64x32 WebP image currently shown on the Tidbyt.\n");
+    out.push_str("- [Guestbook API](https://aahan.dev/api/guestbook): `GET` recent entries or `POST` `{ \"name\": \"...\", \"message\": \"...\" }` (name max 40 chars, message max 280 chars; rate-limited).\n");
+    out.push_str("- [Photo Albums Index](https://aahan.dev/pics/index.json): `GET` JSON catalog of photo albums and image paths.\n\n");
+
+    out.push_str("## Agent Interfaces\n");
+    out.push_str("- [ARD Manifest](https://aahan.dev/.well-known/ard.json): Agentic Resource Discovery v1.0 catalog describing machine-readable docs, APIs, and browser WebMCP capabilities.\n");
+    out.push_str("- [WebMCP Site Tools](https://aahan.dev/): Browser-native imperative tools (`get_site_info`, `navigate_to_page`, `list_photo_albums`, `get_callybox_status`, `get_tidbyt_status`, `read_guestbook`, `sign_guestbook`, plus page-scoped `plot_graph_equation` on `/graph/` and `set_sand2_experiment` on `/sand2/`). Mutating guestbook writes require explicit human confirmation.\n\n");
+
+    out.push_str("## Optional\n");
+    out.push_str("- [GitHub](https://github.com/aahanaggarwal/): Open-source repositories and site source (`aahanaggarwal/aahanaggarwal.github.io`).\n");
+    out.push_str("- [LinkedIn](https://www.linkedin.com/in/aahanaggarwal99/): Professional profile.\n");
+    out.push_str("- [X / Twitter](https://twitter.com/aahanaggarwal): Social profile.\n");
+    out.push_str("- [Instagram](https://www.instagram.com/aahan.aggarwal99/): Photography and updates.\n");
+    if !pics.albums.is_empty() {
+        let album_links: Vec<String> = pics
+            .albums
+            .iter()
+            .map(|a| {
+                let (place, yr) = format_album_title(&a.name);
+                let title = if yr.is_empty() {
+                    place
+                } else {
+                    format!("{place} {yr}")
+                };
+                format!("[{title}](https://aahan.dev/pics/#{}) ({})", a.name, a.images.len())
+            })
+            .collect();
+        out.push_str(&format!("- Photo Albums: {}\n", album_links.join(", ")));
+    }
+    out
+}
+
+fn write_llms_txt(pages: &[PageSpec<'_>], pics: &PicsIndex) -> Result<()> {
+    let content = build_llms_txt(pages, pics);
+    fs::write(Path::new(DIST_DIR).join("llms.txt"), content)?;
+    Ok(())
+}
+
+fn build_ard_manifest_json() -> serde_json::Value {
+    serde_json::json!({
+        "specVersion": "1.0",
+        "host": {
+            "displayName": "Aahan Aggarwal (aahan.dev)",
+            "identifier": "did:web:aahan.dev",
+            "documentationUrl": "https://aahan.dev/llms.txt"
+        },
+        "entries": [
+            {
+                "identifier": "urn:air:aahan.dev:docs:llms-txt",
+                "displayName": "aahan.dev LLM Site Guide",
+                "type": "text/markdown",
+                "url": "https://aahan.dev/llms.txt",
+                "description": "Concise Markdown index of Aahan Aggarwal's bio, experience, travel photography, Rust/WASM/Lean interactive experiments, and public callybox APIs.",
+                "capabilities": [
+                    "site_overview",
+                    "bio",
+                    "projects_index",
+                    "api_documentation"
+                ],
+                "representativeQueries": [
+                    "Who is Aahan Aggarwal and where does he work?",
+                    "What interactive WebAssembly projects are on aahan.dev?",
+                    "What public APIs and endpoints does aahan.dev expose?"
+                ]
+            },
+            {
+                "identifier": "urn:air:aahan.dev:webmcp:site-tools",
+                "displayName": "aahan.dev Browser WebMCP Tools",
+                "type": "text/html",
+                "url": "https://aahan.dev/",
+                "description": "Client-side WebMCP tools registered via document.modelContext / navigator.modelContext for SPA navigation, site info, photo album browsing, live callybox and Tidbyt status, guestbook reading/signing (with user confirmation), equation plotting on /graph/, and Sand Game 2 control on /sand2/.",
+                "capabilities": [
+                    "get_site_info",
+                    "navigate_to_page",
+                    "list_photo_albums",
+                    "get_callybox_status",
+                    "get_tidbyt_status",
+                    "read_guestbook",
+                    "sign_guestbook",
+                    "plot_graph_equation",
+                    "set_sand2_experiment"
+                ],
+                "representativeQueries": [
+                    "Navigate to the Sand Game 2 experiment on aahan.dev",
+                    "Check if callybox is online and what is on Aahan's Tidbyt",
+                    "Read recent messages in Aahan's guestbook or sign it",
+                    "Plot an implicit equation on aahan.dev/graph"
+                ]
+            },
+            {
+                "identifier": "urn:air:aahan.dev:api:guestbook",
+                "displayName": "aahan.dev Guestbook Signal Log API",
+                "type": "application/json",
+                "url": "https://aahan.dev/api/guestbook",
+                "description": "Public JSON endpoint for reading recent transmissions (GET) or posting a new message (POST with name up to 40 chars and message up to 280 chars) to the callybox guestbook.",
+                "capabilities": [
+                    "read_guestbook",
+                    "sign_guestbook"
+                ],
+                "representativeQueries": [
+                    "Read the latest entries in Aahan's guestbook",
+                    "Leave a message in the aahan.dev guestbook"
+                ]
+            },
+            {
+                "identifier": "urn:air:aahan.dev:api:callybox-vitals",
+                "displayName": "Callybox Live Telemetry API",
+                "type": "application/json",
+                "url": "https://aahan.dev/api/vitals",
+                "description": "Public read-only JSON telemetry from Aahan's home server (callybox), including CPU usage, load average, RAM usage, uptime, and temperature.",
+                "capabilities": [
+                    "callybox_vitals",
+                    "server_telemetry"
+                ],
+                "representativeQueries": [
+                    "Is callybox online right now?",
+                    "What are callybox's current CPU, RAM, and uptime stats?"
+                ]
+            },
+            {
+                "identifier": "urn:air:aahan.dev:data:photo-albums",
+                "displayName": "aahan.dev Photo Albums Index",
+                "type": "application/json",
+                "url": "https://aahan.dev/pics/index.json",
+                "description": "JSON catalog of Aahan Aggarwal's travel photo albums and image paths hosted under /media/.",
+                "capabilities": [
+                    "list_photo_albums",
+                    "browse_photos"
+                ],
+                "representativeQueries": [
+                    "What travel photo albums are on aahan.dev?",
+                    "List photos from Aahan's Japan 2024 or Tromso 2026 album"
+                ]
+            }
+        ]
+    })
+}
+
+fn write_ard_manifest() -> Result<()> {
+    let manifest = build_ard_manifest_json();
+    let well_known = Path::new(DIST_DIR).join(".well-known");
+    fs::create_dir_all(&well_known)?;
+    let mut rendered = serde_json::to_string_pretty(&manifest)?;
+    rendered.push('\n');
+    fs::write(well_known.join("ard.json"), rendered)?;
+    Ok(())
+}
+
+fn build_robots_txt() -> &'static str {
+    "\
+User-agent: *
+Allow: /
+Disallow: /private/
+
+# Agentic Resource Discovery (ARD) & LLM site guide
+Agentmap: https://aahan.dev/.well-known/ard.json
+# LLMs: https://aahan.dev/llms.txt
+"
+}
+
+fn write_robots_txt() -> Result<()> {
+    fs::write(Path::new(DIST_DIR).join("robots.txt"), build_robots_txt())?;
+    Ok(())
+}
+
 fn write_cf_headers() -> Result<()> {
     let headers = "\
 /*
@@ -835,7 +1050,21 @@ fn write_cf_headers() -> Result<()> {
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Cross-Origin-Opener-Policy: same-origin
+  Link: </.well-known/ard.json>; rel=\"ard\", </llms.txt>; rel=\"alternate\"; type=\"text/markdown\"
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss://tron-rooms.aahan-aggarwal99.workers.dev; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/ard.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -1030,11 +1259,16 @@ fn sanitize_url_path(req_path: &str) -> PathBuf {
 }
 
 fn mime_for_path(path: &Path) -> &'static str {
+    if path.file_name().and_then(|n| n.to_str()) == Some("llms.txt") {
+        return "text/markdown; charset=utf-8";
+    }
     match path.extension().and_then(|e| e.to_str()).unwrap_or("") {
         "html" => "text/html; charset=utf-8",
         "css" => "text/css; charset=utf-8",
         "js" => "application/javascript; charset=utf-8",
         "json" => "application/json; charset=utf-8",
+        "md" => "text/markdown; charset=utf-8",
+        "txt" => "text/plain; charset=utf-8",
         "wasm" => "application/wasm",
         "svg" => "image/svg+xml",
         "png" => "image/png",
@@ -1085,5 +1319,70 @@ mod tests {
     #[test]
     fn sanitizes_traversal_paths() {
         assert_eq!(sanitize_url_path("/../../etc/passwd"), PathBuf::from("etc/passwd"));
+    }
+
+    #[test]
+    fn mime_types_for_agent_files() {
+        assert_eq!(mime_for_path(Path::new("dist/llms.txt")), "text/markdown; charset=utf-8");
+        assert_eq!(mime_for_path(Path::new("dist/robots.txt")), "text/plain; charset=utf-8");
+        assert_eq!(
+            mime_for_path(Path::new("dist/.well-known/ard.json")),
+            "application/json; charset=utf-8"
+        );
+    }
+
+    #[test]
+    fn ard_manifest_follows_spec() {
+        let manifest = build_ard_manifest_json();
+        assert_eq!(manifest["specVersion"], "1.0");
+        assert_eq!(manifest["host"]["identifier"], "did:web:aahan.dev");
+        let entries = manifest["entries"].as_array().expect("entries array");
+        assert!(!entries.is_empty());
+        for entry in entries {
+            let id = entry["identifier"].as_str().expect("identifier");
+            assert!(id.starts_with("urn:air:aahan.dev:"), "invalid URN: {id}");
+            assert!(!entry["displayName"].as_str().unwrap_or("").is_empty());
+            assert!(!entry["type"].as_str().unwrap_or("").is_empty());
+            assert!(entry["url"].as_str().unwrap_or("").starts_with("https://aahan.dev/"));
+            assert!(entry.get("data").is_none());
+            assert!(entry.get("inline").is_none());
+            let queries = entry["representativeQueries"].as_array().expect("representativeQueries");
+            assert!(queries.len() >= 2);
+        }
+    }
+
+    #[test]
+    fn llms_txt_follows_spec() {
+        let pages = [PageSpec {
+            out_path: "graph/index.html",
+            fragment_path: "site/pages/graph.html",
+            title: "Graph - Aahan Aggarwal",
+            description: "Interactive implicit equation grapher powered by Rust and WebAssembly.",
+            page_key: "graph",
+            pause_circuit: false,
+            body_class: "",
+            extra_css: vec![],
+        }];
+        let pics = PicsIndex {
+            base_url: "/media".to_string(),
+            albums: vec![Album {
+                name: "japan-2024".to_string(),
+                images: vec!["japan-2024/1.jpg".to_string()],
+            }],
+        };
+        let txt = build_llms_txt(&pages, &pics);
+        assert!(txt.starts_with("# Aahan Aggarwal (aahan.dev)\n\n> "));
+        assert_eq!(txt.lines().filter(|l| l.starts_with("# ")).count(), 1);
+        assert!(txt.contains("https://aahan.dev/.well-known/ard.json"));
+        assert!(txt.contains("[Graph](https://aahan.dev/graph/)"));
+        assert!(txt.contains("Japan 2024"));
+    }
+
+    #[test]
+    fn robots_txt_advertises_ard() {
+        let robots = build_robots_txt();
+        assert!(robots.contains("Allow: /"));
+        assert!(robots.contains("Disallow: /private/"));
+        assert!(robots.contains("Agentmap: https://aahan.dev/.well-known/ard.json"));
     }
 }

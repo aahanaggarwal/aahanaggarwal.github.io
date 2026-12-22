@@ -166,6 +166,15 @@ async function handleLocation(isInitial = false) {
   if (isInitial) {
     syncBodyState(contentEl);
     await mountRouteModule(contentEl?.dataset.page || "", mySeq);
+    window.dispatchEvent(
+      new CustomEvent("aahan:routechange", {
+        detail: {
+          pageKey: contentEl?.dataset.page || "",
+          pathname: window.location.pathname,
+          title: document.title,
+        },
+      })
+    );
     return;
   }
 
@@ -196,10 +205,57 @@ async function handleLocation(isInitial = false) {
     }
 
     await mountRouteModule(contentEl.dataset.page, mySeq);
+    if (mySeq === navSeq) {
+      window.dispatchEvent(
+        new CustomEvent("aahan:routechange", {
+          detail: {
+            pageKey: contentEl.dataset.page || "",
+            pathname: window.location.pathname,
+            title: document.title,
+          },
+        })
+      );
+    }
   } catch (err) {
     console.error("Navigation failed:", err);
     window.location.reload();
   }
+}
+
+export async function navigateTo(target) {
+  let url;
+  try {
+    url = new URL(target, window.location.origin);
+  } catch {
+    return false;
+  }
+  if (!isSpaUrl(url)) {
+    window.location.assign(url.href);
+    return true;
+  }
+
+  let cleanPath = url.pathname;
+  if (cleanPath.endsWith("/index.html")) {
+    cleanPath = cleanPath.slice(0, -"index.html".length);
+  }
+  const nextUrl = cleanPath + url.search + url.hash;
+  const samePathAndSearch =
+    cleanPath === window.location.pathname && url.search === window.location.search;
+
+  if (nextUrl === window.location.pathname + window.location.search + window.location.hash) {
+    closeAllDropdowns();
+    return true;
+  }
+
+  window.history.pushState({}, "", nextUrl);
+  if (samePathAndSearch) {
+    closeAllDropdowns();
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    return true;
+  }
+
+  await handleLocation(false);
+  return true;
 }
 
 export function initRouter() {

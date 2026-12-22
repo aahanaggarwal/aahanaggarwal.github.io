@@ -42,13 +42,14 @@ export function run() {
     }
   };
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const submitEntry = async () => {
     const nameInput = document.getElementById("gb-name");
     const msgInput = document.getElementById("gb-message");
     const message = msgInput?.value.trim() || "";
     const name = nameInput?.value.trim() || "anonymous";
-    if (!message) return;
+    if (!message) {
+      return { ok: false, error: "Message cannot be empty." };
+    }
 
     if (statusEl) statusEl.textContent = "TRANSMITTING...";
     try {
@@ -64,16 +65,32 @@ export function run() {
       if (msgInput) msgInput.value = "";
       if (statusEl) statusEl.textContent = "TRANSMISSION LOGGED.";
       await loadEntries();
+      return { ok: true, entry: data.entry || { name, message } };
     } catch (err) {
       if (statusEl) statusEl.textContent = `ERROR: ${err.message}`;
+      return { ok: false, error: err.message };
     }
   };
 
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const pending = submitEntry();
+    if (e.agentInvoked && typeof e.respondWith === "function") {
+      e.respondWith(pending.then((result) => JSON.stringify(result)));
+    }
+  };
+
+  const onExternalUpdate = () => {
+    loadEntries();
+  };
+
   form.addEventListener("submit", onSubmit);
+  window.addEventListener("aahan:guestbook-updated", onExternalUpdate);
   loadEntries();
 
   return () => {
     stopped = true;
     form.removeEventListener("submit", onSubmit);
+    window.removeEventListener("aahan:guestbook-updated", onExternalUpdate);
   };
 }
